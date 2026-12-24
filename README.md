@@ -18,7 +18,70 @@
 ## Current Lineup
 
 <!-- LINEUP:AUTOGEN:START -->
-_Initial bootstrap commit. Promote from `master` to populate verified picks._
+_Snapshot: `2026-12-23` · Channel: `auto-recommended` · Synthesis mode: `3A` · Updated: `2026-12-24T04:09:57Z`_
+
+### Lens: `subs-standard` — Standard Developer Subscriptions
+
+| Role | #1 Pick | Effort | Score | Est. Cost/Turn | Runner-Up | Providers |
+| --- | --- | --- | ---: | ---: | --- | --- |
+| `@advisor` | `claude-opus-5.6` | `xhigh` | 98.0 | 2.42¢ | `claude-sonnet-5.6` (high) | anthropic, bedrock, openrouter, vertex |
+| `@heavy` | `claude-opus-5.6` | `high` | 93.9 | 1.58¢ | `gemini-4-helium` (high) | anthropic, bedrock, openrouter, vertex |
+| `@daily` | `gemini-4-helium` | `high` | 89.7 | $0 | `kimi-k3.1` (low) | antigravity, google, openrouter |
+| `@small` | `gemini-4-helium` | `high` | 87.9 | $0 | `kimi-k3.1` (low) | antigravity, google, openrouter |
+| `@design` | `gpt-6.2-astra` | `medium` | 81.4 | 5.31¢ | `gpt-6.2-sol` (low) | codex, openai, openrouter |
+| `@3d` | `gpt-6.2-astra` | `medium` | 97.2 | 5.31¢ | `claude-opus-5.5` (medium) | codex, openai, openrouter |
+| `@writing` | `glm-5.3` | `low` | 85.3 | n/a | `gpt-6.2-astra` (medium) | opencode, openrouter |
+| `@review` | `gpt-6.2-sol` | `medium` | 77.1 | 2.02¢ | `claude-opus-5.5` (medium) | codex, openai, openrouter |
+| `@finance` | `gemini-4-helium` | `high` | 89.2 | $0 | `grok-4.7` (high) | antigravity, google, openrouter |
+| `@sre` | `gpt-6.2-astra` | `medium` | 91.6 | 5.31¢ | `gpt-6.1-sol` (medium) | codex, openai, openrouter |
+
+### Lens: `api-payg` — API Pay-As-You-Go
+
+| Role | #1 Pick | Effort | Score | Est. Cost/Turn | Runner-Up | Providers |
+| --- | --- | --- | ---: | ---: | --- | --- |
+| `@advisor` | `claude-opus-5.6` | `xhigh` | 98.0 | 185.93¢ | `claude-sonnet-5.6` (high) | anthropic, bedrock, openrouter, vertex |
+| `@heavy` | `claude-opus-5.6` | `high` | 93.9 | 121.00¢ | `gemini-4-helium` (high) | anthropic, bedrock, openrouter, vertex |
+| `@daily` | `gemini-4-helium` | `high` | 89.7 | $0 | `kimi-k3.1` (low) | antigravity, google, openrouter |
+| `@small` | `gemini-4-helium` | `high` | 87.9 | $0 | `kimi-k3.1` (low) | antigravity, google, openrouter |
+| `@design` | `claude-fable-5.2` | `high` | 90.0 | 172.97¢ | `gpt-6.2-astra` (medium) | anthropic, openrouter |
+| `@3d` | `gpt-6.2-astra` | `xhigh` | 97.3 | 184.36¢ | `claude-opus-5.5` (medium) | codex, openai, openrouter |
+| `@writing` | `glm-5.3` | `high` | 85.3 | 27.72¢ | `kimi-k3.1` (low) | opencode, openrouter |
+| `@review` | `gpt-6.2-astra` | `medium` | 85.3 | 81.29¢ | `gpt-6.2-sol` (medium) | codex, openai, openrouter |
+| `@finance` | `gemini-4-helium` | `high` | 89.2 | $0 | `grok-4.7` (high) | antigravity, google, openrouter |
+| `@sre` | `gpt-6.3-astra` | `medium` | 96.7 | 109.58¢ | `gpt-6.2-astra` (medium) | codex, openai, openrouter |
+
+### Lens: `free-tier` — Free Tier ($0)
+
+| Role | #1 Pick | Effort | Score | Est. Cost/Turn | Runner-Up | Providers |
+| --- | --- | --- | ---: | ---: | --- | --- |
+| `@advisor` | `gemini-4-helium` | `xhigh` | 88.0 | $0 | — | antigravity, google, openrouter |
+| `@heavy` | `gemini-4-helium` | `high` | 88.1 | $0 | — | antigravity, google, openrouter |
+| `@daily` | `gemini-4-helium` | `high` | 89.7 | $0 | — | antigravity, google, openrouter |
+| `@small` | `gemini-4-helium` | `high` | 87.9 | $0 | — | antigravity, google, openrouter |
+| `@design` | _(none eligible)_ | — | — | — | — | — |
+| `@3d` | _(none eligible)_ | — | — | — | — | — |
+| `@writing` | _(none eligible)_ | — | — | — | — | — |
+| `@review` | `deepseek-v4.1-flash-1017` | `max` | 51.0 | $0 | — | deepseek, opencode, openrouter |
+| `@finance` | `gemini-4-helium` | `high` | 89.2 | $0 | — | antigravity, google, openrouter |
+| `@sre` | `deepseek-v4.1-flash-1017` | `low` | 63.8 | $0 | `deepseek-v4.1-flash-1017` (max) | deepseek, opencode, openrouter |
+
+### Staging Queue (Recently Released Models)
+
+| Model | Lab | Released | AA Score | Coverage | Status | Quarantine Reasons |
+| --- | --- | --- | ---: | ---: | --- | --- |
+| `gemini-4` | Google | 2026-09-30 | 50.5 | 81% | `quarantined` | tool_error 2.72% > 1.5% |
+| `aa-muse-wonder-full` | Meta | 2026-10-12 | 46.5 | 34% | `quarantined` | coverage 34.4% < 60%; tool_error unmeasured |
+| `minimax-m4` | MiniMax | 2026-12-03 | 43.4 | 44% | `quarantined` | coverage 43.8% < 60% |
+| `glm-5.4` | Zhipu | 2026-12-02 | 37.2 | 44% | `quarantined` | coverage 43.8% < 60% |
+| `mistral-5-flash` | Mistral | 2026-12-17 | 36.7 | 41% | `quarantined` | coverage 40.6% < 60% |
+| `aa-amazon-ergo` | Amazon | 2026-12-01 | 35.1 | 38% | `quarantined` | coverage 37.5% < 60%; tool_error unmeasured |
+| `mistral-5-nano` | Mistral | 2026-12-17 | 33.5 | 38% | `quarantined` | coverage 37.5% < 60%; tool_error 1.59% > 1.5% |
+| `aa-muse-glimmer-1-5` | Meta | 2026-12-18 | 31.0 | 31% | `quarantined` | coverage 31.2% < 60% |
+| `ling-3.1-flash` | Ant Group | 2026-10-22 | 29.6 | 22% | `quarantined` | coverage 21.9% < 60%; tool_error unmeasured |
+| `ling-3.2-flash` | Ant Group | 2026-12-05 | 29.5 | 25% | `quarantined` | coverage 25.0% < 60%; tool_error unmeasured |
+| `minimax-m3.1` | MiniMax | 2026-10-19 | 29.1 | 44% | `quarantined` | coverage 43.8% < 60%; tool_error 3.80% > 1.5% |
+| `ernie-5.5-flash` | Baidu | 2026-11-23 | 28.9 | 25% | `quarantined` | coverage 25.0% < 60%; tool_error unmeasured |
+
 <!-- LINEUP:AUTOGEN:END -->
 
 ---
