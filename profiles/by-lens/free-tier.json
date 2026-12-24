@@ -25,9 +25,9 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.572,
           "minutes_per_turn": 4.09,
-          "output_tok_s": 237.3,
+          "output_tok_s": 238.0,
           "ttft_s": 2.9,
-          "tool_error_pct": 0.877,
+          "tool_error_pct": 0.864,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -96,7 +96,7 @@
           "minutes_per_turn": 6.68,
           "output_tok_s": 260.1,
           "ttft_s": 0.91,
-          "tool_error_pct": 0.456,
+          "tool_error_pct": 0.453,
           "caution_flags": [
             "hacker-news: verbose",
             "hacker-news: expensive",
@@ -153,7 +153,7 @@
           "minutes_per_turn": 6.37,
           "output_tok_s": 99.7,
           "ttft_s": 1.37,
-          "tool_error_pct": 0.493,
+          "tool_error_pct": 0.486,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -200,7 +200,7 @@
           "minutes_per_turn": 2.08,
           "output_tok_s": 99.7,
           "ttft_s": 1.37,
-          "tool_error_pct": 0.493,
+          "tool_error_pct": 0.486,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -237,10 +237,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Gemini 4 Helium on free tier. It is not close here: best role score, 90% coverage, and much stronger advisor benchmarks with a fast 4.09-minute turn ceiling.",
-        "why_won": "It wins by a lot where this role hurts: 82.5% on FrontierCode 2.0 and 91.3% on HLE Diamond, plus a 9.4-point role-score lead over #2.",
-        "catch": "It auto-compacts at 180k, so very long advisory threads need context hygiene before quality slides.",
-        "when_to_switch": "Switch to Kimi K3.2 Flash if you need a 256k native window, or to DeepSeek V4.1 Flash if lower tool error matters more than top-end reasoning.",
+        "summary": "Run Gemini 4 Helium if you want the best free advisor. It is not close on role score, and you get faster turns plus a much larger safe working context before compaction.",
+        "why_won": "It leads on role score at 87.4 and posts big benchmark gaps, 82.5 vs 67.8 on FrontierCode 2.0 and 91.3 vs 71.4 on HLE Diamond.",
+        "catch": "Tooling is the weak spot you will feel: 0.864% tool errors, higher than DeepSeek's 0.453%, so tool-heavy flows need retries and guardrails.",
+        "when_to_switch": "Pick Kimi if you need a 256k native window, or DeepSeek if your advisor loop is tool-heavy and you want the lower 0.453% tool error rate.",
         "evidence_points": [
           "FrontierSWE v2: gemini-4-helium@xhigh 75.0 pct",
           "FrontierCode 2.0: gemini-4-helium@xhigh 82.5 pct vs kimi-k3.2-flash@max 67.8 pct",
@@ -266,9 +266,9 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.572,
           "minutes_per_turn": 4.09,
-          "output_tok_s": 237.3,
+          "output_tok_s": 238.0,
           "ttft_s": 2.9,
-          "tool_error_pct": 0.877,
+          "tool_error_pct": 0.864,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -337,7 +337,7 @@
           "minutes_per_turn": 6.37,
           "output_tok_s": 99.7,
           "ttft_s": 1.37,
-          "tool_error_pct": 0.493,
+          "tool_error_pct": 0.486,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -384,7 +384,7 @@
           "minutes_per_turn": 2.08,
           "output_tok_s": 99.7,
           "ttft_s": 1.37,
-          "tool_error_pct": 0.493,
+          "tool_error_pct": 0.486,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -421,10 +421,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium if you want the best free heavy-coding loop. It is far ahead on coding and autonomy, and it is also the fastest turn here at 4.09 minutes with 237.3 tok/s.",
-        "why_won": "It wins by a lot where heavy work hurts: 82.5 vs 67.8 on FrontierCode 2.0, 96.7 vs 81.0 on AutomationBench, and 91.6 vs 73.3 on non-hallucination.",
-        "catch": "Coverage is only 75%, and you should compact around 180k context or long sessions will degrade.",
-        "when_to_switch": "Switch to kimi-k3.2-flash if you need a 256k native window first and can tolerate long-context coherence rot; pick glm-5.3 only if you want 90% coverage over raw heavy-task strength.",
+        "summary": "Run gemini-4-helium if you want the free-tier heavy coding pick that actually clears hard loops. It is much stronger than the rest here and still finishes turns in about 4.09 minutes.",
+        "why_won": "It wins by a lot where heavy agents live: 82.5 vs 67.8 on FrontierCode 2.0, 96.7 vs 81.0 on AutomationBench, and 91.6 vs 73.3 on non-hallucination.",
+        "catch": "It compacts at 180k, so very long sessions still need context hygiene or you will feel degradation once the thread gets bloated.",
+        "when_to_switch": "Switch to kimi-k3.2-flash only if you need its 256k native window more than raw execution quality and can babysit long-context coherence drift.",
         "evidence_points": [
           "FrontierCode 2.0: gemini-4-helium@xhigh 82.5 pct vs kimi-k3.2-flash@max 67.8 pct",
           "Omniscience Non-Hallucination: gemini-4-helium@xhigh 91.6 pct vs kimi-k3.2-flash@max 73.3 pct",
@@ -444,7 +444,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "low",
-          "role_score": 29.96,
+          "role_score": 29.98,
           "qual_adjustment": 0.0,
           "coverage_pct": 70.0,
           "effective_cents_per_turn": 0.0,
@@ -452,7 +452,7 @@
           "minutes_per_turn": 4.14,
           "output_tok_s": 99.7,
           "ttft_s": 1.37,
-          "tool_error_pct": 0.493,
+          "tool_error_pct": 0.486,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -491,7 +491,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "medium",
-          "role_score": 29.96,
+          "role_score": 29.98,
           "qual_adjustment": 0.0,
           "coverage_pct": 70.0,
           "effective_cents_per_turn": 0.0,
@@ -499,7 +499,7 @@
           "minutes_per_turn": 6.37,
           "output_tok_s": 99.7,
           "ttft_s": 1.37,
-          "tool_error_pct": 0.493,
+          "tool_error_pct": 0.486,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -538,7 +538,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 29.96,
+          "role_score": 29.98,
           "qual_adjustment": 0.0,
           "coverage_pct": 70.0,
           "effective_cents_per_turn": 0.0,
@@ -546,7 +546,7 @@
           "minutes_per_turn": 2.08,
           "output_tok_s": 99.7,
           "ttft_s": 1.37,
-          "tool_error_pct": 0.493,
+          "tool_error_pct": 0.486,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -583,12 +583,12 @@
         }
       ],
       "interpretation": {
-        "summary": "Run glm-5.3 if you need a free orchestrator now. It gives you strong BS detection and decent steering, but you will need prompt and harness guardrails for delegation and long-context drift.",
-        "why_won": "It wins the free tier on BSBench v2 at 86.5%, with Agent Steerability at 30.9% and FrontierMemory at 25.9% backing the orchestration fit.",
-        "catch": "You will feel the 4.14-minute turn cap and the need to manage cross-family delegation, prompt hoarding, and coherence rot as context grows toward 96k.",
-        "when_to_switch": "Switch when your runs need cleaner cross-family worker handoffs or more reliable long-context behavior than prompt and harness fixes can keep stable.",
+        "summary": "Run glm-5.3 if you need a free orchestrator now. It gives you the best free coverage here, but you will need prompt discipline and harness guardrails once threads get long.",
+        "why_won": "It wins the free tier on BSBench v2 at 86.6%, with added steerability at 30.9% and FrontierMemory at 25.9%.",
+        "catch": "You only get 4.14 minutes per turn, and the packet flags cross-family delegation drift plus long-context coherence rot near the 96k auto-compact point.",
+        "when_to_switch": "Switch when your runs depend on reliable cross-family worker handoffs or regularly push deep context, because this one needs prompt and harness mitigation there.",
         "evidence_points": [
-          "BSBench v2: glm-5.3@low 86.5 pct",
+          "BSBench v2: glm-5.3@low 86.6 pct",
           "Agent Steerability: glm-5.3@low 30.9 pct",
           "FrontierMemory: glm-5.3@low 25.9 pct",
           "Failure triage: Cross-Family Delegation & Prompt Hoarding [prompt_mitigable -> mitigate in prompt]"
@@ -613,9 +613,9 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.395,
           "minutes_per_turn": 3.16,
-          "output_tok_s": 237.3,
+          "output_tok_s": 238.0,
           "ttft_s": 2.9,
-          "tool_error_pct": 0.877,
+          "tool_error_pct": 0.864,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -672,7 +672,7 @@
           "minutes_per_turn": 2.08,
           "output_tok_s": 99.7,
           "ttft_s": 1.37,
-          "tool_error_pct": 0.493,
+          "tool_error_pct": 0.486,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -687,10 +687,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Gemini 4 Helium on free tier. It is not close on daily work: much higher role score, fast 237.3 tok/s output, and full coverage without the weaker coding and hallucination profile of the others.",
-        "why_won": "It wins by double digits where you feel it: 94.7 vs 73.3 on Omniscience Non-Hallucination, 92.2 vs 81.0 on AutomationBench, and 78.7 vs 67.8 on FrontierCode 2.0.",
-        "catch": "It auto-compacts at 180k, so very long chats will get compressed before Kimi's 256k native window, even though turn time is still a workable 3.16 minutes.",
-        "when_to_switch": "Switch to Kimi K3.2 Flash if your sessions live on giant context and Briefcase-style work matters more, since it leads 98.0 vs 92.7 there and has a 256k native window.",
+        "summary": "Run gemini-4-helium if you want the best free daily driver. It is far ahead on coding and automation, with fast 238 tok/s output, but turns can still run up to 3.16 minutes.",
+        "why_won": "It wins by real margins, not noise: 94.7 vs 73.3 on Omniscience Non-Hallucination, 92.2 vs 81.0 on AutomationBench, and 78.7 vs 67.8 on FrontierCode 2.0.",
+        "catch": "You will feel the slower turn ceiling: up to 3.16 minutes per turn, and it auto-compacts at 180k context to avoid degradation.",
+        "when_to_switch": "Pick kimi-k3.2-flash if Briefcase-style work matters more, where it leads 98.0 to 92.7, or if you want a 256k native window instead of compaction at 180k.",
         "evidence_points": [
           "Omniscience Non-Hallucination: gemini-4-helium@high 94.7 pct vs kimi-k3.2-flash@max 73.3 pct",
           "AutomationBench: gemini-4-helium@high 92.2 pct vs kimi-k3.2-flash@max 81.0 pct",
@@ -716,9 +716,9 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.395,
           "minutes_per_turn": 3.16,
-          "output_tok_s": 237.3,
+          "output_tok_s": 238.0,
           "ttft_s": 2.9,
-          "tool_error_pct": 0.877,
+          "tool_error_pct": 0.864,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -775,7 +775,7 @@
           "minutes_per_turn": 2.08,
           "output_tok_s": 99.7,
           "ttft_s": 1.37,
-          "tool_error_pct": 0.493,
+          "tool_error_pct": 0.486,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -790,10 +790,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Gemini 4 Helium for free small-agent work. It is far ahead on score and benchmarks, and you also get known speed, low tool errors, and a bigger compact point than GLM.",
-        "why_won": "It wins by 9.4 role-score points and posts clear benchmark gaps: 78.7 vs 67.8 on FrontierCode 2.0, 94.7 vs 73.3 on Non-Hallucination, 92.2 vs 81.0 on AutomationBench.",
-        "catch": "Turns can run 3.16 minutes, so this is not your snappiest free worker if you need very tight interactive loops.",
-        "when_to_switch": "Switch to Kimi K3.2 Flash if you need the 256k native window, or to GLM-5.3 if lower 2.08-minute turns matter more than coverage and benchmark strength.",
+        "summary": "Run gemini-4-helium for free small-agent work. It is not a close call here: full coverage, much higher role score, fast 238 tok/s output, and a 3.16-minute turn budget that stays usable.",
+        "why_won": "It wins by a lot where this role lives: 78.7 vs 67.8 on FrontierCode 2.0, 94.7 vs 73.3 on Non-Hallucination, and 92.2 vs 81.0 on AutomationBench.",
+        "catch": "It auto-compacts at 180k, so very long agent loops will get compressed before kimi-k3.2-flash's 256k native window.",
+        "when_to_switch": "Switch to kimi-k3.2-flash if your free workflow is mostly long-context passes near 180k to 256k and you can trade a big quality drop for more native window.",
         "evidence_points": [
           "FrontierCode 2.0: gemini-4-helium@high 78.7 pct vs kimi-k3.2-flash@max 67.8 pct",
           "Omniscience Non-Hallucination: gemini-4-helium@high 94.7 pct vs kimi-k3.2-flash@max 73.3 pct",
@@ -821,7 +821,7 @@
           "minutes_per_turn": 4.14,
           "output_tok_s": 99.7,
           "ttft_s": 1.37,
-          "tool_error_pct": 0.493,
+          "tool_error_pct": 0.486,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -846,7 +846,7 @@
           "minutes_per_turn": 6.37,
           "output_tok_s": 99.7,
           "ttft_s": 1.37,
-          "tool_error_pct": 0.493,
+          "tool_error_pct": 0.486,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -871,7 +871,7 @@
           "minutes_per_turn": 2.08,
           "output_tok_s": 99.7,
           "ttft_s": 1.37,
-          "tool_error_pct": 0.493,
+          "tool_error_pct": 0.486,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -886,10 +886,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run GLM-5.3 if you need a free design model now. It covers 90% of the role, is fast at 99.7 tok/s, and its design scores are good enough to ship UI work without paying.",
-        "why_won": "It wins the free lane on actual design evals: 73.4% WebDev Arena, 90.5% Design Anti-Slop, and 32.3% Frontier Design.",
-        "catch": "You only get 4.14 minutes per turn, so long back-and-forth design sessions can hit the wall faster than the 128k context suggests.",
-        "when_to_switch": "Switch when your design task needs longer single turns or falls in the uncovered 10% of the role, since there is no free runner-up here.",
+        "summary": "Run GLM-5.3 if you need free design help that still ships usable UI code. It wins the design-facing evals hard enough that the $0 trade-off is easy.",
+        "why_won": "It put up 73.4 on WebDev Arena and 90.5 on Design Anti-Slop, so this is not a squeaker, it is the clear free-tier pick for UI work.",
+        "catch": "You are capped to a 4.14-minute turn budget, so long image-to-code or multi-step polish loops can time out before the design is actually finished.",
+        "when_to_switch": "Switch when your design session regularly runs past 4 minutes or needs heavier iterative polish, because the free tier ceiling will bite before model quality does.",
         "evidence_points": [
           "WebDev Arena: glm-5.3@low 73.4 pct",
           "Design Anti-Slop: glm-5.3@low 90.5 pct",
@@ -931,9 +931,9 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.572,
           "minutes_per_turn": 4.09,
-          "output_tok_s": 237.3,
+          "output_tok_s": 238.0,
           "ttft_s": 2.9,
-          "tool_error_pct": 0.877,
+          "tool_error_pct": 0.864,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -954,7 +954,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 73.46,
+          "role_score": 73.52,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 0.0,
@@ -962,7 +962,7 @@
           "minutes_per_turn": 2.08,
           "output_tok_s": 99.7,
           "ttft_s": 1.37,
-          "tool_error_pct": 0.493,
+          "tool_error_pct": 0.486,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -977,10 +977,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium if you want the best free writing quality by a wide margin. You pay with only 50% coverage and slower 4.09-minute turns, so it is not the safest default for always-on workloads.",
-        "why_won": "It wins on writing quality by a blowout: 61.5% vs 7.7% on Workability Writing and 97.8% vs 85.7% on Creative Writing Arena.",
-        "catch": "You will feel the gaps in production: only 50% coverage, 4.09-minute turns, and auto-compaction at 180k when long sessions keep growing.",
-        "when_to_switch": "Switch to glm-5.3 when you need full 100% coverage, faster 2.08-minute turns, or lower tool error at 0.493% instead of 0.877%.",
+        "summary": "Run gemini-4-helium if you want the best free writing quality by a wide margin. It is much stronger than glm-5.3, but you pay with only 50% coverage and slower 4.09-minute turns.",
+        "why_won": "It wins on writing by a blowout: 61.5% vs 7.7% on Workability Writing and 97.8% vs 85.7% on Creative Writing Arena.",
+        "catch": "You will feel the limits fast: only 50% coverage and 4.09 minutes per turn, roughly twice glm-5.3's 2.08-minute turns.",
+        "when_to_switch": "Switch to glm-5.3 when you need full 100% free-tier coverage or faster iteration and can accept a big drop in prose quality.",
         "evidence_points": [
           "Workability Writing: gemini-4-helium@xhigh 61.5 pct vs glm-5.3@high 7.7 pct",
           "Creative Writing Arena: gemini-4-helium@xhigh 97.8 pct vs glm-5.3@high 85.7 pct",
@@ -1000,7 +1000,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 53.6,
+          "role_score": 53.63,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
           "effective_cents_per_turn": 0.0,
@@ -1008,7 +1008,7 @@
           "minutes_per_turn": 2.08,
           "output_tok_s": 99.7,
           "ttft_s": 1.37,
-          "tool_error_pct": 0.493,
+          "tool_error_pct": 0.486,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1024,12 +1024,12 @@
       ],
       "cross_family": true,
       "interpretation": {
-        "summary": "Run GLM-5.3 if you need free review that actually pushes back. It wins on BS detection, code review, and security checks, with fast 2.08-minute turns and a 128k window.",
-        "why_won": "It earns #1 by posting 86.5 on BSBench v2, plus 43.6 on FrontierCode 2.0 and 41.5 on DeepSecBench, while staying free.",
-        "catch": "Coverage is only 80%, so this free path will leave gaps and you will feel them on review cases outside its tested lane.",
-        "when_to_switch": "Switch when you need broader than 80% role coverage or a stronger non-GLM fallback, because this packet has no free runner-up to hedge with.",
+        "summary": "Run GLM-5.3 if you need free review coverage now. It gives you broad adversarial review reach with fast 2.08-minute turns, but the review bar is still moderate, not elite.",
+        "why_won": "It wins this free tier on actual review signals: 86.6 on BSBench v2, 43.6 on FrontierCode 2.0, and 41.5 on DeepSecBench.",
+        "catch": "You will feel the ceiling on hard review work: role score is 53.6, so expect useful catches but not deep, relentless audit pressure.",
+        "when_to_switch": "Switch the moment you need stronger security audit depth or tougher code critique than a 53.6 review score can sustain, even if that means leaving free tier.",
         "evidence_points": [
-          "BSBench v2: glm-5.3@high 86.5 pct",
+          "BSBench v2: glm-5.3@high 86.6 pct",
           "FrontierCode 2.0: glm-5.3@high 43.6 pct",
           "DeepSecBench: glm-5.3@high 41.5 pct"
         ],
@@ -1053,9 +1053,9 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.572,
           "minutes_per_turn": 4.09,
-          "output_tok_s": 237.3,
+          "output_tok_s": 238.0,
           "ttft_s": 2.9,
-          "tool_error_pct": 0.877,
+          "tool_error_pct": 0.864,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -1124,7 +1124,7 @@
           "minutes_per_turn": 2.08,
           "output_tok_s": 99.7,
           "ttft_s": 1.37,
-          "tool_error_pct": 0.493,
+          "tool_error_pct": 0.486,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1151,10 +1151,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Gemini 4 Helium on free tier. It is far ahead for finance work and keeps both hallucination risk and tool mistakes lower, with the trade-off of slower 4.09 minute turns.",
+        "summary": "Run Gemini 4 Helium if you want the free finance pick that is actually dependable. It clears the field on finance, hallucination control, and automation, with decent 4.09-minute turns as the trade-off.",
         "why_won": "It wins where finance teams get burned: 82.1% on Vals Finance, 91.6% on Omniscience Non-Hallucination, and 96.7% on AutomationBench.",
-        "catch": "You will feel the latency: 4.09 minutes per turn is roughly 2x GLM 5.3's 2.08, so interactive spreadsheet loops will drag.",
-        "when_to_switch": "Switch to GLM 5.3 if turnaround matters more than answer quality, or to Kimi K3.2 Flash only if you need its 256k native window and can babysit long-context drift.",
+        "catch": "You will wait longer than GLM 5.3: 4.09-minute turns vs 2.08, and it auto-compacts at 180k so very long threads still need context hygiene.",
+        "when_to_switch": "Switch to GLM 5.3 if turnaround matters more than answer quality, or try Kimi K3.2 Flash only when you need a 256k native window and can babysit long-context drift.",
         "evidence_points": [
           "Vals Finance: gemini-4-helium@xhigh 82.1 pct",
           "Omniscience Non-Hallucination: gemini-4-helium@xhigh 91.6 pct vs kimi-k3.2-flash@max 73.3 pct",
@@ -1182,7 +1182,7 @@
           "minutes_per_turn": 4.14,
           "output_tok_s": 99.7,
           "ttft_s": 1.37,
-          "tool_error_pct": 0.493,
+          "tool_error_pct": 0.486,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1197,10 +1197,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run glm-5.3 if you need a free SRE model that can actually work a terminal. It pairs full role coverage with fast 99.7 tok/s output and a short 4.14-minute turn budget.",
-        "why_won": "It won on the only numbers that matter here: 57.9% on Vals SREBench, 69.0% on Terminal-Bench 4.1, and 41.5% on DeepSecBench at $0.",
-        "catch": "You only get one free-tier option here, so there is no fallback if its 4.14-minute turns or 128k window do not fit your incident workflow.",
-        "when_to_switch": "Switch as soon as you need a non-free fallback, longer than its 128k window, or a different model family for redundancy during real incidents.",
+        "summary": "Run glm-5.3 if you need a free SRE agent that can actually work a terminal. It pairs 100% role coverage with fast 99.7 tok/s output and a usable 4.14-minute turn budget.",
+        "why_won": "It wins on the only free option here with 57.9% on Vals SREBench, 69.0% on Terminal-Bench 4.1, and 41.5% on DeepSecBench.",
+        "catch": "You still feel the 4.14-minute turn cap during long incident threads, and auto-compaction at 96k means very large sessions will start shedding context.",
+        "when_to_switch": "Switch as soon as you need longer than 4.14-minute turns or want a non-free model with better headroom for deep incident timelines and larger terminal sessions.",
         "evidence_points": [
           "Vals SREBench: glm-5.3@low 57.9 pct",
           "Terminal-Bench 4.1: glm-5.3@low 69.0 pct",
@@ -1226,9 +1226,9 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.2724,
           "minutes_per_turn": 2.34,
-          "output_tok_s": 237.3,
+          "output_tok_s": 238.0,
           "ttft_s": 2.9,
-          "tool_error_pct": 0.877,
+          "tool_error_pct": 0.864,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -1257,7 +1257,7 @@
           "minutes_per_turn": 6.68,
           "output_tok_s": 260.1,
           "ttft_s": 0.91,
-          "tool_error_pct": 0.456,
+          "tool_error_pct": 0.453,
           "caution_flags": [
             "hacker-news: verbose",
             "hacker-news: expensive",
@@ -1290,9 +1290,9 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.0184,
           "minutes_per_turn": 1.11,
-          "output_tok_s": 62.3,
+          "output_tok_s": 61.9,
           "ttft_s": 2.04,
-          "tool_error_pct": 0.68,
+          "tool_error_pct": 0.69,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1315,9 +1315,9 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.0704,
           "minutes_per_turn": 3.75,
-          "output_tok_s": 62.3,
+          "output_tok_s": 61.9,
           "ttft_s": 2.04,
-          "tool_error_pct": 0.68,
+          "tool_error_pct": 0.69,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1332,10 +1332,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Gemini 4 Helium on free tier. It is not close here: far better vision coverage and benchmark wins, with fast enough 2.34-minute turns for real screenshot and PDF QA.",
-        "why_won": "It posts a 76.8 role score vs 27.9 and 24.2, while crushing Chartography at 83.0%, Multimodal Knowledge at 81.1% vs 21.6%, and GDP-PDF at 72.2% vs 30.4%.",
-        "catch": "Tooling is the weak spot you will feel: 0.877% tool errors is the highest here, and it auto-compacts at 180k so very long multimodal threads still need context hygiene.",
-        "when_to_switch": "Switch to GLM-5.3-Flash if turn time is the bottleneck and you can trade a huge quality drop for 1.11-minute responses, or test DeepSeek only if lower 0.456% tool error matters more than vision accuracy.",
+        "summary": "Run Gemini 4 Helium on the free tier. It is not a close race for vision work: far higher role score and much better PDF, chart, and multimodal coverage, with fast 2.34-minute turns.",
+        "why_won": "It wins by a mile on the actual vision stack: 83.0 on Chartography, 81.1 on Multimodal Knowledge, 72.2 on GDP-PDF, and a 76.8 role score vs 27.9 next best.",
+        "catch": "Tool errors are the highest here at 0.864%, and it auto-compacts at 180k, so very long multimodal threads can get trimmed to protect quality.",
+        "when_to_switch": "Switch to GLM-5.3 Flash if turn time is the only thing you care about at 1.11 minutes, or try DeepSeek if you want the lowest tool error at 0.453% and can eat 6.68-minute turns.",
         "evidence_points": [
           "Chartography: gemini-4-helium@medium 83.0 pct",
           "Multimodal Knowledge: gemini-4-helium@medium 81.1 pct vs deepseek-v4.1-flash-1017@low 21.6 pct",
@@ -1962,10 +1962,10 @@
       "open_weights": false,
       "aa_score": 50.51,
       "coverage_pct": 76.2,
-      "tool_error_pct": 2.674,
+      "tool_error_pct": 2.547,
       "status": "quarantined",
       "quarantine_reasons": [
-        "tool_error 2.67% > 1.5%"
+        "tool_error 2.55% > 1.5%"
       ]
     },
     {
@@ -1991,7 +1991,7 @@
       "open_weights": false,
       "aa_score": 43.39,
       "coverage_pct": 40.5,
-      "tool_error_pct": 0.565,
+      "tool_error_pct": 0.586,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 40.5% < 60%"
@@ -2005,7 +2005,7 @@
       "open_weights": true,
       "aa_score": 37.17,
       "coverage_pct": 52.4,
-      "tool_error_pct": 0.609,
+      "tool_error_pct": 0.595,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 52.4% < 60%"
@@ -2018,11 +2018,11 @@
       "release_date": "2026-12-17",
       "open_weights": true,
       "aa_score": 36.74,
-      "coverage_pct": 40.5,
-      "tool_error_pct": 1.048,
+      "coverage_pct": 42.9,
+      "tool_error_pct": 1.028,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 40.5% < 60%"
+        "coverage 42.9% < 60%"
       ]
     },
     {
@@ -2048,11 +2048,11 @@
       "open_weights": true,
       "aa_score": 33.52,
       "coverage_pct": 33.3,
-      "tool_error_pct": 1.708,
+      "tool_error_pct": 1.657,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 33.3% < 60%",
-        "tool_error 1.71% > 1.5%"
+        "tool_error 1.66% > 1.5%"
       ]
     },
     {
@@ -2063,7 +2063,7 @@
       "open_weights": true,
       "aa_score": 30.96,
       "coverage_pct": 28.6,
-      "tool_error_pct": 0.591,
+      "tool_error_pct": 0.552,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 28.6% < 60%"
@@ -2107,11 +2107,11 @@
       "open_weights": true,
       "aa_score": 29.06,
       "coverage_pct": 47.6,
-      "tool_error_pct": 3.846,
+      "tool_error_pct": 3.818,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 47.6% < 60%",
-        "tool_error 3.85% > 1.5%"
+        "tool_error 3.82% > 1.5%"
       ]
     },
     {
@@ -2151,7 +2151,7 @@
       "open_weights": true,
       "aa_score": 24.88,
       "coverage_pct": 38.1,
-      "tool_error_pct": 0.507,
+      "tool_error_pct": 0.622,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 38.1% < 60%"
