@@ -2,7 +2,7 @@
   "schema": "schemas/lineup.schema.json",
   "version": 1,
   "channel": "auto-recommended",
-  "generated_at": "2026-12-24T15:48:19Z",
+  "generated_at": "2026-12-24T17:48:34Z",
   "snapshot_date": "2026-12-24",
   "snapshot_source": "https://raw.githubusercontent.com/adamholter/priors/data-live/data/snapshots/latest.json.gz",
   "synthesis_mode": "3A",
@@ -4128,13 +4128,13 @@
           "summary": "Frontend UI, layout craft, anti-slop visual hierarchy, and image-to-code.",
           "hysteresis_hold": false,
           "incumbent_present": true,
-          "rejected_count": 62,
+          "rejected_count": 63,
           "candidates": [
             {
               "model_id": "gpt-6.3-astra",
               "family": "openai",
               "effort": "medium",
-              "role_score": 96.13,
+              "role_score": 96.3,
               "qual_adjustment": 0.0,
               "coverage_pct": 75.0,
               "effective_cents_per_turn": 108.1617,
@@ -4185,7 +4185,7 @@
               "model_id": "claude-fable-5.2",
               "family": "claude",
               "effort": "high",
-              "role_score": 88.5,
+              "role_score": 88.1,
               "qual_adjustment": 0.0,
               "coverage_pct": 100.0,
               "effective_cents_per_turn": 175.389,
@@ -4226,7 +4226,7 @@
               "model_id": "claude-opus-5.5",
               "family": "claude",
               "effort": "medium",
-              "role_score": 81.47,
+              "role_score": 81.08,
               "qual_adjustment": 0.0,
               "coverage_pct": 100.0,
               "effective_cents_per_turn": 75.2998,
@@ -4282,7 +4282,7 @@
               "model_id": "gpt-6.2-astra",
               "family": "openai",
               "effort": "medium",
-              "role_score": 79.88,
+              "role_score": 79.92,
               "qual_adjustment": 0.0,
               "coverage_pct": 100.0,
               "effective_cents_per_turn": 75.4181,
@@ -4331,7 +4331,7 @@
               "model_id": "gpt-6.2-sol",
               "family": "openai",
               "effort": "low",
-              "role_score": 74.87,
+              "role_score": 74.91,
               "qual_adjustment": 0.0,
               "coverage_pct": 100.0,
               "effective_cents_per_turn": 18.488,
@@ -4358,52 +4358,6 @@
                   "effort_key": "reasoning.effort"
                 }
               }
-            },
-            {
-              "model_id": "gpt-6.1-terra",
-              "family": "openai",
-              "effort": "high",
-              "role_score": 67.04,
-              "qual_adjustment": 0.0,
-              "coverage_pct": 50.0,
-              "effective_cents_per_turn": 15.48,
-              "api_usd_per_turn": 0.1548,
-              "minutes_per_turn": 3.16,
-              "output_tok_s": 63.4,
-              "ttft_s": 3.63,
-              "tool_error_pct": 0.451,
-              "caution_flags": [
-                "hacker-news: benchmark_hype_gap",
-                "hacker-news: confusing_positioning",
-                "hacker-news: cost_per_task_confusion",
-                "hacker-news: many_versions_of_same_base_model"
-              ],
-              "providers": {
-                "openai": {
-                  "model": "gpt-6.1-terra",
-                  "effort_key": "reasoning.effort"
-                },
-                "codex": {
-                  "model": "codex/gpt-6.1-terra",
-                  "effort_key": "reasoningEffort"
-                },
-                "openrouter": {
-                  "model": "openai/gpt-6.1-terra",
-                  "effort_key": "reasoning.effort"
-                }
-              },
-              "failure_triage": [
-                {
-                  "id": "benchmark_hype_gap",
-                  "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
-                  "classification": "harness_mitigable",
-                  "verdict": "monitor",
-                  "worth_mitigating": "yes",
-                  "matched_by": [
-                    "caution_flag:benchmark_hype_gap"
-                  ]
-                }
-              ]
             },
             {
               "model_id": "kimi-k3.1",
@@ -4451,10 +4405,56 @@
               ]
             },
             {
+              "model_id": "gpt-6.1-terra",
+              "family": "openai",
+              "effort": "high",
+              "role_score": 65.76,
+              "qual_adjustment": 0.0,
+              "coverage_pct": 50.0,
+              "effective_cents_per_turn": 15.48,
+              "api_usd_per_turn": 0.1548,
+              "minutes_per_turn": 3.16,
+              "output_tok_s": 63.4,
+              "ttft_s": 3.63,
+              "tool_error_pct": 0.451,
+              "caution_flags": [
+                "hacker-news: benchmark_hype_gap",
+                "hacker-news: confusing_positioning",
+                "hacker-news: cost_per_task_confusion",
+                "hacker-news: many_versions_of_same_base_model"
+              ],
+              "providers": {
+                "openai": {
+                  "model": "gpt-6.1-terra",
+                  "effort_key": "reasoning.effort"
+                },
+                "codex": {
+                  "model": "codex/gpt-6.1-terra",
+                  "effort_key": "reasoningEffort"
+                },
+                "openrouter": {
+                  "model": "openai/gpt-6.1-terra",
+                  "effort_key": "reasoning.effort"
+                }
+              },
+              "failure_triage": [
+                {
+                  "id": "benchmark_hype_gap",
+                  "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+                  "classification": "harness_mitigable",
+                  "verdict": "monitor",
+                  "worth_mitigating": "yes",
+                  "matched_by": [
+                    "caution_flag:benchmark_hype_gap"
+                  ]
+                }
+              ]
+            },
+            {
               "model_id": "gemini-4-neon",
               "family": "gemini",
               "effort": "high",
-              "role_score": 65.18,
+              "role_score": 65.07,
               "qual_adjustment": 0.0,
               "coverage_pct": 100.0,
               "effective_cents_per_turn": 125.3595,
@@ -4508,7 +4508,7 @@
               "model_id": "gemini-4-neon",
               "family": "gemini",
               "effort": "low",
-              "role_score": 65.15,
+              "role_score": 65.05,
               "qual_adjustment": 0.0,
               "coverage_pct": 100.0,
               "effective_cents_per_turn": 23.0693,
@@ -4562,7 +4562,7 @@
               "model_id": "gpt-6.1-terra",
               "family": "openai",
               "effort": "medium",
-              "role_score": 61.01,
+              "role_score": 60.01,
               "qual_adjustment": 0.0,
               "coverage_pct": 50.0,
               "effective_cents_per_turn": 10.2468,
@@ -4633,7 +4633,7 @@
               "model_id": "gpt-6-luna",
               "family": "openai",
               "effort": "high",
-              "role_score": 41.11,
+              "role_score": 40.55,
               "qual_adjustment": 0.0,
               "coverage_pct": 50.0,
               "effective_cents_per_turn": 3.3548,
@@ -4672,13 +4672,13 @@
             }
           ],
           "interpretation": {
-            "summary": "Run GPT-6.3 Astra for design work when you want the best visual taste and image-to-code output. It wins hard on design benches, but you are buying less coverage and a bit more operational risk.",
-            "why_won": "It posted clear wins on Frontier Design 100.0 vs 93.5 and ClutterBench 90.5 vs 79.4, which is a real gap you will see in hierarchy and anti-slop layout choices.",
-            "catch": "Coverage is only 75.0%, tool errors are 0.568%, and BSBench v2 trails Fable 59.0 to 80.5, so expect more weird misses and coherence wobble on messy long tasks.",
-            "when_to_switch": "Switch to Claude Fable 5.2 when the job is long, brittle, or tool-heavy and you need 100.0% coverage, 0.229% tool errors, and stronger coherence than Astra gives.",
+            "summary": "Run GPT-6.3 Astra for design work when you want the highest hit rate and faster turns at lower cost than Fable. It wins hard on layout and web benchmarks, but watch coherence drift on longer, messier asks.",
+            "why_won": "Astra earned #1 by crushing ClutterBench 91.8 vs 75.3 and leading Frontier Design 100.0 vs 93.5, while costing $1.08 and averaging 3.65-minute turns.",
+            "catch": "BSBench v2 is the real warning: Astra posts 59.0 while Fable hits 80.5, so complex design threads can feel less coherent even when benchmark wins look decisive.",
+            "when_to_switch": "Switch to Claude Fable 5.2 when the task is long, ambiguous, or tool-heavy and you need cleaner reliability, lower tool errors at 0.229, and full 100.0% coverage.",
             "evidence_points": [
+              "ClutterBench: gpt-6.3-astra@medium 91.8 pct vs claude-fable-5.2@high 75.3 pct",
               "Frontier Design: gpt-6.3-astra@medium 100.0 pct vs claude-fable-5.2@high 93.5 pct",
-              "ClutterBench: gpt-6.3-astra@medium 90.5 pct vs claude-fable-5.2@high 79.4 pct",
               "WebDev Arena: gpt-6.3-astra@medium 100.0 pct vs claude-fable-5.2@high 98.1 pct",
               "BSBench v2: gpt-6.3-astra 59.0 pct vs claude-fable-5.2@high 80.5 pct",
               "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]"
@@ -5122,7 +5122,7 @@
               "model_id": "gpt-6-luna",
               "family": "openai",
               "effort": "low",
-              "role_score": 28.71,
+              "role_score": 29.14,
               "qual_adjustment": 0.0,
               "coverage_pct": 70.0,
               "effective_cents_per_turn": 0.7813,
@@ -13053,13 +13053,13 @@
           "summary": "Frontend UI, layout craft, anti-slop visual hierarchy, and image-to-code.",
           "hysteresis_hold": false,
           "incumbent_present": true,
-          "rejected_count": 41,
+          "rejected_count": 42,
           "candidates": [
             {
               "model_id": "gpt-6.3-astra",
               "family": "openai",
               "effort": "max",
-              "role_score": 98.52,
+              "role_score": 98.72,
               "qual_adjustment": 0.0,
               "coverage_pct": 75.0,
               "effective_cents_per_turn": 451.3657,
@@ -13110,7 +13110,7 @@
               "model_id": "claude-fable-5.2",
               "family": "claude",
               "effort": "max",
-              "role_score": 90.75,
+              "role_score": 90.35,
               "qual_adjustment": 0.0,
               "coverage_pct": 100.0,
               "effective_cents_per_turn": 714.2359,
@@ -13151,7 +13151,7 @@
               "model_id": "claude-opus-5.5",
               "family": "claude",
               "effort": "xhigh",
-              "role_score": 84.32,
+              "role_score": 83.54,
               "qual_adjustment": 0.0,
               "coverage_pct": 100.0,
               "effective_cents_per_turn": 169.6123,
@@ -13207,7 +13207,7 @@
               "model_id": "gpt-6.2-astra",
               "family": "openai",
               "effort": "max",
-              "role_score": 81.91,
+              "role_score": 81.95,
               "qual_adjustment": 0.0,
               "coverage_pct": 100.0,
               "effective_cents_per_turn": 452.0034,
@@ -13288,7 +13288,7 @@
               "model_id": "gpt-6-astra",
               "family": "openai",
               "effort": "xhigh",
-              "role_score": 74.98,
+              "role_score": 74.32,
               "qual_adjustment": 0.0,
               "coverage_pct": 100.0,
               "effective_cents_per_turn": 401.4663,
@@ -13344,7 +13344,7 @@
               "model_id": "gpt-6.1-sol",
               "family": "openai",
               "effort": "medium",
-              "role_score": 68.43,
+              "role_score": 67.71,
               "qual_adjustment": 0.0,
               "coverage_pct": 100.0,
               "effective_cents_per_turn": 31.6627,
@@ -13391,56 +13391,10 @@
               ]
             },
             {
-              "model_id": "gpt-6.1-terra",
-              "family": "openai",
-              "effort": "high",
-              "role_score": 67.04,
-              "qual_adjustment": 0.0,
-              "coverage_pct": 50.0,
-              "effective_cents_per_turn": 15.48,
-              "api_usd_per_turn": 0.1548,
-              "minutes_per_turn": 3.16,
-              "output_tok_s": 63.4,
-              "ttft_s": 3.63,
-              "tool_error_pct": 0.451,
-              "caution_flags": [
-                "hacker-news: benchmark_hype_gap",
-                "hacker-news: confusing_positioning",
-                "hacker-news: cost_per_task_confusion",
-                "hacker-news: many_versions_of_same_base_model"
-              ],
-              "providers": {
-                "openai": {
-                  "model": "gpt-6.1-terra",
-                  "effort_key": "reasoning.effort"
-                },
-                "codex": {
-                  "model": "codex/gpt-6.1-terra",
-                  "effort_key": "reasoningEffort"
-                },
-                "openrouter": {
-                  "model": "openai/gpt-6.1-terra",
-                  "effort_key": "reasoning.effort"
-                }
-              },
-              "failure_triage": [
-                {
-                  "id": "benchmark_hype_gap",
-                  "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
-                  "classification": "harness_mitigable",
-                  "verdict": "monitor",
-                  "worth_mitigating": "yes",
-                  "matched_by": [
-                    "caution_flag:benchmark_hype_gap"
-                  ]
-                }
-              ]
-            },
-            {
               "model_id": "gemini-4-neon",
               "family": "gemini",
               "effort": "max",
-              "role_score": 66.92,
+              "role_score": 66.81,
               "qual_adjustment": 0.0,
               "coverage_pct": 100.0,
               "effective_cents_per_turn": 666.0138,
@@ -13536,31 +13490,35 @@
               ]
             },
             {
-              "model_id": "grok-4.7",
-              "family": "grok",
+              "model_id": "gpt-6.1-terra",
+              "family": "openai",
               "effort": "high",
-              "role_score": 53.24,
+              "role_score": 65.76,
               "qual_adjustment": 0.0,
-              "coverage_pct": 100.0,
-              "effective_cents_per_turn": null,
-              "api_usd_per_turn": null,
-              "minutes_per_turn": null,
-              "output_tok_s": 71.4,
-              "ttft_s": 10.68,
-              "tool_error_pct": 0.013,
+              "coverage_pct": 50.0,
+              "effective_cents_per_turn": 15.48,
+              "api_usd_per_turn": 0.1548,
+              "minutes_per_turn": 3.16,
+              "output_tok_s": 63.4,
+              "ttft_s": 3.63,
+              "tool_error_pct": 0.451,
               "caution_flags": [
-                "hacker-news: low_trust",
-                "hacker-news: high_price",
-                "hacker-news: release_delay",
-                "hacker-news: benchmark_hype_gap"
+                "hacker-news: benchmark_hype_gap",
+                "hacker-news: confusing_positioning",
+                "hacker-news: cost_per_task_confusion",
+                "hacker-news: many_versions_of_same_base_model"
               ],
               "providers": {
-                "xai": {
-                  "model": "grok-4.7",
-                  "effort_key": "reasoning_effort"
+                "openai": {
+                  "model": "gpt-6.1-terra",
+                  "effort_key": "reasoning.effort"
+                },
+                "codex": {
+                  "model": "codex/gpt-6.1-terra",
+                  "effort_key": "reasoningEffort"
                 },
                 "openrouter": {
-                  "model": "x-ai/grok-4.7",
+                  "model": "openai/gpt-6.1-terra",
                   "effort_key": "reasoning.effort"
                 }
               },
@@ -13601,16 +13559,58 @@
                   "effort_key": "variant"
                 }
               }
+            },
+            {
+              "model_id": "grok-4.7",
+              "family": "grok",
+              "effort": "high",
+              "role_score": 52.61,
+              "qual_adjustment": 0.0,
+              "coverage_pct": 100.0,
+              "effective_cents_per_turn": null,
+              "api_usd_per_turn": null,
+              "minutes_per_turn": null,
+              "output_tok_s": 71.4,
+              "ttft_s": 10.68,
+              "tool_error_pct": 0.013,
+              "caution_flags": [
+                "hacker-news: low_trust",
+                "hacker-news: high_price",
+                "hacker-news: release_delay",
+                "hacker-news: benchmark_hype_gap"
+              ],
+              "providers": {
+                "xai": {
+                  "model": "grok-4.7",
+                  "effort_key": "reasoning_effort"
+                },
+                "openrouter": {
+                  "model": "x-ai/grok-4.7",
+                  "effort_key": "reasoning.effort"
+                }
+              },
+              "failure_triage": [
+                {
+                  "id": "benchmark_hype_gap",
+                  "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+                  "classification": "harness_mitigable",
+                  "verdict": "monitor",
+                  "worth_mitigating": "yes",
+                  "matched_by": [
+                    "caution_flag:benchmark_hype_gap"
+                  ]
+                }
+              ]
             }
           ],
           "interpretation": {
-            "summary": "Run GPT-6.3 Astra if you want the strongest design output, period. It wins the key UI benches by 1.9 to 9.5 points, but you pay with 11.7-minute turns and some real-world reliability watchfulness.",
-            "why_won": "Astra took Frontier Design 100.0 vs 93.5, ClutterBench 88.9 vs 79.4, and WebDev Arena 100.0 vs 98.1, so the lead is real, not a rounding error.",
-            "catch": "You will feel the 11.7-minute turns, and its BSBench v2 score trails Claude Fable 5.2 by 21.5 points, which can show up as weaker coherence on messy requests.",
-            "when_to_switch": "Switch to Claude Fable 5.2 when you need cleaner long-turn coherence or full 100% coverage, and pick Opus 5.5 instead if you want much faster 6.51-minute turns at far lower $1.70 cost.",
+            "summary": "Run gpt-6.3-astra if design quality is the only thing that matters. It wins this role hard, but you pay with weaker coherence and 11.7 minute turns that will feel slow in real UI iteration.",
+            "why_won": "It posts a 98.7 role score and leads the design stack by 15.1 pts on ClutterBench and 6.5 pts on Frontier Design, with a near-tie 1.9 pt edge on WebDev Arena.",
+            "catch": "BSBench v2 is the real warning: Astra trails Claude Fable 5.2 by 21.5 pts, so expect more coherence cleanup on long or messy design threads.",
+            "when_to_switch": "Switch to Claude Fable 5.2 when you need cleaner long-run coherence or full 100% coverage and can tolerate 16.98 minute turns and higher cost.",
             "evidence_points": [
               "Frontier Design: gpt-6.3-astra@max 100.0 pct vs claude-fable-5.2@max 93.5 pct",
-              "ClutterBench: gpt-6.3-astra@max 88.9 pct vs claude-fable-5.2@max 79.4 pct",
+              "ClutterBench: gpt-6.3-astra@max 90.4 pct vs claude-fable-5.2@max 75.3 pct",
               "WebDev Arena: gpt-6.3-astra@max 100.0 pct vs claude-fable-5.2@max 98.1 pct",
               "BSBench v2: gpt-6.3-astra 59.0 pct vs claude-fable-5.2@max 80.5 pct",
               "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]"
@@ -14097,7 +14097,7 @@
               "model_id": "gpt-6-luna",
               "family": "openai",
               "effort": "low",
-              "role_score": 28.71,
+              "role_score": 29.14,
               "qual_adjustment": 0.0,
               "coverage_pct": 70.0,
               "effective_cents_per_turn": 0.7813,
@@ -19883,7 +19883,7 @@
               "model_id": "gpt-6.3-astra",
               "family": "openai",
               "effort": "medium",
-              "role_score": 96.13,
+              "role_score": 96.3,
               "qual_adjustment": 0.0,
               "coverage_pct": 75.0,
               "effective_cents_per_turn": 108.1617,
@@ -19934,7 +19934,7 @@
               "model_id": "claude-opus-5.5",
               "family": "claude",
               "effort": "medium",
-              "role_score": 81.47,
+              "role_score": 81.08,
               "qual_adjustment": 0.0,
               "coverage_pct": 100.0,
               "effective_cents_per_turn": 75.2998,
@@ -19990,7 +19990,7 @@
               "model_id": "gpt-6.2-astra",
               "family": "openai",
               "effort": "medium",
-              "role_score": 79.88,
+              "role_score": 79.92,
               "qual_adjustment": 0.0,
               "coverage_pct": 100.0,
               "effective_cents_per_turn": 75.4181,
@@ -20039,7 +20039,7 @@
               "model_id": "gpt-6.2-sol",
               "family": "openai",
               "effort": "low",
-              "role_score": 74.87,
+              "role_score": 74.91,
               "qual_adjustment": 0.0,
               "coverage_pct": 100.0,
               "effective_cents_per_turn": 18.488,
@@ -20071,7 +20071,7 @@
               "model_id": "gemini-4-neon",
               "family": "gemini",
               "effort": "low",
-              "role_score": 65.15,
+              "role_score": 65.05,
               "qual_adjustment": 0.0,
               "coverage_pct": 100.0,
               "effective_cents_per_turn": 23.0693,
@@ -20125,7 +20125,7 @@
               "model_id": "gpt-6.1-terra",
               "family": "openai",
               "effort": "medium",
-              "role_score": 61.01,
+              "role_score": 60.01,
               "qual_adjustment": 0.0,
               "coverage_pct": 50.0,
               "effective_cents_per_turn": 10.2468,
@@ -20196,7 +20196,7 @@
               "model_id": "gpt-6-luna",
               "family": "openai",
               "effort": "low",
-              "role_score": 39.84,
+              "role_score": 39.45,
               "qual_adjustment": 0.0,
               "coverage_pct": 50.0,
               "effective_cents_per_turn": 0.7813,
@@ -20235,12 +20235,12 @@
             }
           ],
           "interpretation": {
-            "summary": "Run gpt-6.3-astra if design quality is the job. It is much stronger on the key design benches, but you pay more and it is a bit slower than the cheaper fast alternatives.",
-            "why_won": "It wins by a lot where this role lives: 90.5 vs 28.6 on ClutterBench, 100.0 vs 90.3 on Frontier Design, and 100.0 vs 96.6 on DesignArena HII.",
-            "catch": "You will feel the higher cost at $1.08 and slightly slower 3.65-minute turns, plus a hard 2x cost cliff at 272k context.",
-            "when_to_switch": "Switch to gpt-6.2-astra when latency and tool reliability matter more than top-tier visual judgment, or to claude-opus-5.5 if you need full coverage at lower cost.",
+            "summary": "Run GPT-6.3 Astra if design quality is the job. It is far ahead on the design benchmarks, but you pay more and it is a bit slower than GPT-6.2 Astra.",
+            "why_won": "It wins by a mile where this role lives: 91.8 vs 24.7 on ClutterBench, plus 100.0 vs 90.3 on Frontier Design and 100.0 vs 96.6 on DesignArena HII.",
+            "catch": "You will feel the higher bill at $1.08 and slightly longer 3.65-minute turns, and day-1 reliability still looks like something to monitor.",
+            "when_to_switch": "Switch to GPT-6.2 Astra when latency and tool reliability matter more than peak taste, or to Claude Opus 5.5 if you need full 100% coverage at lower cost.",
             "evidence_points": [
-              "ClutterBench: gpt-6.3-astra@medium 90.5 pct vs claude-opus-5.5@medium 28.6 pct",
+              "ClutterBench: gpt-6.3-astra@medium 91.8 pct vs claude-opus-5.5@medium 24.7 pct",
               "Frontier Design: gpt-6.3-astra@medium 100.0 pct vs claude-opus-5.5@medium 90.3 pct",
               "DesignArena HII: gpt-6.3-astra@medium 100.0 pct vs claude-opus-5.5@medium 96.6 pct",
               "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]",
@@ -20586,7 +20586,7 @@
               "model_id": "gpt-6-luna",
               "family": "openai",
               "effort": "low",
-              "role_score": 28.71,
+              "role_score": 29.14,
               "qual_adjustment": 0.0,
               "coverage_pct": 70.0,
               "effective_cents_per_turn": 0.7813,
@@ -26317,7 +26317,7 @@
               "model_id": "gpt-6.3-astra",
               "family": "openai",
               "effort": "medium",
-              "role_score": 96.13,
+              "role_score": 96.3,
               "qual_adjustment": 0.0,
               "coverage_pct": 75.0,
               "effective_cents_per_turn": 2.0642,
@@ -26368,7 +26368,7 @@
               "model_id": "claude-opus-5.5",
               "family": "claude",
               "effort": "medium",
-              "role_score": 81.47,
+              "role_score": 81.08,
               "qual_adjustment": 0.0,
               "coverage_pct": 100.0,
               "effective_cents_per_turn": 1.3141,
@@ -26424,7 +26424,7 @@
               "model_id": "gpt-6.2-sol",
               "family": "openai",
               "effort": "low",
-              "role_score": 74.87,
+              "role_score": 74.91,
               "qual_adjustment": 0.0,
               "coverage_pct": 100.0,
               "effective_cents_per_turn": 0.8254,
@@ -26456,7 +26456,7 @@
               "model_id": "gemini-4-neon",
               "family": "gemini",
               "effort": "high",
-              "role_score": 65.18,
+              "role_score": 65.07,
               "qual_adjustment": 0.0,
               "coverage_pct": 100.0,
               "effective_cents_per_turn": 2.4015,
@@ -26510,7 +26510,7 @@
               "model_id": "gemini-4-neon",
               "family": "gemini",
               "effort": "low",
-              "role_score": 65.15,
+              "role_score": 65.05,
               "qual_adjustment": 0.0,
               "coverage_pct": 100.0,
               "effective_cents_per_turn": 0.4419,
@@ -26639,7 +26639,7 @@
               "model_id": "gpt-6-luna",
               "family": "openai",
               "effort": "high",
-              "role_score": 41.11,
+              "role_score": 40.55,
               "qual_adjustment": 0.0,
               "coverage_pct": 50.0,
               "effective_cents_per_turn": 0.2479,
@@ -26680,7 +26680,7 @@
               "model_id": "gpt-6-luna",
               "family": "openai",
               "effort": "medium",
-              "role_score": 40.48,
+              "role_score": 40.0,
               "qual_adjustment": 0.0,
               "coverage_pct": 50.0,
               "effective_cents_per_turn": 0.1109,
@@ -26721,7 +26721,7 @@
               "model_id": "gpt-6-luna",
               "family": "openai",
               "effort": "low",
-              "role_score": 39.84,
+              "role_score": 39.45,
               "qual_adjustment": 0.0,
               "coverage_pct": 50.0,
               "effective_cents_per_turn": 0.0577,
@@ -26760,12 +26760,12 @@
             }
           ],
           "interpretation": {
-            "summary": "Run GPT-6.3 Astra if design quality is the job. It wins this role by a mile, but you pay more and need to watch reliability and long-context cost cliffs.",
-            "why_won": "Astra earned #1 on design by crushing ClutterBench 90.5 vs 28.6 and still leading Frontier Design 100.0 vs 90.3.",
-            "catch": "You will feel the higher 2.06c effective cost, 3.65-minute turns, and the 272k hard 2x long-context cliff if prompts sprawl.",
-            "when_to_switch": "Switch to Claude Opus 5.5 if you need full 100% coverage at lower 1.31c cost, or to GPT-6.2 Sol when speed and cheaper 0.83c turns matter more than top-tier design quality.",
+            "summary": "Run GPT-6.3 Astra for design work if you want the best visual judgment, not the cheapest path. It wins by a mile on design benchmarks, but you pay more and only get 75% coverage.",
+            "why_won": "Astra earned #1 by crushing the design evals: 91.8 vs 24.7 on ClutterBench, 100.0 vs 90.3 on Frontier Design, and 100.0 vs 96.6 on DesignArena HII.",
+            "catch": "You will feel the 75% coverage and higher 2.06c effective cost, plus a hard 2x long-context cliff at 272k and a monitor-worthy reliability gap note.",
+            "when_to_switch": "Switch to Claude Opus 5.5 if you need full 100% coverage and lower 1.31c cost, or to GPT-6.2 Sol if speed and 0.83c cost matter more than top-tier design quality.",
             "evidence_points": [
-              "ClutterBench: gpt-6.3-astra@medium 90.5 pct vs claude-opus-5.5@medium 28.6 pct",
+              "ClutterBench: gpt-6.3-astra@medium 91.8 pct vs claude-opus-5.5@medium 24.7 pct",
               "Frontier Design: gpt-6.3-astra@medium 100.0 pct vs claude-opus-5.5@medium 90.3 pct",
               "DesignArena HII: gpt-6.3-astra@medium 100.0 pct vs claude-opus-5.5@medium 96.6 pct",
               "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]",
@@ -27116,7 +27116,7 @@
               "model_id": "gpt-6-luna",
               "family": "openai",
               "effort": "low",
-              "role_score": 28.71,
+              "role_score": 29.14,
               "qual_adjustment": 0.0,
               "coverage_pct": 70.0,
               "effective_cents_per_turn": 0.0577,

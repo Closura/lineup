@@ -113,15 +113,15 @@
   <text x="242" y="394.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#161615">GPT-6.3 Astra</text>
   <rect x="352.5" y="381.5" width="51.0" height="17" rx="3" fill="#f1efe7"/>
   <text x="378.0" y="393" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#57554d">medium</text>
-  <text x="480" y="388" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#161615">96.1</text>
-  <text x="606" y="388" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#15803d">+14.7</text>
+  <text x="480" y="388" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#161615">96.3</text>
+  <text x="606" y="388" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#15803d">+15.2</text>
   <rect x="480" y="396" width="126" height="4" rx="2" fill="#e8e6de"/>
-  <rect x="480" y="396" width="118.5" height="4" rx="2" fill="#161615"/>
+  <rect x="480" y="396" width="118.8" height="4" rx="2" fill="#161615"/>
   <text x="720" y="387.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#161615">2.06c</text>
   <text x="720" y="401.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#75736b">3.6m / turn</text>
   <g transform="translate(744.0,377.0) scale(0.812)"><path fill="#161615" d="M5.0 2.1h2.05l3.75 11.8H8.75l-.8-2.75H4.15l-.8 2.75H1.35L5.0 2.1ZM7.35 9.25L6.05 4.75 4.75 9.25h2.6ZM10.45 2.1h2.05l2.65 11.8h-2.05L10.45 2.1Z"/></g>
   <text x="762" y="387.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#3f3f3a">Opus 5.5</text>
-  <text x="762" y="401.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#75736b">medium · 81.5</text>
+  <text x="762" y="401.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#75736b">medium · 81.1</text>
   <line x1="16" y1="414" x2="880" y2="414" stroke="#eeece4"/>
   <text x="20" y="435" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#161615">@3d</text>
   <text x="20" y="450" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#75736b">WebGL, CAD &amp; spatial</text>

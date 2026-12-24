@@ -122,7 +122,7 @@
 - **`@heavy`:** Run Claude Opus 5.6 for heavy coding loops if you want the strongest raw implementation results. You pay a bit less than Neon and get the best score, but refusals and long-context rot are real.
 - **`@orchestrator`:** Run Claude Opus 5.6 first for orchestration. It wins on role score at 87.6 and is the cheapest here at 2.07c, but you will hit safety refusals and weaker BS detection than the runner-up numbers suggest.
 - **`@daily`:** Run Gemini 4 Helium if you want the best daily driver and can tolerate slower turns. It is far ahead on this role, but you will wait 3.16 minutes per turn instead of 2.02 or 1.44.
-- **`@design`:** Run GPT-6.3 Astra if design quality is the job. It wins this role by a mile, but you pay more and need to watch reliability and long-context cost cliffs.
+- **`@design`:** Run GPT-6.3 Astra for design work if you want the best visual judgment, not the cheapest path. It wins by a mile on design benchmarks, but you pay more and only get 75% coverage.
 - **`@vision`:** Run GPT-6.3 Astra for vision when image and PDF accuracy matter most. It wins by big margins, but you pay more and its coherence is shakier than Claude in long, messy sessions.
 
 </details>

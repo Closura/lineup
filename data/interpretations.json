@@ -26,12 +26,12 @@
       "when_to_switch": "Switch to Claude Sonnet 5.6 if cost or latency hurts, or if FrontierCode 2.0 style coding matters more, where the runner-up posts 89.6 vs 78.7."
     },
     "api-payg:design": {
-      "input_hash": "5d755e60aa748ad0aefe0fdc",
+      "input_hash": "7e723c5b0653d78f81dbdcc8",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.3 Astra for design work when you want the best visual taste and image-to-code output. It wins hard on design benches, but you are buying less coverage and a bit more operational risk.",
-      "why_won": "It posted clear wins on Frontier Design 100.0 vs 93.5 and ClutterBench 90.5 vs 79.4, which is a real gap you will see in hierarchy and anti-slop layout choices.",
-      "catch": "Coverage is only 75.0%, tool errors are 0.568%, and BSBench v2 trails Fable 59.0 to 80.5, so expect more weird misses and coherence wobble on messy long tasks.",
-      "when_to_switch": "Switch to Claude Fable 5.2 when the job is long, brittle, or tool-heavy and you need 100.0% coverage, 0.229% tool errors, and stronger coherence than Astra gives."
+      "summary": "Run GPT-6.3 Astra for design work when you want the highest hit rate and faster turns at lower cost than Fable. It wins hard on layout and web benchmarks, but watch coherence drift on longer, messier asks.",
+      "why_won": "Astra earned #1 by crushing ClutterBench 91.8 vs 75.3 and leading Frontier Design 100.0 vs 93.5, while costing $1.08 and averaging 3.65-minute turns.",
+      "catch": "BSBench v2 is the real warning: Astra posts 59.0 while Fable hits 80.5, so complex design threads can feel less coherent even when benchmark wins look decisive.",
+      "when_to_switch": "Switch to Claude Fable 5.2 when the task is long, ambiguous, or tool-heavy and you need cleaner reliability, lower tool errors at 0.229, and full 100.0% coverage."
     },
     "api-payg:finance": {
       "input_hash": "f1f3752c827eb66a908baafb",
@@ -122,12 +122,12 @@
       "when_to_switch": "Switch to Gemini 4 Helium if you need cleaner factual consistency or Briefcase-style work, or to Gemini 4 Neon if shaving turn time from 2.02 to 1.44 minutes matters most."
     },
     "fast:design": {
-      "input_hash": "6200a7800ba54adefaad67c0",
+      "input_hash": "f19fc32fe15fb8ae914bf519",
       "author": "llm:gpt-5.4",
-      "summary": "Run gpt-6.3-astra if design quality is the job. It is much stronger on the key design benches, but you pay more and it is a bit slower than the cheaper fast alternatives.",
-      "why_won": "It wins by a lot where this role lives: 90.5 vs 28.6 on ClutterBench, 100.0 vs 90.3 on Frontier Design, and 100.0 vs 96.6 on DesignArena HII.",
-      "catch": "You will feel the higher cost at $1.08 and slightly slower 3.65-minute turns, plus a hard 2x cost cliff at 272k context.",
-      "when_to_switch": "Switch to gpt-6.2-astra when latency and tool reliability matter more than top-tier visual judgment, or to claude-opus-5.5 if you need full coverage at lower cost."
+      "summary": "Run GPT-6.3 Astra if design quality is the job. It is far ahead on the design benchmarks, but you pay more and it is a bit slower than GPT-6.2 Astra.",
+      "why_won": "It wins by a mile where this role lives: 91.8 vs 24.7 on ClutterBench, plus 100.0 vs 90.3 on Frontier Design and 100.0 vs 96.6 on DesignArena HII.",
+      "catch": "You will feel the higher bill at $1.08 and slightly longer 3.65-minute turns, and day-1 reliability still looks like something to monitor.",
+      "when_to_switch": "Switch to GPT-6.2 Astra when latency and tool reliability matter more than peak taste, or to Claude Opus 5.5 if you need full 100% coverage at lower cost."
     },
     "fast:finance": {
       "input_hash": "ce9d242a7fef8ee8b22ff1f8",
@@ -306,12 +306,12 @@
       "when_to_switch": "Switch to Claude Sonnet 5.6 if faster 2.02-minute turns or its 89.6 on FrontierCode 2.0 matter more, and bail if you hit false-positive safety refusals."
     },
     "subs-standard:design": {
-      "input_hash": "28fd81a72d7ad90b2aa663ab",
+      "input_hash": "990cc824bf21603ef1ea08a3",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.3 Astra if design quality is the job. It wins this role by a mile, but you pay more and need to watch reliability and long-context cost cliffs.",
-      "why_won": "Astra earned #1 on design by crushing ClutterBench 90.5 vs 28.6 and still leading Frontier Design 100.0 vs 90.3.",
-      "catch": "You will feel the higher 2.06c effective cost, 3.65-minute turns, and the 272k hard 2x long-context cliff if prompts sprawl.",
-      "when_to_switch": "Switch to Claude Opus 5.5 if you need full 100% coverage at lower 1.31c cost, or to GPT-6.2 Sol when speed and cheaper 0.83c turns matter more than top-tier design quality."
+      "summary": "Run GPT-6.3 Astra for design work if you want the best visual judgment, not the cheapest path. It wins by a mile on design benchmarks, but you pay more and only get 75% coverage.",
+      "why_won": "Astra earned #1 by crushing the design evals: 91.8 vs 24.7 on ClutterBench, 100.0 vs 90.3 on Frontier Design, and 100.0 vs 96.6 on DesignArena HII.",
+      "catch": "You will feel the 75% coverage and higher 2.06c effective cost, plus a hard 2x long-context cliff at 272k and a monitor-worthy reliability gap note.",
+      "when_to_switch": "Switch to Claude Opus 5.5 if you need full 100% coverage and lower 1.31c cost, or to GPT-6.2 Sol if speed and 0.83c cost matter more than top-tier design quality."
     },
     "subs-standard:finance": {
       "input_hash": "429a07eec74266e0635a0b6f",
@@ -402,12 +402,12 @@
       "when_to_switch": "Switch to Claude Opus 5.6 if bad tool calls or recall misses hurt more than speed, especially with its 0.442% tool errors and 100.0% MLCR dense recall vs Neon\u2019s 86.4%."
     },
     "unlimited:design": {
-      "input_hash": "0fc05bca675f2bd220c91d1a",
+      "input_hash": "6b788cd0a97036454bb0dae4",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.3 Astra if you want the strongest design output, period. It wins the key UI benches by 1.9 to 9.5 points, but you pay with 11.7-minute turns and some real-world reliability watchfulness.",
-      "why_won": "Astra took Frontier Design 100.0 vs 93.5, ClutterBench 88.9 vs 79.4, and WebDev Arena 100.0 vs 98.1, so the lead is real, not a rounding error.",
-      "catch": "You will feel the 11.7-minute turns, and its BSBench v2 score trails Claude Fable 5.2 by 21.5 points, which can show up as weaker coherence on messy requests.",
-      "when_to_switch": "Switch to Claude Fable 5.2 when you need cleaner long-turn coherence or full 100% coverage, and pick Opus 5.5 instead if you want much faster 6.51-minute turns at far lower $1.70 cost."
+      "summary": "Run gpt-6.3-astra if design quality is the only thing that matters. It wins this role hard, but you pay with weaker coherence and 11.7 minute turns that will feel slow in real UI iteration.",
+      "why_won": "It posts a 98.7 role score and leads the design stack by 15.1 pts on ClutterBench and 6.5 pts on Frontier Design, with a near-tie 1.9 pt edge on WebDev Arena.",
+      "catch": "BSBench v2 is the real warning: Astra trails Claude Fable 5.2 by 21.5 pts, so expect more coherence cleanup on long or messy design threads.",
+      "when_to_switch": "Switch to Claude Fable 5.2 when you need cleaner long-run coherence or full 100% coverage and can tolerate 16.98 minute turns and higher cost."
     },
     "unlimited:finance": {
       "input_hash": "ecb086e01e387938fcb9b8ab",
