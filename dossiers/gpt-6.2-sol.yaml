@@ -1,0 +1,16 @@
+# Auto-ingested cited qualitative dossier (manual entries with `manual: true` are preserved).
+model_id: gpt-6.2-sol
+evidence:
+- source_id: theo-t3gg
+  tier: accepted
+  published_at: '2026-12-08'
+  url: https://www.youtube.com/watch?v=z2m8RI1upl4
+  title: GPT-6.2 Is Destroying Your Codebase
+  sentiment: -0.8
+  summary: "The source text is strongly negative, saying GPT-6.2 Sol and Astra are over-engineering tasks so severely that\
+    \ the author needs to \u201Ccrash out\u201D about it. It presents the model as causing excessive complexity in coding\
+    \ tasks."
+  caution_flags:
+  - over_engineering
+  - complexity_bloat
+  extractor: llm

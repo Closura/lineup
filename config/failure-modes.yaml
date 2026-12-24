@@ -1,0 +1,236 @@
+version: 1
+description: >-
+  Structured failure-mode triage and mitigability registry. For every failure mode
+  surfaced by quantitative benchmarks or cited qualitative dossiers, records why it
+  happens, whether it is intrinsic or mitigable in harness/prompt/routing, concrete
+  mitigations, and whether mitigating is worth the engineering cost versus switching
+  to a runner-up model.
+
+failure_modes:
+  - id: false_positive_refusals
+    title: "False-Positive Safety Refusals"
+    classification: intrinsic
+    verdict: switch_model
+    worth_mitigating: "no"
+    root_cause: >-
+      Server-side safety classifiers and overly conservative post-training refusal
+      boundaries trigger on benign defensive security, sysadmin, research, or
+      long-running automation tasks.
+    mitigation: >-
+      Route @sre, defensive security, and sensitive research roles to runner-up
+      frontier models with near-zero refusal rates instead of attempting prompt workarounds.
+    worth_rationale: >-
+      Prompt rewording cannot reliably clear provider-side classifier blocks and
+      causes silent mid-loop failures; switching to an adjacent frontier model is
+      cheaper and more reliable.
+    triggers:
+      caution_flag_patterns:
+        - "refusal"
+        - "false_positive"
+        - "usage_restrictions"
+        - "blocked_research"
+        - "mitigation_policy"
+      benchmark_thresholds:
+        - benchmark: aa-cwe-bench-refusal-rate
+          op: gt
+          value: 5.0
+        - benchmark: aa-deepsec-bench-refusal-rate
+          op: gt
+          value: 5.0
+    evidence_sources:
+      - aa-cwe-bench-refusal-rate
+      - aa-deepsec-bench-refusal-rate
+      - hacker-news
+      - simon-willison
+
+  - id: cross_family_prompt_hoarding
+    title: "Cross-Family Delegation & Prompt Hoarding"
+    classification: prompt_mitigable
+    verdict: mitigate_in_prompt
+    worth_mitigating: conditional
+    root_cause: >-
+      Hyper-capable solo executors default to writing verbose, model-specific
+      instructions tuned to their own RL priors rather than crisp goal, constraint,
+      and acceptance-test briefs that transfer cleanly to another model family.
+    mitigation: >-
+      Enforce a strict subagent brief template (Goal, Exact Files, Constraints,
+      Observable Acceptance Check, <= 300 words) and disallow inline execution of
+      delegated slices.
+    worth_rationale: >-
+      Worth mitigating with a 10-line prompt schema when the model is already your
+      active @advisor session; for high-volume multi-agent pipelines, switch the
+      @orchestrator slot to models with higher native cross-family transfer.
+    triggers:
+      roles:
+        - orchestrator
+      model_ids:
+        - claude-opus-5.6
+        - claude-opus-5.5
+      benchmark_thresholds:
+        - benchmark: colleague-bench
+          op: lt
+          value: 56.0
+    evidence_sources:
+      - colleague-bench
+      - corpo-index-orchestrator
+      - lineup-orch-eval
+
+  - id: context_rot_and_price_cliff
+    title: "Long-Context Coherence Rot & Billing Cliff"
+    classification: harness_mitigable
+    verdict: mitigate_in_harness
+    worth_mitigating: "yes"
+    root_cause: >-
+      Attention dilution above 150k-200k tokens degrades multi-document recall and
+      crosses long-context API billing cliffs (often 2x token pricing).
+    mitigation: >-
+      Auto-compact sessions at models[id].context.auto_compact_at (75-80% of cliff)
+      and offload noisy logs or broad exploration to isolated read-only subagents.
+    worth_rationale: >-
+      A single harness compaction guardrail prevents coherence decay across every
+      model family and cuts long-session spend by 40-60%.
+    triggers:
+      roles:
+        - advisor
+        - heavy
+        - orchestrator
+        - finance
+      has_context_cliff: true
+      benchmark_thresholds:
+        - benchmark: aa-mlcr-aa
+          op: lt
+          value: 35.0
+    evidence_sources:
+      - aa-mlcr-aa
+      - bh-context-arena-mrcr-v2-8-needle
+
+  - id: tool_call_malformation
+    title: "Malformed Tool Calls on Aggregator Endpoints"
+    classification: routing_mitigable
+    verdict: mitigate_in_routing
+    worth_mitigating: "yes"
+    root_cause: >-
+      Multi-provider aggregator shards introduce schema-translation or quantization
+      quirks that inflate malformed tool-call rates above first-party endpoints.
+    mitigation: >-
+      Pin first-party or strict-schema providers (vertex, openai, anthropic) with a
+      1-shot JSON schema repair retry; hard-block models exceeding role max_tool_error_pct.
+    worth_rationale: >-
+      Zero intelligence trade-off: routing away from noisy shards eliminates most
+      tool-call failures immediately without dropping a top-ranked model.
+    triggers:
+      tool_error_pct_gt: 0.9
+      caution_flag_patterns:
+        - "tool_error"
+        - "malformed_tool"
+    evidence_sources:
+      - openrouter-tool-errors
+      - arena-agent-bash-reliability
+
+  - id: effort_overthinking_regression
+    title: "Reasoning Effort Overthinking Regression"
+    classification: routing_mitigable
+    verdict: mitigate_in_routing
+    worth_mitigating: "yes"
+    root_cause: >-
+      Excessive thinking budgets on straightforward UI, writing, or triage tasks
+      cause models to second-guess clean answers while multiplying latency and spend.
+    mitigation: >-
+      Pin role effort to the Pareto knee (medium/high) and drop higher efforts whose
+      composite role_score regresses by >= 2.0 points.
+    worth_rationale: >-
+      Pure config pin with zero code cost; cuts turn latency and token spend 2x-4x
+      while keeping or improving score.
+    triggers:
+      high_effort_banned: true
+      caution_flag_patterns:
+        - "overthinking"
+    evidence_sources:
+      - t3-turn-time
+      - t3-cost-per-turn
+
+  - id: sycophancy_rubber_stamping
+    title: "Sycophancy & Plausible-Output Rubber-Stamping"
+    classification: intrinsic
+    verdict: switch_model
+    worth_mitigating: conditional
+    root_cause: >-
+      Helpfulness-oriented RLHF biases models to agree with user framing or accept
+      plausible-looking broken worker summaries instead of falsifying claims.
+    mitigation: >-
+      Assign @review and worker verification to a fresh-context cross-family model
+      with strong BullshitBench / Yesman scores and mandatory test execution checks.
+    worth_rationale: >-
+      Prompting alone ('be critical') only partially reduces sycophancy; combining
+      context isolation with a different model family has far higher defect catch rate.
+    triggers:
+      roles:
+        - review
+        - orchestrator
+      caution_flag_patterns:
+        - "sycophancy"
+        - "hallucinat"
+      benchmark_thresholds:
+        - benchmark: bsbench-v2
+          op: lt
+          value: 58.0
+        - benchmark: yesman
+          op: gt
+          value: 25.0
+    evidence_sources:
+      - bsbench-v2
+      - yesman
+
+  - id: long_horizon_coherence_drift
+    title: "Long-Horizon Autonomous Coherence Drift"
+    classification: harness_mitigable
+    verdict: mitigate_in_harness
+    worth_mitigating: "yes"
+    root_cause: >-
+      Across multi-hour autonomous runs, models lose track of earlier invariants,
+      introduce regressions in untouched files, or declare partial work finished.
+    mitigation: >-
+      Break multi-hour work into bounded <30-minute milestones backed by deterministic
+      test gates and explicit state handoff files instead of single unbounded loops.
+    worth_rationale: >-
+      Even top-ranked models still drift on ~22% of 12-hour tasks (MisalignmentBench);
+      deterministic checkpointing is mandatory regardless of model choice.
+    triggers:
+      roles:
+        - heavy
+        - advisor
+      caution_flag_patterns:
+        - "long_running_tasks"
+        - "coherence"
+        - "drift"
+      benchmark_thresholds:
+        - benchmark: misalignmentbench
+          op: lt
+          value: 65.0
+    evidence_sources:
+      - misalignmentbench
+      - frontiermemory-v1.2
+
+  - id: benchmark_hype_gap
+    title: "Day-1 Launch Hype vs Real-World Reliability Gap"
+    classification: harness_mitigable
+    verdict: monitor
+    worth_mitigating: "yes"
+    root_cause: >-
+      Launch-week social buzz and cherry-picked lab evals frequently outrun
+      independent agentic benchmarks and production tool-reliability telemetry.
+    mitigation: >-
+      Hold newly released models in the 60% coverage Staging Queue and enforce
+      2.0-pt score / 20%-cost incumbent hysteresis before promotion to accepted.
+    worth_rationale: >-
+      Empirically lifted 25-release historical replay F1 from 0.769 to 0.923 by
+      blocking noisy Day-1 hype swaps with zero ongoing manual tuning.
+    triggers:
+      caution_flag_patterns:
+        - "benchmark_hype_gap"
+        - "nerfed_version"
+        - "bad_press"
+    evidence_sources:
+      - hacker-news
+      - theo-t3gg
+      - simon-willison

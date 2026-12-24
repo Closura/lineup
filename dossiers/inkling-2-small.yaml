@@ -1,0 +1,18 @@
+# Auto-ingested cited qualitative dossier (manual entries with `manual: true` are preserved).
+model_id: inkling-2-small
+evidence:
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-11-06'
+  url: https://news.ycombinator.com/item?id=50386338
+  title: Inkling 2 Small
+  points: 298
+  num_comments: 92
+  sentiment: 0.72
+  summary: Developer comments are broadly positive, calling the model amazing, refreshing, and a big deal for domestic open
+    weights. Some comments praise its claimed benchmark competitiveness and future potential, while others note missing cost
+    information and question whether benchmark claims hold up outside benchmarks.
+  caution_flags:
+  - benchmark_hype_gap
+  - expensive
+  extractor: llm

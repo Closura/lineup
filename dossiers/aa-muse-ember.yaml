@@ -1,0 +1,18 @@
+# Auto-ingested cited qualitative dossier (manual entries with `manual: true` are preserved).
+model_id: aa-muse-ember
+evidence:
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-11-09'
+  url: https://news.ycombinator.com/item?id=50429024
+  title: 'Muse Ember: Our smallest, most efficient model'
+  points: 334
+  num_comments: 140
+  sentiment: 0.2
+  summary: "The comments are mixed but generally positive about Muse Ember\u2019s small, efficient profile, with one developer\
+    \ noting it is beating Luna 6 handily. Some commenters also mention frustration about not being able to try Muse Wonder\
+    \ Full and discuss refusals as a scoring issue."
+  caution_flags:
+  - refusals_or_slop
+  - access_limited
+  extractor: llm

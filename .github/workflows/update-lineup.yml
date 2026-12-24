@@ -1,0 +1,145 @@
+name: Auto-Update Lineup (master) & Promotion PR (accepted)
+
+on:
+  repository_dispatch:
+    types: [lineup_source_changed]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Optional synthesis mode override (3A, 3B, 3C)"
+        required: false
+        default: ""
+      trigger_reason:
+        description: "Source or reason that triggered this update"
+        required: false
+        default: "workflow_dispatch"
+      change_fingerprint:
+        description: "Cross-node HA deduplication fingerprint"
+        required: false
+        default: ""
+      detected_by:
+        description: "Watcher node that detected the change"
+        required: false
+        default: ""
+  schedule:
+    # Fallback safety net if both external HA watcher nodes are unreachable.
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  # Single serialized group prevents push races on master across overlapping triggers.
+  group: lineup-update-master
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Compile fresh lineup -> master and sync master -> accepted PR
+    if: github.repository == 'Closura/lineup'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Refresh qualitative dossiers (best-effort)
+        run: |
+          PYTHONPATH=src python -m lineup.cli fetch-qual --curated-only || echo "WARN: qualitative fetch had partial errors; continuing with existing dossiers."
+
+      - name: Fetch accepted branch for dual-channel site bundle
+        run: git fetch origin accepted:refs/remotes/origin/accepted || true
+
+      - name: Compile fresh lineup
+        env:
+          INPUT_MODE: ${{ github.event.inputs.mode || '' }}
+          LINEUP_LLM_BASE_URL: ${{ secrets.LINEUP_LLM_BASE_URL || '' }}
+          LINEUP_LLM_API_KEY: ${{ secrets.LINEUP_LLM_API_KEY || '' }}
+          LINEUP_LLM_MODEL: ${{ secrets.LINEUP_LLM_MODEL || '' }}
+        run: |
+          ARGS=("compile")
+          if [ -n "$INPUT_MODE" ]; then
+            ARGS+=("--mode" "$INPUT_MODE")
+          fi
+          if [ -n "$LINEUP_LLM_BASE_URL" ] && [ -n "$LINEUP_LLM_MODEL" ]; then
+            ARGS+=("--llm-interpret")
+          fi
+          PYTHONPATH=src python -m lineup.cli "${ARGS[@]}"
+
+      - name: Validate compiled artifacts and run test suite before committing
+        run: |
+          PYTHONPATH=src python -m lineup.cli check
+          PYTHONPATH=src python -m unittest discover -s tests -v
+
+      - name: Verify only allowed generated paths changed and commit to master
+        id: commit
+        env:
+          TRIGGER_REASON: ${{ github.event.inputs.trigger_reason || github.event.client_payload.trigger_reason || github.event_name }}
+        run: |
+          # Safety boundary: automated bot commits may touch ONLY generated profile/dossier/interpretation/README/site-data/SVG paths.
+          UNEXPECTED=$(git status --porcelain -uall | cut -c4- | grep -vE '^(profiles/|dossiers/|site/data/|data/interpretations\.json$|assets/(wordmark|header|table-[a-z0-9-]+)-(light|dark)\.svg$|README\.md$)' || true)
+          if [ -n "$UNEXPECTED" ]; then
+            echo "ERROR: unexpected modified paths: $UNEXPECTED" >&2
+            exit 1
+          fi
+          if git diff --quiet -- profiles/ dossiers/ site/data/ data/interpretations.json assets/ README.md && [ -z "$(git ls-files --others --exclude-standard profiles/ dossiers/ site/data/ data/interpretations.json assets/)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No profile changes detected."
+            exit 0
+          fi
+          git config user.name "closura-lineup-bot"
+          git config user.email "bot@closura.ai"
+          git add profiles/ dossiers/ site/data/ assets/ README.md
+          if [ -f data/interpretations.json ]; then
+            git add data/interpretations.json
+          fi
+          SNAP_DATE=$(python -c 'import json; print(json.load(open("profiles/lineup.json"))["snapshot_date"])')
+          SAFE_TRIGGER=$(printf '%s' "$TRIGGER_REASON" | tr -cd 'A-Za-z0-9._:,/-' | cut -c1-80)
+          git commit -m "chore(lineup): auto-update recommendations (${SNAP_DATE}) [${SAFE_TRIGGER:-auto}]"
+          git push origin HEAD:master
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "snap_date=${SNAP_DATE}" >> "$GITHUB_OUTPUT"
+
+      - name: Ensure rolling promotion PR (master -> accepted) is open and up to date
+        env:
+          GH_TOKEN: ${{ secrets.PROMOTION_PR_TOKEN || github.token }}
+          TRIGGER_REASON: ${{ github.event.inputs.trigger_reason || github.event.client_payload.trigger_reason || github.event_name }}
+        run: |
+          git fetch origin accepted:refs/remotes/origin/accepted || exit 0
+          AHEAD=$(git rev-list --count origin/accepted..origin/master)
+          if [ "$AHEAD" -eq 0 ]; then
+            echo "accepted is already up to date with master."
+            exit 0
+          fi
+          SNAP_DATE=$(python -c 'import json; print(json.load(open("profiles/lineup.json"))["snapshot_date"])')
+          SAFE_TRIGGER=$(printf '%s' "$TRIGGER_REASON" | tr -cd 'A-Za-z0-9._:,/-' | cut -c1-80)
+          EXISTING=$(gh pr list --base accepted --head master --state open --json number --jq '.[0].number // ""')
+          BODY_FILE=$(mktemp)
+          printf '%s\n' \
+            'Automated promotion PR from **`master`** (Auto-Recommended Live) -> **`accepted`** (Verified Production Picks).' \
+            '' \
+            "- **Snapshot date:** \`${SNAP_DATE}\`" \
+            "- **Commits ahead of \`accepted\`:** ${AHEAD}" \
+            "- **Trigger:** \`${SAFE_TRIGGER:-auto}\`" \
+            '' \
+            'Review the diff in `profiles/` and `README.md` and merge when you want these picks live on `accepted`.' \
+            > "$BODY_FILE"
+          if [ -n "$EXISTING" ]; then
+            gh pr edit "$EXISTING" --title "Promote lineup recommendations to accepted (${SNAP_DATE})" --body-file "$BODY_FILE" || echo "::warning::Unable to update promotion PR #${EXISTING} with current token; configure PROMOTION_PR_TOKEN or enable Actions PR permissions."
+          else
+            gh pr create --base accepted --head master \
+              --title "Promote lineup recommendations to accepted (${SNAP_DATE})" \
+              --body-file "$BODY_FILE" || echo "::warning::GitHub org policy blocked automatic PR creation; configure PROMOTION_PR_TOKEN secret or allow Actions to create PRs."
+          fi
+          rm -f "$BODY_FILE"

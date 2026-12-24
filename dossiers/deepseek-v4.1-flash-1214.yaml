@@ -1,0 +1,18 @@
+# Auto-ingested cited qualitative dossier (manual entries with `manual: true` are preserved).
+model_id: deepseek-v4.1-flash-1214
+evidence:
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-12-14'
+  url: https://news.ycombinator.com/item?id=50890044
+  title: DeepSeek v4.1 Flash 1214 after an hour of use
+  points: 194
+  num_comments: 83
+  sentiment: 0.78
+  summary: Developers describe DeepSeek V4.1 Flash 1214 as especially strong for parallel task execution, long-running tasks,
+    and parallel tool calling, with fewer tool call errors than the previous model. Comments also note it is very fast and
+    concise, though one user mentions it can still switch from English to Chinese.
+  caution_flags:
+  - tool_call_errors
+  - english_to_chinese_switch
+  extractor: llm

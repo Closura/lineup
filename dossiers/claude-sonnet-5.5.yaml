@@ -1,0 +1,15 @@
+# Auto-ingested cited qualitative dossier (manual entries with `manual: true` are preserved).
+model_id: claude-sonnet-5.5
+evidence:
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-09-28'
+  url: https://news.ycombinator.com/item?id=49881850
+  title: Sonnet 5.5
+  points: 884
+  num_comments: 613
+  sentiment: 0.0
+  summary: The provided source text only shows the Hacker News post metadata for "Sonnet 5.5" with 884 points and 613 comments.
+    No developer sentiment or caution details are included in the excerpt.
+  caution_flags: []
+  extractor: llm

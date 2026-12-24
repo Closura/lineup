@@ -1,0 +1,18 @@
+# Auto-ingested cited qualitative dossier (manual entries with `manual: true` are preserved).
+model_id: kimi-k3.2-flash
+evidence:
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-12-22'
+  url: https://news.ycombinator.com/item?id=51000756
+  title: Kimi K3.2 Flash
+  points: 929
+  num_comments: 183
+  sentiment: 0.55
+  summary: The comments are generally positive, with several developers welcoming the model and preferring it over closed-weight
+    alternatives. There is also criticism about delayed open release and concern that openness may fade if the model gains
+    traction.
+  caution_flags:
+  - delayed_open_release
+  - openness_will_evaporate
+  extractor: llm

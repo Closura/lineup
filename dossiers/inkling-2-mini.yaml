@@ -1,0 +1,36 @@
+# Auto-ingested cited qualitative dossier (manual entries with `manual: true` are preserved).
+model_id: inkling-2-mini
+evidence:
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-11-20'
+  url: https://news.ycombinator.com/item?id=50581260
+  title: Inkling 2 Mini
+  points: 1493
+  num_comments: 298
+  sentiment: 0.92
+  summary: The developer comments are strongly positive, saying the benchmarks look good, the coding demo was super impressive,
+    and the model felt better than the benchmarks suggested. Several comments express excitement to try it locally and praise
+    its prose, with interest in the varlooped variant and quantized versions.
+  caution_flags:
+  - benchmarks_may_not_hold_up
+  - hardware_market_wait
+  - local_usage_constraints
+  extractor: llm
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-11-27'
+  url: https://news.ycombinator.com/item?id=50670443
+  title: 'Show HN: Getting 101 tok/s from Inkling 2 Mini in vLLM on one GB10'
+  points: 64
+  num_comments: 15
+  sentiment: 0.1
+  summary: 'The comments are mixed: some developers report strong throughput and successful local runs on multiple engines
+    and hardware setups. Others say it does not yet run well on llama.cpp or RustingStrata, and that output quality can be
+    poor or the model can seem very lazy.'
+  caution_flags:
+  - doesnt_yet_run_well_on_llama_cpp
+  - performance_not_good_on_rustingstrata
+  - output_is_crap
+  - extremely_lazy
+  extractor: llm

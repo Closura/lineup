@@ -1,0 +1,30 @@
+# Auto-ingested cited qualitative dossier (manual entries with `manual: true` are preserved).
+model_id: aa-amazon-ergo
+evidence:
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-12-01'
+  url: https://news.ycombinator.com/item?id=50718402
+  title: 'Amazon Ergo: A fast, cost-effective open-weights model'
+  points: 1840
+  num_comments: 718
+  sentiment: 0.82
+  summary: "Commenters describe Amazon Ergo as fast, very cheap, and strong on benchmarks, with several saying it looks excellent\
+    \ or that Amazon \u201Ccooked with this one.\u201D Some also note it would be more useful with a larger ~27B-class model\
+    \ and question whether the performance claims will hold up."
+  caution_flags:
+  - benchmark_hype_gap
+  - model_size_limit
+  extractor: llm
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-12-01'
+  url: https://news.ycombinator.com/item?id=50718454
+  title: Amazon Ergo
+  points: 80
+  num_comments: 2
+  sentiment: 0.0
+  summary: The source text only reports Hacker News points and notes that comments were moved to another thread. It contains
+    no substantive developer feedback about Amazon Ergo itself.
+  caution_flags: []
+  extractor: llm

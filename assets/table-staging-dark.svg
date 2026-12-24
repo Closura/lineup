@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 896 536" width="896" height="536" role="img" aria-label="Staging Queue">
+  <rect x="0.5" y="0.5" width="895" height="535" rx="6" fill="#09090b" stroke="#232329"/>
+  <path d="M1 6a5 5 0 0 1 5-5h884a5 5 0 0 1 5 5v38H1V6Z" fill="#0f0f12"/>
+  <line x1="1" y1="44" x2="895" y2="44" stroke="#232329"/>
+  <text x="20" y="26.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f4f4f5">Day-0 Quarantine (14 launches)</text>
+  <text x="876" y="26.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#71717a">60% coverage &amp; 1.5% tool-error gate · 2026-12-24</text>
+  <text x="20" y="62.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#71717a">MODEL</text>
+  <text x="280" y="62.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#71717a">LAB</text>
+  <text x="382" y="62.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#71717a">COVERAGE (60% GATE)</text>
+  <text x="542" y="62.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#71717a">STATUS</text>
+  <text x="646" y="62.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#71717a">GATE NOTES</text>
+  <line x1="1" y1="72" x2="895" y2="72" stroke="#232329"/>
+  <g transform="translate(20.0,83.0) scale(1.000)"><path fill="#4285F4" d="M14.4 8.15c0-.46-.04-.92-.12-1.35H8v2.6h3.6a3.1 3.1 0 0 1-1.34 2.02v1.68h2.16c1.27-1.17 1.98-2.9 1.98-4.95Z"/><path fill="#34A853" d="M8 14.65c1.8 0 3.31-.6 4.42-1.62l-2.16-1.68c-.6.4-1.36.64-2.26.64-1.74 0-3.22-1.17-3.75-2.75H2.02v1.73A6.65 6.65 0 0 0 8 14.65Z"/><path fill="#FBBC05" d="M4.25 9.24a3.98 3.98 0 0 1 0-2.54V4.97H2.02a6.65 6.65 0 0 0 0 6.0l2.23-1.73Z"/><path fill="#EA4335" d="M8 3.95c.98 0 1.86.34 2.55 1.0l1.91-1.91C11.3 1.97 9.8 1.3 8 1.3a6.65 6.65 0 0 0-5.98 3.67L4.25 6.7C4.78 5.12 6.26 3.95 8 3.95Z"/></g>
+  <text x="43" y="95.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#f4f4f5">Gemini 4 Argon</text>
+  <text x="280" y="95.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#d4d4d8">Google</text>
+  <rect x="382" y="89" width="96" height="4.5" rx="2.2" fill="#1d1d24"/>
+  <rect x="382" y="89" width="73.2" height="4.5" rx="2.2" fill="#4ade80"/>
+  <line x1="439.6" y1="84" x2="439.6" y2="98" stroke="#71717a" stroke-dasharray="2 2"/>
+  <text x="518" y="95.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#f4f4f5">76%</text>
+  <rect x="542" y="82" width="88" height="18" rx="3" fill="#271d0e"/>
+  <text x="586" y="94.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#f0b45a">quarantined</text>
+  <text x="646" y="95.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#71717a">err 2.60% &gt; 1.5%</text>
+  <line x1="16" y1="110" x2="880" y2="110" stroke="#18181d"/>
+  <g transform="translate(20.0,121.0) scale(1.000)"><path fill="none" stroke="#1877f2" stroke-width="1.7" stroke-linecap="round" d="M2.0 9.6c0-2.6 1.5-4.4 3.1-4.4 1.4 0 2.6 1.8 2.9 3.2.3 1.4 1.5 3.2 2.9 3.2 1.6 0 3.1-1.8 3.1-4.4 0-2.6-1.5-4.4-3.1-4.4-1.4 0-2.6 1.8-2.9 3.2-.3 1.4-1.5 3.2-2.9 3.2-1.6 0-3.1-1.8-3.1-4.4Z" transform="translate(0 1.2)"/></g>
+  <text x="43" y="133.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#f4f4f5">Muse Wonder Full</text>
+  <text x="280" y="133.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#d4d4d8">Meta</text>
+  <rect x="382" y="127" width="96" height="4.5" rx="2.2" fill="#1d1d24"/>
+  <rect x="382" y="127" width="32.0" height="4.5" rx="2.2" fill="#38c9ab"/>
+  <line x1="439.6" y1="122" x2="439.6" y2="136" stroke="#71717a" stroke-dasharray="2 2"/>
+  <text x="518" y="133.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#f4f4f5">33%</text>
+  <rect x="542" y="120" width="88" height="18" rx="3" fill="#271d0e"/>
+  <text x="586" y="132.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#f0b45a">quarantined</text>
+  <text x="646" y="133.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#71717a">cov 33.3% &lt; 60%; tool_err n/a</text>
+  <line x1="16" y1="148" x2="880" y2="148" stroke="#18181d"/>
+  <g transform="translate(20.0,159.0) scale(1.000)"><g fill="#6fd18b"><rect x="2.2" y="5.5" width="2.2" height="5.5" rx="1"/><rect x="5.4" y="3.0" width="2.2" height="10.0" rx="1"/><rect x="8.6" y="4.5" width="2.2" height="7.5" rx="1"/><rect x="11.8" y="6.2" width="2.2" height="4.2" rx="1"/></g></g>
+  <text x="43" y="171.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#f4f4f5">MiniMax M4</text>
+  <text x="280" y="171.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#d4d4d8">MiniMax</text>
+  <rect x="382" y="165" width="96" height="4.5" rx="2.2" fill="#1d1d24"/>
+  <rect x="382" y="165" width="38.9" height="4.5" rx="2.2" fill="#6fd18b"/>
+  <line x1="439.6" y1="160" x2="439.6" y2="174" stroke="#71717a" stroke-dasharray="2 2"/>
+  <text x="518" y="171.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#f4f4f5">40%</text>
+  <rect x="542" y="158" width="88" height="18" rx="3" fill="#271d0e"/>
+  <text x="586" y="170.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#f0b45a">quarantined</text>
+  <text x="646" y="171.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#71717a">cov 40.5% &lt; 60%</text>
+  <line x1="16" y1="186" x2="880" y2="186" stroke="#18181d"/>
+  <g transform="translate(20.0,197.0) scale(1.000)"><path fill="none" stroke="#dfa66b" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M3.0 3.3h10.0L3.0 12.7h10.0"/></g>
+  <text x="43" y="209.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#f4f4f5">GLM 5.4</text>
+  <text x="280" y="209.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#d4d4d8">Zhipu</text>
+  <rect x="382" y="203" width="96" height="4.5" rx="2.2" fill="#1d1d24"/>
+  <rect x="382" y="203" width="50.3" height="4.5" rx="2.2" fill="#dfa66b"/>
+  <line x1="439.6" y1="198" x2="439.6" y2="212" stroke="#71717a" stroke-dasharray="2 2"/>
+  <text x="518" y="209.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#f4f4f5">52%</text>
+  <rect x="542" y="196" width="88" height="18" rx="3" fill="#271d0e"/>
+  <text x="586" y="208.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#f0b45a">quarantined</text>
+  <text x="646" y="209.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#71717a">cov 52.4% &lt; 60%</text>
+  <line x1="16" y1="224" x2="880" y2="224" stroke="#18181d"/>
+  <g transform="translate(20.0,235.0) scale(1.000)"><g><rect x="1.8" y="2.8" width="2.4" height="2.4" fill="#facc15"/><rect x="11.8" y="2.8" width="2.4" height="2.4" fill="#facc15"/><rect x="1.8" y="5.6" width="4.8" height="2.4" fill="#fb923c"/><rect x="9.4" y="5.6" width="4.8" height="2.4" fill="#fb923c"/><rect x="1.8" y="8.4" width="12.4" height="2.2" fill="#f97316"/><rect x="1.8" y="11.0" width="2.4" height="2.4" fill="#ea580c"/><rect x="6.8" y="11.0" width="2.4" height="2.4" fill="#ea580c"/><rect x="11.8" y="11.0" width="2.4" height="2.4" fill="#ea580c"/></g></g>
+  <text x="43" y="247.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#f4f4f5">Mistral 5 Flash</text>
+  <text x="280" y="247.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#d4d4d8">Mistral</text>
+  <rect x="382" y="241" width="96" height="4.5" rx="2.2" fill="#1d1d24"/>
+  <rect x="382" y="241" width="36.6" height="4.5" rx="2.2" fill="#f0a04b"/>
+  <line x1="439.6" y1="236" x2="439.6" y2="250" stroke="#71717a" stroke-dasharray="2 2"/>
+  <text x="518" y="247.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#f4f4f5">38%</text>
+  <rect x="542" y="234" width="88" height="18" rx="3" fill="#271d0e"/>
+  <text x="586" y="246.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#f0b45a">quarantined</text>
+  <text x="646" y="247.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#71717a">cov 38.1% &lt; 60%</text>
+  <line x1="16" y1="262" x2="880" y2="262" stroke="#18181d"/>
+  <g transform="translate(20.0,273.0) scale(1.000)"><path fill="none" stroke="#f0a94c" stroke-width="1.6" stroke-linecap="round" d="M2.5 9.8c3.3 2.5 7.7 2.5 11.0 0"/><path fill="none" stroke="#f0a94c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M11.0 8.5l2.6 1.2-1.2 2.4"/><circle cx="8" cy="5.4" r="2.2" fill="#f0a94c"/></g>
+  <text x="43" y="285.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#f4f4f5">Amazon Ergo</text>
+  <text x="280" y="285.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#d4d4d8">Amazon</text>
+  <rect x="382" y="279" width="96" height="4.5" rx="2.2" fill="#1d1d24"/>
+  <rect x="382" y="279" width="43.4" height="4.5" rx="2.2" fill="#f0a94c"/>
+  <line x1="439.6" y1="274" x2="439.6" y2="288" stroke="#71717a" stroke-dasharray="2 2"/>
+  <text x="518" y="285.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#f4f4f5">45%</text>
+  <rect x="542" y="272" width="88" height="18" rx="3" fill="#271d0e"/>
+  <text x="586" y="284.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#f0b45a">quarantined</text>
+  <text x="646" y="285.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#71717a">cov 45.2% &lt; 60%; tool_err n/a</text>
+  <line x1="16" y1="300" x2="880" y2="300" stroke="#18181d"/>
+  <g transform="translate(20.0,311.0) scale(1.000)"><g><rect x="1.8" y="2.8" width="2.4" height="2.4" fill="#facc15"/><rect x="11.8" y="2.8" width="2.4" height="2.4" fill="#facc15"/><rect x="1.8" y="5.6" width="4.8" height="2.4" fill="#fb923c"/><rect x="9.4" y="5.6" width="4.8" height="2.4" fill="#fb923c"/><rect x="1.8" y="8.4" width="12.4" height="2.2" fill="#f97316"/><rect x="1.8" y="11.0" width="2.4" height="2.4" fill="#ea580c"/><rect x="6.8" y="11.0" width="2.4" height="2.4" fill="#ea580c"/><rect x="11.8" y="11.0" width="2.4" height="2.4" fill="#ea580c"/></g></g>
+  <text x="43" y="323.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#f4f4f5">Mistral 5 Nano</text>
+  <text x="280" y="323.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#d4d4d8">Mistral</text>
+  <rect x="382" y="317" width="96" height="4.5" rx="2.2" fill="#1d1d24"/>
+  <rect x="382" y="317" width="32.0" height="4.5" rx="2.2" fill="#f0a04b"/>
+  <line x1="439.6" y1="312" x2="439.6" y2="326" stroke="#71717a" stroke-dasharray="2 2"/>
+  <text x="518" y="323.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#f4f4f5">33%</text>
+  <rect x="542" y="310" width="88" height="18" rx="3" fill="#271d0e"/>
+  <text x="586" y="322.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#f0b45a">quarantined</text>
+  <text x="646" y="323.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#71717a">cov 33.3% &lt; 60%; err 1.51% &gt; 1.5%</text>
+  <line x1="16" y1="338" x2="880" y2="338" stroke="#18181d"/>
+  <g transform="translate(20.0,349.0) scale(1.000)"><path fill="none" stroke="#1877f2" stroke-width="1.7" stroke-linecap="round" d="M2.0 9.6c0-2.6 1.5-4.4 3.1-4.4 1.4 0 2.6 1.8 2.9 3.2.3 1.4 1.5 3.2 2.9 3.2 1.6 0 3.1-1.8 3.1-4.4 0-2.6-1.5-4.4-3.1-4.4-1.4 0-2.6 1.8-2.9 3.2-.3 1.4-1.5 3.2-2.9 3.2-1.6 0-3.1-1.8-3.1-4.4Z" transform="translate(0 1.2)"/></g>
+  <text x="43" y="361.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#f4f4f5">Muse Glimmer 1.5</text>
+  <text x="280" y="361.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#d4d4d8">Meta</text>
+  <rect x="382" y="355" width="96" height="4.5" rx="2.2" fill="#1d1d24"/>
+  <rect x="382" y="355" width="27.5" height="4.5" rx="2.2" fill="#38c9ab"/>
+  <line x1="439.6" y1="350" x2="439.6" y2="364" stroke="#71717a" stroke-dasharray="2 2"/>
+  <text x="518" y="361.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#f4f4f5">29%</text>
+  <rect x="542" y="348" width="88" height="18" rx="3" fill="#271d0e"/>
+  <text x="586" y="360.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#f0b45a">quarantined</text>
+  <text x="646" y="361.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#71717a">cov 28.6% &lt; 60%</text>
+  <line x1="16" y1="376" x2="880" y2="376" stroke="#18181d"/>
+  <g transform="translate(20.0,387.0) scale(1.000)"><rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="none" stroke="#5ba4ff" stroke-width="1.3"/><text x="8" y="10.8" text-anchor="middle" font-size="7.2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="600" fill="#5ba4ff">AN</text></g>
+  <text x="43" y="399.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#f4f4f5">Ling 3.1 Flash</text>
+  <text x="280" y="399.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#d4d4d8">Ant Group</text>
+  <rect x="382" y="393" width="96" height="4.5" rx="2.2" fill="#1d1d24"/>
+  <rect x="382" y="393" width="18.2" height="4.5" rx="2.2" fill="#5ba4ff"/>
+  <line x1="439.6" y1="388" x2="439.6" y2="402" stroke="#71717a" stroke-dasharray="2 2"/>
+  <text x="518" y="399.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#f4f4f5">19%</text>
+  <rect x="542" y="386" width="88" height="18" rx="3" fill="#271d0e"/>
+  <text x="586" y="398.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#f0b45a">quarantined</text>
+  <text x="646" y="399.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#71717a">cov 19.0% &lt; 60%; tool_err n/a</text>
+  <line x1="16" y1="414" x2="880" y2="414" stroke="#18181d"/>
+  <g transform="translate(20.0,425.0) scale(1.000)"><rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="none" stroke="#5ba4ff" stroke-width="1.3"/><text x="8" y="10.8" text-anchor="middle" font-size="7.2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="600" fill="#5ba4ff">AN</text></g>
+  <text x="43" y="437.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#f4f4f5">Ling 3.2 Flash</text>
+  <text x="280" y="437.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#d4d4d8">Ant Group</text>
+  <rect x="382" y="431" width="96" height="4.5" rx="2.2" fill="#1d1d24"/>
+  <rect x="382" y="431" width="22.8" height="4.5" rx="2.2" fill="#5ba4ff"/>
+  <line x1="439.6" y1="426" x2="439.6" y2="440" stroke="#71717a" stroke-dasharray="2 2"/>
+  <text x="518" y="437.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#f4f4f5">24%</text>
+  <rect x="542" y="424" width="88" height="18" rx="3" fill="#271d0e"/>
+  <text x="586" y="436.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#f0b45a">quarantined</text>
+  <text x="646" y="437.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#71717a">cov 23.8% &lt; 60%; tool_err n/a</text>
+  <line x1="16" y1="452" x2="880" y2="452" stroke="#18181d"/>
+  <g transform="translate(20.0,463.0) scale(1.000)"><g fill="#6fd18b"><rect x="2.2" y="5.5" width="2.2" height="5.5" rx="1"/><rect x="5.4" y="3.0" width="2.2" height="10.0" rx="1"/><rect x="8.6" y="4.5" width="2.2" height="7.5" rx="1"/><rect x="11.8" y="6.2" width="2.2" height="4.2" rx="1"/></g></g>
+  <text x="43" y="475.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#f4f4f5">MiniMax M3.1</text>
+  <text x="280" y="475.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#d4d4d8">MiniMax</text>
+  <rect x="382" y="469" width="96" height="4.5" rx="2.2" fill="#1d1d24"/>
+  <rect x="382" y="469" width="45.7" height="4.5" rx="2.2" fill="#6fd18b"/>
+  <line x1="439.6" y1="464" x2="439.6" y2="478" stroke="#71717a" stroke-dasharray="2 2"/>
+  <text x="518" y="475.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#f4f4f5">48%</text>
+  <rect x="542" y="462" width="88" height="18" rx="3" fill="#271d0e"/>
+  <text x="586" y="474.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#f0b45a">quarantined</text>
+  <text x="646" y="475.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#71717a">cov 47.6% &lt; 60%; err 3.80% &gt; 1.5%</text>
+  <line x1="16" y1="490" x2="880" y2="490" stroke="#18181d"/>
+  <g transform="translate(20.0,501.0) scale(1.000)"><rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="none" stroke="#7c89ff" stroke-width="1.3"/><text x="8" y="10.8" text-anchor="middle" font-size="7.2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="600" fill="#7c89ff">BA</text></g>
+  <text x="43" y="513.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#f4f4f5">ERNIE 5.5 Flash Preview</text>
+  <text x="280" y="513.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#d4d4d8">Baidu</text>
+  <rect x="382" y="507" width="96" height="4.5" rx="2.2" fill="#1d1d24"/>
+  <rect x="382" y="507" width="22.8" height="4.5" rx="2.2" fill="#7c89ff"/>
+  <line x1="439.6" y1="502" x2="439.6" y2="516" stroke="#71717a" stroke-dasharray="2 2"/>
+  <text x="518" y="513.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#f4f4f5">24%</text>
+  <rect x="542" y="500" width="88" height="18" rx="3" fill="#271d0e"/>
+  <text x="586" y="512.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#f0b45a">quarantined</text>
+  <text x="646" y="513.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#71717a">cov 23.8% &lt; 60%; tool_err n/a</text>
+</svg>

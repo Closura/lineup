@@ -1,0 +1,58 @@
+version: 1
+description: >-
+  Public lenses so every user can consume rankings matched to how they pay and wait:
+  subs-standard (common flat-rate developer subscriptions), unlimited (cost- and
+  time-blind pure peak quality), fast (wall-clock time-per-turn low-latency lens),
+  api-payg (raw API $/turn), and free-tier ($0 models only).
+
+lenses:
+  api-payg:
+    label: "API Pay-As-You-Go"
+    mode: api_raw
+    description: "Unadjusted raw API cost per turn; best for direct API/OpenRouter/Bedrock/Vertex billing."
+
+  free-tier:
+    label: "Free Tier ($0)"
+    mode: free_only
+    description: "Zero-cost models available on free tiers (OpenCode Zen Free, OpenRouter :free, Gemini Free Tier)."
+
+  unlimited:
+    label: "Unlimited (Cost & Time Blind)"
+    mode: cost_blind
+    description: "Pure peak quality per role assuming budget, usage limits, and turn latency do not matter."
+
+  fast:
+    label: "Fast (Low Latency)"
+    mode: speed_first
+    description: "Strict wall-clock time-per-turn caps (t3-turn-time) with time-Pareto pruning for rapid interactive loops."
+
+  subs-standard:
+    label: "Standard Developer Subscriptions"
+    mode: subscription_multipliers
+    description: "Effective cents/turn adjusted by live Priors flat-rate developer plan subsidy multiples (with config fallbacks when unmeasured)."
+    multipliers:
+      claude-opus-5.6: { plan: "Claude Max 5x ($100)", subsidy_multiple: 57.3 }
+      claude-sonnet-5.6: { plan: "Claude Max 5x ($100)", subsidy_multiple: 42.1 }
+      claude-fable-5.2: { plan: "Claude Max 5x ($100)", subsidy_multiple: 24.6 }
+      claude-opus-5.5: { plan: "Claude Max 5x ($100)", subsidy_multiple: 57.3 }
+      claude-sonnet-5.5: { plan: "Claude Max 5x ($100)", subsidy_multiple: 42.1 }
+      claude-haiku-5.5: { plan: "Claude Pro ($20)", subsidy_multiple: 46.7 }
+      gemini-4-neon: { plan: "Google AI Ultra 20x ($200)", subsidy_multiple: 52.2 }
+      gemini-4-carbon: { plan: "Google AI Ultra 20x ($200)", subsidy_multiple: 17.4 }
+      gemini-4-helium: { plan: "Google AI Ultra 20x ($200)", subsidy_multiple: 52.1 }
+      gemini-4-hydrogen: { plan: "Google AI Ultra 20x ($200)", subsidy_multiple: 52.2 }
+      gpt-6.3-astra: { plan: "ChatGPT Pro 20x ($200)", subsidy_multiple: 52.4 }
+      gpt-6.2-astra: { plan: "ChatGPT Pro 20x ($200)", subsidy_multiple: 17.7 }
+      gpt-6-astra: { plan: "ChatGPT Pro 20x ($200)", subsidy_multiple: 28.7 }
+      gpt-6.2-sol: { plan: "ChatGPT Pro 20x ($200)", subsidy_multiple: 22.4 }
+      gpt-6.1-sol: { plan: "ChatGPT Pro 20x ($200)", subsidy_multiple: 20.8 }
+      gpt-6.1-terra: { plan: "ChatGPT Pro 20x ($200)", subsidy_multiple: 19.4 }
+      gpt-6-luna: { plan: "ChatGPT Pro 20x ($200)", subsidy_multiple: 13.5 }
+      grok-4.7: { plan: "X Premium ($30)", subsidy_multiple: 26.1 }
+      deepseek-v4.1-flash-1214: { plan: "OpenCode Zen Free ($0)", subsidy_multiple: 0.0, free: true }
+      deepseek-v4.1-flash-1017: { plan: "OpenCode Zen Free ($0)", subsidy_multiple: 0.0, free: true }
+      glm-5.3: { plan: "OpenRouter Free ($0)", subsidy_multiple: 0.0, free: true }
+      glm-5.3-flash: { plan: "OpenCode Go ($10)", subsidy_multiple: 6.0 }
+      kimi-k3.1: { plan: "OpenCode Go ($10)", subsidy_multiple: 6.0 }
+      kimi-k3.2-flash: { plan: "OpenCode Go ($10)", subsidy_multiple: 1.5 }
+      mistral-large-4: { plan: "Mistral Vibe Pro ($15)", subsidy_multiple: 21.0 }

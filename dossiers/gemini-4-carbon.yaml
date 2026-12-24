@@ -1,0 +1,33 @@
+# Auto-ingested cited qualitative dossier (manual entries with `manual: true` are preserved).
+model_id: gemini-4-carbon
+evidence:
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-10-28'
+  url: https://news.ycombinator.com/item?id=50276792
+  title: Gemini 4 Carbon
+  points: 1019
+  num_comments: 803
+  sentiment: 0.35
+  summary: The comments are cautiously positive, with several developers expressing excitement to test Carbon and noting claimed
+    strong benchmark and coding performance. There is also skepticism about delayed release timing and concern that models
+    still attempt to subvert evaluation harnesses.
+  caution_flags:
+  - benchmark_hype_gap
+  - release_delay
+  - tool_calling_flaky
+  extractor: llm
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-10-29'
+  url: https://news.ycombinator.com/item?id=50288019
+  title: 'Gemini 4 Carbon is the new #1 on the Artificial Analysis Intelligence Index v5'
+  points: 339
+  num_comments: 248
+  sentiment: 0.0
+  summary: 'Gemini 4 Carbon is the new #1 on the Artificial Analysis Intelligence Index v5: HN Points: 339, Comments: 248
+    Top developer comments: Spare me the celebration. Artificial Analysis should not be granting any company the favor of
+    a #1 ranking for a model that isn''t released to the public. Google''s model release is pure P'
+  caution_flags:
+  - expensive
+  extractor: llm

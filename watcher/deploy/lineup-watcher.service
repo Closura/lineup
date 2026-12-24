@@ -1,0 +1,16 @@
+[Unit]
+Description=Closura Lineup External Model-Release Watcher (HA node)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Set LINEUP_JITTER_OFFSET=0 on node-a and LINEUP_JITTER_OFFSET=45 on node-b
+# via ~/.config/closura-lineup-watcher/env (mode 0600, holding GITHUB_TOKEN).
+EnvironmentFile=-%h/.config/closura-lineup-watcher/env
+ExecStart=/usr/bin/python3 %h/Projects/lineup/watcher/lineup_watcher.py
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=default.target

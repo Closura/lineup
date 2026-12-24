@@ -1,0 +1,20 @@
+# Auto-ingested cited qualitative dossier (manual entries with `manual: true` are preserved).
+model_id: minimax-m4
+evidence:
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-12-04'
+  url: https://news.ycombinator.com/item?id=50766453
+  title: Minimax M4 Benchmarks on Artificial Analysis
+  points: 77
+  num_comments: 41
+  sentiment: -0.35
+  summary: The comments describe M4 as the most capable open model in the benchmarks, but still below Sonnet or Terra, with
+    one commenter saying the gap feels wider. Another anecdote says it cost 10x more than Deepseek for a similar task and
+    still needed multiple review rounds with major issues.
+  caution_flags:
+  - benchmark_hype_gap
+  - expensive
+  - major_issues
+  - widening_gap
+  extractor: llm

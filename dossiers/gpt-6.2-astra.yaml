@@ -1,0 +1,58 @@
+# Auto-ingested cited qualitative dossier (manual entries with `manual: true` are preserved).
+model_id: gpt-6.2-astra
+evidence:
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-11-17'
+  url: https://news.ycombinator.com/item?id=50535230
+  title: "GPT\u20116.2 Astra and Sol"
+  points: 1348
+  num_comments: 869
+  sentiment: 0.0
+  summary: "GPT\u20116.2 Astra and Sol: HN Points: 1348, Comments: 869 Top developer comments: I thought OpenAI would drop\
+    \ an awesome model on the day of Anthropic IPO, just to troll them --- Waiting for the pelicans benchmark. --- Another\
+    \ wave of Openai just killed .... Also, is"
+  caution_flags: []
+  extractor: heuristic
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-11-22'
+  url: https://news.ycombinator.com/item?id=50601280
+  title: GPT-6.2 Astra is the first model to beat Googlers' code golf records
+  points: 473
+  num_comments: 139
+  sentiment: 0.1
+  summary: 'The comments are mixed: one developer says Astra now beats them at programming tasks and code golf, while others
+    criticize it as a bad experience and say it struggles with basic, coherent English in legal texts. The thread also questions
+    whether the result is truly record-breaking versus just beating the human average.'
+  caution_flags:
+  - bad_experience
+  - coherent_english_problems
+  - legal_text_issues
+  - benchmark_hype_gap
+  extractor: llm
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-11-25'
+  url: https://news.ycombinator.com/item?id=50643158
+  title: GPT 6.2 Astra Solves a Historical Mystery
+  points: 561
+  num_comments: 351
+  sentiment: 0.72
+  summary: The comments are broadly positive about GPT-6.2 Astra, highlighting that it solved an open history question quickly
+    using publicly available sources and even found a little-known archival source. Some commenters also describe it as very
+    good at research tasks and useful for discovery work.
+  caution_flags:
+  - top_ai_image_is_cursed
+  - inferior_to_anthropic
+  - diminishing_returns
+  extractor: llm
+- source_id: theo-t3gg
+  tier: accepted
+  published_at: '2026-12-08'
+  url: https://www.youtube.com/watch?v=z2m8RI1upl4
+  title: GPT-6.2 Is Destroying Your Codebase
+  sentiment: 0.0
+  summary: GPT-6.2 Is Destroying Your Codebase
+  caution_flags: []
+  extractor: heuristic

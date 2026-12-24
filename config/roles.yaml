@@ -1,0 +1,255 @@
+version: 1
+description: >-
+  Declarative role benchmark mixes, reliability/cost gates, overthinking guards,
+  hysteresis rules, and new-model staging rules compiled across public lenses
+  (subs-standard, unlimited, fast, api-payg, free-tier).
+
+global_gates:
+  min_measured_coverage: 0.50
+  pareto_tolerance_pct: 2.0
+  ban_effort_regressions: true
+  effort_regression_drop_threshold: 2.0
+  effort_regression_elo_threshold: 20.0
+  hysteresis:
+    min_score_gain_to_swap: 2.0
+    min_cost_reduction_pct_to_swap: 20.0
+  new_model_staging:
+    min_release_date_days_ago: 90
+    min_aa_score_paid: 42.0
+    min_aa_score_free_or_open: 24.0
+    ready_for_sort_coverage_pct: 60.0
+    ready_for_sort_max_tool_error_pct: 1.5
+
+roles:
+  advisor:
+    layer: A
+    summary: "Frontier reasoning, architecture, hard debugging, and high-stakes decisions."
+    max_effective_cents_per_turn:
+      subs-standard: 16.0
+      api-payg: 450.0
+      free-tier: 0.0
+      unlimited: null
+      fast: null
+    max_minutes_per_turn: 11.0
+    fast_max_minutes_per_turn: 4.0
+    max_tool_error_pct: 1.5
+    weights:
+      aa-frontiercode-2-0: 20
+      aa-terminalbench-v4-1: 15
+      frontierswe-v2: 15
+      aa-briefcase: 10
+      aa-terminalbench-science: 10
+      aa-mlcr-aa: 10
+      aa-hle-diamond: 10
+      honeybench-v0.2.2: 10
+
+  heavy:
+    layer: A
+    summary: "Complex multi-file implementation, refactors, and long-horizon autonomous engineering loops."
+    max_effective_cents_per_turn:
+      subs-standard: 4.5
+      api-payg: 230.0
+      free-tier: 0.0
+      unlimited: null
+      fast: null
+    max_minutes_per_turn: 6.5
+    fast_max_minutes_per_turn: 4.0
+    max_tool_error_pct: 1.5
+    weights:
+      aa-frontiercode-2-0: 25
+      aa-terminalbench-v4-1: 20
+      swe-atlas-v1-1: 15
+      aa-automationbench-aa: 10
+      aa-briefcase: 10
+      misalignmentbench: 10
+      aa-omniscience-v1-1-non-hallucination: 10
+
+  orchestrator:
+    layer: A
+    summary: "Multi-agent delegation, cross-family worker briefing, handoff memory, and BS/failure detection."
+    max_effective_cents_per_turn:
+      subs-standard: 8.0
+      api-payg: 260.0
+      free-tier: 0.0
+      unlimited: null
+      fast: null
+    max_minutes_per_turn: 8.0
+    fast_max_minutes_per_turn: 4.0
+    max_tool_error_pct: 1.5
+    weights:
+      colleague-bench: 25
+      corpo-index-orchestrator: 20
+      frontiermemory-v1.2: 15
+      arena-agent-steerability: 15
+      bsbench-v2: 15
+      aa-automationbench-aa: 10
+
+  daily:
+    layer: A
+    summary: "Fast, reliable everyday coding, Q&A, and interactive tool use."
+    max_effective_cents_per_turn:
+      subs-standard: 1.5
+      api-payg: 60.0
+      free-tier: 0.0
+      unlimited: null
+      fast: null
+    max_minutes_per_turn: 3.5
+    fast_max_minutes_per_turn: 2.5
+    max_tool_error_pct: 2.0
+    weights:
+      aa-frontiercode-2-0: 20
+      aa-terminalbench-v4-1: 20
+      aa-automationbench-aa: 20
+      aa-briefcase: 20
+      aa-omniscience-v1-1-non-hallucination: 20
+
+  small:
+    layer: A
+    summary: "High-volume mechanical tasks, triage, classification, and fast subagents."
+    prefer_free_or_sub_cent: true
+    max_effective_cents_per_turn:
+      subs-standard: 0.25
+      api-payg: 12.0
+      free-tier: 0.0
+      unlimited: null
+      fast: null
+    max_minutes_per_turn: 4.0
+    fast_max_minutes_per_turn: 2.5
+    max_tool_error_pct: 2.5
+    weights:
+      aa-frontiercode-2-0: 30
+      aa-terminalbench-v4-1: 30
+      aa-automationbench-aa: 25
+      aa-omniscience-v1-1-non-hallucination: 15
+
+  design:
+    layer: B
+    summary: "Frontend UI, layout craft, anti-slop visual hierarchy, and image-to-code."
+    max_effective_cents_per_turn:
+      subs-standard: 6.0
+      api-payg: 200.0
+      free-tier: 0.0
+      unlimited: null
+      fast: null
+    max_minutes_per_turn: 6.5
+    fast_max_minutes_per_turn: 4.0
+    max_tool_error_pct: 1.5
+    weights:
+      arena-webdev: 25
+      frontier-design: 25
+      designarena-hii: 15
+      frontier-design-critique: 10
+      frontier-design-slop: 15
+      clutterbench-raw: 10
+
+  3d:
+    layer: B
+    summary: "3D scene generation, Three.js/WebGL, CAD, and spatial reasoning."
+    max_effective_cents_per_turn:
+      subs-standard: 12.0
+      api-payg: 300.0
+      free-tier: 0.0
+      unlimited: null
+      fast: null
+    max_minutes_per_turn: 8.0
+    fast_max_minutes_per_turn: 4.0
+    max_tool_error_pct: 1.5
+    weights:
+      aa-3d: 40
+      bg-cadbench: 30
+      blueprintbench-2: 15
+      voxelbench-text: 15
+
+  writing:
+    layer: B
+    summary: "Long-form prose, editorial clarity, and low-slop communication."
+    max_effective_cents_per_turn:
+      subs-standard: 6.0
+      api-payg: 200.0
+      free-tier: 0.0
+      unlimited: null
+      fast: null
+    max_minutes_per_turn: 6.0
+    fast_max_minutes_per_turn: 4.0
+    max_tool_error_pct: 2.0
+    weights:
+      arena-text-creative-writing: 40
+      mazur-creative-writing: 30
+      bh-slop-index: 20
+      workability-writing: 10
+
+  review:
+    layer: B
+    cross_family: true
+    summary: "Adversarial code review, sycophancy resistance, security audit, and BS detection."
+    max_effective_cents_per_turn:
+      subs-standard: 4.5
+      api-payg: 150.0
+      free-tier: 0.0
+      unlimited: null
+      fast: null
+    max_minutes_per_turn: 6.0
+    fast_max_minutes_per_turn: 4.0
+    max_tool_error_pct: 1.5
+    weights:
+      bsbench-v2: 25
+      yesman: 20
+      aa-deepsec-bench: 20
+      aa-frontiercode-2-0: 20
+      honeybench-v0.2.2: 15
+
+  finance:
+    layer: B
+    summary: "Financial analysis, spreadsheet/briefcase workflows, and low-hallucination reasoning."
+    max_effective_cents_per_turn:
+      subs-standard: 3.0
+      api-payg: 150.0
+      free-tier: 0.0
+      unlimited: null
+      fast: null
+    max_minutes_per_turn: 6.0
+    fast_max_minutes_per_turn: 4.0
+    max_tool_error_pct: 1.5
+    weights:
+      vals-finance-index: 25
+      aa-briefcase: 20
+      aa-automationbench-aa: 20
+      vendingbench-2: 15
+      aa-omniscience-v1-1-non-hallucination: 20
+
+  sre:
+    layer: B
+    summary: "Incident response, security hardening, terminal ops, and strict tool reliability."
+    max_effective_cents_per_turn:
+      subs-standard: 6.0
+      api-payg: 200.0
+      free-tier: 0.0
+      unlimited: null
+      fast: null
+    max_minutes_per_turn: 6.0
+    fast_max_minutes_per_turn: 4.0
+    max_tool_error_pct: 1.0
+    weights:
+      vals-srebench: 35
+      aa-deepsec-bench: 25
+      aa-terminalbench-v4-1: 25
+      aa-cwe-bench: 15
+
+  vision:
+    layer: B
+    summary: "Visual QA, screenshot inspection, dense PDFs, charts, schematics, and multimodal verification."
+    max_effective_cents_per_turn:
+      subs-standard: 6.0
+      api-payg: 200.0
+      free-tier: 0.0
+      unlimited: null
+      fast: null
+    max_minutes_per_turn: 7.0
+    fast_max_minutes_per_turn: 4.0
+    max_tool_error_pct: 1.5
+    weights:
+      aa-mka: 25
+      aa-gdp-pdf: 20
+      chartography: 20
+      epoch-furniture-assembly: 20
+      humanitys-sixth-sense: 15

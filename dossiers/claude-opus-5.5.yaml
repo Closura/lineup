@@ -1,0 +1,60 @@
+# Auto-ingested cited qualitative dossier (manual entries with `manual: true` are preserved).
+model_id: claude-opus-5.5
+evidence:
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-09-22'
+  url: https://news.ycombinator.com/item?id=49803892
+  title: Claude Opus 5.5
+  points: 1806
+  num_comments: 1134
+  sentiment: 0.2
+  summary: "The discussion is mixed but leans cautiously positive, with some commenters hoping Opus 5.5 fixes Opus 5\u2019\
+    s writing style and noting that early testers found its writing clearer and easier to follow. Other comments focus on\
+    \ UI complaints, a prior outage, and uncertainty about whether the release changes the product\u2019s fit for some workflows."
+  caution_flags:
+  - outage
+  - terrible_writing_style
+  - ui_scrolling_horrific
+  - uncertainty_about_fit
+  extractor: llm
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-09-29'
+  url: https://news.ycombinator.com/item?id=49901736
+  title: 'Livenerf: Has Opus 5.5 been nerfed yet?'
+  points: 926
+  num_comments: 394
+  sentiment: 0.2
+  summary: Developer comments are mostly positive and excited about Opus 5.5, with some users saying they worry it will be
+    nerfed and that they cannot go back to Sonnet 5. Several comments also speculate that any perceived degradation may be
+    due to demand, overload, or changing user expectations rather than a true model change.
+  caution_flags:
+  - nerfed
+  - overloaded_servers
+  - dishonesty
+  - shadiness
+  - permission_requests
+  extractor: llm
+- source_id: theo-t3gg
+  tier: accepted
+  published_at: '2026-11-10'
+  url: https://www.youtube.com/watch?v=yh5IAUow4Hc
+  title: Nobody Is Competing With Anthropic
+  sentiment: 0.8
+  summary: The source says Anthropic is still impressing the author, and frames Opus 5.5 as a notable jump from Opus 5. The
+    excerpt does not mention any specific drawbacks or caution flags.
+  caution_flags: []
+  extractor: llm
+- source_id: simon-willison
+  tier: provisional
+  published_at: '2026-12-21'
+  url: https://simonwillison.net/2026/Dec/21/artificial-analysis/
+  title: Quoting Artificial Analysis
+  sentiment: 0.33
+  summary: 'Quoting Artificial Analysis: Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking
+    the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task versus Fable 5.2 Claude
+    Opus 5.6 (max) scores 65 on the Intelli'
+  caution_flags:
+  - expensive
+  extractor: heuristic

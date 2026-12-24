@@ -1,0 +1,32 @@
+# Auto-ingested cited qualitative dossier (manual entries with `manual: true` are preserved).
+model_id: muse-ember-1.1
+evidence:
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-12-08'
+  url: https://news.ycombinator.com/item?id=50809981
+  title: 'Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier'
+  points: 59
+  num_comments: 4
+  sentiment: 0.7
+  summary: The comments are generally positive about Muse Ember 1.1, describing its cheap, good-enough intelligence as more
+    interesting than very large models. One commenter says the 1.1 max is a clear improvement over the 1 max.
+  caution_flags:
+  - open_weight_lack
+  extractor: llm
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-12-16'
+  url: https://news.ycombinator.com/item?id=50925648
+  title: Muse Ember 1.1
+  points: 229
+  num_comments: 92
+  sentiment: 0.62
+  summary: The comments describe Muse Ember 1.1 as highly capable, with some users saying it performs well on coding and agentic
+    tasks and can beat their regression cases. Several remarks also emphasize strong cost efficiency, though one user notes
+    it would be less attractive without batch-processing discounts.
+  caution_flags:
+  - batch_processing_discounts
+  - api_prices
+  - subscription_inference_provider
+  extractor: llm

@@ -1,0 +1,24 @@
+version: 1
+description: >-
+  Explicit public blacklist patterns and curated editorial pins/overrides.
+  Always edited on master (never diverge directly on accepted) so promotion
+  PRs from master -> accepted remain conflict-free.
+
+blacklist_patterns:
+  - pattern: "*-fast"
+    reason: "Fast-tier multiplier variants (2x tax) are excluded from default profiles."
+  - pattern: "*build-fast*"
+    reason: "Build-fast surcharge variants are excluded from standard role slots."
+  - pattern: "*@500k"
+    reason: "Extended 500k cliff windows are opt-in delegate overrides, not standing defaults."
+  - pattern: "vals-model-*"
+    reason: "Anonymous/unmapped evaluation slugs are excluded until mapped to a public model."
+  - pattern: "*-pre-rl-*"
+    reason: "Pre-RL research checkpoints are excluded from public lineup and staging queues."
+
+synthesis_mode:
+  active: "3A"
+  note: "Default synthesis mode on master; updated once the anonymized historical replay benchmark validates 3A vs 3B vs 3C."
+  bounded_nudge_max_pts: 3.0
+
+role_pins: {}

@@ -1,0 +1,29 @@
+name: Bug Report or Ranking Issue
+description: Report a compiler bug, misranked model, wrong provider ID, or web explorer defect.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - Role ranking / gating math
+        - Provider model ID or effort key
+        - Staging queue / Priors ingestion
+        - Web explorer (site/)
+        - CLI / GitHub Actions / Watcher
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened and what did you expect?
+      description: Include the role, lens, model ID, and observed output or screenshot.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence / Benchmark Links
+      description: Link to Priors, Artificial Analysis, Slopalytics, or provider docs if relevant.
