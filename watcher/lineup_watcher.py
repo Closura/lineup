@@ -4,7 +4,7 @@
 Runs outside GitHub Actions (active-active across two independent HA nodes with
 staggered poll offsets). Reads its watch configuration directly from `config/sources.yaml`
 on `Closura/lineup@master` using HTTP ETag caching, polls model/benchmark/YouTube feeds
-every ~90 seconds, and fires a deduplicated `repository_dispatch` event on any real change.
+every ~90 seconds, and fires a deduplicated `workflow_dispatch` event on any real change.
 """
 from __future__ import annotations
 
@@ -320,7 +320,6 @@ class LineupWatcher:
                 # Defer advancing src_state for changed sources so the event fires once cooldown ends.
                 result["deferred_by_cooldown"] = True
             else:
-                src_state.update(pending_updates)
                 if fp != self.state.get("last_fingerprint"):
                     payload = {
                         "change_fingerprint": fp,
@@ -339,6 +338,8 @@ class LineupWatcher:
                     self.state["last_fingerprint"] = fp
                     result["dispatched"] = True
                     result["fingerprint"] = fp
+                # Advance src_state only AFTER dispatch succeeds (or fingerprint was already dispatched).
+                src_state.update(pending_updates)
 
         self._save_state()
         return result

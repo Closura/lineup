@@ -121,6 +121,46 @@ class WatcherTests(unittest.TestCase):
         _, _, _, targets = lw.load_watch_sources(cfg)
         self.assertEqual(targets, [])
 
+    def test_transient_dispatch_error_does_not_swallow_change_on_retry(self):
+        with tempfile.TemporaryDirectory() as td:
+            state_path = Path(td) / "state.json"
+            w = lw.LineupWatcher(
+                repo="Closura/lineup",
+                branch="master",
+                state_path=state_path,
+                token="fake-token",
+                local_sources_path=REPO_ROOT / "config/sources.yaml",
+                dry_run=False,
+                node_id="node-a",
+            )
+            r1_map = {
+                "commits/data-live": (200, b'{"sha":"111"}', "e1", None),
+                "openrouter.ai": (200, b'{"data":[{"id":"m1"}]}', "e2", None),
+                "youtube.com": (200, b'<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015"><entry><yt:videoId>v1</yt:videoId></entry></feed>', "e3", None),
+            }
+            r2_map = dict(r1_map, **{"commits/data-live": (200, b'{"sha":"222"}', "e1b", None)})
+
+            def mk_get(m):
+                return lambda url, **kw: next(v for k, v in m.items() if k in url)
+
+            with mock.patch.object(lw, "http_get_conditional", side_effect=mk_get(r1_map)):
+                w.poll_once()
+
+            # Poll 2: transient 502 on dispatch -> must NOT advance src_state in memory.
+            with mock.patch.object(lw, "http_get_conditional", side_effect=mk_get(r2_map)), mock.patch.object(
+                lw, "send_workflow_dispatch", side_effect=RuntimeError("502 Bad Gateway")
+            ):
+                with self.assertRaises(RuntimeError):
+                    w.poll_once()
+
+            # Poll 3: retry succeeds and dispatches the change.
+            with mock.patch.object(lw, "http_get_conditional", side_effect=mk_get(r2_map)), mock.patch.object(
+                lw, "send_workflow_dispatch", return_value=204
+            ) as mock_disp:
+                r3 = w.poll_once()
+            self.assertTrue(r3["dispatched"])
+            self.assertEqual(mock_disp.call_count, 1)
+
 
 if __name__ == "__main__":
     unittest.main()
