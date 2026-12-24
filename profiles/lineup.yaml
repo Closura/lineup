@@ -2,7 +2,7 @@
 schema: schemas/lineup.schema.json
 version: 1
 channel: auto-recommended
-generated_at: '2026-12-24T13:13:56Z'
+generated_at: '2026-12-24T13:16:55Z'
 snapshot_date: '2026-12-24'
 snapshot_source: https://raw.githubusercontent.com/adamholter/priors/data-live/data/snapshots/latest.json.gz
 synthesis_mode: 3A
@@ -6819,7 +6819,7 @@ lenses:
         layer: A
         summary: Multi-agent delegation, cross-family worker briefing, handoff memory, and BS/failure detection.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 29
         candidates:
         - model_id: claude-opus-5.6
@@ -11441,7 +11441,7 @@ lenses:
         layer: A
         summary: Multi-agent delegation, cross-family worker briefing, handoff memory, and BS/failure detection.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 67
         candidates:
         - model_id: claude-opus-5.6
@@ -15207,7 +15207,7 @@ lenses:
         layer: A
         summary: Multi-agent delegation, cross-family worker briefing, handoff memory, and BS/failure detection.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 52
         candidates:
         - model_id: claude-opus-5.6
