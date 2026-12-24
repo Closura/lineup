@@ -20,11 +20,17 @@ class SiteAndReadmeTests(unittest.TestCase):
         self.assertIn("### Standard Developer Subscriptions (`subs-standard`)", md)
         self.assertIn("| Role | #1 Pick | Effort | Score | Cost / Time | Runner-Up |", md)
         self.assertIn("<details>", md)
+        self.assertIn("Unlimited (Cost-Blind)", md)
         self.assertIn("API Pay-As-You-Go", md)
         self.assertIn("Free Tier ($0)", md)
         self.assertIn("Staging Queue", md)
+        self.assertIn("`@vision`", md)
         self.assertIn("Historical Replay Scorecard", md)
         self.assertNotIn("—", md)
+        # Staging queue must display human-readable model names rather than raw cryptic Priors slugs.
+        for s in lineup.get("staging_candidates", [])[:12]:
+            if s.get("name"):
+                self.assertIn(f"**{s['name']}**", md)
 
     def test_wordmark_svgs_render_transparent_for_light_and_dark_themes(self):
         light = render_wordmark_svg("light")
@@ -77,7 +83,16 @@ class SiteAndReadmeTests(unittest.TestCase):
             self.assertEqual(b2["generated_at"], b1["generated_at"])
 
     def test_repo_readme_and_site_assets_have_zero_em_dashes(self):
-        for rel in ("README.md", "site/index.html", "site/styles.css", "site/app.js"):
+        for rel in (
+            "README.md",
+            "AGENTS.md",
+            "CONTRIBUTING.md",
+            "SECURITY.md",
+            "config/models.yaml",
+            "site/index.html",
+            "site/styles.css",
+            "site/app.js",
+        ):
             txt = (REPO_ROOT / rel).read_text(encoding="utf-8")
             self.assertNotIn("—", txt, msg=f"Em dash found in {rel}")
 

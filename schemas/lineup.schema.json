@@ -84,7 +84,7 @@
         "required": ["label", "mode", "roles"],
         "properties": {
           "label": { "type": "string", "minLength": 1 },
-          "mode": { "type": "string", "enum": ["api_raw", "free_only", "subscription_multipliers"] },
+          "mode": { "type": "string", "enum": ["api_raw", "free_only", "subscription_multipliers", "cost_blind"] },
           "roles": {
             "type": "object",
             "minProperties": 1,

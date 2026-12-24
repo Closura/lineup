@@ -43,7 +43,7 @@
 
 ## Quick Start
 
-Resolve any role (`@advisor`, `@heavy`, `@orchestrator`, `@daily`, `@small`, `@design`, `@3d`, `@writing`, `@review`, `@finance`, `@sre`) directly from git with zero SDK lock-in:
+Resolve any role (`@advisor`, `@heavy`, `@orchestrator`, `@daily`, `@small`, `@design`, `@3d`, `@writing`, `@review`, `@finance`, `@sre`, `@vision`) directly from git with zero SDK lock-in:
 
 ```bash
 # Verified production picks (accepted branch) or live auto-recommended (master branch)
@@ -56,7 +56,7 @@ curl -s "$BASE/profiles/by-lens/subs-standard.json" \
 {
   "model_id": "claude-opus-5.6",
   "effort": "high",
-  "role_score": 93.9,
+  "role_score": 93.7,
   "providers": {
     "anthropic": { "model": "claude-opus-5-6", "effort_key": "effort" },
     "bedrock": { "model": "anthropic.claude-opus-5-6-v1:0", "effort_key": "effort" },
@@ -80,7 +80,7 @@ curl -s "$BASE/profiles/by-lens/subs-standard.json" \
 ## Current Lineup
 
 <!-- LINEUP:AUTOGEN:START -->
-> Snapshot `2026-12-24` · Channel `auto-recommended` · Synthesis `3A` · 11 roles · 29 dossiers
+> Snapshot `2026-12-24` · Channel `auto-recommended` · Synthesis `3A` · 12 roles · 29 dossiers
 
 ### Standard Developer Subscriptions (`subs-standard`)
 
@@ -97,6 +97,27 @@ curl -s "$BASE/profiles/by-lens/subs-standard.json" \
 | `@review` | **`gpt-6.2-astra`** | `medium` | **84.6** | 4.26c · 2.9m | `gpt-6.2-sol` `medium` |
 | `@finance` | **`gemini-4-neon`** | `high` | **95.7** | 2.40c · 5.2m | `gemini-4-helium` `xhigh` |
 | `@sre` | **`gpt-6.3-astra`** | `medium` | **95.3** | 2.06c · 3.6m | `gpt-6.1-sol` `medium` |
+| `@vision` | **`gpt-6.3-astra`** | `high` | **92.5** | 4.28c · 6.4m | `opus-5.6` `high` |
+
+<details>
+<summary><strong>Unlimited (Cost-Blind)</strong> (<code>unlimited</code>)</summary>
+
+| Role | #1 Pick | Effort | Score | Cost / Time | Runner-Up |
+| :--- | :--- | :---: | ---: | ---: | :--- |
+| `@advisor` | **`claude-opus-5.6`** | `max` | **99.0** | $5.74 · 24.6m | `fable-5.2` `max` |
+| `@heavy` | **`claude-opus-5.6`** | `max` | **95.3** | $5.74 · 24.6m | `gemini-4-neon` `xhigh` |
+| `@orchestrator` | **`gpt-6.3-astra`** | `max` | **87.9** | $4.51 · 11.7m | `gemini-4-neon` `xhigh` |
+| `@daily` | **`gemini-4-helium`** | `high` | **89.7** | 39.50c · 3.2m | `gpt-6.2-astra` `medium` |
+| `@small` | **`gemini-4-helium`** | `high` | **87.9** | 39.50c · 3.2m | `gpt-6.3-astra` `medium` |
+| `@design` | **`gpt-6.3-astra`** | `max` | **98.5** | $4.51 · 11.7m | `fable-5.2` `max` |
+| `@3d` | **`gpt-6.3-astra`** | `max` | **98.5** | $4.51 · 11.7m | `gpt-6.2-astra` `max` |
+| `@writing` | **`gpt-6.3-astra`** | `max` | **91.4** | $4.51 · 11.7m | `gemini-4-helium` `xhigh` |
+| `@review` | **`claude-fable-5.2`** | `max` | **90.8** | $7.14 · 17.0m | `gpt-6.2-astra` `xhigh` |
+| `@finance` | **`gemini-4-neon`** | `xhigh` | **97.7** | $2.77 · 7.4m | `gemini-4-helium` `xhigh` |
+| `@sre` | **`gpt-6.3-astra`** | `max` | **99.2** | $4.51 · 11.7m | `gpt-6.2-astra` `xhigh` |
+| `@vision` | **`gpt-6.3-astra`** | `max` | **95.3** | $4.51 · 11.7m | `opus-5.6` `max` |
+
+</details>
 
 <details>
 <summary><strong>API Pay-As-You-Go</strong> (<code>api-payg</code>)</summary>
@@ -114,6 +135,7 @@ curl -s "$BASE/profiles/by-lens/subs-standard.json" \
 | `@review` | **`gpt-6.2-astra`** | `medium` | **84.6** | 75.42c · 2.9m | `gpt-6.2-sol` `medium` |
 | `@finance` | **`gemini-4-neon`** | `high` | **95.7** | $1.25 · 5.2m | `gemini-4-helium` `xhigh` |
 | `@sre` | **`gpt-6.3-astra`** | `medium` | **95.3** | $1.08 · 3.6m | `gpt-6.2-astra` `medium` |
+| `@vision` | **`gpt-6.3-astra`** | `medium` | **91.5** | $1.08 · 3.6m | `opus-5.6` `high` |
 
 </details>
 
@@ -133,6 +155,7 @@ curl -s "$BASE/profiles/by-lens/subs-standard.json" \
 | `@review` | **`glm-5.3`** | `high` | **54.0** | $0 · 2.1m | - |
 | `@finance` | **`gemini-4-helium`** | `xhigh` | **91.5** | $0 · 4.1m | `kimi-k3.2-flash` `max` |
 | `@sre` | **`glm-5.3`** | `low` | **51.4** | $0 · 4.1m | - |
+| `@vision` | **`gemini-4-helium`** | `medium` | **76.8** | $0 · 2.3m | `ds-v4.1-flash` `low` |
 
 </details>
 
@@ -141,18 +164,18 @@ curl -s "$BASE/profiles/by-lens/subs-standard.json" \
 
 | Model | Lab | Coverage | Status | Gate Notes |
 | :--- | :--- | ---: | :---: | :--- |
-| `gemini-4` | Google | 78% | `quarantined` | tool_error 2.60% > 1.5% |
-| `aa-muse-wonder-full` | Meta | 35% | `quarantined` | coverage 35.1% < 60%; tool_error unmeasured |
-| `minimax-m4` | MiniMax | 43% | `quarantined` | coverage 43.2% < 60% |
-| `glm-5.4` | Zhipu | 51% | `quarantined` | coverage 51.4% < 60% |
-| `mistral-5-flash` | Mistral | 40% | `quarantined` | coverage 40.5% < 60% |
-| `aa-amazon-ergo` | Amazon | 46% | `quarantined` | coverage 45.9% < 60%; tool_error unmeasured |
-| `mistral-5-nano` | Mistral | 35% | `quarantined` | coverage 35.1% < 60%; tool_error 1.51% > 1.5% |
-| `aa-muse-glimmer-1-5` | Meta | 30% | `quarantined` | coverage 29.7% < 60% |
-| `ling-3.1-flash` | Ant Group | 22% | `quarantined` | coverage 21.6% < 60%; tool_error unmeasured |
-| `ling-3.2-flash` | Ant Group | 24% | `quarantined` | coverage 24.3% < 60%; tool_error unmeasured |
-| `minimax-m3.1` | MiniMax | 49% | `quarantined` | coverage 48.6% < 60%; tool_error 3.80% > 1.5% |
-| `ernie-5.5-flash` | Baidu | 24% | `quarantined` | coverage 24.3% < 60%; tool_error unmeasured |
+| **Gemini 4 Argon** | Google | 76% | `quarantined` | tool_error 2.60% > 1.5% |
+| **Muse Wonder Full** | Meta | 33% | `quarantined` | coverage 33.3% < 60%; tool_error unmeasured |
+| **MiniMax M4** | MiniMax | 40% | `quarantined` | coverage 40.5% < 60% |
+| **GLM 5.4** | Zhipu | 52% | `quarantined` | coverage 52.4% < 60% |
+| **Mistral 5 Flash** | Mistral | 38% | `quarantined` | coverage 38.1% < 60% |
+| **Amazon Ergo** | Amazon | 45% | `quarantined` | coverage 45.2% < 60%; tool_error unmeasured |
+| **Mistral 5 Nano** | Mistral | 33% | `quarantined` | coverage 33.3% < 60%; tool_error 1.51% > 1.5% |
+| **Muse Glimmer 1.5** | Meta | 29% | `quarantined` | coverage 28.6% < 60% |
+| **Ling 3.1 Flash** | Ant Group | 19% | `quarantined` | coverage 19.0% < 60%; tool_error unmeasured |
+| **Ling 3.2 Flash** | Ant Group | 24% | `quarantined` | coverage 23.8% < 60%; tool_error unmeasured |
+| **MiniMax M3.1** | MiniMax | 48% | `quarantined` | coverage 47.6% < 60%; tool_error 3.80% > 1.5% |
+| **ERNIE 5.5 Flash Preview** | Baidu | 24% | `quarantined` | coverage 23.8% < 60%; tool_error unmeasured |
 
 </details>
 
@@ -191,7 +214,7 @@ flowchart LR
   E["Web Explorer (site/)<br/>Lineup · Frontier · Dossiers · Replay"]
   A["accepted<br/>Verified Production"]
 
-  S --> W -->|repository_dispatch| G
+  S --> W -->|workflow_dispatch| G
   G --> M
   G --> E
   M -->|rolling promotion PR| A
@@ -209,7 +232,7 @@ flowchart LR
 
 The static web explorer in [`site/`](site/) combines the warm editorial data craft of [MyPriors](https://mypriors.com) and the matte dark Pareto scatter analysis of [Slopalytics](https://slopalytics.com), with zero runtime dependencies and instant light/dark polarity:
 
-- **Lineup Studio:** Interactive role frontier chart, candidate ladder, channel diff switcher (`master` vs `accepted`), lens switcher (`Subs` / `API` / `Free`), and a sticky role inspector with provider maps, JSON copy, context-cliff meters, and benchmark weights.
+- **Lineup Studio:** Interactive role frontier chart, candidate ladder, channel diff switcher (`master` vs `accepted`), lens switcher (`Subs` / `API` / `Max` / `Free`), and a sticky role inspector with provider maps, JSON copy, context-cliff meters, failure-mode triage, and benchmark weights.
 - **Frontier:** Cost-vs-score and time-vs-score Pareto scatter plots with a dedicated `$0 free` gutter break, live hover crosshairs, hover isolation, and effort filters.
 - **Dossiers, Replay & Staging:** Searchable reviews across 29 models, the 25-release blind replay scorecard (`3A` vs `3B` vs `3C`), and live 60% coverage gate progress bars.
 
@@ -230,6 +253,7 @@ python3 -m http.server 8080 -d site
 | :--- | :--- | :--- |
 | Full multi-lens manifest | [JSON](profiles/lineup.json) · [YAML](profiles/lineup.yaml) | [accepted JSON](https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/lineup.json) · [YAML](https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/lineup.yaml) |
 | Standard Subscriptions (`subs-standard`) | [subs-standard.json](profiles/by-lens/subs-standard.json) | [accepted subs-standard.json](https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/by-lens/subs-standard.json) |
+| Unlimited Cost-Blind (`unlimited`) | [unlimited.json](profiles/by-lens/unlimited.json) | [accepted unlimited.json](https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/by-lens/unlimited.json) |
 | API Pay-As-You-Go (`api-payg`) | [api-payg.json](profiles/by-lens/api-payg.json) | [accepted api-payg.json](https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/by-lens/api-payg.json) |
 | Free Tier (`free-tier`) | [free-tier.json](profiles/by-lens/free-tier.json) | [accepted free-tier.json](https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/by-lens/free-tier.json) |
 

@@ -276,6 +276,80 @@ class CompilerTests(unittest.TestCase):
         self.assertGreater(helium["effective_cents_per_turn"], 0.0)
         self.assertIsNotNone(helium["minutes_per_turn"])
 
+    def test_cost_blind_unlimited_lens_lifts_cost_and_deep_latency_but_guards_speed_roles(self):
+        snap = _mini_snapshot()
+        snap["models"].append(
+            {"id": "claude-opus-5.6", "name": "Claude Opus 5.6", "labId": "anthropic", "releaseDate": "2026-12-21", "openWeights": False}
+        )
+        snap["variants"].extend(
+            [
+                {"id": "claude-opus-5.6@high", "modelId": "claude-opus-5.6", "effort": "high"},
+                {"id": "claude-opus-5.6@max", "modelId": "claude-opus-5.6", "effort": "max"},
+                {"id": "kimi-k3.2-flash@max", "modelId": "kimi-k3.2-flash", "effort": "max"},
+            ]
+        )
+        snap["models"].append(
+            {"id": "kimi-k3.2-flash", "name": "Kimi K3.2 Flash", "labId": "moonshot", "releaseDate": "2026-12-10", "openWeights": True}
+        )
+        for bid in ("aa-frontiercode-2-0", "aa-terminalbench-v4-1", "frontierswe-v2", "aa-automationbench-aa", "aa-briefcase", "aa-omniscience-v1-1-non-hallucination"):
+            snap["observations"].append({"benchmarkId": bid, "variantId": "claude-opus-5.6@high", "value": 88.0})
+            snap["observations"].append({"benchmarkId": bid, "variantId": "claude-opus-5.6@max", "value": 96.0})
+            snap["observations"].append({"benchmarkId": bid, "variantId": "kimi-k3.2-flash@max", "value": 82.0})
+        snap["observations"].extend(
+            [
+                {"benchmarkId": "openrouter-tool-errors", "variantId": "claude-opus-5.6@max", "value": 0.4},
+                {"benchmarkId": "openrouter-tool-errors", "variantId": "kimi-k3.2-flash@max", "value": 0.4},
+                {"benchmarkId": "t3-turn-time", "variantId": "claude-opus-5.6@high", "costUsd": 1.2, "durationSec": 350},
+                # Exceeds api-payg ($4.50) and advisor time (11m) caps, but should win unlimited!
+                {"benchmarkId": "t3-turn-time", "variantId": "claude-opus-5.6@max", "costUsd": 9.5, "durationSec": 1500},
+            ]
+        )
+        roles = load_yaml(REPO_ROOT / "config/roles.yaml")
+        models = load_yaml(REPO_ROOT / "config/models.yaml")
+        lenses = load_yaml(REPO_ROOT / "config/lenses.yaml")
+        overrides = load_yaml(REPO_ROOT / "config/overrides.yaml")
+        lineup = compile_lineup(snap, roles, models, lenses, overrides)
+
+        # Unlimited unlocks @max on non-speed-sensitive @advisor and keeps only 1 best effort per model.
+        unlim_adv = lineup["lenses"]["unlimited"]["roles"]["advisor"]["candidates"]
+        opus_entries = [c for c in unlim_adv if c["model_id"] == "claude-opus-5.6"]
+        self.assertEqual(len(opus_entries), 1)
+        self.assertEqual(opus_entries[0]["effort"], "max")
+
+        # Speed-sensitive @daily still rejects slow @max and unmeasured-latency kimi-k3.2-flash.
+        unlim_daily = lineup["lenses"]["unlimited"]["roles"]["daily"]["candidates"]
+        self.assertFalse(any(c["model_id"] == "claude-opus-5.6" for c in unlim_daily))
+        self.assertFalse(any(c["model_id"] == "kimi-k3.2-flash" for c in unlim_daily))
+
+    def test_staging_excludes_anonymous_and_pre_rl_checkpoints(self):
+        snap = _mini_snapshot()
+        snap["models"].extend(
+            [
+                {"id": "vals-model-deadbeef", "name": "Anonymous Model", "labId": "openai", "releaseDate": "2026-12-20", "openWeights": False},
+                {"id": "aa-beam-2-pre-rl-checkpoint", "name": "Beam 2 Pre-RL", "labId": "meta", "releaseDate": "2026-12-20", "openWeights": True},
+            ]
+        )
+        snap["variants"].extend(
+            [
+                {"id": "vals-model-deadbeef@max", "modelId": "vals-model-deadbeef", "effort": "max"},
+                {"id": "aa-beam-2-pre-rl-checkpoint@max", "modelId": "aa-beam-2-pre-rl-checkpoint", "effort": "max"},
+            ]
+        )
+        snap["observations"].extend(
+            [
+                {"benchmarkId": "aa-intelligence-index-v5.1", "variantId": "vals-model-deadbeef@max", "value": 60.0},
+                {"benchmarkId": "aa-intelligence-index-v5.1", "variantId": "aa-beam-2-pre-rl-checkpoint@max", "value": 45.0},
+            ]
+        )
+        roles = load_yaml(REPO_ROOT / "config/roles.yaml")
+        models = load_yaml(REPO_ROOT / "config/models.yaml")
+        lenses = load_yaml(REPO_ROOT / "config/lenses.yaml")
+        overrides = load_yaml(REPO_ROOT / "config/overrides.yaml")
+        lineup = compile_lineup(snap, roles, models, lenses, overrides)
+        stg_ids = {s["model_id"] for s in lineup["staging_candidates"]}
+        self.assertNotIn("vals-model-deadbeef", stg_ids)
+        self.assertNotIn("aa-beam-2-pre-rl-checkpoint", stg_ids)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -8,8 +8,8 @@ from typing import Any, Dict, List, Optional
 START_MARKER = "<!-- LINEUP:AUTOGEN:START -->"
 END_MARKER = "<!-- LINEUP:AUTOGEN:END -->"
 
-LENS_ORDER = ("subs-standard", "api-payg", "free-tier")
-ROLE_ORDER = ("advisor", "heavy", "orchestrator", "daily", "small", "design", "3d", "writing", "review", "finance", "sre")
+LENS_ORDER = ("subs-standard", "api-payg", "unlimited", "free-tier")
+ROLE_ORDER = ("advisor", "heavy", "orchestrator", "daily", "small", "design", "3d", "writing", "review", "finance", "sre", "vision")
 
 
 def _fmt_cost(cost_val: Optional[float]) -> str:
@@ -111,7 +111,7 @@ def render_tables_markdown(lineup: Dict[str, Any], repo_root: Optional[Path] = N
         lines.extend(_render_lens_table(primary))
         lines.append("")
 
-    for lname in ("api-payg", "free-tier"):
+    for lname in ("unlimited", "api-payg", "free-tier"):
         ldata = lenses.get(lname)
         if not ldata:
             continue
@@ -135,8 +135,9 @@ def render_tables_markdown(lineup: Dict[str, Any], repo_root: Optional[Path] = N
         lines.append("| :--- | :--- | ---: | :---: | :--- |")
         for s in staging[:12]:
             reasons = "; ".join(s.get("quarantine_reasons") or []) or "ready"
+            display = str(s.get("name") or s["model_id"])
             lines.append(
-                f"| `{s['model_id']}` | {s['lab']} | {s['coverage_pct']:.0f}% | `{s['status']}` | {reasons} |"
+                f"| **{display}** | {s['lab']} | {s['coverage_pct']:.0f}% | `{s['status']}` | {reasons} |"
             )
     lines.append("")
     lines.append("</details>")

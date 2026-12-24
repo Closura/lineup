@@ -13,7 +13,7 @@
       "summary": "Frontier reasoning, architecture, hard debugging, and high-stakes decisions.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 65,
+      "rejected_count": 68,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
@@ -244,7 +244,7 @@
       "summary": "Complex multi-file implementation, refactors, and long-horizon autonomous engineering loops.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 67,
+      "rejected_count": 70,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
@@ -420,7 +420,7 @@
       "summary": "Multi-agent delegation, cross-family worker briefing, handoff memory, and BS/failure detection.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 75,
+      "rejected_count": 78,
       "candidates": [
         {
           "model_id": "glm-5.3",
@@ -564,7 +564,7 @@
       "summary": "Fast, reliable everyday coding, Q&A, and interactive tool use.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 71,
+      "rejected_count": 74,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
@@ -661,7 +661,7 @@
       "summary": "High-volume mechanical tasks, triage, classification, and fast subagents.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 70,
+      "rejected_count": 73,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
@@ -758,7 +758,7 @@
       "summary": "Frontend UI, layout craft, anti-slop visual hierarchy, and image-to-code.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 75,
+      "rejected_count": 78,
       "candidates": [
         {
           "model_id": "glm-5.3",
@@ -836,7 +836,7 @@
       "summary": "3D scene generation, Three.js/WebGL, CAD, and spatial reasoning.",
       "hysteresis_hold": false,
       "incumbent_present": false,
-      "rejected_count": 78,
+      "rejected_count": 81,
       "candidates": []
     },
     "writing": {
@@ -844,7 +844,7 @@
       "summary": "Long-form prose, editorial clarity, and low-slop communication.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 70,
+      "rejected_count": 73,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
@@ -915,7 +915,7 @@
       "summary": "Adversarial code review, sycophancy resistance, security audit, and BS detection.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 76,
+      "rejected_count": 79,
       "candidates": [
         {
           "model_id": "glm-5.3",
@@ -948,7 +948,7 @@
       "summary": "Financial analysis, spreadsheet/briefcase workflows, and low-hallucination reasoning.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 68,
+      "rejected_count": 71,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
@@ -1069,7 +1069,7 @@
       "summary": "Incident response, security hardening, terminal ops, and strict tool reliability.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 74,
+      "rejected_count": 77,
       "candidates": [
         {
           "model_id": "glm-5.3",
@@ -1090,6 +1090,133 @@
             },
             "opencode": {
               "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        }
+      ]
+    },
+    "vision": {
+      "layer": "B",
+      "summary": "Visual QA, screenshot inspection, dense PDFs, charts, schematics, and multimodal verification.",
+      "hysteresis_hold": false,
+      "incumbent_present": false,
+      "rejected_count": 76,
+      "candidates": [
+        {
+          "model_id": "gemini-4-helium",
+          "family": "gemini",
+          "effort": "medium",
+          "role_score": 76.8,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 85.0,
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": 0.2724,
+          "minutes_per_turn": 2.34,
+          "tool_error_pct": 0.934,
+          "caution_flags": [],
+          "providers": {
+            "google": {
+              "model": "gemini-4-helium",
+              "effort_key": "thinkingLevel"
+            },
+            "antigravity": {
+              "model": "gemini-4-helium",
+              "effort_key": "thought_level"
+            },
+            "openrouter": {
+              "model": "google/gemini-4-helium",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1017",
+          "family": "deepseek",
+          "effort": "low",
+          "role_score": 27.92,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 65.0,
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": 0.0993,
+          "minutes_per_turn": 6.68,
+          "tool_error_pct": 0.466,
+          "caution_flags": [
+            "hacker-news: verbose",
+            "hacker-news: expensive",
+            "hacker-news: high_latency",
+            "hacker-news: effort_regression",
+            "hacker-news: task_failure"
+          ],
+          "providers": {
+            "deepseek": {
+              "model": "deepseek-v4.1-flash-1017",
+              "effort_key": "reasoning_effort"
+            },
+            "opencode": {
+              "model": "opencode/deepseek-v4.1-flash-free",
+              "effort_key": "variant"
+            },
+            "openrouter": {
+              "model": "deepseek/deepseek-v4.1-flash:free",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3-flash",
+          "family": "glm",
+          "effort": "low",
+          "role_score": 24.17,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 80.0,
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": 0.0184,
+          "minutes_per_turn": 1.11,
+          "tool_error_pct": 0.666,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3-flash:free",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3-flash-free",
+              "effort_key": "variant"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3-flash",
+          "family": "glm",
+          "effort": "high",
+          "role_score": 24.17,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 80.0,
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": 0.0704,
+          "minutes_per_turn": 3.75,
+          "tool_error_pct": 0.666,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3-flash:free",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3-flash-free",
               "effort_key": "variant"
             }
           }
@@ -1712,7 +1839,7 @@
       "release_date": "2026-09-30",
       "open_weights": false,
       "aa_score": 50.51,
-      "coverage_pct": 78.4,
+      "coverage_pct": 76.2,
       "tool_error_pct": 2.599,
       "status": "quarantined",
       "quarantine_reasons": [
@@ -1726,11 +1853,11 @@
       "release_date": "2026-10-12",
       "open_weights": false,
       "aa_score": 46.49,
-      "coverage_pct": 35.1,
+      "coverage_pct": 33.3,
       "tool_error_pct": null,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 35.1% < 60%",
+        "coverage 33.3% < 60%",
         "tool_error unmeasured"
       ]
     },
@@ -1741,11 +1868,11 @@
       "release_date": "2026-12-03",
       "open_weights": false,
       "aa_score": 43.39,
-      "coverage_pct": 43.2,
+      "coverage_pct": 40.5,
       "tool_error_pct": 0.435,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 43.2% < 60%"
+        "coverage 40.5% < 60%"
       ]
     },
     {
@@ -1755,11 +1882,11 @@
       "release_date": "2026-12-02",
       "open_weights": true,
       "aa_score": 37.17,
-      "coverage_pct": 51.4,
+      "coverage_pct": 52.4,
       "tool_error_pct": 0.628,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 51.4% < 60%"
+        "coverage 52.4% < 60%"
       ]
     },
     {
@@ -1769,11 +1896,11 @@
       "release_date": "2026-12-17",
       "open_weights": true,
       "aa_score": 36.74,
-      "coverage_pct": 40.5,
+      "coverage_pct": 38.1,
       "tool_error_pct": 1.102,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 40.5% < 60%"
+        "coverage 38.1% < 60%"
       ]
     },
     {
@@ -1783,11 +1910,11 @@
       "release_date": "2026-12-01",
       "open_weights": true,
       "aa_score": 35.07,
-      "coverage_pct": 45.9,
+      "coverage_pct": 45.2,
       "tool_error_pct": null,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 45.9% < 60%",
+        "coverage 45.2% < 60%",
         "tool_error unmeasured"
       ]
     },
@@ -1798,11 +1925,11 @@
       "release_date": "2026-12-17",
       "open_weights": true,
       "aa_score": 33.52,
-      "coverage_pct": 35.1,
+      "coverage_pct": 33.3,
       "tool_error_pct": 1.506,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 35.1% < 60%",
+        "coverage 33.3% < 60%",
         "tool_error 1.51% > 1.5%"
       ]
     },
@@ -1813,11 +1940,11 @@
       "release_date": "2026-12-18",
       "open_weights": true,
       "aa_score": 30.96,
-      "coverage_pct": 29.7,
+      "coverage_pct": 28.6,
       "tool_error_pct": 0.611,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 29.7% < 60%"
+        "coverage 28.6% < 60%"
       ]
     },
     {
@@ -1827,11 +1954,11 @@
       "release_date": "2026-10-22",
       "open_weights": true,
       "aa_score": 29.65,
-      "coverage_pct": 21.6,
+      "coverage_pct": 19.0,
       "tool_error_pct": null,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 21.6% < 60%",
+        "coverage 19.0% < 60%",
         "tool_error unmeasured"
       ]
     },
@@ -1842,11 +1969,11 @@
       "release_date": "2026-12-05",
       "open_weights": true,
       "aa_score": 29.54,
-      "coverage_pct": 24.3,
+      "coverage_pct": 23.8,
       "tool_error_pct": null,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 24.3% < 60%",
+        "coverage 23.8% < 60%",
         "tool_error unmeasured"
       ]
     },
@@ -1857,11 +1984,11 @@
       "release_date": "2026-10-19",
       "open_weights": true,
       "aa_score": 29.06,
-      "coverage_pct": 48.6,
+      "coverage_pct": 47.6,
       "tool_error_pct": 3.804,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 48.6% < 60%",
+        "coverage 47.6% < 60%",
         "tool_error 3.80% > 1.5%"
       ]
     },
@@ -1872,11 +1999,11 @@
       "release_date": "2026-11-23",
       "open_weights": true,
       "aa_score": 28.91,
-      "coverage_pct": 24.3,
+      "coverage_pct": 23.8,
       "tool_error_pct": null,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 24.3% < 60%",
+        "coverage 23.8% < 60%",
         "tool_error unmeasured"
       ]
     },
@@ -1887,11 +2014,11 @@
       "release_date": "2026-11-05",
       "open_weights": true,
       "aa_score": 27.88,
-      "coverage_pct": 56.8,
+      "coverage_pct": 57.1,
       "tool_error_pct": 0.215,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 56.8% < 60%"
+        "coverage 57.1% < 60%"
       ]
     },
     {
@@ -1901,11 +2028,11 @@
       "release_date": "2026-10-15",
       "open_weights": true,
       "aa_score": 24.88,
-      "coverage_pct": 37.8,
+      "coverage_pct": 38.1,
       "tool_error_pct": 0.402,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 37.8% < 60%"
+        "coverage 38.1% < 60%"
       ]
     }
   ]

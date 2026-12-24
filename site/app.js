@@ -49,6 +49,7 @@
     "review",
     "finance",
     "sre",
+    "vision",
   ];
 
   const EFFORT_ORDER = ["minimal", "low", "medium", "high", "xhigh", "max"];
@@ -649,7 +650,7 @@
         <a href="#role-studio" class="proof-cell is-link">
           <div class="proof-top"><span class="proof-value num">${roles.length}</span><span class="proof-arrow">&darr;</span></div>
           <span class="proof-label">Intent Roles</span>
-          <span class="proof-sub">Core + Specialist across 3 lenses</span>
+          <span class="proof-sub">Core + Specialist across ${Object.keys(lu.lenses || {}).length} lenses</span>
         </a>
         <button type="button" class="proof-cell is-link" data-nav-view="replay">
           <div class="proof-top"><span class="proof-value num">${esc(f1Active)}</span><span class="proof-arrow">&rarr;</span></div>
@@ -753,8 +754,10 @@
   function renderInspector(roleName, roleData, activeCand, lu) {
     const roleMeta = ((state.bundle.roles_meta || {}).roles || {})[roleName] || {};
     const cands = roleData.candidates || [];
-    const cap = (roleMeta.max_effective_cents_per_turn || {})[state.lens];
-    const maxTime = roleMeta.max_minutes_per_turn;
+    const ldata = activeLensData() || {};
+    const isCostBlind = ldata.mode === "cost_blind";
+    const cap = isCostBlind ? null : (roleMeta.max_effective_cents_per_turn || {})[state.lens];
+    const maxTime = !isCostBlind || roleMeta.speed_sensitive ? roleMeta.max_minutes_per_turn : null;
     const maxErr = roleMeta.max_tool_error_pct;
 
     const diff = (state.bundle.channel_diffs || []).find((d) => d.lens === state.lens && d.role === roleName);
@@ -1363,7 +1366,7 @@
         <div>
           <h1 class="view-title">${metric === "cost" ? "Cost vs <i>role score</i>" : "Time vs <i>role score</i>"}</h1>
           <p class="view-subtitle">
-            ${state.frontierRole === "all" ? "All 10 roles (peak role score per model &amp; effort)" : "Role @" + esc(state.frontierRole)}
+            ${state.frontierRole === "all" ? "All " + roles.length + " roles (peak role score per model &amp; effort)" : "Role @" + esc(state.frontierRole)}
             · ${esc(ldata ? ldata.label : state.lens)} · ${filtered.length} of ${rawPoints.length} candidates plotted
           </p>
         </div>
@@ -1854,9 +1857,11 @@
         const cov = Number(s.coverage_pct || 0);
         const low = cov < 60;
         const reasons = (s.quarantine_reasons || []).join("; ") || "ready";
+        const displayName = s.name || s.model_id;
+        const showSlug = s.name && s.model_id && s.name.toLowerCase() !== String(s.model_id).toLowerCase();
         return `
           <tr>
-            <td><span class="model-line">${labSvg(s.lab)}<span style="font-family:var(--font-mono);font-size:12.5px;">${esc(s.model_id)}</span></span></td>
+            <td><span class="model-line">${labSvg(s.lab)}<span><strong style="font-weight:600;font-size:13px;">${esc(displayName)}</strong>${showSlug ? ` <span class="mono-muted" style="font-size:11px;">(${esc(s.model_id)})</span>` : ""}</span></span></td>
             <td class="mono-muted">${esc(s.lab || "")}</td>
             <td class="mono-muted num">${esc(s.release_date || "")}</td>
             <td class="r mono-muted num">${s.aa_score != null ? Number(s.aa_score).toFixed(1) : "-"}</td>
@@ -1869,7 +1874,7 @@
                 <span class="mono-muted num">${Math.round(cov)}%</span>
               </div>
             </td>
-            <td class="c"><span class="caution-badge ${s.status === "ready" ? "clean" : "warn"}">${esc(s.status)}</span></td>
+            <td class="c"><span class="caution-badge ${s.status === "ready_for_sort" ? "clean" : "warn"}">${esc(s.status)}</span></td>
             <td class="mono-muted col-hide-sm">${esc(reasons)}</td>
           </tr>`;
       })

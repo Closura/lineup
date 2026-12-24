@@ -1,0 +1,37 @@
+name: Nominate Model or Benchmark Source
+description: Suggest a new model mapping, benchmark, or qualitative feed for Closura Lineup.
+title: "[Source/Model]: "
+labels: ["nomination"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Nomination Type
+      options:
+        - Model mapping (config/models.yaml)
+        - Quantitative benchmark (config/sources.yaml)
+        - Qualitative review feed (config/sources.yaml)
+        - Failure-mode triage entry (config/failure-modes.yaml)
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name / Canonical ID
+      placeholder: "e.g., gemini-4-neon or PerspectiveGap"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Public URL / Leaderboard / Feed Link
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why should this be included?
+      description: Explain what gap this fills, benchmark coverage across frontier labs, or observed failure modes.
+    validations:
+      required: true

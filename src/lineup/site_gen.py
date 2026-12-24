@@ -67,7 +67,7 @@ def compute_channel_diffs(
     diffs: List[Dict[str, Any]] = []
     m_lenses = master_lineup.get("lenses") or {}
     a_lenses = accepted_lineup.get("lenses") or {}
-    for lname in ("subs-standard", "api-payg", "free-tier"):
+    for lname in ("subs-standard", "api-payg", "unlimited", "free-tier"):
         m_roles = (m_lenses.get(lname) or {}).get("roles") or {}
         a_roles = (a_lenses.get(lname) or {}).get("roles") or {}
         for rname, m_rdata in m_roles.items():

@@ -2514,7 +2514,7 @@ kbd {
   .chart-panel {
     padding: 16px 14px;
   }
-  /* Stacked horizontal bars on mobile so all 10 roles show cleanly with zero shearing */
+  /* Stacked horizontal bars on mobile so all roles show cleanly with zero shearing */
   .bar-chart-scroll {
     overflow-x: visible;
   }

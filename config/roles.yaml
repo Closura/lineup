@@ -2,7 +2,7 @@ version: 1
 description: >-
   Declarative role benchmark mixes, reliability/cost gates, overthinking guards,
   hysteresis rules, and new-model staging rules compiled across public cost lenses
-  (api-payg, free-tier, subs-standard).
+  (api-payg, free-tier, subs-standard, unlimited).
 
 global_gates:
   min_measured_coverage: 0.50
@@ -28,6 +28,7 @@ roles:
       subs-standard: 16.0
       api-payg: 450.0
       free-tier: 0.0
+      unlimited: null
     max_minutes_per_turn: 11.0
     max_tool_error_pct: 1.5
     weights:
@@ -47,6 +48,7 @@ roles:
       subs-standard: 4.5
       api-payg: 230.0
       free-tier: 0.0
+      unlimited: null
     max_minutes_per_turn: 6.5
     max_tool_error_pct: 1.5
     weights:
@@ -65,6 +67,7 @@ roles:
       subs-standard: 8.0
       api-payg: 260.0
       free-tier: 0.0
+      unlimited: null
     max_minutes_per_turn: 8.0
     max_tool_error_pct: 1.5
     weights:
@@ -77,11 +80,13 @@ roles:
 
   daily:
     layer: A
+    speed_sensitive: true
     summary: "Fast, reliable everyday coding, Q&A, and interactive tool use."
     max_effective_cents_per_turn:
       subs-standard: 1.5
       api-payg: 60.0
       free-tier: 0.0
+      unlimited: null
     max_minutes_per_turn: 3.5
     max_tool_error_pct: 2.0
     weights:
@@ -93,12 +98,14 @@ roles:
 
   small:
     layer: A
+    speed_sensitive: true
     summary: "High-volume mechanical tasks, triage, classification, and fast subagents."
     prefer_free_or_sub_cent: true
     max_effective_cents_per_turn:
       subs-standard: 0.25
       api-payg: 12.0
       free-tier: 0.0
+      unlimited: null
     max_minutes_per_turn: 4.0
     max_tool_error_pct: 2.5
     weights:
@@ -114,6 +121,7 @@ roles:
       subs-standard: 6.0
       api-payg: 200.0
       free-tier: 0.0
+      unlimited: null
     max_minutes_per_turn: 6.5
     max_tool_error_pct: 1.5
     weights:
@@ -131,6 +139,7 @@ roles:
       subs-standard: 12.0
       api-payg: 300.0
       free-tier: 0.0
+      unlimited: null
     max_minutes_per_turn: 8.0
     max_tool_error_pct: 1.5
     weights:
@@ -146,6 +155,7 @@ roles:
       subs-standard: 6.0
       api-payg: 200.0
       free-tier: 0.0
+      unlimited: null
     max_minutes_per_turn: 6.0
     max_tool_error_pct: 2.0
     weights:
@@ -162,6 +172,7 @@ roles:
       subs-standard: 4.5
       api-payg: 150.0
       free-tier: 0.0
+      unlimited: null
     max_minutes_per_turn: 6.0
     max_tool_error_pct: 1.5
     weights:
@@ -178,6 +189,7 @@ roles:
       subs-standard: 3.0
       api-payg: 150.0
       free-tier: 0.0
+      unlimited: null
     max_minutes_per_turn: 6.0
     max_tool_error_pct: 1.5
     weights:
@@ -194,6 +206,7 @@ roles:
       subs-standard: 6.0
       api-payg: 200.0
       free-tier: 0.0
+      unlimited: null
     max_minutes_per_turn: 6.0
     max_tool_error_pct: 1.0
     weights:
@@ -201,3 +214,20 @@ roles:
       aa-deepsec-bench: 25
       aa-terminalbench-v4-1: 25
       aa-cwe-bench: 15
+
+  vision:
+    layer: B
+    summary: "Visual QA, screenshot inspection, dense PDFs, charts, schematics, and multimodal verification."
+    max_effective_cents_per_turn:
+      subs-standard: 6.0
+      api-payg: 200.0
+      free-tier: 0.0
+      unlimited: null
+    max_minutes_per_turn: 7.0
+    max_tool_error_pct: 1.5
+    weights:
+      aa-mka: 25
+      aa-gdp-pdf: 20
+      chartography: 20
+      epoch-furniture-assembly: 20
+      humanitys-sixth-sense: 15

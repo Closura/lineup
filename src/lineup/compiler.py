@@ -292,7 +292,7 @@ def effective_cents_for_lens(
 
     if mode == "free_only":
         return (True, 0.0) if is_free_tier else (False, None)
-    if mode == "api_raw":
+    if mode in ("api_raw", "cost_blind"):
         if api_usd is None:
             return (True, None)
         return (True, round(api_usd * 100.0, 4))
@@ -451,8 +451,10 @@ def compile_lineup(
         for role_name, rspec in (roles_cfg.get("roles") or {}).items():
             weights: Dict[str, float] = {k: float(v) for k, v in (rspec.get("weights") or {}).items()}
             tot_w = sum(weights.values())
-            max_cents = (rspec.get("max_effective_cents_per_turn") or {}).get(lens_name)
-            max_min = rspec.get("max_minutes_per_turn")
+            is_cost_blind = lens_spec.get("mode") == "cost_blind"
+            speed_sensitive = bool(rspec.get("speed_sensitive"))
+            max_cents = None if is_cost_blind else (rspec.get("max_effective_cents_per_turn") or {}).get(lens_name)
+            max_min = rspec.get("max_minutes_per_turn") if (not is_cost_blind or speed_sensitive) else None
             max_te = rspec.get("max_tool_error_pct")
 
             scored: List[Dict[str, Any]] = []
@@ -505,9 +507,14 @@ def compile_lineup(
                             t3_minutes[(mid, "default")] * DEFAULT_EFFORT_TIME_SCALE.get(eff, 1.0),
                             2,
                         )
-                    if max_min is not None and mins is not None and mins > float(max_min):
-                        rejected_count += 1
-                        continue
+                    if max_min is not None:
+                        if mins is None:
+                            if is_cost_blind and speed_sensitive:
+                                rejected_count += 1
+                                continue
+                        elif mins > float(max_min):
+                            rejected_count += 1
+                            continue
 
                     w_sum = 0.0
                     s_sum = 0.0
@@ -564,14 +571,46 @@ def compile_lineup(
                 else:
                     scored.extend(model_scored)
 
-            frontier = filter_pareto_dominated(scored, pareto_tol, by_family=True)
-            frontier.sort(
-                key=lambda r: (
-                    r["role_score"],
-                    -(r["effective_cents_per_turn"] if r["effective_cents_per_turn"] is not None else 9999.0),
-                ),
-                reverse=True,
-            )
+            if is_cost_blind:
+                # Cost-blind lens keeps the single highest-scoring effort per model so the
+                # ladder highlights distinct best-in-class models rather than cost tiers.
+                best_by_model: Dict[str, Dict[str, Any]] = {}
+                for cand in scored:
+                    key = cand["model_id"]
+                    prev_m = best_by_model.get(key)
+                    cand_rank = (
+                        cand["role_score"],
+                        -(cand["minutes_per_turn"] if cand["minutes_per_turn"] is not None else 9999.0),
+                        -(cand["effective_cents_per_turn"] if cand["effective_cents_per_turn"] is not None else 9999.0),
+                    )
+                    if prev_m is None:
+                        best_by_model[key] = dict(cand)
+                    else:
+                        prev_rank = (
+                            prev_m["role_score"],
+                            -(prev_m["minutes_per_turn"] if prev_m["minutes_per_turn"] is not None else 9999.0),
+                            -(prev_m["effective_cents_per_turn"] if prev_m["effective_cents_per_turn"] is not None else 9999.0),
+                        )
+                        if cand_rank > prev_rank:
+                            best_by_model[key] = dict(cand)
+                frontier = sorted(
+                    best_by_model.values(),
+                    key=lambda r: (
+                        r["role_score"],
+                        -(r["minutes_per_turn"] if r["minutes_per_turn"] is not None else 9999.0),
+                        -(r["effective_cents_per_turn"] if r["effective_cents_per_turn"] is not None else 9999.0),
+                    ),
+                    reverse=True,
+                )
+            else:
+                frontier = filter_pareto_dominated(scored, pareto_tol, by_family=True)
+                frontier.sort(
+                    key=lambda r: (
+                        r["role_score"],
+                        -(r["effective_cents_per_turn"] if r["effective_cents_per_turn"] is not None else 9999.0),
+                    ),
+                    reverse=True,
+                )
 
             # Enforce hysteresis against previous incumbent if present.
             prev_cands = (prev_roles.get(role_name) or {}).get("candidates") or []

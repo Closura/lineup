@@ -3,7 +3,7 @@ description: >-
   Canonical multi-provider model registry. Maps each Priors canonical model ID to
   its family, context-cliff compaction thresholds, allowed/banned effort levels,
   and concrete provider model IDs + effort option keys across public providers.
-  Not a proxy router — downstream tools read these mappings directly.
+  Not a proxy router; downstream tools read these mappings directly.
 
 models:
   claude-opus-5.6:
@@ -101,7 +101,7 @@ models:
       auto_compact_at: 120000
       hard_ceiling: 180000
       cliff_note: "Controls uncached >128k rebuild blast radius; hard 2x cliff at 272k."
-    allowed_efforts: [medium, high, xhigh]
+    allowed_efforts: [medium, high, xhigh, max]
     providers:
       openai: { model: gpt-6.3-astra, effort_key: reasoning.effort }
       codex: { model: codex/gpt-6.3-astra, effort_key: reasoningEffort }
@@ -115,7 +115,7 @@ models:
       auto_compact_at: 120000
       hard_ceiling: 180000
       cliff_note: "Controls uncached >128k rebuild blast radius; hard 2x cliff at 272k."
-    allowed_efforts: [medium, high, xhigh]
+    allowed_efforts: [medium, high, xhigh, max]
     providers:
       openai: { model: gpt-6.2-astra, effort_key: reasoning.effort }
       codex: { model: codex/gpt-6.2-astra, effort_key: reasoningEffort }
@@ -199,7 +199,7 @@ models:
       auto_compact_at: 160000
       hard_ceiling: 190000
       cliff_note: "Keeps prompts under 200k Gemini long-context cliff."
-    allowed_efforts: [low, high, xhigh]
+    allowed_efforts: [low, high, xhigh, max]
     banned_efforts: [medium]
     banned_effort_reason: "Empirical effort-regression dead zone on Gemini 4 Neon (medium underperforms low/high on cost-adjusted quality)."
     providers:

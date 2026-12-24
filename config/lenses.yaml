@@ -1,9 +1,10 @@
 version: 1
 description: >-
   Public cost lenses so every user can consume rankings matched to how they pay:
-  api-payg (raw API $/turn), free-tier ($0 models only), and subs-standard
+  api-payg (raw API $/turn), free-tier ($0 models only), subs-standard
   (common flat-rate developer subscriptions such as Claude Max, ChatGPT Pro,
-  Google AI Ultra, SuperGrok, and OpenCode Free).
+  Google AI Ultra, SuperGrok, and OpenCode Free), and unlimited (cost-blind
+  best quality per role assuming money and usage limits do not matter).
 
 lenses:
   api-payg:
@@ -15,6 +16,11 @@ lenses:
     label: "Free Tier ($0)"
     mode: free_only
     description: "Zero-cost models available on free tiers (OpenCode Zen Free, OpenRouter :free, Gemini Free Tier)."
+
+  unlimited:
+    label: "Unlimited (Cost-Blind)"
+    mode: cost_blind
+    description: "Pure best-quality pick per role assuming unlimited budget and usage (no cost caps; interactive latency gates apply only to speed-sensitive roles)."
 
   subs-standard:
     label: "Standard Developer Subscriptions"

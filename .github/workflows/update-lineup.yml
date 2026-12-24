@@ -104,7 +104,7 @@ jobs:
 
       - name: Ensure rolling promotion PR (master -> accepted) is open and up to date
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.PROMOTION_PR_TOKEN || github.token }}
           TRIGGER_REASON: ${{ github.event.inputs.trigger_reason || github.event.client_payload.trigger_reason || github.event_name }}
         run: |
           git fetch origin accepted:refs/remotes/origin/accepted || exit 0
@@ -127,10 +127,10 @@ jobs:
             'Review the diff in `profiles/` and `README.md` and merge when you want these picks live on `accepted`.' \
             > "$BODY_FILE"
           if [ -n "$EXISTING" ]; then
-            gh pr edit "$EXISTING" --title "Promote lineup recommendations to accepted (${SNAP_DATE})" --body-file "$BODY_FILE"
+            gh pr edit "$EXISTING" --title "Promote lineup recommendations to accepted (${SNAP_DATE})" --body-file "$BODY_FILE" || echo "::warning::Unable to update promotion PR #${EXISTING} with current token; configure PROMOTION_PR_TOKEN or enable Actions PR permissions."
           else
             gh pr create --base accepted --head master \
               --title "Promote lineup recommendations to accepted (${SNAP_DATE})" \
-              --body-file "$BODY_FILE"
+              --body-file "$BODY_FILE" || echo "::warning::GitHub org policy blocked automatic PR creation; configure PROMOTION_PR_TOKEN secret or allow Actions to create PRs."
           fi
           rm -f "$BODY_FILE"

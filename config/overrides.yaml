@@ -11,6 +11,10 @@ blacklist_patterns:
     reason: "Build-fast surcharge variants are excluded from standard role slots."
   - pattern: "*@500k"
     reason: "Extended 500k cliff windows are opt-in delegate overrides, not standing defaults."
+  - pattern: "vals-model-*"
+    reason: "Anonymous/unmapped evaluation slugs are excluded until mapped to a public model."
+  - pattern: "*-pre-rl-*"
+    reason: "Pre-RL research checkpoints are excluded from public lineup and staging queues."
 
 synthesis_mode:
   active: "3A"

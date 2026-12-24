@@ -60,7 +60,9 @@ def validate_repo_configs(repo_root: Path) -> List[str]:
         if not weights or sum(float(v) for v in weights.values()) <= 0:
             errors.append(f"config/roles.yaml: role {rname!r} weights must be non-empty and > 0")
         caps = rspec.get("max_effective_cents_per_turn") or {}
-        for lname in lens_map:
+        for lname, lspec in lens_map.items():
+            if lspec.get("mode") == "cost_blind":
+                continue
             if lname not in caps:
                 errors.append(f"config/roles.yaml: role {rname!r} missing cap for lens {lname!r}")
 
