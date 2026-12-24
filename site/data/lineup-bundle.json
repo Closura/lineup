@@ -30326,7 +30326,7 @@
     "accepted": {
       "schema": "schemas/lineup.schema.json",
       "version": 1,
-      "channel": "auto-recommended",
+      "channel": "accepted",
       "generated_at": "2026-12-24T10:12:53Z",
       "snapshot_date": "2026-12-24",
       "snapshot_source": "https://raw.githubusercontent.com/adamholter/priors/data-live/data/snapshots/latest.json.gz",
