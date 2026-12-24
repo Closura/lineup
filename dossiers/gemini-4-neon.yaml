@@ -58,6 +58,17 @@ evidence:
   extractor: llm
 - source_id: theo-t3gg
   tier: accepted
+  published_at: '2026-12-16'
+  url: https://www.youtube.com/watch?v=jSa7wTzZ1Pg
+  title: Neon's Performance Fixes Are Insane
+  sentiment: 0.0
+  summary: 'Neon''s Performance Fixes Are Insane: Yes Neon is still good and yes I''m still using it all the time.   Want
+    to sponsor a video? Learn more here: https://soydev.link/sponsor-me  Check out my Twitch, Twitter, Discord more at https://t3.gg  #neon
+    #google #programming'
+  caution_flags: []
+  extractor: heuristic
+- source_id: theo-t3gg
+  tier: accepted
   published_at: '2026-12-17'
   url: https://www.youtube.com/watch?v=eyyFQYk_mvA
   title: Neon Changed My Criteria for Frontier Models
