@@ -29,7 +29,7 @@ roles:
       api-payg: 450.0
       free-tier: 0.0
     max_minutes_per_turn: 11.0
-    max_tool_error_pct: 1.0
+    max_tool_error_pct: 1.5
     weights:
       aa-frontiercode-2-0: 20
       aa-terminalbench-v4-1: 15
@@ -37,17 +37,17 @@ roles:
       aa-briefcase: 15
       aa-terminalbench-science: 15
       aa-hle-diamond: 10
-      honeybench-v0.2: 10
+      honeybench-v0.2.2: 10
 
   heavy:
     layer: A
     summary: "Complex multi-file implementation, refactors, and autonomous engineering loops."
     max_effective_cents_per_turn:
-      subs-standard: 3.5
-      api-payg: 150.0
+      subs-standard: 4.5
+      api-payg: 230.0
       free-tier: 0.0
     max_minutes_per_turn: 6.5
-    max_tool_error_pct: 1.0
+    max_tool_error_pct: 1.5
     weights:
       aa-frontiercode-2-0: 25
       aa-terminalbench-v4-1: 20
@@ -64,7 +64,7 @@ roles:
       api-payg: 60.0
       free-tier: 0.0
     max_minutes_per_turn: 3.5
-    max_tool_error_pct: 1.75
+    max_tool_error_pct: 2.0
     weights:
       aa-frontiercode-2-0: 20
       aa-terminalbench-v4-1: 20
@@ -96,13 +96,13 @@ roles:
       api-payg: 200.0
       free-tier: 0.0
     max_minutes_per_turn: 6.5
-    max_tool_error_pct: 1.0
+    max_tool_error_pct: 1.5
     weights:
       arena-webdev: 25
       frontier-design: 25
-      frontier-design-critique: 15
+      designarena-hii: 15
+      frontier-design-critique: 10
       frontier-design-slop: 15
-      arena-image-to-webdev: 10
       clutterbench-raw: 10
 
   3d:
@@ -113,7 +113,7 @@ roles:
       api-payg: 300.0
       free-tier: 0.0
     max_minutes_per_turn: 8.0
-    max_tool_error_pct: 1.0
+    max_tool_error_pct: 1.5
     weights:
       aa-3d: 40
       bg-cadbench: 30
@@ -130,27 +130,27 @@ roles:
     max_minutes_per_turn: 6.0
     max_tool_error_pct: 2.0
     weights:
-      arena-text-creative-writing: 35
-      bh-eqbench-longform-writing-v1.11: 25
-      mazur-creative-writing: 20
+      arena-text-creative-writing: 40
+      mazur-creative-writing: 30
       bh-slop-index: 20
+      workability-writing: 10
 
   review:
     layer: B
     cross_family: true
     summary: "Adversarial code review, sycophancy resistance, security audit, and BS detection."
     max_effective_cents_per_turn:
-      subs-standard: 3.5
+      subs-standard: 4.5
       api-payg: 150.0
       free-tier: 0.0
     max_minutes_per_turn: 6.0
-    max_tool_error_pct: 1.0
+    max_tool_error_pct: 1.5
     weights:
       bsbench-v2: 25
       yesman: 20
       aa-deepsec-bench: 20
       aa-frontiercode-2-0: 20
-      honeybench-v0.2: 15
+      honeybench-v0.2.2: 15
 
   finance:
     layer: B
@@ -160,11 +160,11 @@ roles:
       api-payg: 150.0
       free-tier: 0.0
     max_minutes_per_turn: 6.0
-    max_tool_error_pct: 1.0
+    max_tool_error_pct: 1.5
     weights:
       vals-finance-index: 25
       aa-briefcase: 20
-      automationbench: 20
+      aa-automationbench-aa: 20
       vendingbench-2: 15
       aa-omniscience-v1-1-non-hallucination: 20
 
@@ -176,7 +176,7 @@ roles:
       api-payg: 200.0
       free-tier: 0.0
     max_minutes_per_turn: 6.0
-    max_tool_error_pct: 0.6
+    max_tool_error_pct: 1.0
     weights:
       vals-srebench: 35
       aa-deepsec-bench: 25

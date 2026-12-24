@@ -301,7 +301,7 @@
     if (leftMeta) {
       leftMeta.textContent =
         `Closura Lineup · Snapshot ${lu.snapshot_date} · Branch ${state.channel} · Synthesis ${lu.synthesis_mode}` +
-        (diffs.length ? ` · ${diffs.length} pending master \u2192 accepted diff` : " · master and accepted in sync");
+        (diffs.length ? ` · ${diffs.length} pending master \u2192 accepted ${diffs.length === 1 ? "diff" : "diffs"}` : " · master and accepted in sync");
     }
   }
 
@@ -453,7 +453,7 @@
     // Hero diff badge
     const diffBadgeHtml = allDiffs.length
       ? `<button type="button" class="diff-pill" id="jump-first-diff" title="Inspect pending change between master and accepted">
-          <span>${allDiffs.length} pending master &rarr; accepted diff</span>
+          <span>${allDiffs.length} pending master &rarr; accepted ${allDiffs.length === 1 ? "diff" : "diffs"}</span>
         </button>`
       : `<span class="sync-pill">master = accepted</span>`;
 

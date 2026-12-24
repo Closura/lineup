@@ -9,6 +9,9 @@ from pathlib import Path
 from lineup.compiler import (
     compile_lineup,
     detect_effort_regressions,
+    effective_cents_for_lens,
+    extract_priors_subscription_multipliers,
+    filter_composite_effort_regressions,
     filter_pareto_dominated,
     index_snapshot,
     should_displace_incumbent,
@@ -147,6 +150,131 @@ class CompilerTests(unittest.TestCase):
         bad["channel"] = "invalid-branch"
         errs = validate_json_schema(bad, REPO_ROOT / "schemas/lineup.schema.json")
         self.assertTrue(len(errs) > 0)
+
+    def test_live_priors_subscription_multiplier_overrides_stale_config(self):
+        snap = _mini_snapshot()
+        snap["benchmarks"].append({"id": "subscription-token-price", "higherIsBetter": False, "unit": "usd"})
+        snap["observations"].append(
+            {
+                "benchmarkId": "subscription-token-price",
+                "variantId": "claude-opus-5.5@high",
+                "value": 0.01504,
+                "details": {
+                    "plan": "ChatGPT Pro 20x",
+                    "feeUsd": 200,
+                    "listPrice": {"cached": 0.5, "input": 5.0, "output": 30.0},
+                    "mix": {"cache": 0.97, "input": 0.0, "cacheWrite": 0.025, "output": 0.005},
+                },
+            }
+        )
+        idx = index_snapshot(snap)
+        mults = extract_priors_subscription_multipliers(idx)
+        self.assertIn("claude-opus-5.5", mults)
+        self.assertAlmostEqual(mults["claude-opus-5.5"]["subsidy_multiple"], 52.61, places=1)
+        lens_spec = {"mode": "subscription_multipliers", "multipliers": {"claude-opus-5.5": {"subsidy_multiple": 15.3}}}
+        elig, cents = effective_cents_for_lens("claude-opus-5.5", {}, 1.0, lens_spec, mults)
+        self.assertTrue(elig)
+        # Live ~52.6x (~1.90c) must override stale 15.3x (~6.54c)
+        self.assertLess(cents, 2.0)
+
+    def test_free_tier_available_does_not_fake_zero_cost_in_subs_standard(self):
+        lens_spec = {"mode": "subscription_multipliers", "multipliers": {"m": {"subsidy_multiple": 50.0}}}
+        elig, cents = effective_cents_for_lens("m", {"free_tier_available": True}, None, lens_spec, {})
+        self.assertTrue(elig)
+        self.assertIsNone(cents)
+        # Meanwhile free-tier lens still admits it at 0.0c
+        elig_free, cents_free = effective_cents_for_lens("m", {"free_tier_available": True}, None, {"mode": "free_only"}, {})
+        self.assertTrue(elig_free)
+        self.assertEqual(cents_free, 0.0)
+
+    def test_composite_effort_regression_ignores_single_side_benchmark_dip_when_composite_rises(self):
+        kept, dropped = filter_composite_effort_regressions(
+            [
+                {"model_id": "m", "effort": "medium", "role_score": 82.0},
+                {"model_id": "m", "effort": "high", "role_score": 89.0},
+                {"model_id": "m", "effort": "xhigh", "role_score": 85.0},  # regressed 4 pts below high
+            ],
+            drop_threshold=2.0,
+        )
+        self.assertEqual([c["effort"] for c in kept], ["medium", "high"])
+        self.assertEqual(dropped, 1)
+
+    def test_family_pareto_preserves_multi_lab_runners_up_and_drops_equal_score_duplicates(self):
+        cands = [
+            {"model_id": "opus", "family": "claude", "effort": "high", "role_score": 94.0, "effective_cents_per_turn": 2.0},
+            {"model_id": "neon", "family": "gemini", "effort": "high", "role_score": 92.5, "effective_cents_per_turn": 2.4},
+            {"model_id": "astra", "family": "openai", "effort": "medium", "role_score": 95.0, "effective_cents_per_turn": 2.0},
+            {"model_id": "astra", "family": "openai", "effort": "high", "role_score": 95.0, "effective_cents_per_turn": 4.2},
+        ]
+        kept = filter_pareto_dominated(cands, cost_tolerance_pct=2.0, by_family=True)
+        pairs = {(c["model_id"], c["effort"]) for c in kept}
+        self.assertIn(("opus", "high"), pairs)
+        self.assertIn(("neon", "high"), pairs)  # preserved across families
+        self.assertIn(("astra", "medium"), pairs)
+        self.assertNotIn(("astra", "high"), pairs)  # equal score at higher cost pruned
+
+    def test_single_effort_benchmark_preserves_full_measured_coverage(self):
+        snap = _mini_snapshot()
+        snap["models"].append(
+            {"id": "gpt-6.3-astra", "name": "GPT-6.3 Astra", "labId": "openai", "releaseDate": "2026-12-11", "openWeights": False}
+        )
+        snap["variants"].extend(
+            [
+                {"id": "gpt-6.3-astra@medium", "modelId": "gpt-6.3-astra", "effort": "medium"},
+                {"id": "gpt-6.3-astra@max", "modelId": "gpt-6.3-astra", "effort": "max"},
+            ]
+        )
+        snap["benchmarks"].extend(
+            [
+                {"id": "aa-3d", "higherIsBetter": True, "unit": "elo"},
+                {"id": "blueprintbench-2", "higherIsBetter": True, "unit": "%"},
+            ]
+        )
+        snap["observations"].extend(
+            [
+                {"benchmarkId": "aa-3d", "variantId": "gpt-6.3-astra@max", "value": 1800.0},
+                {"benchmarkId": "blueprintbench-2", "variantId": "gpt-6.3-astra@max", "value": 90.0},
+                {"benchmarkId": "openrouter-tool-errors", "variantId": "gpt-6.3-astra@max", "value": 0.5},
+                {"benchmarkId": "t3-turn-time", "variantId": "gpt-6.3-astra@medium", "costUsd": 1.0, "durationSec": 210},
+            ]
+        )
+        roles = load_yaml(REPO_ROOT / "config/roles.yaml")
+        models = load_yaml(REPO_ROOT / "config/models.yaml")
+        lenses = load_yaml(REPO_ROOT / "config/lenses.yaml")
+        overrides = load_yaml(REPO_ROOT / "config/overrides.yaml")
+        lineup = compile_lineup(snap, roles, models, lenses, overrides)
+        cands_3d = lineup["lenses"]["subs-standard"]["roles"]["3d"]["candidates"]
+        self.assertTrue(any(c["model_id"] == "gpt-6.3-astra" and c["coverage_pct"] == 55.0 for c in cands_3d))
+
+    def test_default_t3_cost_and_latency_fallback_scales_by_effort(self):
+        snap = _mini_snapshot()
+        snap["models"].append(
+            {"id": "gemini-4-helium", "name": "Gemini 4 Helium", "labId": "google", "releaseDate": "2026-12-18", "openWeights": False}
+        )
+        snap["variants"].extend(
+            [
+                {"id": "gemini-4-helium@default", "modelId": "gemini-4-helium", "effort": "default"},
+                {"id": "gemini-4-helium@high", "modelId": "gemini-4-helium", "effort": "high"},
+            ]
+        )
+        for bid in ("aa-frontiercode-2-0", "aa-terminalbench-v4-1", "aa-automationbench-aa", "aa-omniscience-v1-1-non-hallucination"):
+            snap["observations"].append({"benchmarkId": bid, "variantId": "gemini-4-helium@high", "value": 85.0})
+        snap["observations"].extend(
+            [
+                {"benchmarkId": "openrouter-tool-errors", "variantId": "gemini-4-helium@high", "value": 0.9},
+                {"benchmarkId": "t3-turn-time", "variantId": "gemini-4-helium@default", "costUsd": 0.27, "durationSec": 140},
+            ]
+        )
+        roles = load_yaml(REPO_ROOT / "config/roles.yaml")
+        models = load_yaml(REPO_ROOT / "config/models.yaml")
+        lenses = load_yaml(REPO_ROOT / "config/lenses.yaml")
+        overrides = load_yaml(REPO_ROOT / "config/overrides.yaml")
+        lineup = compile_lineup(snap, roles, models, lenses, overrides)
+        daily_cands = lineup["lenses"]["subs-standard"]["roles"]["daily"]["candidates"]
+        helium = next((c for c in daily_cands if c["model_id"] == "gemini-4-helium" and c["effort"] == "high"), None)
+        self.assertIsNotNone(helium)
+        self.assertGreater(helium["effective_cents_per_turn"], 0.0)
+        self.assertIsNotNone(helium["minutes_per_turn"])
 
 
 if __name__ == "__main__":

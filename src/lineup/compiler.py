@@ -24,6 +24,26 @@ EFFORT_RANK = {
     "max": 6,
 }
 
+# Conservative multipliers when a model only publishes `default` T3 turn cost/duration.
+DEFAULT_EFFORT_COST_SCALE = {
+    "none": 0.50,
+    "minimal": 0.50,
+    "low": 0.65,
+    "medium": 1.00,
+    "high": 1.45,
+    "xhigh": 2.10,
+    "max": 3.00,
+}
+DEFAULT_EFFORT_TIME_SCALE = {
+    "none": 0.50,
+    "minimal": 0.50,
+    "low": 0.65,
+    "medium": 1.00,
+    "high": 1.35,
+    "xhigh": 1.75,
+    "max": 2.40,
+}
+
 
 def index_snapshot(snapshot: Dict[str, Any], as_of_date: Optional[str] = None) -> Dict[str, Any]:
     """Index snapshot structures, optionally slicing strictly to models released <= as_of_date."""
@@ -148,30 +168,95 @@ def detect_effort_regressions(
     return regressed
 
 
+def extract_priors_subscription_multipliers(idx: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+    """Derive live subscription subsidy multiples directly from Priors `subscription-token-price`."""
+    derived: Dict[str, Dict[str, Any]] = {}
+    for o in idx["obs_by_b"].get("subscription-token-price", []):
+        vid = o["variantId"]
+        mid = idx["var_model"].get(vid, vid.split("@")[0])
+        details = o.get("details") or {}
+        sub_val = o.get("value")
+        fee = details.get("feeUsd")
+        plan = str(details.get("plan") or "")
+
+        if fee == 0 or sub_val == 0:
+            derived[mid] = {"free": True, "subsidy_multiple": 0.0, "plan": plan or "Free Tier ($0)"}
+            continue
+
+        lp = details.get("listPrice") or {}
+        mix = details.get("mix") or {}
+        list_blended = (
+            float(lp.get("cached") or 0.0) * float(mix.get("cache") or 0.0)
+            + float(lp.get("input") or 0.0) * float(mix.get("input") or 0.0)
+            + float(lp.get("input") or 0.0) * 1.25 * float(mix.get("cacheWrite") or 0.0)
+            + float(lp.get("output") or 0.0) * float(mix.get("output") or 0.0)
+        )
+        if isinstance(sub_val, (int, float)) and sub_val > 0 and list_blended > 0:
+            derived[mid] = {
+                "free": False,
+                "subsidy_multiple": round(list_blended / float(sub_val), 2),
+                "plan": plan,
+            }
+    return derived
+
+
+def filter_composite_effort_regressions(
+    model_candidates: Sequence[Dict[str, Any]],
+    drop_threshold: float = 2.0,
+) -> Tuple[List[Dict[str, Any]], int]:
+    """Drop higher allowed efforts of the same model whose composite role_score regresses."""
+    ordered = sorted(model_candidates, key=lambda c: EFFORT_RANK.get(c["effort"], 3))
+    if not ordered:
+        return [], 0
+    kept = [ordered[0]]
+    best = ordered[0]["role_score"]
+    dropped = 0
+    for cand in ordered[1:]:
+        if (best - cand["role_score"]) >= drop_threshold:
+            dropped += 1
+            continue
+        kept.append(cand)
+        if cand["role_score"] > best:
+            best = cand["role_score"]
+    return kept, dropped
+
+
 def effective_cents_for_lens(
     model_id: str,
     model_spec: Dict[str, Any],
     api_usd: Optional[float],
     lens_spec: Dict[str, Any],
+    priors_sub_multipliers: Optional[Dict[str, Dict[str, Any]]] = None,
 ) -> Tuple[bool, Optional[float]]:
     """Return (eligible_for_lens, effective_cents_per_turn)."""
     mode = lens_spec.get("mode", "api_raw")
     mults = lens_spec.get("multipliers") or {}
-    sub_spec = mults.get(model_id) or {}
-    is_free = bool(model_spec.get("free_tier_available") or sub_spec.get("free") or sub_spec.get("free_tier_available"))
+    cfg_spec = mults.get(model_id) or {}
+    priors_spec = (priors_sub_multipliers or {}).get(model_id)
+    prefer_cfg = bool(lens_spec.get("prefer_config_multipliers", False))
+
+    is_free_tier = bool(
+        model_spec.get("free_tier_available")
+        or cfg_spec.get("free")
+        or cfg_spec.get("free_tier_available")
+        or (priors_spec and priors_spec.get("free"))
+    )
 
     if mode == "free_only":
-        return (True, 0.0) if is_free else (False, None)
+        return (True, 0.0) if is_free_tier else (False, None)
     if mode == "api_raw":
         if api_usd is None:
             return (True, None)
         return (True, round(api_usd * 100.0, 4))
     if mode == "subscription_multipliers":
-        if sub_spec.get("free"):
+        # Live Priors subscription-token-price takes precedence unless lens explicitly prefers config overrides.
+        active_spec = cfg_spec if (prefer_cfg and cfg_spec) else (priors_spec if priors_spec is not None else cfg_spec)
+        if active_spec.get("free"):
             return (True, 0.0)
         if api_usd is None:
-            return (True, 0.0 if is_free else None)
-        mult = float(sub_spec.get("subsidy_multiple") or 0.0)
+            # Never fake $0.00 in subscription mode just because a rate-limited free tier exists.
+            return (True, None)
+        mult = float(active_spec.get("subsidy_multiple") or 0.0)
         if mult > 0:
             return (True, round((api_usd / mult) * 100.0, 4))
         return (True, round(api_usd * 100.0, 4))
@@ -181,25 +266,39 @@ def effective_cents_for_lens(
 def filter_pareto_dominated(
     candidates: Sequence[Dict[str, Any]],
     cost_tolerance_pct: float = 2.0,
+    *,
+    by_family: bool = False,
 ) -> List[Dict[str, Any]]:
     tol = 1.0 + (cost_tolerance_pct / 100.0)
+    groups: List[Sequence[Dict[str, Any]]]
+    if by_family:
+        by_fam: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+        for cand in candidates:
+            by_fam[str(cand.get("family") or cand.get("model_id") or "")].append(cand)
+        groups = list(by_fam.values())
+    else:
+        groups = [candidates]
+
     kept: List[Dict[str, Any]] = []
-    for cand in candidates:
-        c_cost = cand.get("effective_cents_per_turn")
-        c_score = cand["role_score"]
-        dominated = False
-        if c_cost is not None:
-            for other in candidates:
-                if other is cand:
-                    continue
-                o_cost = other.get("effective_cents_per_turn")
-                if o_cost is None:
-                    continue
-                if other["role_score"] > c_score and o_cost <= c_cost * tol:
-                    dominated = True
-                    break
-        if not dominated:
-            kept.append(dict(cand))
+    for group in groups:
+        for cand in group:
+            c_cost = cand.get("effective_cents_per_turn")
+            c_score = cand["role_score"]
+            dominated = False
+            if c_cost is not None:
+                for other in group:
+                    if other is cand:
+                        continue
+                    o_cost = other.get("effective_cents_per_turn")
+                    if o_cost is None:
+                        continue
+                    if (other["role_score"] > c_score and o_cost <= c_cost * tol) or (
+                        other["role_score"] == c_score and o_cost < c_cost
+                    ):
+                        dominated = True
+                        break
+            if not dominated:
+                kept.append(dict(cand))
     return kept
 
 
@@ -278,13 +377,20 @@ def compile_lineup(
             t3_minutes[(mid, eff)] = round(float(o["value"]), 2)
 
     _, tool_err_by_m = benchmark_percentiles(idx, "openrouter-tool-errors")
+    priors_sub_mults = extract_priors_subscription_multipliers(idx)
     aa_maps = [benchmark_percentiles(idx, bid)[1] for bid in latest_aa_index_ids(idx)]
 
-    bench_cache: Dict[str, Tuple[Dict[Tuple[str, str], float], Dict[str, Tuple[float, str]]]] = {}
+    bench_cache: Dict[
+        str, Tuple[Dict[Tuple[str, str], float], Dict[str, Tuple[float, str]], Dict[str, set[str]]]
+    ] = {}
 
     def get_bench(bid: str):
         if bid not in bench_cache:
-            bench_cache[bid] = benchmark_percentiles(idx, bid)
+            ve_pcts, m_best = benchmark_percentiles(idx, bid)
+            m_effs: Dict[str, set[str]] = defaultdict(set)
+            for m_key, e_key in ve_pcts:
+                m_effs[m_key].add(e_key)
+            bench_cache[bid] = (ve_pcts, m_best, m_effs)
         return bench_cache[bid]
 
     model_map = models_cfg.get("models") or {}
@@ -297,7 +403,6 @@ def compile_lineup(
         for role_name, rspec in (roles_cfg.get("roles") or {}).items():
             weights: Dict[str, float] = {k: float(v) for k, v in (rspec.get("weights") or {}).items()}
             tot_w = sum(weights.values())
-            regressed = detect_effort_regressions(idx, weights.keys(), drop_th, elo_th) if ban_reg else set()
             max_cents = (rspec.get("max_effective_cents_per_turn") or {}).get(lens_name)
             max_min = rspec.get("max_minutes_per_turn")
             max_te = rspec.get("max_tool_error_pct")
@@ -311,6 +416,7 @@ def compile_lineup(
                 banned_effs = set(mspec.get("banned_efforts") or [])
                 te_val = tool_err_by_m[mid][0] if mid in tool_err_by_m else None
                 known_effs = idx["model_efforts"].get(mid, set())
+                model_scored: List[Dict[str, Any]] = []
 
                 for eff in mspec.get("allowed_efforts") or []:
                     if eff in banned_effs:
@@ -319,15 +425,19 @@ def compile_lineup(
                     if not known_effs or (eff not in known_effs and "default" not in known_effs):
                         rejected_count += 1
                         continue
-                    if (mid, eff) in regressed:
-                        rejected_count += 1
-                        continue
                     if max_te is not None and te_val is not None and te_val > float(max_te):
                         rejected_count += 1
                         continue
 
                     api_c = t3_api_cost.get((mid, eff))
-                    eligible, eff_cents = effective_cents_for_lens(mid, mspec, api_c, lens_spec)
+                    if api_c is None and (mid, "default") in t3_api_cost:
+                        api_c = round(
+                            t3_api_cost[(mid, "default")] * DEFAULT_EFFORT_COST_SCALE.get(eff, 1.0),
+                            4,
+                        )
+                    eligible, eff_cents = effective_cents_for_lens(
+                        mid, mspec, api_c, lens_spec, priors_sub_mults
+                    )
                     if not eligible:
                         rejected_count += 1
                         continue
@@ -342,6 +452,11 @@ def compile_lineup(
                             continue
 
                     mins = t3_minutes.get((mid, eff))
+                    if mins is None and (mid, "default") in t3_minutes:
+                        mins = round(
+                            t3_minutes[(mid, "default")] * DEFAULT_EFFORT_TIME_SCALE.get(eff, 1.0),
+                            2,
+                        )
                     if max_min is not None and mins is not None and mins > float(max_min):
                         rejected_count += 1
                         continue
@@ -349,19 +464,27 @@ def compile_lineup(
                     w_sum = 0.0
                     s_sum = 0.0
                     for bid, w in weights.items():
-                        ve_pcts, m_best = get_bench(bid)
+                        ve_pcts, m_best, m_effs = get_bench(bid)
                         if (mid, eff) in ve_pcts:
                             s_sum += ve_pcts[(mid, eff)] * w
                             w_sum += w
                         elif mid in m_best:
                             best_eff = m_best[mid][1]
                             if (mid, best_eff) in ve_pcts:
-                                # Discount inherited score when borrowing from another effort level.
+                                # Preserve full measured coverage when the benchmark has data for this model;
+                                # apply a gentle monotonic score discount when borrowing from another effort.
                                 eff_rank_cur = EFFORT_RANK.get(eff, 3)
                                 eff_rank_best = EFFORT_RANK.get(best_eff, 3)
-                                score_factor = 0.94 if eff_rank_cur < eff_rank_best else 0.98
-                                s_sum += (ve_pcts[(mid, best_eff)] * score_factor) * w * 0.85
-                                w_sum += w * 0.85
+                                if len(m_effs.get(mid, ())) <= 1:
+                                    score_factor = (
+                                        1.0
+                                        if eff_rank_cur == eff_rank_best
+                                        else (0.97 if eff_rank_cur < eff_rank_best else 0.99)
+                                    )
+                                else:
+                                    score_factor = 0.94 if eff_rank_cur < eff_rank_best else 0.98
+                                s_sum += (ve_pcts[(mid, best_eff)] * score_factor) * w
+                                w_sum += w
 
                     cov = w_sum / tot_w if tot_w > 0 else 0.0
                     if cov < min_cov:
@@ -369,7 +492,7 @@ def compile_lineup(
                         continue
 
                     role_score = round(s_sum / w_sum, 2)
-                    scored.append(
+                    model_scored.append(
                         {
                             "model_id": mid,
                             "family": mspec["family"],
@@ -386,7 +509,14 @@ def compile_lineup(
                         }
                     )
 
-            frontier = filter_pareto_dominated(scored, pareto_tol)
+                if ban_reg and len(model_scored) > 1:
+                    kept_model, dropped_reg = filter_composite_effort_regressions(model_scored, drop_th)
+                    rejected_count += dropped_reg
+                    scored.extend(kept_model)
+                else:
+                    scored.extend(model_scored)
+
+            frontier = filter_pareto_dominated(scored, pareto_tol, by_family=True)
             frontier.sort(
                 key=lambda r: (
                     r["role_score"],
@@ -480,7 +610,7 @@ def compile_lineup(
 
         covered = 0
         for bid in core_benchmarks:
-            _, m_best = get_bench(bid)
+            _, m_best, _ = get_bench(bid)
             if mid in m_best:
                 covered += 1
         cov_pct = round(100.0 * covered / max(len(core_benchmarks), 1), 1)

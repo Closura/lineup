@@ -85,32 +85,32 @@ curl -s "$BASE/profiles/by-lens/subs-standard.json" \
 
 | Role | #1 Pick | Effort | Score | Cost / Time | Runner-Up |
 | :--- | :--- | :---: | ---: | ---: | :--- |
-| `@advisor` | **`claude-opus-5.6`** | `xhigh` | **98.0** | 2.31c · 8.4m | `sonnet-5.6` `high` |
-| `@heavy` | **`claude-opus-5.6`** | `high` | **93.9** | 1.55c · 6.0m | `gemini-4-helium` `high` |
-| `@daily` | **`gemini-4-helium`** | `high` | **89.7** | $0 | - |
-| `@small` | **`gemini-4-helium`** | `high` | **87.9** | $0 | - |
-| `@design` | **`gpt-6.2-astra`** | `medium` | **78.4** | 4.93c · 2.9m | `gpt-6.2-sol` `low` |
-| `@3d` | **`gpt-6.2-astra`** | `medium` | **91.3** | 4.93c · 2.9m | `opus-5.5` `medium` |
-| `@writing` | **`claude-opus-5.5`** | `high` | **77.9** | 1.44c · 4.8m | `haiku-5.5` `high` |
-| `@review` | **`gpt-6.2-sol`** | `medium` | **76.8** | 2.00c · 3.8m | `opus-5.5` `medium` |
-| `@finance` | **`gemini-4-helium`** | `high` | **89.2** | $0 | - |
-| `@sre` | **`gpt-6.2-astra`** | `medium` | **91.6** | 4.93c · 2.9m | `gpt-6.1-sol` `medium` |
+| `@advisor` | **`claude-opus-5.6`** | `xhigh` | **98.0** | 3.10c · 8.4m | `gpt-6.3-astra` `xhigh` |
+| `@heavy` | **`claude-opus-5.6`** | `high` | **93.9** | 2.07c · 6.0m | `gemini-4-neon` `high` |
+| `@daily` | **`gemini-4-helium`** | `high` | **89.7** | 0.76c · 3.2m | `gemini-4-neon` `low` |
+| `@small` | **`glm-5.3`** | `high` | **55.3** | $0 · 2.1m | `haiku-5.5` `high` |
+| `@design` | **`gpt-6.3-astra`** | `medium` | **96.1** | 2.06c · 3.6m | `opus-5.5` `medium` |
+| `@3d` | **`gpt-6.3-astra`** | `medium` | **95.6** | 2.06c · 3.6m | `gpt-6.2-sol` `low` |
+| `@writing` | **`gemini-4-helium`** | `xhigh` | **90.5** | 1.10c · 4.1m | `gpt-6.3-astra` `medium` |
+| `@review` | **`gpt-6.2-astra`** | `medium` | **84.6** | 4.26c · 2.9m | `gpt-6.2-sol` `medium` |
+| `@finance` | **`gemini-4-neon`** | `high` | **95.7** | 2.40c · 5.2m | `gemini-4-helium` `xhigh` |
+| `@sre` | **`gpt-6.3-astra`** | `medium` | **95.3** | 2.06c · 3.6m | `gpt-6.1-sol` `medium` |
 
 <details>
 <summary><strong>API Pay-As-You-Go</strong> (<code>api-payg</code>)</summary>
 
 | Role | #1 Pick | Effort | Score | Cost / Time | Runner-Up |
 | :--- | :--- | :---: | ---: | ---: | :--- |
-| `@advisor` | **`claude-opus-5.6`** | `xhigh` | **98.0** | $1.78 · 8.4m | `sonnet-5.6` `high` |
-| `@heavy` | **`claude-opus-5.6`** | `high` | **93.9** | $1.19 · 6.0m | `sonnet-5.6` `medium` |
-| `@daily` | **`gemini-4-neon`** | `low` | **67.9** | 23.07c · 1.4m | `gpt-6.1-terra` `high` |
+| `@advisor` | **`claude-opus-5.6`** | `xhigh` | **98.0** | $1.78 · 8.4m | `gpt-6.3-astra` `xhigh` |
+| `@heavy` | **`claude-opus-5.6`** | `high` | **93.9** | $1.19 · 6.0m | `gemini-4-neon` `high` |
+| `@daily` | **`gemini-4-helium`** | `high` | **89.7** | 39.50c · 3.2m | `gemini-4-neon` `low` |
 | `@small` | **`gpt-6.1-terra`** | `medium` | **61.1** | 10.25c · 2.0m | `glm-5.3-flash` `low` |
-| `@design` | **`claude-fable-5.2`** | `high` | **84.8** | $1.75 · 5.2m | `gpt-6.2-astra` `medium` |
-| `@3d` | **`gpt-6.2-astra`** | `xhigh` | **93.8** | $1.86 · 7.9m | `gpt-6-luna` `low` |
-| `@writing` | **`glm-5.3`** | `high` | **80.1** | 27.65c · 2.1m | `haiku-5.5` `high` |
-| `@review` | **`gpt-6.2-astra`** | `medium` | **83.9** | 75.42c · 2.9m | `gpt-6.2-sol` `medium` |
-| `@finance` | **`claude-opus-5.6`** | `high` | **83.4** | $1.19 · 6.0m | `opus-5.5` `medium` |
-| `@sre` | **`gpt-6.3-astra`** | `medium` | **93.5** | $1.08 · 3.6m | `gpt-6.2-astra` `medium` |
+| `@design` | **`gpt-6.3-astra`** | `medium` | **96.1** | $1.08 · 3.6m | `fable-5.2` `high` |
+| `@3d` | **`gpt-6.3-astra`** | `medium` | **95.6** | $1.08 · 3.6m | `gpt-6.2-astra` `medium` |
+| `@writing` | **`gemini-4-helium`** | `xhigh` | **90.5** | 57.20c · 4.1m | `gpt-6.3-astra` `medium` |
+| `@review` | **`gpt-6.2-astra`** | `medium` | **84.6** | 75.42c · 2.9m | `gpt-6.2-sol` `medium` |
+| `@finance` | **`gemini-4-neon`** | `high` | **95.7** | $1.25 · 5.2m | `gemini-4-helium` `xhigh` |
+| `@sre` | **`gpt-6.3-astra`** | `medium` | **95.3** | $1.08 · 3.6m | `gpt-6.2-astra` `medium` |
 
 </details>
 
@@ -119,16 +119,16 @@ curl -s "$BASE/profiles/by-lens/subs-standard.json" \
 
 | Role | #1 Pick | Effort | Score | Cost / Time | Runner-Up |
 | :--- | :--- | :---: | ---: | ---: | :--- |
-| `@advisor` | **`gemini-4-helium`** | `xhigh` | **87.4** | $0 | - |
-| `@heavy` | **`gemini-4-helium`** | `high` | **88.1** | $0 | - |
-| `@daily` | **`gemini-4-helium`** | `high` | **89.7** | $0 | - |
-| `@small` | **`gemini-4-helium`** | `high` | **87.9** | $0 | - |
-| `@design` | *(none eligible)* | - | - | - | - |
+| `@advisor` | **`gemini-4-helium`** | `xhigh` | **87.3** | $0 · 4.1m | `kimi-k3.2-flash` `max` |
+| `@heavy` | **`gemini-4-helium`** | `xhigh` | **91.7** | $0 · 4.1m | `kimi-k3.2-flash` `max` |
+| `@daily` | **`gemini-4-helium`** | `high` | **89.7** | $0 · 3.2m | `kimi-k3.2-flash` `max` |
+| `@small` | **`gemini-4-helium`** | `high` | **87.9** | $0 · 3.2m | `kimi-k3.2-flash` `max` |
+| `@design` | **`glm-5.3`** | `low` | **52.8** | $0 · 4.1m | `glm-5.3` `medium` |
 | `@3d` | *(none eligible)* | - | - | - | - |
-| `@writing` | *(none eligible)* | - | - | - | - |
-| `@review` | **`deepseek-v4.1-flash-1017`** | `max` | **51.0** | $0 | - |
-| `@finance` | **`gemini-4-helium`** | `high` | **89.2** | $0 | - |
-| `@sre` | **`deepseek-v4.1-flash-1017`** | `max` | **63.8** | $0 | - |
+| `@writing` | **`gemini-4-helium`** | `xhigh` | **90.5** | $0 · 4.1m | `glm-5.3` `high` |
+| `@review` | **`glm-5.3`** | `high` | **54.0** | $0 · 2.1m | - |
+| `@finance` | **`gemini-4-helium`** | `xhigh` | **91.5** | $0 · 4.1m | `kimi-k3.2-flash` `max` |
+| `@sre` | **`glm-5.3`** | `low` | **51.4** | $0 · 4.1m | - |
 
 </details>
 
@@ -138,17 +138,17 @@ curl -s "$BASE/profiles/by-lens/subs-standard.json" \
 | Model | Lab | Coverage | Status | Gate Notes |
 | :--- | :--- | ---: | :---: | :--- |
 | `gemini-4` | Google | 81% | `quarantined` | tool_error 2.60% > 1.5% |
-| `aa-muse-wonder-full` | Meta | 34% | `quarantined` | coverage 34.4% < 60%; tool_error unmeasured |
-| `minimax-m4` | MiniMax | 47% | `quarantined` | coverage 46.9% < 60% |
-| `glm-5.4` | Zhipu | 47% | `quarantined` | coverage 46.9% < 60% |
-| `mistral-5-flash` | Mistral | 41% | `quarantined` | coverage 40.6% < 60% |
-| `aa-amazon-ergo` | Amazon | 38% | `quarantined` | coverage 37.5% < 60%; tool_error unmeasured |
-| `mistral-5-nano` | Mistral | 38% | `quarantined` | coverage 37.5% < 60%; tool_error 1.51% > 1.5% |
-| `aa-muse-glimmer-1-5` | Meta | 31% | `quarantined` | coverage 31.2% < 60% |
-| `ling-3.1-flash` | Ant Group | 22% | `quarantined` | coverage 21.9% < 60%; tool_error unmeasured |
-| `ling-3.2-flash` | Ant Group | 25% | `quarantined` | coverage 25.0% < 60%; tool_error unmeasured |
-| `minimax-m3.1` | MiniMax | 44% | `quarantined` | coverage 43.8% < 60%; tool_error 3.80% > 1.5% |
-| `ernie-5.5-flash` | Baidu | 25% | `quarantined` | coverage 25.0% < 60%; tool_error unmeasured |
+| `aa-muse-wonder-full` | Meta | 36% | `quarantined` | coverage 35.5% < 60%; tool_error unmeasured |
+| `minimax-m4` | MiniMax | 45% | `quarantined` | coverage 45.2% < 60% |
+| `glm-5.4` | Zhipu | 45% | `quarantined` | coverage 45.2% < 60% |
+| `mistral-5-flash` | Mistral | 42% | `quarantined` | coverage 41.9% < 60% |
+| `aa-amazon-ergo` | Amazon | 42% | `quarantined` | coverage 41.9% < 60%; tool_error unmeasured |
+| `mistral-5-nano` | Mistral | 39% | `quarantined` | coverage 38.7% < 60%; tool_error 1.51% > 1.5% |
+| `aa-muse-glimmer-1-5` | Meta | 32% | `quarantined` | coverage 32.3% < 60% |
+| `ling-3.1-flash` | Ant Group | 23% | `quarantined` | coverage 22.6% < 60%; tool_error unmeasured |
+| `ling-3.2-flash` | Ant Group | 26% | `quarantined` | coverage 25.8% < 60%; tool_error unmeasured |
+| `minimax-m3.1` | MiniMax | 48% | `quarantined` | coverage 48.4% < 60%; tool_error 3.80% > 1.5% |
+| `ernie-5.5-flash` | Baidu | 26% | `quarantined` | coverage 25.8% < 60%; tool_error unmeasured |
 
 </details>
 
