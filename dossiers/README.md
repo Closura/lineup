@@ -1,6 +1,6 @@
 # Qualitative Intelligence Dossiers
 
-Each `<model_id>.yaml` file stores cited, timestamped qualitative observations gathered from [`config/sources.yaml`](../config/sources.yaml) (`accepted` and `provisional` tiers — `candidate` sources are logged for shadow backtesting only and receive `0.0` weight).
+Each `<model_id>.yaml` file stores cited, timestamped qualitative observations gathered from [`config/sources.yaml`](../config/sources.yaml) (`accepted` and `provisional` tiers; `candidate` sources are logged for shadow backtesting only and receive `0.0` weight).
 
 ```yaml
 model_id: example-model-1

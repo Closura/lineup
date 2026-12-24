@@ -249,15 +249,17 @@
         }
       ],
       "interpretation": {
-        "summary": "Based on FrontierSWE v2 (75 pct), gemini-4-helium@xhigh holds #1 (+9.3 overall) at $0 and 4.1m/turn.",
-        "why_won": "gemini-4-helium@xhigh leads #2 kimi-k3.2-flash@max by +9.3 pts (87.4 vs 78.0), driven by FrontierSWE v2 (75 pct) and FrontierCode 2.0 (82 vs 68 pct).",
-        "catch": "Triage flag: Malformed Tool Calls on Aggregator Endpoints (mitigate in routing).",
-        "when_to_switch": "Switch to kimi-k3.2-flash@max (78.0, n/a) when you need a close second at 78.0 from a different model.",
+        "summary": "Run Gemini 4 Helium on the free tier. It is far ahead on advisor work and still finishes turns in 4.09 minutes, but you need routing guardrails for malformed tool calls.",
+        "why_won": "It earned #1 by posting 75.0 on FrontierSWE v2, 82.5 vs 67.8 on FrontierCode 2.0, and 91.3 vs 71.4 on HLE Diamond.",
+        "catch": "You will feel the malformed tool-call issue on aggregator endpoints, and context should compact at 180k to avoid degradation.",
+        "when_to_switch": "Switch to Kimi K3.2 Flash if you need its 256k native window, or to DeepSeek V4.1 Flash if lower 0.466% tool error matters more than advisor quality.",
         "evidence_points": [
           "FrontierSWE v2: gemini-4-helium@xhigh 75.0 pct",
           "FrontierCode 2.0: gemini-4-helium@xhigh 82.5 pct vs kimi-k3.2-flash@max 67.8 pct",
+          "HLE Diamond: gemini-4-helium@xhigh 91.3 pct vs kimi-k3.2-flash@max 71.4 pct",
           "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]"
-        ]
+        ],
+        "author": "llm:gpt-5.4"
       }
     },
     "heavy": {
@@ -444,15 +446,17 @@
         }
       ],
       "interpretation": {
-        "summary": "Based on FrontierCode 2.0 (82 vs 68 pct), gemini-4-helium@xhigh holds #1 (+10.6 overall) at $0 and 4.1m/turn.",
-        "why_won": "gemini-4-helium@xhigh leads #2 kimi-k3.2-flash@max by +10.6 pts (90.8 vs 80.2), driven by FrontierCode 2.0 (82 vs 68 pct) and Omniscience Non-Hallucination (92 vs 73 pct).",
-        "catch": "Triage flag: Malformed Tool Calls on Aggregator Endpoints (mitigate in routing).",
-        "when_to_switch": "Switch to kimi-k3.2-flash@max (80.2, n/a) when you need a close second at 80.2 from a different model.",
+        "summary": "Run Gemini 4 Helium if you want the free heavy-coding option that actually holds up. It is far ahead on core engineering benchmarks and finishes turns in 4.09 minutes, but you need routing guardrails for tool calls.",
+        "why_won": "It wins by a lot where heavy agents live: 82.5 vs 67.8 on FrontierCode 2.0, 96.7 vs 81.0 on AutomationBench, and 91.6 vs 73.3 on non-hallucination.",
+        "catch": "You will feel malformed tool calls on aggregator endpoints, so this only stays clean if your router mitigates that failure mode.",
+        "when_to_switch": "Switch to Kimi K3.2 Flash if you need its 256k native window and can tolerate coherence rot risk, or to GLM 5.3 if you want 90% coverage over raw heavy-task strength.",
         "evidence_points": [
           "FrontierCode 2.0: gemini-4-helium@xhigh 82.5 pct vs kimi-k3.2-flash@max 67.8 pct",
           "Omniscience Non-Hallucination: gemini-4-helium@xhigh 91.6 pct vs kimi-k3.2-flash@max 73.3 pct",
+          "AutomationBench: gemini-4-helium@xhigh 96.7 pct vs kimi-k3.2-flash@max 81.0 pct",
           "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]"
-        ]
+        ],
+        "author": "llm:gpt-5.4"
       }
     },
     "orchestrator": {
@@ -605,15 +609,17 @@
         }
       ],
       "interpretation": {
-        "summary": "glm-5.3@low leads @orchestrator at 37.5 ($0, 4.1m/turn).",
-        "why_won": "glm-5.3@low is the sole qualifying pick at 37.5 (70% benchmark coverage).",
-        "catch": "Triage flag: Cross-Family Delegation & Prompt Hoarding (mitigate in prompt).",
-        "when_to_switch": "No runner-up currently clears this lens's gates; compare against subs-standard or unlimited.",
+        "summary": "Run GLM-5.3 if you need a free orchestrator now. It wins on BS detection and memory, but you will need prompt discipline and a harness that trims context before coherence gets mushy.",
+        "why_won": "It earns #1 on the free tier with 87.0% BSBench v2, 61.5% FrontierMemory, and a fast 98.0 tok/s at $0.",
+        "catch": "You will feel two things in production: prompt hoarding on cross-family delegation and coherence decay as turns pile up toward the 96k auto-compact point.",
+        "when_to_switch": "Switch when your flow depends on clean cross-family worker briefing or very long handoff chains, because this one needs prompt and harness mitigation to stay sharp.",
         "evidence_points": [
           "BSBench v2: glm-5.3@low 87.0 pct",
           "FrontierMemory: glm-5.3@low 61.5 pct",
+          "Agent Steerability: glm-5.3@low 30.9 pct",
           "Failure triage: Cross-Family Delegation & Prompt Hoarding [prompt_mitigable -> mitigate in prompt]"
-        ]
+        ],
+        "author": "llm:gpt-5.4"
       }
     },
     "daily": {
@@ -719,15 +725,17 @@
         }
       ],
       "interpretation": {
-        "summary": "Based on Omniscience Non-Hallucination (95 vs 73 pct), gemini-4-helium@high holds #1 (+7.7 overall) at $0 and 3.2m/turn.",
-        "why_won": "gemini-4-helium@high leads #2 kimi-k3.2-flash@max by +7.7 pts (89.7 vs 82.0), driven by Omniscience Non-Hallucination (95 vs 73 pct) and AutomationBench (92 vs 81 pct).",
-        "catch": "Triage flag: Malformed Tool Calls on Aggregator Endpoints (mitigate in routing).",
-        "when_to_switch": "Switch to kimi-k3.2-flash@max (82.0, n/a) when you need a close second at 82.0 from a different model.",
+        "summary": "Run gemini-4-helium if you want the best free daily driver. It is far ahead on coding, automation, and hallucination control, with fast 237.8 tok/s output and full role coverage.",
+        "why_won": "It wins by real margins, not noise: 94.7 vs 73.3 on Omniscience Non-Hallucination, 92.2 vs 81.0 on AutomationBench, and 78.7 vs 67.8 on FrontierCode 2.0.",
+        "catch": "You will need routing guardrails for malformed tool calls on aggregator endpoints, and it compacts at 180k context to avoid degradation.",
+        "when_to_switch": "Switch to kimi-k3.2-flash if you need a 256k native window or Briefcase-style work where it beats the winner 98.0 to 92.7.",
         "evidence_points": [
           "Omniscience Non-Hallucination: gemini-4-helium@high 94.7 pct vs kimi-k3.2-flash@max 73.3 pct",
           "AutomationBench: gemini-4-helium@high 92.2 pct vs kimi-k3.2-flash@max 81.0 pct",
+          "FrontierCode 2.0: gemini-4-helium@high 78.7 pct vs kimi-k3.2-flash@max 67.8 pct",
           "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]"
-        ]
+        ],
+        "author": "llm:gpt-5.4"
       }
     },
     "small": {
@@ -833,15 +841,17 @@
         }
       ],
       "interpretation": {
-        "summary": "Based on FrontierCode 2.0 (79 vs 68 pct), gemini-4-helium@high holds #1 (+9.3 overall) at $0 and 3.2m/turn.",
-        "why_won": "gemini-4-helium@high leads #2 kimi-k3.2-flash@max by +9.3 pts (87.9 vs 78.5), driven by FrontierCode 2.0 (79 vs 68 pct) and Omniscience Non-Hallucination (95 vs 73 pct).",
-        "catch": "Triage flag: Malformed Tool Calls on Aggregator Endpoints (mitigate in routing).",
-        "when_to_switch": "Switch to kimi-k3.2-flash@max (78.5, n/a) when you need a close second at 78.5 from a different model.",
+        "summary": "Run Gemini 4 Helium for free small-agent work. It is far ahead on task quality and still fast, with the main trade-off being occasional malformed tool calls on some aggregator routes.",
+        "why_won": "It wins by real margins, not noise: 78.7 vs 67.8 on FrontierCode 2.0, 94.7 vs 73.3 on Non-Hallucination, and 92.2 vs 81.0 on AutomationBench.",
+        "catch": "You will feel the routing issue if you rely on aggregator endpoints, since malformed tool calls show up there even though tool error is only 0.934%.",
+        "when_to_switch": "Pick Kimi K3.2 Flash if you need the 256k native window, or GLM-5.3 if shorter 2.08-minute turns matter more than coverage and benchmark headroom.",
         "evidence_points": [
           "FrontierCode 2.0: gemini-4-helium@high 78.7 pct vs kimi-k3.2-flash@max 67.8 pct",
           "Omniscience Non-Hallucination: gemini-4-helium@high 94.7 pct vs kimi-k3.2-flash@max 73.3 pct",
+          "AutomationBench: gemini-4-helium@high 92.2 pct vs kimi-k3.2-flash@max 81.0 pct",
           "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]"
-        ]
+        ],
+        "author": "llm:gpt-5.4"
       }
     },
     "design": {
@@ -928,14 +938,16 @@
         }
       ],
       "interpretation": {
-        "summary": "glm-5.3@low leads @design at 52.8 ($0, 4.1m/turn).",
-        "why_won": "glm-5.3@low is the sole qualifying pick at 52.8 (90% benchmark coverage).",
-        "catch": "No major benchmark deficits; compact sessions near 96k tokens to avoid context-cliff degradation.",
-        "when_to_switch": "No runner-up currently clears this lens's gates; compare against subs-standard or unlimited.",
+        "summary": "Run GLM-5.3 if you need free design help that still ships usable UI code. It is fast at 98 tok/s, gives you a 128k window, and clears the design-specific checks by a wide margin.",
+        "why_won": "It wins the only free slot here on actual design work: 73.4% WebDev Arena, 90.5% Design Anti-Slop, and 32.3% Frontier Design.",
+        "catch": "You only get about 4.14 minutes per turn, so long image-to-code or multi-pass polish sessions will hit the wall fast.",
+        "when_to_switch": "Switch as soon as your design loop needs longer than 4.14-minute turns or you need a second model to compare visual taste and hierarchy choices.",
         "evidence_points": [
           "WebDev Arena: glm-5.3@low 73.4 pct",
-          "Design Anti-Slop: glm-5.3@low 90.5 pct"
-        ]
+          "Design Anti-Slop: glm-5.3@low 90.5 pct",
+          "Frontier Design: glm-5.3@low 32.3 pct"
+        ],
+        "author": "llm:gpt-5.4"
       }
     },
     "3d": {
@@ -947,10 +959,11 @@
       "candidates": [],
       "interpretation": {
         "summary": "No curated model currently clears all free-tier gates for @3d.",
-        "why_won": "No eligible candidates met the minimum 50% benchmark coverage, tool-error, and lens constraints.",
-        "catch": "Consider switching to a broader lens or lowering the strict cost/latency cap.",
-        "when_to_switch": "Inspect the subs-standard or unlimited lens for available models on this role.",
-        "evidence_points": []
+        "why_won": "No candidate met the minimum 50% coverage, tool-error, and lens constraints.",
+        "catch": "Switch to a broader lens if you need coverage on this role.",
+        "when_to_switch": "Check subs-standard or unlimited for qualifying models.",
+        "evidence_points": [],
+        "author": "fallback"
       }
     },
     "writing": {
@@ -1028,16 +1041,17 @@
         }
       ],
       "interpretation": {
-        "summary": "Based on Workability Writing (62 vs 8 pct) (+17.0 overall), gemini-4-helium@xhigh takes #1; pick glm-5.3@high if 4.1m/turn is too slow.",
-        "why_won": "gemini-4-helium@xhigh leads #2 glm-5.3@high by +17.0 pts (90.5 vs 73.5), driven by Workability Writing (62 vs 8 pct) and Creative Writing Arena (98 vs 86 pct).",
-        "catch": "4.1m/turn is 2.0x slower than glm-5.3@high (2.1m); triage flag: Malformed Tool Calls on Aggregator Endpoints (mitigate in routing).",
-        "when_to_switch": "Switch to glm-5.3@high (73.5, 2.1m) when you need faster turns (2.1m vs 4.1m) and fuller eval coverage (100%).",
+        "summary": "Run Gemini 4 Helium if you want the best free writing quality by a wide margin. You pay with slower turns, half the coverage, and a 180k compact point you need to respect.",
+        "why_won": "It wins on writing by blowout margins: 61.5% vs 7.7% on Workability Writing and 97.8% vs 85.7% on Creative Writing Arena.",
+        "catch": "You will feel the 4.09-minute turns, 50% coverage, and forced compaction at 180k long before GLM 5.3 starts to feel cramped.",
+        "when_to_switch": "Switch to GLM 5.3 if you need full 100% coverage, faster 2.08-minute turns, or a lower tool error rate at 0.517% instead of 0.934%.",
         "evidence_points": [
           "Workability Writing: gemini-4-helium@xhigh 61.5 pct vs glm-5.3@high 7.7 pct",
           "Creative Writing Arena: gemini-4-helium@xhigh 97.8 pct vs glm-5.3@high 85.7 pct",
-          "Turn latency: gemini-4-helium@xhigh 4.1m vs glm-5.3@high 2.1m",
-          "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]"
-        ]
+          "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]",
+          "Turn latency: gemini-4-helium@xhigh 4.1m vs glm-5.3@high 2.1m"
+        ],
+        "author": "llm:gpt-5.4"
       }
     },
     "review": {
@@ -1075,14 +1089,16 @@
       ],
       "cross_family": true,
       "interpretation": {
-        "summary": "glm-5.3@high leads @review at 54.0 ($0, 2.1m/turn).",
-        "why_won": "glm-5.3@high is the sole qualifying pick at 54.0 (80% benchmark coverage).",
-        "catch": "No major benchmark deficits; compact sessions near 96k tokens to avoid context-cliff degradation.",
-        "when_to_switch": "No runner-up currently clears this lens's gates; compare against subs-standard or unlimited.",
+        "summary": "Run GLM-5.3 if you need free review work that still pushes hard on BS, code, and security. It is fast enough to use interactively and gives you a real 128k window, but coverage is only 80%.",
+        "why_won": "It wins the free tier on review strength with 87.0% on BSBench v2, plus 43.6% on FrontierCode 2.0 and 42.5% on DeepSecBench.",
+        "catch": "You will feel the 80.0% coverage cap first: some review cases just are not covered, even though the turns are quick at 2.08 minutes.",
+        "when_to_switch": "Switch as soon as you need broader than 80.0% review coverage or a different family for comparison, because this packet has no free runner-up with a clear edge.",
         "evidence_points": [
           "BSBench v2: glm-5.3@high 87.0 pct",
-          "FrontierCode 2.0: glm-5.3@high 43.6 pct"
-        ]
+          "FrontierCode 2.0: glm-5.3@high 43.6 pct",
+          "DeepSecBench: glm-5.3@high 42.5 pct"
+        ],
+        "author": "llm:gpt-5.4"
       }
     },
     "finance": {
@@ -1212,15 +1228,17 @@
         }
       ],
       "interpretation": {
-        "summary": "Based on Vals Finance (82 pct), gemini-4-helium@xhigh holds #1 (+7.4 overall) at $0 and 4.1m/turn.",
-        "why_won": "gemini-4-helium@xhigh leads #2 kimi-k3.2-flash@max by +7.4 pts (91.5 vs 84.1), driven by Vals Finance (82 pct) and Omniscience Non-Hallucination (92 vs 73 pct).",
-        "catch": "Triage flag: Malformed Tool Calls on Aggregator Endpoints (mitigate in routing).",
-        "when_to_switch": "Switch to kimi-k3.2-flash@max (84.1, n/a) when you need a close second at 84.1 from a different model.",
+        "summary": "Run Gemini 4 Helium on free tier for finance work. It is far ahead on finance, hallucination control, and automation, with the trade-off that turns can run about 4.09 minutes and you should compact before 180k.",
+        "why_won": "It earned #1 by posting 82.1% on Vals Finance, 91.6% on Omniscience Non-Hallucination, and 96.7% on AutomationBench.",
+        "catch": "You will feel the slower 4.09-minute turns, and malformed tool calls can show up on aggregator endpoints unless you route around them.",
+        "when_to_switch": "Switch to GLM 5.3 if you need faster 2.08-minute turns on free tier, or try Kimi K3.2 Flash if you need a larger 256k native window.",
         "evidence_points": [
           "Vals Finance: gemini-4-helium@xhigh 82.1 pct",
           "Omniscience Non-Hallucination: gemini-4-helium@xhigh 91.6 pct vs kimi-k3.2-flash@max 73.3 pct",
+          "AutomationBench: gemini-4-helium@xhigh 96.7 pct vs kimi-k3.2-flash@max 81.0 pct",
           "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]"
-        ]
+        ],
+        "author": "llm:gpt-5.4"
       }
     },
     "sre": {
@@ -1257,14 +1275,16 @@
         }
       ],
       "interpretation": {
-        "summary": "glm-5.3@low leads @sre at 51.4 ($0, 4.1m/turn).",
-        "why_won": "glm-5.3@low is the sole qualifying pick at 51.4 (100% benchmark coverage).",
-        "catch": "No major benchmark deficits; compact sessions near 96k tokens to avoid context-cliff degradation.",
-        "when_to_switch": "No runner-up currently clears this lens's gates; compare against subs-standard or unlimited.",
+        "summary": "Run glm-5.3 if you need a free SRE model that can actually work a terminal. It covers the whole role, stays fast at 98 tok/s, and gives you 4.14-minute turns instead of dragging incidents out.",
+        "why_won": "It wins on the only free-tier SRE packet here, with 57.9% on Vals SREBench and 69.0% on Terminal-Bench 4.1, so it is the practical default for ops work.",
+        "catch": "DeepSecBench is only 42.5%, so security-hardening judgment is the weak spot you will feel first even if terminal execution is reliable.",
+        "when_to_switch": "Switch as soon as you need stronger security review than 42.5% DeepSecBench or need turns longer than the 4.14-minute cap and 96k auto-compact point allow.",
         "evidence_points": [
           "Vals SREBench: glm-5.3@low 57.9 pct",
-          "Terminal-Bench 4.1: glm-5.3@low 69.0 pct"
-        ]
+          "Terminal-Bench 4.1: glm-5.3@low 69.0 pct",
+          "DeepSecBench: glm-5.3@low 42.5 pct"
+        ],
+        "author": "llm:gpt-5.4"
       }
     },
     "vision": {
@@ -1402,15 +1422,18 @@
         }
       ],
       "interpretation": {
-        "summary": "Based on Chartography (83 pct), gemini-4-helium@medium holds #1 (+48.9 overall) at $0 and 2.3m/turn.",
-        "why_won": "gemini-4-helium@medium leads #2 deepseek-v4.1-flash-1017@low by +48.9 pts (76.8 vs 27.9), driven by Chartography (83 pct) and Multimodal Knowledge (MKA) (81 vs 22 pct).",
-        "catch": "Triage flag: Malformed Tool Calls on Aggregator Endpoints (mitigate in routing).",
-        "when_to_switch": "Switch to deepseek-v4.1-flash-1017@low (27.9, 6.7m) when you need a close second at 27.9 from a different model.",
+        "summary": "Run Gemini 4 Helium on free tier for vision work. It is not close on charts, multimodal QA, or dense PDFs, and it stays much faster turn to turn than DeepSeek.",
+        "why_won": "It posts 83.0 on Chartography, 81.1 on Multimodal Knowledge, and 72.2 on GDP-PDF while finishing turns in 2.34 minutes at $0.",
+        "catch": "You may hit malformed tool calls on aggregator endpoints, and it compacts at 180k, so route carefully once workflows get tool-heavy or very long.",
+        "when_to_switch": "Switch to GLM 5.3 Flash if you need the fastest cheap screenshot triage at 1.11 minutes, or to DeepSeek if lower tool error matters more than vision quality.",
         "evidence_points": [
           "Chartography: gemini-4-helium@medium 83.0 pct",
-          "Multimodal Knowledge (MKA): gemini-4-helium@medium 81.1 pct vs deepseek-v4.1-flash-1017@low 21.6 pct",
-          "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]"
-        ]
+          "Multimodal Knowledge: gemini-4-helium@medium 81.1 pct vs deepseek-v4.1-flash-1017@low 21.6 pct",
+          "GDP-PDF: gemini-4-helium@medium 72.2 pct vs deepseek-v4.1-flash-1017@low 30.4 pct",
+          "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]",
+          "Turn latency: gemini-4-helium@medium 2.3m vs deepseek-v4.1-flash-1017@low 6.7m"
+        ],
+        "author": "llm:gpt-5.4"
       }
     }
   },

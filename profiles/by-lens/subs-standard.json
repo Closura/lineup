@@ -898,15 +898,18 @@
         }
       ],
       "interpretation": {
-        "summary": "Based on Briefcase (96 vs 84 pct), claude-opus-5.6@xhigh holds #1 (+3.6 overall) at 3.10c and 8.4m/turn.",
-        "why_won": "claude-opus-5.6@xhigh leads #5 gpt-6.2-astra@xhigh by +3.6 pts (98.1 vs 94.5), driven by Briefcase (96 vs 84 pct) and FrontierCode 2.0 (100 vs 96 pct).",
-        "catch": "Triage flag: False-Positive Safety Refusals (switch model).",
-        "when_to_switch": "Switch to gpt-6.2-astra@xhigh (94.5, 7.9m) when you need a close second at 94.5 from a different model.",
+        "summary": "Run Claude Opus 5.6 for top-end advisor work. It leads on role score at 98.1 and is far cheaper at 3.10c, but you will hit occasional false safety refusals and an 8.37-minute turn is still long.",
+        "why_won": "It wins on raw advisor score at 98.1 and keeps subscription burn lowest at 3.10c, with big benchmark gaps like 96.2 vs 84.3 on Briefcase.",
+        "catch": "The real production pain is false-positive safety refusals; long-context quality also degrades near the 160k auto-compact guardrail.",
+        "when_to_switch": "Switch to GPT-6.2 Astra if refusals block legitimate work or you need better tool reliability, with 0.171% tool errors vs 0.438%.",
         "evidence_points": [
           "Briefcase: claude-opus-5.6@xhigh 96.2 pct vs gpt-6.2-astra@xhigh 84.3 pct",
           "FrontierCode 2.0: claude-opus-5.6@xhigh 99.5 pct vs gpt-6.2-astra@xhigh 96.2 pct",
-          "Failure triage: False-Positive Safety Refusals [intrinsic -> switch model]"
-        ]
+          "HLE Diamond: claude-opus-5.6@xhigh 98.8 pct vs gpt-6.2-astra@xhigh 93.3 pct",
+          "Failure triage: False-Positive Safety Refusals [intrinsic -> switch model]",
+          "Turn latency: claude-opus-5.6@xhigh 8.4m vs gpt-6.2-astra@xhigh 7.9m"
+        ],
+        "author": "llm:gpt-5.4"
       }
     },
     "heavy": {
@@ -1742,16 +1745,18 @@
         }
       ],
       "interpretation": {
-        "summary": "Based on FrontierCode 2.0 (99 vs 88 pct) (+1.3 overall), claude-opus-5.6@high takes #1, though gemini-4-neon leads on non-hallucination (Omniscience) (96 vs 66 pct).",
-        "why_won": "claude-opus-5.6@high leads #3 gemini-4-neon@high by +1.3 pts (93.7 vs 92.4), driven by FrontierCode 2.0 (99 vs 88 pct) and Terminal-Bench 4.1 (99 vs 96 pct).",
-        "catch": "Trails gemini-4-neon on non-hallucination (Omniscience) (66 vs 96 pct); triage flag: False-Positive Safety Refusals (switch model).",
-        "when_to_switch": "Switch to gemini-4-neon@high (92.4, 5.2m) when you need higher non-hallucination (Omniscience) (96 vs 66 pct) and fuller eval coverage (100%).",
+        "summary": "Run Claude Opus 5.6 for heavy coding loops. It wins on raw implementation quality, but you will pay with safety refusals and you must keep context below the 160k compaction line.",
+        "why_won": "It earns #1 with clear coding blowouts: 99.1 vs 87.7 on FrontierCode 2.0, 99.1 vs 95.5 on Terminal-Bench 4.1, and 95.3 vs 89.5 on Briefcase.",
+        "catch": "The real pain is false-positive safety refusals, and its 66.2 on Omniscience non-hallucination vs Gemini 4 Neon at 96.0 means worse trust under ambiguity.",
+        "when_to_switch": "Switch to Gemini 4 Neon if refusals block normal repo work or you need cleaner non-hallucination behavior; switch to Gemini 4 Helium if speed and lower 1.10c effective cost matter more.",
         "evidence_points": [
           "FrontierCode 2.0: claude-opus-5.6@high 99.1 pct vs gemini-4-neon@high 87.7 pct",
           "Terminal-Bench 4.1: claude-opus-5.6@high 99.1 pct vs gemini-4-neon@high 95.5 pct",
-          "Coherence check (non-hallucination (Omniscience)): claude-opus-5.6 66.2 pct vs gemini-4-neon 96.0 pct",
+          "Briefcase: claude-opus-5.6@high 95.3 pct vs gemini-4-neon@high 89.5 pct",
+          "Omniscience non-hallucination: claude-opus-5.6 66.2 pct vs gemini-4-neon@high 96.0 pct",
           "Failure triage: False-Positive Safety Refusals [intrinsic -> switch model]"
-        ]
+        ],
+        "author": "llm:gpt-5.4"
       }
     },
     "orchestrator": {
@@ -2693,16 +2698,18 @@
         }
       ],
       "interpretation": {
-        "summary": "Based on FrontierMemory (96 pct) (+0.6 overall), gemini-4-neon@xhigh takes #1, though claude-opus-5.6 leads on dense long-context recall (MLCR) (100 vs 86 pct).",
-        "why_won": "gemini-4-neon@xhigh leads #2 claude-opus-5.6@high by +0.6 pts (85.8 vs 85.2), driven by FrontierMemory (96 pct) and BSBench v2 (96 pct).",
-        "catch": "Trails claude-opus-5.6 on dense long-context recall (MLCR) (86 vs 100 pct); triage flag: Long-Context Coherence Rot & Billing Cliff (mitigate in harness).",
-        "when_to_switch": "Switch to claude-opus-5.6@high (85.2, 6.0m) when you need higher dense long-context recall (MLCR) (100 vs 86 pct) and lower cost (2.07c vs 5.31c).",
+        "summary": "Run Gemini 4 Neon for orchestration if you need full coverage and top role score. It wins by a hair, but you are buying longer turns, higher cost, and long-context cliff management.",
+        "why_won": "It posts the top role score at 85.8 with 100% coverage and leads the supplied orchestration stack on FrontierMemory 96.2, BSBench v2 96.0, and Corpo Orchestrator 52.2.",
+        "catch": "You will feel the 7.39-minute turns, 5.31c effective cost, and long-context coherence rot near the 200k cliff more than with the other two.",
+        "when_to_switch": "Switch to Claude Opus 5.6 if you want cheaper 2.07c runs, faster 5.95-minute turns, and lower tool errors 0.438, or if MLCR dense recall matters more than Neon\u2019s edge.",
         "evidence_points": [
           "FrontierMemory: gemini-4-neon@xhigh 96.2 pct",
           "BSBench v2: gemini-4-neon@xhigh 96.0 pct",
-          "Coherence check (dense long-context recall (MLCR)): gemini-4-neon 86.4 pct vs claude-opus-5.6 100.0 pct",
+          "Corpo Orchestrator: gemini-4-neon@xhigh 52.2 pct",
+          "MLCR dense recall: gemini-4-neon 86.4 pct vs claude-opus-5.6@high 100.0 pct",
           "Failure triage: Long-Context Coherence Rot & Billing Cliff [harness_mitigable -> mitigate in harness]"
-        ]
+        ],
+        "author": "llm:gpt-5.4"
       }
     },
     "daily": {
@@ -3143,15 +3150,18 @@
         }
       ],
       "interpretation": {
-        "summary": "Based on Omniscience Non-Hallucination (95 vs 54 pct) (+17.8 overall), gemini-4-helium@high takes #1; pick claude-sonnet-5.6@low if 3.2m/turn is too slow.",
-        "why_won": "gemini-4-helium@high leads #2 claude-sonnet-5.6@low by +17.8 pts (89.7 vs 71.9), driven by Omniscience Non-Hallucination (95 vs 54 pct) and Briefcase (93 vs 64 pct).",
-        "catch": "Triage flag: Malformed Tool Calls on Aggregator Endpoints (mitigate in routing).",
-        "when_to_switch": "Switch to claude-sonnet-5.6@low (71.9, 2.0m) when you need faster turns (2.0m vs 3.2m).",
+        "summary": "Run Gemini 4 Helium if you want the best daily driver and can tolerate slower 3.16-minute turns. It wins by a mile on reliability-style evals, but Sonnet 5.6 feels snappier and cheaper.",
+        "why_won": "Helium earned #1 with huge benchmark gaps: 94.7 vs 53.8 on Omniscience Non-Hallucination, 92.7 vs 63.7 on Briefcase, and 92.2 vs 75.2 on AutomationBench.",
+        "catch": "You will feel the latency: 3.16 minutes per turn vs 2.02 for Sonnet 5.6 and 1.44 for Neon, plus malformed tool calls need routing mitigation.",
+        "when_to_switch": "Switch to Sonnet 5.6 if faster daily iteration and lower 0.54c cost matter more, or if FrontierCode 2.0 style coding strength at 89.6 vs 78.7 is your real workload.",
         "evidence_points": [
           "Omniscience Non-Hallucination: gemini-4-helium@high 94.7 pct vs claude-sonnet-5.6@low 53.8 pct",
           "Briefcase: gemini-4-helium@high 92.7 pct vs claude-sonnet-5.6@low 63.7 pct",
-          "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]"
-        ]
+          "AutomationBench: gemini-4-helium@high 92.2 pct vs claude-sonnet-5.6@low 75.2 pct",
+          "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]",
+          "Turn latency: gemini-4-helium@high 3.2m vs claude-sonnet-5.6@low 2.0m"
+        ],
+        "author": "llm:gpt-5.4"
       }
     },
     "small": {
@@ -3405,14 +3415,18 @@
         }
       ],
       "interpretation": {
-        "summary": "Based on Terminal-Bench 4.1 (73 vs 58 pct) (+10.2 overall), glm-5.3@high takes #1, though claude-haiku-5.5 leads on alignment coherence (MisalignmentBench) (50 vs 27 pct).",
-        "why_won": "glm-5.3@high leads #2 claude-haiku-5.5@high by +10.2 pts (55.3 vs 45.1), driven by Terminal-Bench 4.1 (73 vs 58 pct).",
-        "catch": "Trails claude-haiku-5.5 on alignment coherence (MisalignmentBench) (27 vs 50 pct); lower benchmark coverage (75% vs claude-haiku-5.5 100%).",
-        "when_to_switch": "Switch to claude-haiku-5.5@high (45.1, 3.7m) when you need higher alignment coherence (MisalignmentBench) (50 vs 27 pct) and fuller eval coverage (100%).",
+        "summary": "Run glm-5.3 for cheap, fast small-agent work. It wins this lane hard on role score and speed, but you are buying lower coverage and a big coherence drop versus Haiku.",
+        "why_won": "glm-5.3 leads role score 55.3 vs 45.1 and crushes Terminal-Bench 4.1 by 15.2 points while staying at $0 and 2.08-minute turns.",
+        "catch": "Coverage is only 75%, and its MisalignmentBench coherence is 26.7% vs Haiku's 50.0%, so you will feel more brittle behavior on messy edge cases.",
+        "when_to_switch": "Switch to claude-haiku-5.5 if you need 100% coverage or cleaner coherence, or to gpt-6-luna if you need the larger 160k auto-compact point over glm's 96k.",
         "evidence_points": [
           "Terminal-Bench 4.1: glm-5.3@high 73.1 pct vs claude-haiku-5.5@high 57.9 pct",
-          "Coherence check (alignment coherence (MisalignmentBench)): glm-5.3 26.7 pct vs claude-haiku-5.5 50.0 pct"
-        ]
+          "Omniscience Non-Hallucination: glm-5.3@high 60.4 pct vs claude-haiku-5.5@high 59.6 pct",
+          "FrontierCode 2.0: glm-5.3@high 43.6 pct vs claude-haiku-5.5@high 48.3 pct",
+          "MisalignmentBench coherence: glm-5.3 26.7 pct vs claude-haiku-5.5@high 50.0 pct",
+          "Turn latency: glm-5.3@high 2.1m vs claude-haiku-5.5@high 3.7m"
+        ],
+        "author": "llm:gpt-5.4"
       }
     },
     "design": {
@@ -3869,15 +3883,18 @@
         }
       ],
       "interpretation": {
-        "summary": "Based on ClutterBench (90 vs 29 pct), gpt-6.3-astra@medium holds #1 (+14.7 overall) at 2.06c and 3.6m/turn.",
-        "why_won": "gpt-6.3-astra@medium leads #2 claude-opus-5.5@medium by +14.7 pts (96.1 vs 81.5), driven by ClutterBench (90 vs 29 pct) and Frontier Design (100 vs 90 pct).",
-        "catch": "Triage flag: Day-1 Launch Hype vs Real-World Reliability Gap (monitor); lower benchmark coverage (75% vs claude-opus-5.5 100%).",
-        "when_to_switch": "Switch to claude-opus-5.5@medium (81.5, 3.6m) when you need lower cost (1.31c vs 2.06c) and fuller eval coverage (100%).",
+        "summary": "Run gpt-6.3-astra for design work if you want the best visual judgment and image-to-code output. You pay more than the others and only get 75% coverage, but the quality gap is not subtle.",
+        "why_won": "It wins by a mile on ClutterBench 90.5% vs 28.6%, plus 100.0% on Frontier Design and DesignArena HII, so the design taste gap is real in production.",
+        "catch": "Coverage is only 75.0%, cost is 2.06c, and there is a hard 2x context-cost cliff at 272k, so long messy sessions can get expensive fast.",
+        "when_to_switch": "Switch to claude-opus-5.5 if you need full 100.0% coverage and lower 1.31c cost, or to gpt-6.2-sol when speed at 2.06 minutes and 0.83c matters more than top-tier design taste.",
         "evidence_points": [
           "ClutterBench: gpt-6.3-astra@medium 90.5 pct vs claude-opus-5.5@medium 28.6 pct",
           "Frontier Design: gpt-6.3-astra@medium 100.0 pct vs claude-opus-5.5@medium 90.3 pct",
-          "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]"
-        ]
+          "DesignArena HII: gpt-6.3-astra@medium 100.0 pct vs claude-opus-5.5@medium 96.6 pct",
+          "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]",
+          "Turn latency: gpt-6.3-astra@medium 3.6m vs claude-opus-5.5@medium 3.6m"
+        ],
+        "author": "llm:gpt-5.4"
       }
     },
     "3d": {
@@ -4089,17 +4106,18 @@
         }
       ],
       "interpretation": {
-        "summary": "Based on AA 3D (100 vs 91 pct) (+7.8 overall), gpt-6.3-astra@medium takes #1, though claude-opus-5.6 leads on non-hallucination (Omniscience) (64 vs 45 pct).",
-        "why_won": "gpt-6.3-astra@medium leads #2 gpt-6.2-sol@low by +7.8 pts (95.6 vs 87.7), driven by AA 3D (100 vs 91 pct) and BlueprintBench 2 (95 vs 89 pct).",
-        "catch": "3.6m/turn is 1.8x slower than gpt-6.2-sol@low (2.1m); trails claude-opus-5.6 on non-hallucination (Omniscience) (45 vs 64 pct).",
-        "when_to_switch": "Switch to claude-opus-5.6@low (84.2, 3.9m) when you need higher non-hallucination (Omniscience) (64 vs 45 pct) and lower cost (1.29c vs 2.06c).",
+        "summary": "Run GPT-6.3 Astra if 3D output quality is the job. It wins this role by a wide margin, but you pay with slower 3.65-minute turns, higher 2.06c effective cost, and weaker non-hallucination.",
+        "why_won": "Astra earned #1 by crushing AA 3D 100.0 vs 90.9 and BlueprintBench 2 94.6 vs 89.2, which is a real gap, not benchmark noise.",
+        "catch": "You will feel the slower 3.65-minute turns, 2.06c effective cost, and a big Omniscience non-hallucination drop at 44.9 vs Claude's 64.0.",
+        "when_to_switch": "Switch to GPT-6.2 Sol when you need cheaper 0.83c runs and faster 2.06-minute turns, or to Claude Opus 5.6 if false geometry and hallucination risk matter more than peak 3D scores.",
         "evidence_points": [
           "AA 3D: gpt-6.3-astra@medium 100.0 pct vs gpt-6.2-sol@low 90.9 pct",
           "BlueprintBench 2: gpt-6.3-astra@medium 94.6 pct vs gpt-6.2-sol@low 89.2 pct",
-          "Turn latency: gpt-6.3-astra@medium 3.6m vs gpt-6.2-sol@low 2.1m",
-          "Coherence check (non-hallucination (Omniscience)): gpt-6.3-astra 44.9 pct vs claude-opus-5.6 64.0 pct",
-          "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]"
-        ]
+          "Omniscience non-hallucination: gpt-6.3-astra 44.9 pct vs claude-opus-5.6@low 64.0 pct",
+          "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]",
+          "Turn latency: gpt-6.3-astra@medium 3.6m vs gpt-6.2-sol@low 2.1m"
+        ],
+        "author": "llm:gpt-5.4"
       }
     },
     "writing": {
@@ -4639,14 +4657,17 @@
         }
       ],
       "interpretation": {
-        "summary": "Based on Workability Writing (62 vs 38 pct), gemini-4-helium@xhigh holds #1 (+1.4 overall) at 1.10c and 4.1m/turn.",
-        "why_won": "gemini-4-helium@xhigh leads #2 gpt-6.3-astra@medium by +1.4 pts (90.5 vs 89.0), driven by Workability Writing (62 vs 38 pct).",
-        "catch": "Triage flag: Malformed Tool Calls on Aggregator Endpoints (mitigate in routing); lower benchmark coverage (50% vs gpt-6.3-astra 80%).",
-        "when_to_switch": "Switch to gpt-6.3-astra@medium (89.0, 3.6m) when you need fuller eval coverage (80%).",
+        "summary": "Run Gemini 4 Helium for writing on standard subs. It wins on score and is cheapest, but you only get 50% coverage so expect more routing exceptions than the raw rank suggests.",
+        "why_won": "It posted the top role score at 90.5 while costing 1.10c, roughly half Astra's 2.06c, and it streams far faster at 237.8 tok/s versus 52.8.",
+        "catch": "Coverage is only 50%, and malformed tool calls on aggregator endpoints mean you need routing guardrails even though the core writing result is best.",
+        "when_to_switch": "Switch to GPT-6.3 Astra if you need broader 80% coverage, slightly faster turns at 3.65 min, or cleaner tool behavior at 0.575% errors.",
         "evidence_points": [
           "Workability Writing: gemini-4-helium@xhigh 61.5 pct vs gpt-6.3-astra@medium 38.5 pct",
-          "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]"
-        ]
+          "Creative Writing Arena: gemini-4-helium@xhigh 97.8 pct vs gpt-6.3-astra@medium 100.0 pct",
+          "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]",
+          "Turn latency: gemini-4-helium@xhigh 4.1m vs gpt-6.3-astra@medium 3.6m"
+        ],
+        "author": "llm:gpt-5.4"
       }
     },
     "review": {
@@ -5118,15 +5139,18 @@
       ],
       "cross_family": true,
       "interpretation": {
-        "summary": "Based on HoneyBench (96 pct), gpt-6.2-astra@medium holds #1 (+8.8 overall) at 4.26c and 2.9m/turn.",
-        "why_won": "gpt-6.2-astra@medium leads #2 gpt-6.2-sol@medium by +8.8 pts (84.6 vs 75.7), driven by HoneyBench (96 pct) and DeepSecBench (100 vs 82 pct).",
-        "catch": "Triage flag: Sycophancy & Plausible-Output Rubber-Stamping (switch model); costs 4.26c/turn vs 1.74c for gpt-6.2-sol@medium.",
-        "when_to_switch": "Switch to gpt-6.2-sol@medium (75.7, 3.8m) when you need lower cost (1.74c vs 4.26c).",
+        "summary": "Run gpt-6.2-astra for review if you want the strongest adversarial and security read. It wins by a real margin, but you will pay more and still need to watch for sycophantic rubber-stamping.",
+        "why_won": "Astra earned #1 by leading HoneyBench at 95.8%, DeepSecBench at 100.0% vs 82.5%, and BSBench v2 at 65.2% vs 52.6%, which is a real review gap, not noise.",
+        "catch": "The catch is intrinsic sycophancy risk plus the highest effective cost at 4.26c, and mixed reports on coherent English mean some reviews may read shakier than the score suggests.",
+        "when_to_switch": "Switch to Claude Opus 5.5 if you need cheaper broad coverage at 100.0% and much faster output at 121.5 tok/s, or if Astra's rubber-stamping shows up in security or BS checks.",
         "evidence_points": [
           "HoneyBench: gpt-6.2-astra@medium 95.8 pct",
           "DeepSecBench: gpt-6.2-astra@medium 100.0 pct vs gpt-6.2-sol@medium 82.5 pct",
-          "Failure triage: Sycophancy & Plausible-Output Rubber-Stamping [intrinsic -> switch model]"
-        ]
+          "BSBench v2: gpt-6.2-astra@medium 65.2 pct vs gpt-6.2-sol@medium 52.6 pct",
+          "Failure triage: Sycophancy & Plausible-Output Rubber-Stamping [intrinsic -> switch model]",
+          "Turn latency: gpt-6.2-astra@medium 2.9m vs gpt-6.2-sol@medium 3.8m"
+        ],
+        "author": "llm:gpt-5.4"
       }
     },
     "finance": {
@@ -5895,16 +5919,18 @@
         }
       ],
       "interpretation": {
-        "summary": "Based on VendingBench 2 (100 pct) (+4.2 overall), gemini-4-neon@high takes #1, though claude-opus-5.6 leads on dense long-context recall (MLCR) (100 vs 80 pct).",
-        "why_won": "gemini-4-neon@high leads #2 gemini-4-helium@xhigh by +4.2 pts (95.7 vs 91.5), driven by VendingBench 2 (100 pct) and Vals Finance (100 vs 82 pct).",
-        "catch": "Trails claude-opus-5.6 on dense long-context recall (MLCR) (80 vs 100 pct); triage flag: Long-Context Coherence Rot & Billing Cliff (mitigate in harness).",
-        "when_to_switch": "Switch to claude-opus-5.6@high (86.2, 6.0m) when you need higher dense long-context recall (MLCR) (100 vs 80 pct).",
+        "summary": "Run Gemini 4 Neon for finance if you want the highest ceiling and full coverage. It wins hard on finance and hallucination control, but you pay more and need to manage long-context drift.",
+        "why_won": "It earned #1 with a 95.7 role score, 100% coverage, 100% on Vals Finance versus 82.1 runner-up, and 96.0 on non-hallucination versus 91.6.",
+        "catch": "You will feel the 5.16-minute turns, 2.40c effective cost, and the need to compact before 160k to avoid Gemini long-context coherence rot.",
+        "when_to_switch": "Switch to Gemini 4 Helium if cost or speed matters more, or to Claude Opus 5.6 if you need cleaner tool calls and stronger dense recall or Briefcase work.",
         "evidence_points": [
           "VendingBench 2: gemini-4-neon@high 100.0 pct",
           "Vals Finance: gemini-4-neon@high 100.0 pct vs gemini-4-helium@xhigh 82.1 pct",
-          "Coherence check (dense long-context recall (MLCR)): gemini-4-neon 80.5 pct vs claude-opus-5.6 100.0 pct",
+          "Omniscience Non-Hallucination: gemini-4-neon@high 96.0 pct vs gemini-4-helium@xhigh 91.6 pct",
+          "MLCR dense recall: gemini-4-neon 80.5 pct vs claude-opus-5.6@high 100.0 pct",
           "Failure triage: Long-Context Coherence Rot & Billing Cliff [harness_mitigable -> mitigate in harness]"
-        ]
+        ],
+        "author": "llm:gpt-5.4"
       }
     },
     "sre": {
@@ -6309,16 +6335,18 @@
         }
       ],
       "interpretation": {
-        "summary": "Based on Terminal-Bench 4.1 (93 vs 79 pct) (+8.8 overall), gpt-6.3-astra@medium takes #1, though gpt-6.1-sol leads on BS detection (BSBench v2) (79 vs 60 pct).",
-        "why_won": "gpt-6.3-astra@medium leads #2 gpt-6.1-sol@medium by +8.8 pts (95.3 vs 86.4), driven by Terminal-Bench 4.1 (93 vs 79 pct) and Vals SREBench (100 vs 95 pct).",
-        "catch": "Trails gpt-6.1-sol on BS detection (BSBench v2) (60 vs 79 pct); triage flag: Day-1 Launch Hype vs Real-World Reliability Gap (monitor).",
-        "when_to_switch": "Switch to gpt-6.1-sol@medium (86.4, 4.0m) when you need higher BS detection (BSBench v2) (79 vs 60 pct).",
+        "summary": "Run gpt-6.3-astra for SRE if you want the strongest terminal and incident handling. You pay a bit more and eat higher tool-error risk for a big capability jump.",
+        "why_won": "It wins by a lot where SRE work hurts: 92.8 vs 78.8 on Terminal-Bench 4.1 and 100.0 vs 94.7 on Vals SREBench.",
+        "catch": "You will feel the higher tool error rate at 0.575 vs 0.269 on gpt-6.1-sol, plus the uncached 2x pricing cliff at 272k context.",
+        "when_to_switch": "Switch to gpt-6.1-sol when tool reliability and lower cost matter more than raw incident depth, or when you need more room before compaction at 180k.",
         "evidence_points": [
           "Terminal-Bench 4.1: gpt-6.3-astra@medium 92.8 pct vs gpt-6.1-sol@medium 78.8 pct",
           "Vals SREBench: gpt-6.3-astra@medium 100.0 pct vs gpt-6.1-sol@medium 94.7 pct",
-          "Coherence check (BS detection (BSBench v2)): gpt-6.3-astra 59.9 pct vs gpt-6.1-sol 78.9 pct",
-          "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]"
-        ]
+          "BSBench v2: gpt-6.3-astra 59.9 pct vs gpt-6.1-sol@medium 78.9 pct",
+          "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]",
+          "Turn latency: gpt-6.3-astra@medium 3.6m vs gpt-6.1-sol@medium 4.0m"
+        ],
+        "author": "llm:gpt-5.4"
       }
     },
     "vision": {
@@ -6966,16 +6994,18 @@
         }
       ],
       "interpretation": {
-        "summary": "Based on GDP-PDF (93 vs 73 pct) (+6.1 overall), gpt-6.3-astra@high takes #1, though claude-opus-5.6 leads on non-hallucination (Omniscience) (66 vs 41 pct).",
-        "why_won": "gpt-6.3-astra@high leads #3 claude-opus-5.6@high by +6.1 pts (92.5 vs 86.4), driven by GDP-PDF (93 vs 73 pct) and Multimodal Knowledge (MKA) (92 vs 78 pct).",
-        "catch": "Trails claude-opus-5.6 on non-hallucination (Omniscience) (41 vs 66 pct); triage flag: Day-1 Launch Hype vs Real-World Reliability Gap (monitor).",
-        "when_to_switch": "Switch to claude-opus-5.6@high (86.4, 6.0m) when you need higher non-hallucination (Omniscience) (66 vs 41 pct) and lower cost (2.07c vs 4.28c).",
+        "summary": "Run GPT-6.3 Astra for vision when you need the best screenshot, PDF, chart, and schematic reads. It wins hard on core visual benchmarks, but you pay more and its non-hallucination gap is real.",
+        "why_won": "Astra earned #1 by crushing GDP-PDF 93.0 vs 73.0 and Multimodal Knowledge 91.9 vs 78.4, which is a real gap, not benchmark noise.",
+        "catch": "You will feel the 4.28c cost, 6.37-minute turns, and a big Omniscience non-hallucination deficit at 41.3 vs Opus 5.6 at 66.2.",
+        "when_to_switch": "Switch to Claude Opus 5.6 if you need cheaper 2.07c runs, full 100.0% coverage, faster 5.95-minute turns, or fewer hallucination headaches.",
         "evidence_points": [
           "GDP-PDF: gpt-6.3-astra@high 93.0 pct vs claude-opus-5.6@high 73.0 pct",
-          "Multimodal Knowledge (MKA): gpt-6.3-astra@high 91.9 pct vs claude-opus-5.6@high 78.4 pct",
-          "Coherence check (non-hallucination (Omniscience)): gpt-6.3-astra 41.3 pct vs claude-opus-5.6 66.2 pct",
+          "Multimodal Knowledge: gpt-6.3-astra@high 91.9 pct vs claude-opus-5.6@high 78.4 pct",
+          "Chartography: gpt-6.3-astra@high 100.0 pct vs claude-opus-5.6@high 97.9 pct",
+          "Omniscience non-hallucination: gpt-6.3-astra 41.3 pct vs claude-opus-5.6@high 66.2 pct",
           "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]"
-        ]
+        ],
+        "author": "llm:gpt-5.4"
       }
     }
   },

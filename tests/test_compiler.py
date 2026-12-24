@@ -352,6 +352,46 @@ class CompilerTests(unittest.TestCase):
                     self.assertTrue(interp.get(key), f"Empty {key} for {lname}/{rname}")
                     self.assertNotIn("—", interp[key])
 
+    def test_llm_interpretations_hash_cache_reuses_without_extra_calls(self):
+        from lineup.interpret import attach_interpretations
+
+        snap = _mini_snapshot()
+        roles = load_yaml(REPO_ROOT / "config/roles.yaml")
+        models = load_yaml(REPO_ROOT / "config/models.yaml")
+        lenses = load_yaml(REPO_ROOT / "config/lenses.yaml")
+        overrides = load_yaml(REPO_ROOT / "config/overrides.yaml")
+
+        calls = {"n": 0}
+
+        def fake_llm(packet):
+            calls["n"] += 1
+            return (
+                {
+                    "summary": f"Run {packet['top_candidates'][0]['model_id']} for @{packet['role']} — crisp analyst summary.",
+                    "why_won": "Clear lead on core benchmarks.",
+                    "catch": "Watch turn latency.",
+                    "when_to_switch": "Swap to #2 when speed matters.",
+                },
+                "llm:test-model",
+            )
+
+        with tempfile.TemporaryDirectory() as td:
+            cache_file = Path(td) / "interpretations.json"
+            lu1 = compile_lineup(snap, roles, models, lenses, overrides)
+            attach_interpretations(lu1, snap, roles, cache_path=cache_file, use_llm=True, llm_caller=fake_llm, max_workers=1)
+            first_calls = calls["n"]
+            self.assertGreater(first_calls, 0)
+            self.assertTrue(cache_file.exists())
+            adv = lu1["lenses"]["subs-standard"]["roles"]["daily"]["interpretation"]
+            self.assertEqual(adv["author"], "llm:test-model")
+            self.assertNotIn("—", adv["summary"])
+
+            # Second run with identical snapshot must hit cache with 0 LLM calls.
+            lu2 = compile_lineup(snap, roles, models, lenses, overrides)
+            attach_interpretations(lu2, snap, roles, cache_path=cache_file, use_llm=True, llm_caller=fake_llm, max_workers=1)
+            self.assertEqual(calls["n"], first_calls)
+            self.assertEqual(lu2["lenses"]["subs-standard"]["roles"]["daily"]["interpretation"]["author"], "llm:test-model")
+
     def test_staging_excludes_anonymous_and_pre_rl_checkpoints(self):
         snap = _mini_snapshot()
         snap["models"].extend(

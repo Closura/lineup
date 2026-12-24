@@ -118,7 +118,15 @@ def cmd_compile(args: argparse.Namespace) -> int:
         min_cost_reduction_pct=min_cut,
     )
     lineup = attach_failure_triage(lineup, snapshot, failure_modes_cfg)
-    lineup = attach_interpretations(lineup, snapshot, roles_cfg)
+    lineup = attach_interpretations(
+        lineup,
+        snapshot,
+        roles_cfg,
+        dossiers=dossiers,
+        cache_path=root / "data/interpretations.json",
+        use_llm=bool(getattr(args, "llm_interpret", False)),
+        force_refresh=bool(getattr(args, "refresh_interpretations", False)),
+    )
 
     errs = validate_json_schema(lineup, root / "schemas/lineup.schema.json")
     if errs:
@@ -360,6 +368,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_cmp.add_argument("--skip-readme", action="store_true")
     p_cmp.add_argument("--skip-site", action="store_true")
     p_cmp.add_argument("--archive-snapshot", action="store_true")
+    p_cmp.add_argument("--llm-interpret", action="store_true", help="Call configured LLM for uncached role insights")
+    p_cmp.add_argument("--refresh-interpretations", action="store_true", help="Force regenerate cached LLM insights")
     p_cmp.set_defaults(func=cmd_compile)
 
     p_site = sub.add_parser("build-site", help="Build static data bundle for the web explorer in site/data/")

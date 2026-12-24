@@ -35,8 +35,9 @@ class SiteAndReadmeTests(unittest.TestCase):
         self.assertIn("API Pay-As-You-Go", md)
         self.assertIn("Free Tier ($0)", md)
         self.assertIn("Staging Queue", md)
-        self.assertIn("Grounded Role Interpretations", md)
-        self.assertIn("Plaintext Markdown Tables", md)
+        self.assertIn("Analyst Notes", md)
+        self.assertIn("Raw JSON (master)", md)
+        self.assertNotIn("Plaintext Markdown Tables", md)
         self.assertIn("`@vision`", md)
         self.assertIn("Historical Replay Scorecard", md)
         self.assertNotIn("—", md)
@@ -110,19 +111,26 @@ class SiteAndReadmeTests(unittest.TestCase):
             b2 = write_site_bundle(root, master_lineup=master_later, accepted_lineup=master, include_git_accepted=False)
             self.assertEqual(b2["generated_at"], b1["generated_at"])
 
-    def test_repo_readme_and_site_assets_have_zero_em_dashes(self):
+    def test_repo_readme_and_site_assets_have_zero_em_dashes_and_no_ops_bragging(self):
         for rel in (
             "README.md",
             "AGENTS.md",
             "CONTRIBUTING.md",
             "SECURITY.md",
             "config/models.yaml",
+            "data/interpretations.json",
             "site/index.html",
             "site/styles.css",
             "site/app.js",
         ):
-            txt = (REPO_ROOT / rel).read_text(encoding="utf-8")
+            p = REPO_ROOT / rel
+            if not p.exists():
+                continue
+            txt = p.read_text(encoding="utf-8")
             self.assertNotIn("—", txt, msg=f"Em dash found in {rel}")
+        for rel in ("README.md", "site/index.html"):
+            txt = (REPO_ROOT / rel).read_text(encoding="utf-8")
+            self.assertNotIn("2-node HA", txt, msg=f"Internal ops detail leaked in {rel}")
 
 
 if __name__ == "__main__":

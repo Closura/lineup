@@ -58,6 +58,21 @@
     "vision",
   ];
 
+  const ROLE_SUBTITLES = {
+    advisor: "Architecture & hard bugs",
+    heavy: "Multi-file engineering",
+    orchestrator: "Multi-agent delegation",
+    daily: "Everyday coding & Q&A",
+    small: "High-volume & triage",
+    design: "Frontend UI & layout",
+    "3d": "WebGL, CAD & spatial",
+    writing: "Long-form editorial",
+    review: "Adversarial code audit",
+    finance: "Models & spreadsheets",
+    sre: "Infra, ops & security",
+    vision: "Screenshots, PDFs & QA",
+  };
+
   const EFFORT_ORDER = ["minimal", "low", "medium", "high", "xhigh", "max"];
   const VIEW_ORDER = ["lineup", "frontier", "dossiers", "replay", "staging"];
 
@@ -105,6 +120,15 @@
     return LAB_COLORS[String(family || "").toLowerCase()] || "var(--lab-default)";
   }
 
+  function modelColor(family, modelId) {
+    const f = String(family || "").toLowerCase();
+    const m = String(modelId || "").toLowerCase();
+    if ((f.includes("gemini") || f.includes("google")) && (m.includes("helium") || m.includes("flash") || m.includes("hydrogen"))) {
+      return "var(--lab-gemini-helium)";
+    }
+    return labColor(family);
+  }
+
   function labLabel(family) {
     const k = String(family || "").toLowerCase();
     return LAB_LABELS[k] || (family ? String(family) : "Other");
@@ -129,31 +153,31 @@
 
     const color = labColor(key);
     if (key === "claude") {
-      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M5.1 2.2h2.0l3.7 11.6H8.8l-.8-2.7H4.2l-.8 2.7H1.5L5.1 2.2ZM7.4 9.2L6.1 4.8 4.8 9.2h2.6ZM10.4 2.2h2.0l2.6 11.6h-2.0L10.4 2.2Z"/></svg></span>`;
+      return `<span class="lab-mark" style="color:var(--ink)" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M5.0 2.1h2.05l3.75 11.8H8.75l-.8-2.75H4.15l-.8 2.75H1.35L5.0 2.1ZM7.35 9.25L6.05 4.75 4.75 9.25h2.6ZM10.45 2.1h2.05l2.65 11.8h-2.05L10.45 2.1Z"/></svg></span>`;
     }
     if (key === "openai") {
-      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v5.5M12.76 5.25L8 8M12.76 10.75L8 8M8 13.5V8M3.24 10.75L8 8M3.24 5.25L8 8"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none"/></svg></span>`;
+      return `<span class="lab-mark" style="color:var(--ink)" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.1a2.7 2.7 0 0 1 2.55 1.85 2.7 2.7 0 0 1 3.05 1.4 2.7 2.7 0 0 1-.2 3.15 2.7 2.7 0 0 1-1.35 3.05 2.7 2.7 0 0 1-3.15.2A2.7 2.7 0 0 1 5.45 12.05a2.7 2.7 0 0 1-3.05-1.4 2.7 2.7 0 0 1 .2-3.15A2.7 2.7 0 0 1 3.95 4.45a2.7 2.7 0 0 1 3.15-.2A2.7 2.7 0 0 1 8 2.1Z"/><circle cx="8" cy="8" r="2.1"/><path d="M8 2.4v3.5M12.8 5.2L9.8 6.9M12.8 10.8L9.8 9.1M8 13.6v-3.5M3.2 10.8L6.2 9.1M3.2 5.2L6.2 6.9"/></svg></span>`;
     }
     if (key === "gemini") {
-      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.1c.6 3.85 3.05 6.3 6.9 6.9-3.85.6-6.3 3.05-6.9 6.9-.6-3.85-3.05-6.3-6.9-6.9 3.85-.6 6.3-3.05 6.9-6.9Z"/></svg></span>`;
+      return `<span class="lab-mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path fill="#4285F4" d="M14.4 8.15c0-.46-.04-.92-.12-1.35H8v2.6h3.6a3.1 3.1 0 0 1-1.34 2.02v1.68h2.16c1.27-1.17 1.98-2.9 1.98-4.95Z"/><path fill="#34A853" d="M8 14.65c1.8 0 3.31-.6 4.42-1.62l-2.16-1.68c-.6.4-1.36.64-2.26.64-1.74 0-3.22-1.17-3.75-2.75H2.02v1.73A6.65 6.65 0 0 0 8 14.65Z"/><path fill="#FBBC05" d="M4.25 9.24a3.98 3.98 0 0 1 0-2.54V4.97H2.02a6.65 6.65 0 0 0 0 6.0l2.23-1.73Z"/><path fill="#EA4335" d="M8 3.95c.98 0 1.86.34 2.55 1.0l1.91-1.91C11.3 1.97 9.8 1.3 8 1.3a6.65 6.65 0 0 0-5.98 3.67L4.25 6.7C4.78 5.12 6.26 3.95 8 3.95Z"/></svg></span>`;
     }
     if (key === "deepseek") {
       return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><path d="M2.0 10.4c1.6-4.8 6.4-6.4 10.3-3.3 1.2 1.0 1.6 2.5.8 3.6-.9 1.2-3.0 1.5-5.3.9-2.2-.5-3.8.2-5.8-1.2Z"/><circle cx="10.4" cy="8.1" r="1.0" fill="currentColor" stroke="none"/></svg></span>`;
     }
     if (key === "mistral") {
-      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="1.8" y="2.8" width="2.4" height="2.4"/><rect x="11.8" y="2.8" width="2.4" height="2.4"/><rect x="1.8" y="5.6" width="4.8" height="2.4"/><rect x="9.4" y="5.6" width="4.8" height="2.4"/><rect x="1.8" y="8.4" width="12.4" height="2.2"/><rect x="1.8" y="11.0" width="2.4" height="2.4"/><rect x="6.8" y="11.0" width="2.4" height="2.4"/><rect x="11.8" y="11.0" width="2.4" height="2.4"/></svg></span>`;
+      return `<span class="lab-mark" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="1.8" y="2.8" width="2.4" height="2.4" fill="#facc15"/><rect x="11.8" y="2.8" width="2.4" height="2.4" fill="#facc15"/><rect x="1.8" y="5.6" width="4.8" height="2.4" fill="#fb923c"/><rect x="9.4" y="5.6" width="4.8" height="2.4" fill="#fb923c"/><rect x="1.8" y="8.4" width="12.4" height="2.2" fill="#f97316"/><rect x="1.8" y="11.0" width="2.4" height="2.4" fill="#ea580c"/><rect x="6.8" y="11.0" width="2.4" height="2.4" fill="#ea580c"/><rect x="11.8" y="11.0" width="2.4" height="2.4" fill="#ea580c"/></svg></span>`;
     }
     if (key === "meta") {
-      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.0 9.6c0-2.6 1.5-4.4 3.1-4.4 1.4 0 2.6 1.8 2.9 3.2.3 1.4 1.5 3.2 2.9 3.2 1.6 0 3.1-1.8 3.1-4.4 0-2.6-1.5-4.4-3.1-4.4-1.4 0-2.6 1.8-2.9 3.2-.3 1.4-1.5 3.2-2.9 3.2-1.6 0-3.1-1.8-3.1-4.4Z" transform="translate(0 1.2)"/></svg></span>`;
+      return `<span class="lab-mark" style="color:#1877f2" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M2.0 9.6c0-2.6 1.5-4.4 3.1-4.4 1.4 0 2.6 1.8 2.9 3.2.3 1.4 1.5 3.2 2.9 3.2 1.6 0 3.1-1.8 3.1-4.4 0-2.6-1.5-4.4-3.1-4.4-1.4 0-2.6 1.8-2.9 3.2-.3 1.4-1.5 3.2-2.9 3.2-1.6 0-3.1-1.8-3.1-4.4Z" transform="translate(0 1.2)"/></svg></span>`;
     }
     if (key === "grok") {
-      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><circle cx="8" cy="8" r="5.3" stroke-width="1.5"/><path stroke-width="1.8" stroke-linecap="round" d="M4.2 12.6L12.4 2.8"/></svg></span>`;
+      return `<span class="lab-mark" style="color:var(--ink)" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><circle cx="8" cy="8" r="5.3" stroke-width="1.5"/><path stroke-width="1.8" stroke-linecap="round" d="M4.2 12.6L12.4 2.8"/></svg></span>`;
     }
     if (key === "glm") {
-      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.0 3.5h10.0L3.0 12.5h10.0"/></svg></span>`;
+      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.0 3.3h10.0L3.0 12.7h10.0"/></svg></span>`;
     }
     if (key === "kimi") {
-      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M9.8 2.4a5.8 5.8 0 1 0 3.8 10.1 4.6 4.6 0 1 1-3.8-10.1Z"/><circle cx="12.2" cy="4.4" r="1.2"/></svg></span>`;
+      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3.0 2.6h2.2v10.8H3.0V2.6Zm2.5 5.4 4.8-5.4h2.7L8.1 8l5.1 5.4h-2.8L5.5 8Z"/><circle cx="13.2" cy="3.6" r="1.4" fill="#38bdf8"/></svg></span>`;
     }
     if (key === "minimax") {
       return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="2.2" y="5.5" width="2.2" height="5.5" rx="1"/><rect x="5.4" y="3.0" width="2.2" height="10.0" rx="1"/><rect x="8.6" y="4.5" width="2.2" height="7.5" rx="1"/><rect x="11.8" y="6.2" width="2.2" height="4.2" rx="1"/></svg></span>`;
@@ -225,6 +249,7 @@
       .replace(/^mistral-/, "Mistral ")
       .replace(/^aa-/, "")
       .replace(/-/g, " ")
+      .replace(/^GPT /, "GPT-")
       .replace(/\b([a-z])/g, (m) => m.toUpperCase());
   }
 
@@ -583,6 +608,48 @@
       return hay.includes(q);
     });
 
+    const buildLensMarkdown = () => {
+      const isSpeed = ldata && ldata.mode === "speed_first";
+      const hdr = isSpeed ? "Time / Speed" : "Cost / Time";
+      const lines = [
+        `### ${(ldata && ldata.label) || state.lens} (${state.channel} · ${lu.snapshot_date})`,
+        "",
+        `| Role | #1 Pick | Effort | Score | ${hdr} | Runner-Up |`,
+        `| :--- | :--- | :---: | ---: | ---: | :--- |`,
+      ];
+      for (const r of filteredRoles) {
+        const rd = rolesMap[r];
+        const cands = (rd && rd.candidates) || [];
+        const top = cands[0];
+        if (!top) {
+          lines.push(`| \`@${r}\` | *(none eligible)* | - | - | - | - |`);
+          continue;
+        }
+        const alt = cands.slice(1).find((c) => c.model_id !== top.model_id) || cands[1] || null;
+        const mTxt = isSpeed
+          ? fmtTime(top.minutes_per_turn) + (top.output_tok_s != null ? " · " + Math.round(top.output_tok_s) + " t/s" : "")
+          : fmtCost(top.effective_cents_per_turn) + (top.minutes_per_turn != null ? " · " + fmtTime(top.minutes_per_turn) : "");
+        const altTxt = alt ? `\`${alt.model_id}\` \`${alt.effort}\`` : "-";
+        lines.push(`| \`@${r}\` | **\`${top.model_id}\`** | \`${top.effort}\` | **${top.role_score.toFixed(1)}** | ${mTxt} | ${altTxt} |`);
+      }
+      return lines.join("\n");
+    };
+
+    const buildLensJson = () => {
+      const out = { channel: state.channel, lens: state.lens, snapshot_date: lu.snapshot_date, roles: {} };
+      for (const r of filteredRoles) {
+        const top = ((rolesMap[r] && rolesMap[r].candidates) || [])[0];
+        out.roles[r] = top
+          ? { model_id: top.model_id, effort: top.effort, role_score: top.role_score, providers: top.providers || {} }
+          : null;
+      }
+      return JSON.stringify(out, null, 2);
+    };
+
+    const matrixMdCopy = buildLensMarkdown();
+    const matrixJsonCopy = buildLensJson();
+
+    let lastLayer = null;
     const rowsHtml = filteredRoles
       .map((r) => {
         const rd = rolesMap[r];
@@ -591,45 +658,62 @@
         const alt = cands.slice(1).find((c) => c.model_id !== (top && top.model_id)) || cands[1] || null;
         const isSel = r === state.selectedRole;
         const hasDiff = diffRoles.has(r);
-        const layerLabel = rd.layer === "A" ? "Core" : "Specialist";
+        const subLabel = ROLE_SUBTITLES[r] || (rd.layer === "A" ? "Core" : "Specialist");
+        let sectionRow = "";
+        if (!q && rd.layer !== lastLayer) {
+          lastLayer = rd.layer;
+          sectionRow = `<tr class="matrix-section-row"><td colspan="8">${rd.layer === "A" ? "Core Engineering" : "Specialists"}</td></tr>`;
+        }
         if (!top) {
-          return `
+          return (
+            sectionRow +
+            `
             <tr class="${isSel ? "selected" : ""}" data-role="${esc(r)}">
-              <td><div class="role-cell"><span class="role-handle">@${esc(r)}</span><span class="role-layer">${layerLabel}</span></div></td>
+              <td><div class="role-cell"><span class="role-handle">@${esc(r)}</span><span class="role-layer">${esc(subLabel)}</span></div></td>
               <td colspan="6" class="mono-muted">No model eligible under ${esc(state.lens)} constraints</td>
               <td class="r"><span class="row-arrow">&rarr;</span></td>
-            </tr>`;
+            </tr>`
+          );
         }
         const flags = dedupeHumanFlags(top.caution_flags);
         const cautionHtml = flags.length
           ? `<span class="caution-badge ${flags.length >= 10 ? "warn" : "note"}" title="Cited qualitative watchouts from community dossiers">${flags.length} note${flags.length === 1 ? "" : "s"}</span>`
           : `<span class="caution-badge clean">clean</span>`;
-        const fillW = Math.max(4, Math.min(100, Math.round(top.role_score || 0)));
+        const fillW = Math.max(6, Math.min(100, Math.round(((Number(top.role_score || 0) - 35) / 65) * 100)));
+        const mcol = modelColor(top.family, top.model_id);
+        const delta = alt ? Math.round((top.role_score - alt.role_score) * 10) / 10 : null;
+        const deltaHtml =
+          delta == null
+            ? ""
+            : `<span class="score-delta ${delta < 2 ? "tight" : "clear"}">${delta < 0.2 ? "tie" : "+" + delta.toFixed(1)}</span>`;
         const isSpeedLens = ldata && ldata.mode === "speed_first";
         const metricText = isSpeedLens
           ? fmtTime(top.minutes_per_turn) + (top.output_tok_s != null ? " · " + Math.round(top.output_tok_s) + " t/s" : "")
           : fmtCost(top.effective_cents_per_turn) + (top.minutes_per_turn != null ? " · " + fmtTime(top.minutes_per_turn) : "");
-        return `
-          <tr class="${isSel ? "selected" : ""}" data-role="${esc(r)}" style="--row-lab:${labColor(top.family)}">
+        return (
+          sectionRow +
+          `
+          <tr class="${isSel ? "selected" : ""}" data-role="${esc(r)}" style="--row-lab:${mcol}">
             <td class="row-lab-cell">
               <div class="role-cell">
                 <span class="role-handle">@${esc(r)}${hasDiff ? '<span class="diff-dot" title="Differs from accepted"></span>' : ""}</span>
-                <span class="role-layer">${layerLabel}</span>
+                <span class="role-layer">${esc(subLabel)}</span>
               </div>
             </td>
             <td>
               <div class="model-cell">
-                <span class="model-line">${labSvg(top.family)}<span>${esc(top.model_id)}</span><span class="mobile-effort-inline" style="display:none">${esc(top.effort)}</span></span>
-                <div class="score-bar-track"><div class="score-bar-fill" style="width:${fillW}%;background:${labColor(top.family)}"></div></div>
+                <span class="model-line">${labSvg(top.family)}<span style="color:${mcol}">${esc(prettyModelName(top.model_id))}</span><span class="mobile-effort-inline" style="display:none">${esc(top.effort)}</span></span>
+                <div class="score-bar-track"><div class="score-bar-fill" style="width:${fillW}%;background:${mcol}"></div></div>
               </div>
             </td>
             <td class="c col-effort-sm"><span class="effort-chip">${esc(top.effort)}</span></td>
-            <td class="r"><span class="score-num num">${top.role_score.toFixed(1)}</span></td>
+            <td class="r"><div class="score-cell-stack"><span class="score-num num">${top.role_score.toFixed(1)}</span>${deltaHtml}</div></td>
             <td class="r mono-muted num cost-time-cell">${esc(metricText)}</td>
             <td class="c col-hide-sm">${cautionHtml}</td>
-            <td class="runner-cell col-hide-sm">${alt ? `<span class="runner-line" title="${esc(prettyModelName(alt.model_id) + " · " + alt.effort)}">${labSvg(alt.family)}<span class="runner-name">${esc(prettyModelName(alt.model_id) + " · " + alt.effort)}</span></span>` : "-"}</td>
+            <td class="runner-cell col-hide-sm">${alt ? `<div class="runner-stack" title="${esc(prettyModelName(alt.model_id) + " · " + alt.effort + " (" + alt.role_score.toFixed(1) + ")")}">${labSvg(alt.family)}<div class="runner-meta"><span class="runner-name">${esc(prettyModelName(alt.model_id))}</span><span class="runner-sub">${esc(alt.effort)} · ${alt.role_score.toFixed(1)}</span></div></div>` : "-"}</td>
             <td class="r col-arrow-sm"><span class="row-arrow">&rarr;</span></td>
-          </tr>`;
+          </tr>`
+        );
       })
       .join("");
 
@@ -747,17 +831,21 @@
           <div class="matrix-toolbar">
             <div class="matrix-heading">
               <h3 class="matrix-title">Role Matrix</h3>
-              <span class="matrix-sub">Click any role to inspect candidates, provider IDs, and context cliffs.</span>
+              <span class="matrix-sub">Click any role to inspect candidates, analyst notes, provider IDs, and context cliffs.</span>
             </div>
-            <div class="search-box">
-              <input
-                type="search"
-                class="search-input"
-                id="lineup-search"
-                placeholder="Filter roles or models..."
-                value="${esc(state.search)}"
-              />
-              <kbd class="search-kbd">/</kbd>
+            <div class="matrix-actions">
+              <button type="button" class="mini-btn" id="copy-matrix-md" data-copy-raw="${esc(matrixMdCopy)}" title="Copy this table as Markdown">Copy MD</button>
+              <button type="button" class="mini-btn" id="copy-matrix-json" data-copy-raw="${esc(matrixJsonCopy)}" title="Copy this lens lineup as JSON">Copy JSON</button>
+              <div class="search-box">
+                <input
+                  type="search"
+                  class="search-input"
+                  id="lineup-search"
+                  placeholder="Filter roles or models..."
+                  value="${esc(state.search)}"
+                />
+                <kbd class="search-kbd">/</kbd>
+              </div>
             </div>
           </div>
 
@@ -809,11 +897,12 @@
     const maxErr = roleMeta.max_tool_error_pct;
 
     const interp = roleData.interpretation || null;
+    const interpAuthor = interp && interp.author && interp.author.startsWith("llm:") ? interp.author.slice(4) : "snapshot";
     const interpHtml = interp
       ? `<div class="interp-card">
           <div class="interp-head">
-            <span class="sec-label">Grounded Interpretation</span>
-            <span class="sec-note">live snapshot evidence</span>
+            <span class="sec-label">Analyst Take</span>
+            <span class="sec-note">${esc(interpAuthor)}</span>
           </div>
           <p class="interp-summary">${esc(interp.summary || "")}</p>
           <div class="interp-rows">

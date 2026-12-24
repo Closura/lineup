@@ -64,10 +64,16 @@ jobs:
       - name: Compile fresh lineup
         env:
           INPUT_MODE: ${{ github.event.inputs.mode || '' }}
+          LINEUP_LLM_BASE_URL: ${{ secrets.LINEUP_LLM_BASE_URL || '' }}
+          LINEUP_LLM_API_KEY: ${{ secrets.LINEUP_LLM_API_KEY || '' }}
+          LINEUP_LLM_MODEL: ${{ secrets.LINEUP_LLM_MODEL || '' }}
         run: |
           ARGS=("compile")
           if [ -n "$INPUT_MODE" ]; then
             ARGS+=("--mode" "$INPUT_MODE")
+          fi
+          if [ -n "$LINEUP_LLM_BASE_URL" ] && [ -n "$LINEUP_LLM_MODEL" ]; then
+            ARGS+=("--llm-interpret")
           fi
           PYTHONPATH=src python -m lineup.cli "${ARGS[@]}"
 
@@ -81,13 +87,13 @@ jobs:
         env:
           TRIGGER_REASON: ${{ github.event.inputs.trigger_reason || github.event.client_payload.trigger_reason || github.event_name }}
         run: |
-          # Safety boundary: automated bot commits may touch ONLY generated profile/dossier/README/site-data/wordmark paths.
-          UNEXPECTED=$(git status --porcelain -uall | cut -c4- | grep -vE '^(profiles/|dossiers/|site/data/|assets/(wordmark|header)-(light|dark)\.svg$|README\.md$)' || true)
+          # Safety boundary: automated bot commits may touch ONLY generated profile/dossier/interpretation/README/site-data/SVG paths.
+          UNEXPECTED=$(git status --porcelain -uall | cut -c4- | grep -vE '^(profiles/|dossiers/|site/data/|data/interpretations\.json$|assets/(wordmark|header|table-[a-z0-9-]+)-(light|dark)\.svg$|README\.md$)' || true)
           if [ -n "$UNEXPECTED" ]; then
             echo "ERROR: unexpected modified paths: $UNEXPECTED" >&2
             exit 1
           fi
-          if git diff --quiet -- profiles/ dossiers/ site/data/ assets/ README.md && [ -z "$(git ls-files --others --exclude-standard profiles/ dossiers/ site/data/)" ]; then
+          if git diff --quiet -- profiles/ dossiers/ site/data/ data/interpretations.json assets/ README.md && [ -z "$(git ls-files --others --exclude-standard profiles/ dossiers/ site/data/ data/interpretations.json assets/)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No profile changes detected."
             exit 0
@@ -95,6 +101,9 @@ jobs:
           git config user.name "closura-lineup-bot"
           git config user.email "bot@closura.ai"
           git add profiles/ dossiers/ site/data/ assets/ README.md
+          if [ -f data/interpretations.json ]; then
+            git add data/interpretations.json
+          fi
           SNAP_DATE=$(python -c 'import json; print(json.load(open("profiles/lineup.json"))["snapshot_date"])')
           SAFE_TRIGGER=$(printf '%s' "$TRIGGER_REASON" | tr -cd 'A-Za-z0-9._:,/-' | cut -c1-80)
           git commit -m "chore(lineup): auto-update recommendations (${SNAP_DATE}) [${SAFE_TRIGGER:-auto}]"

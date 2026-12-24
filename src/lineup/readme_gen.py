@@ -1,8 +1,9 @@
-"""Render Slopalytics-style light/dark SVG leaderboard tables and README sections."""
+"""Render Slopalytics & MyPriors inspired SVG leaderboard tables and README sections."""
 from __future__ import annotations
 
 import html
 import json
+from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -25,43 +26,80 @@ ROLE_ORDER = (
     "vision",
 )
 
+CORE_ROLES = ("advisor", "heavy", "orchestrator", "daily", "small")
+SPECIALIST_ROLES = ("design", "3d", "writing", "review", "finance", "sre", "vision")
+
+ROLE_SUBTITLES: Dict[str, str] = {
+    "advisor": "Architecture & hard bugs",
+    "heavy": "Multi-file engineering",
+    "orchestrator": "Multi-agent delegation",
+    "daily": "Everyday coding & Q&A",
+    "small": "High-volume & triage",
+    "design": "Frontend UI & layout",
+    "3d": "WebGL, CAD & spatial",
+    "writing": "Long-form editorial",
+    "review": "Adversarial code audit",
+    "finance": "Models & spreadsheets",
+    "sre": "Infra, ops & security",
+    "vision": "Screenshots, PDFs & QA",
+}
+
+LAB_DISPLAY: Dict[str, str] = {
+    "claude": "Anthropic",
+    "openai": "OpenAI",
+    "gemini": "Google",
+    "meta": "Meta",
+    "deepseek": "DeepSeek",
+    "glm": "Zhipu",
+    "kimi": "Moonshot",
+    "mistral": "Mistral",
+    "grok": "xAI",
+    "minimax": "MiniMax",
+    "amazon": "Amazon",
+    "ant": "Ant Group",
+    "baidu": "Baidu",
+}
+
+# Slopalytics obsidian-native vivid model/lab colors (dark) and MyPriors crisp ink colors (light).
 LAB_COLORS_LIGHT: Dict[str, str] = {
-    "claude": "#c46d49",
-    "anthropic": "#c46d49",
-    "openai": "#1f1f1d",
-    "gemini": "#2b67d4",
-    "google": "#2b67d4",
-    "meta": "#168f77",
-    "deepseek": "#1b7f8c",
-    "glm": "#8c6244",
-    "zhipu": "#8c6244",
-    "kimi": "#594fb5",
-    "moonshot": "#594fb5",
-    "mistral": "#c47622",
-    "grok": "#57606b",
-    "xai": "#57606b",
-    "minimax": "#3d724f",
+    "claude": "#c25d36",
+    "anthropic": "#c25d36",
+    "openai": "#161615",
+    "gemini": "#2463eb",
+    "google": "#2463eb",
+    "gemini-helium": "#0d8a78",
+    "meta": "#0c826d",
+    "deepseek": "#1b6ec2",
+    "glm": "#9a6024",
+    "zhipu": "#9a6024",
+    "kimi": "#5b4cc4",
+    "moonshot": "#5b4cc4",
+    "mistral": "#c96c16",
+    "grok": "#4b5563",
+    "xai": "#4b5563",
+    "minimax": "#2e7d47",
     "amazon": "#b86b14",
     "ant": "#1677ff",
     "baidu": "#2932e1",
 }
 
 LAB_COLORS_DARK: Dict[str, str] = {
-    "claude": "#e38f6a",
-    "anthropic": "#e38f6a",
-    "openai": "#ebe9e1",
-    "gemini": "#6ea4f9",
-    "google": "#6ea4f9",
+    "claude": "#e6916b",
+    "anthropic": "#e6916b",
+    "openai": "#f4f4f5",
+    "gemini": "#92e04e",
+    "google": "#92e04e",
+    "gemini-helium": "#43d392",
     "meta": "#38c9ab",
-    "deepseek": "#49c4d6",
-    "glm": "#cfa07a",
-    "zhipu": "#cfa07a",
-    "kimi": "#9c96f4",
-    "moonshot": "#9c96f4",
-    "mistral": "#e69f4f",
-    "grok": "#a4adb9",
-    "xai": "#a4adb9",
-    "minimax": "#72b587",
+    "deepseek": "#5cc4ff",
+    "glm": "#dfa66b",
+    "zhipu": "#dfa66b",
+    "kimi": "#a69dfa",
+    "moonshot": "#a69dfa",
+    "mistral": "#f0a04b",
+    "grok": "#b4bcc8",
+    "xai": "#b4bcc8",
+    "minimax": "#6fd18b",
     "amazon": "#f0a94c",
     "ant": "#5ba4ff",
     "baidu": "#7c89ff",
@@ -103,82 +141,90 @@ def _norm_lab(family_or_lab: str) -> str:
     return s or "default"
 
 
+def _model_color(family_or_lab: str, model_id: str, dark: bool) -> str:
+    """Return vivid Slopalytics-inspired model color (distinguishing Neon green vs Helium teal)."""
+    key = _norm_lab(family_or_lab)
+    mid = str(model_id or "").lower()
+    palette = LAB_COLORS_DARK if dark else LAB_COLORS_LIGHT
+    if key == "gemini" and ("helium" in mid or "flash" in mid or "hydrogen" in mid):
+        return palette["gemini-helium"]
+    return palette.get(key, "#a1a1aa" if dark else "#52524c")
+
+
 def _lab_color(family_or_lab: str, dark: bool) -> str:
     key = _norm_lab(family_or_lab)
     palette = LAB_COLORS_DARK if dark else LAB_COLORS_LIGHT
-    return palette.get(key, "#98958b" if dark else "#626159")
+    return palette.get(key, "#a1a1aa" if dark else "#52524c")
 
 
-def _lab_icon_svg(family_or_lab: str, x: float, y: float, size: float, color: str) -> str:
-    """Return a crisp self-contained SVG group for an AI lab logo scaled to `size`."""
+def _lab_icon_svg(family_or_lab: str, x: float, y: float, size: float, color: str, *, dark: bool = True) -> str:
+    """Return an authentic, self-contained vector AI lab mark scaled cleanly to `size`."""
     key = _norm_lab(family_or_lab)
     sc = size / 16.0
     t = f"translate({x:.1f},{y:.1f}) scale({sc:.3f})"
     if key == "claude":
-        # Anthropic / Claude angled A + slash
+        # Authentic Anthropic A\ geometric mark (crisp white on dark / ink on light, like Slopalytics)
+        mark_c = "#f4f4f5" if dark else "#161615"
         inner = (
-            f'<path fill="{color}" d="M5.1 2.2h2.0l3.7 11.6H8.8l-.8-2.7H4.2l-.8 2.7H1.5L5.1 2.2Z'
-            f'M7.4 9.2L6.1 4.8 4.8 9.2h2.6ZM10.4 2.2h2.0l2.6 11.6h-2.0L10.4 2.2Z"/>'
+            f'<path fill="{mark_c}" d="M5.0 2.1h2.05l3.75 11.8H8.75l-.8-2.75H4.15l-.8 2.75H1.35L5.0 2.1Z'
+            f'M7.35 9.25L6.05 4.75 4.75 9.25h2.6ZM10.45 2.1h2.05l2.65 11.8h-2.05L10.45 2.1Z"/>'
         )
     elif key == "openai":
-        # OpenAI hexagonal blossom / knot
+        # Woven OpenAI blossom/knot
+        mark_c = "#f4f4f5" if dark else "#161615"
         inner = (
-            f'<g fill="none" stroke="{color}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'
-            f'<circle cx="8" cy="8" r="5.5"/>'
-            f'<path d="M8 2.5v5.5M12.76 5.25L8 8M12.76 10.75L8 8M8 13.5V8M3.24 10.75L8 8M3.24 5.25L8 8"/>'
-            f'<circle cx="8" cy="8" r="2.0" fill="{color}" stroke="none"/>'
+            f'<g fill="none" stroke="{mark_c}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">'
+            f'<path d="M8 2.1a2.7 2.7 0 0 1 2.55 1.85 2.7 2.7 0 0 1 3.05 1.4 2.7 2.7 0 0 1-.2 3.15 2.7 2.7 0 0 1-1.35 3.05 2.7 2.7 0 0 1-3.15.2A2.7 2.7 0 0 1 5.45 12.05a2.7 2.7 0 0 1-3.05-1.4 2.7 2.7 0 0 1 .2-3.15A2.7 2.7 0 0 1 3.95 4.45a2.7 2.7 0 0 1 3.15-.2A2.7 2.7 0 0 1 8 2.1Z"/>'
+            f'<circle cx="8" cy="8" r="2.1"/>'
+            f'<path d="M8 2.4v3.5M12.8 5.2L9.8 6.9M12.8 10.8L9.8 9.1M8 13.6v-3.5M3.2 10.8L6.2 9.1M3.2 5.2L6.2 6.9"/>'
             f"</g>"
         )
     elif key == "gemini":
-        # Google Gemini 4-point star
+        # Authentic 4-color Google G (blue, green, yellow, red) just like Slopalytics & MyPriors!
         inner = (
-            f'<path fill="{color}" d="M8 1.1c.6 3.85 3.05 6.3 6.9 6.9-3.85.6-6.3 3.05-6.9 6.9'
-            f'-.6-3.85-3.05-6.3-6.9-6.9 3.85-.6 6.3-3.05 6.9-6.9Z"/>'
+            '<path fill="#4285F4" d="M14.4 8.15c0-.46-.04-.92-.12-1.35H8v2.6h3.6a3.1 3.1 0 0 1-1.34 2.02v1.68h2.16c1.27-1.17 1.98-2.9 1.98-4.95Z"/>'
+            '<path fill="#34A853" d="M8 14.65c1.8 0 3.31-.6 4.42-1.62l-2.16-1.68c-.6.4-1.36.64-2.26.64-1.74 0-3.22-1.17-3.75-2.75H2.02v1.73A6.65 6.65 0 0 0 8 14.65Z"/>'
+            '<path fill="#FBBC05" d="M4.25 9.24a3.98 3.98 0 0 1 0-2.54V4.97H2.02a6.65 6.65 0 0 0 0 6.0l2.23-1.73Z"/>'
+            '<path fill="#EA4335" d="M8 3.95c.98 0 1.86.34 2.55 1.0l1.91-1.91C11.3 1.97 9.8 1.3 8 1.3a6.65 6.65 0 0 0-5.98 3.67L4.25 6.7C4.78 5.12 6.26 3.95 8 3.95Z"/>'
         )
     elif key == "deepseek":
-        # Stylized whale / wave curve
         inner = (
             f'<path fill="none" stroke="{color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" '
             f'd="M2.0 10.4c1.6-4.8 6.4-6.4 10.3-3.3 1.2 1.0 1.6 2.5.8 3.6-.9 1.2-3.0 1.5-5.3.9-2.2-.5-3.8.2-5.8-1.2Z"/>'
-            f'<circle cx="10.4" cy="8.1" r="1.0" fill="{color}"/>'
+            f'<circle cx="10.4" cy="8.1" r="1.05" fill="{color}"/>'
         )
     elif key == "mistral":
-        # Mistral iconic stepped M mosaic
         inner = (
-            f'<g fill="{color}">'
-            f'<rect x="1.8" y="2.8" width="2.4" height="2.4"/><rect x="11.8" y="2.8" width="2.4" height="2.4"/>'
-            f'<rect x="1.8" y="5.6" width="4.8" height="2.4"/><rect x="9.4" y="5.6" width="4.8" height="2.4"/>'
-            f'<rect x="1.8" y="8.4" width="12.4" height="2.2"/>'
-            f'<rect x="1.8" y="11.0" width="2.4" height="2.4"/><rect x="6.8" y="11.0" width="2.4" height="2.4"/><rect x="11.8" y="11.0" width="2.4" height="2.4"/>'
-            f"</g>"
+            '<g>'
+            '<rect x="1.8" y="2.8" width="2.4" height="2.4" fill="#facc15"/><rect x="11.8" y="2.8" width="2.4" height="2.4" fill="#facc15"/>'
+            '<rect x="1.8" y="5.6" width="4.8" height="2.4" fill="#fb923c"/><rect x="9.4" y="5.6" width="4.8" height="2.4" fill="#fb923c"/>'
+            '<rect x="1.8" y="8.4" width="12.4" height="2.2" fill="#f97316"/>'
+            '<rect x="1.8" y="11.0" width="2.4" height="2.4" fill="#ea580c"/><rect x="6.8" y="11.0" width="2.4" height="2.4" fill="#ea580c"/><rect x="11.8" y="11.0" width="2.4" height="2.4" fill="#ea580c"/>'
+            "</g>"
         )
     elif key == "meta":
-        # Meta infinity loop
         inner = (
-            f'<path fill="none" stroke="{color}" stroke-width="1.65" stroke-linecap="round" '
-            f'd="M2.0 9.6c0-2.6 1.5-4.4 3.1-4.4 1.4 0 2.6 1.8 2.9 3.2.3 1.4 1.5 3.2 2.9 3.2 1.6 0 3.1-1.8 3.1-4.4'
-            f' 0-2.6-1.5-4.4-3.1-4.4-1.4 0-2.6 1.8-2.9 3.2-.3 1.4-1.5 3.2-2.9 3.2-1.6 0-3.1-1.8-3.1-4.4Z" transform="translate(0 1.2)"/>'
+            '<path fill="none" stroke="#1877f2" stroke-width="1.7" stroke-linecap="round" '
+            'd="M2.0 9.6c0-2.6 1.5-4.4 3.1-4.4 1.4 0 2.6 1.8 2.9 3.2.3 1.4 1.5 3.2 2.9 3.2 1.6 0 3.1-1.8 3.1-4.4'
+            ' 0-2.6-1.5-4.4-3.1-4.4-1.4 0-2.6 1.8-2.9 3.2-.3 1.4-1.5 3.2-2.9 3.2-1.6 0-3.1-1.8-3.1-4.4Z" transform="translate(0 1.2)"/>'
         )
     elif key == "grok":
-        # xAI Grok slash + ring
+        mark_c = "#f4f4f5" if dark else "#161615"
         inner = (
-            f'<circle cx="8" cy="8" r="5.3" fill="none" stroke="{color}" stroke-width="1.5"/>'
-            f'<path stroke="{color}" stroke-width="1.8" stroke-linecap="round" d="M4.2 12.6L12.4 2.8"/>'
+            f'<circle cx="8" cy="8" r="5.3" fill="none" stroke="{mark_c}" stroke-width="1.5"/>'
+            f'<path stroke="{mark_c}" stroke-width="1.8" stroke-linecap="round" d="M4.2 12.6L12.4 2.8"/>'
         )
     elif key == "glm":
-        # Zhipu geometric Z prism
         inner = (
-            f'<path fill="none" stroke="{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" '
-            f'd="M3.0 3.5h10.0L3.0 12.5h10.0"/>'
+            f'<path fill="none" stroke="{color}" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" '
+            f'd="M3.0 3.3h10.0L3.0 12.7h10.0"/>'
         )
     elif key == "kimi":
-        # Moonshot crescent + star
         inner = (
-            f'<path fill="{color}" d="M9.8 2.4a5.8 5.8 0 1 0 3.8 10.1 4.6 4.6 0 1 1-3.8-10.1Z"/>'
-            f'<circle cx="12.2" cy="4.4" r="1.2" fill="{color}"/>'
+            f'<path fill="{color}" d="M3.0 2.6h2.2v10.8H3.0V2.6Zm2.5 5.4 4.8-5.4h2.7L8.1 8l5.1 5.4h-2.8L5.5 8Z"/>'
+            f'<circle cx="13.2" cy="3.6" r="1.4" fill="#38bdf8"/>'
         )
     elif key == "minimax":
-        # MiniMax twin pulse bars
         inner = (
             f'<g fill="{color}">'
             f'<rect x="2.2" y="5.5" width="2.2" height="5.5" rx="1"/>'
@@ -188,7 +234,6 @@ def _lab_icon_svg(family_or_lab: str, x: float, y: float, size: float, color: st
             f"</g>"
         )
     elif key == "amazon":
-        # Amazon curved smile arrow
         inner = (
             f'<path fill="none" stroke="{color}" stroke-width="1.6" stroke-linecap="round" d="M2.5 9.8c3.3 2.5 7.7 2.5 11.0 0"/>'
             f'<path fill="none" stroke="{color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M11.0 8.5l2.6 1.2-1.2 2.4"/>'
@@ -221,18 +266,6 @@ def _fmt_time(mins: Optional[float]) -> str:
     return f"{mins:.1f}m"
 
 
-def _fmt_cost_time(cost_val: Optional[float], mins: Optional[float], lens_mode: str = "", tok_s: Optional[float] = None) -> str:
-    if lens_mode == "speed_first":
-        t = _fmt_time(mins)
-        if tok_s is not None:
-            return f"{t} · {tok_s:.0f} t/s"
-        return t
-    cost_str = _fmt_cost(cost_val)
-    if mins is None:
-        return cost_str
-    return f"{cost_str} · {_fmt_time(mins)}"
-
-
 def _pretty_model(model_id: str) -> str:
     s = str(model_id or "")
     for prefix, repl in (
@@ -249,7 +282,6 @@ def _pretty_model(model_id: str) -> str:
             s = repl + s[len(prefix):]
             break
     s = s.replace("-1017", "").replace("-1214", "").replace("-", " ")
-    # Preserve GPT-6.3 hyphenation and capitalize words cleanly
     s = s.replace("GPT ", "GPT-")
     parts = s.split(" ")
     out = []
@@ -265,17 +297,12 @@ def _pretty_model(model_id: str) -> str:
     return " ".join(out)
 
 
-def _short_model(model_id: str) -> str:
-    return (
-        model_id.replace("claude-", "")
-        .replace("deepseek-", "ds-")
-        .replace("-1017", "")
-        .replace("-1214", "")
-    )
-
-
 def _ordered_roles(roles: Dict[str, Any]) -> List[str]:
     return sorted(roles.keys(), key=lambda r: ROLE_ORDER.index(r) if r in ROLE_ORDER else 99)
+
+
+def _approx_text_width(text: str, font_size: float) -> float:
+    return len(text) * font_size * 0.56
 
 
 def render_lens_table_svg(
@@ -283,186 +310,273 @@ def render_lens_table_svg(
     lens_name: str,
     theme: str,
 ) -> str:
-    """Render a crisp, Slopalytics-inspired SVG leaderboard card for a single lens."""
+    """Render a high-contrast, Slopalytics & MyPriors inspired SVG leaderboard card."""
     dark = theme == "dark"
     ldata = (lineup.get("lenses") or {}).get(lens_name) or {}
     lens_mode = str(ldata.get("mode") or "")
     roles = ldata.get("roles") or {}
     ordered = _ordered_roles(roles)
 
-    bg = "#0d1117" if dark else "#ffffff"
-    header_bg = "#141922" if dark else "#f7f6f1"
-    row_alt = "#10151d" if dark else "#fbfbf9"
-    border = "#28303d" if dark else "#e0ded5"
-    row_line = "#1e2430" if dark else "#eceae2"
-    ink = "#f0f6fc" if dark else "#171716"
-    ink2 = "#c9d1d9" if dark else "#3c3c38"
-    muted = "#8b949e" if dark else "#626159"
-    track = "#1f2633" if dark else "#eae8e0"
-    chip_bg = "#1b2230" if dark else "#f1efe8"
-    chip_border = "#303a4b" if dark else "#dcd9ce"
-    accent = "#95a8f7" if dark else "#2546a8"
+    core = [r for r in ordered if r in CORE_ROLES]
+    spec = [r for r in ordered if r not in CORE_ROLES]
+    sections: List[Tuple[str, List[str]]] = []
+    if core:
+        sections.append(("CORE ENGINEERING", core))
+    if spec:
+        sections.append(("SPECIALISTS", spec))
+    if not sections:
+        sections.append(("ROLES", ordered))
+
+    # Count lab winners for the Slopalytics top summary strip.
+    lab_counts: Counter[str] = Counter()
+    for rname in ordered:
+        cands = (roles.get(rname) or {}).get("candidates") or []
+        if cands:
+            lab_counts[_norm_lab(cands[0].get("family", ""))] += 1
+    top_labs = lab_counts.most_common(5)
+
+    # Slopalytics pure obsidian dark / MyPriors crisp paper light.
+    bg = "#09090b" if dark else "#ffffff"
+    strip_bg = "#0f0f12" if dark else "#faf9f5"
+    sec_bg = "#111115" if dark else "#f5f4ee"
+    border = "#232329" if dark else "#e4e2da"
+    row_line = "#18181d" if dark else "#eeece4"
+    ink = "#f4f4f5" if dark else "#161615"
+    ink2 = "#d4d4d8" if dark else "#3f3f3a"
+    muted = "#71717a" if dark else "#75736b"
+    track = "#1d1d24" if dark else "#e8e6de"
+    eff_bg = "#18181f" if dark else "#f1efe7"
+    eff_ink = "#a1a1aa" if dark else "#57554d"
+    lead_good = "#4ade80" if dark else "#15803d"
+    lead_tight = "#fbbf24" if dark else "#b45309"
 
     width = 896
-    top_h = 54
-    col_h = 30
-    row_h = 40
-    foot_h = 28
-    height = top_h + col_h + row_h * max(len(ordered), 1) + foot_h
+    top_h = 46
+    col_h = 28
+    sec_h = 26
+    row_h = 48
+    pad_bottom = 8
+    total_rows = sum(len(rs) for _, rs in sections)
+    height = top_h + col_h + len(sections) * sec_h + total_rows * row_h + pad_bottom
 
-    font_sans = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+    font_sans = "-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif"
     font_mono = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
 
     label = str(ldata.get("label") or lens_name)
     snap_date = str(lineup.get("snapshot_date") or "")
-    synth = str(lineup.get("synthesis_mode") or "3A")
-    metric_hdr = "TIME / SPEED" if lens_mode == "speed_first" else "COST / TIME"
+    metric_hdr = "TIME · SPEED" if lens_mode == "speed_first" else "COST · TIME"
 
     parts: List[str] = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{_esc(label)} lineup leaderboard">',
-        f'  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="8" fill="{bg}" stroke="{border}"/>',
-        f'  <path d="M1 8a7 7 0 0 1 7-7h{width - 16}a7 7 0 0 1 7 7v{top_h - 8}H1V8Z" fill="{header_bg}"/>',
+        f'  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="6" fill="{bg}" stroke="{border}"/>',
+        f'  <path d="M1 6a5 5 0 0 1 5-5h{width - 12}a5 5 0 0 1 5 5v{top_h - 6}H1V6Z" fill="{strip_bg}"/>',
         f'  <line x1="1" y1="{top_h}" x2="{width - 1}" y2="{top_h}" stroke="{border}"/>',
-        f'  <text x="20" y="25" font-family="{font_sans}" font-size="14" font-weight="700" fill="{ink}">{_esc(label)}</text>',
-        f'  <text x="20" y="42" font-family="{font_mono}" font-size="10.5" fill="{muted}">lens: {_esc(lens_name)} · {len(ordered)} roles · synthesis {_esc(synth)}</text>',
-        f'  <rect x="{width - 174}" y="15" width="154" height="24" rx="4" fill="{bg}" stroke="{border}"/>',
-        f'  <circle cx="{width - 160}" cy="27" r="3.2" fill="#3fb950"/>',
-        f'  <text x="{width - 150}" y="30.5" font-family="{font_mono}" font-size="10.5" fill="{ink2}">LIVE · {_esc(snap_date)}</text>',
     ]
 
-    # Column headers
-    cy = top_h + 20
+    # Top Slopalytics-style lab-share summary strip (zero duplicate lens title!).
+    lx = 20.0
+    if top_labs:
+        for lab_key, cnt in top_labs:
+            lcol = _lab_color(lab_key, dark)
+            lname_disp = LAB_DISPLAY.get(lab_key, lab_key.title())
+            parts.append("  " + _lab_icon_svg(lab_key, lx, 15, 15, lcol, dark=dark))
+            lx += 20
+            parts.append(
+                f'  <text x="{lx:.1f}" y="27" font-family="{font_sans}" font-size="12" font-weight="600" fill="{lcol}">{_esc(lname_disp)}</text>'
+            )
+            lx += _approx_text_width(lname_disp, 12.0) + 6
+            parts.append(
+                f'  <text x="{lx:.1f}" y="27" font-family="{font_mono}" font-size="12" font-weight="700" fill="{ink}">{cnt}</text>'
+            )
+            lx += len(str(cnt)) * 8 + 18
+    else:
+        parts.append(
+            f'  <text x="20" y="27" font-family="{font_sans}" font-size="12" font-weight="600" fill="{muted}">{_esc(label)}</text>'
+        )
+
+    parts.append(
+        f'  <text x="{width - 20}" y="27" text-anchor="end" font-family="{font_mono}" font-size="11" fill="{muted}">{_esc(lens_name)} · {_esc(snap_date)}</text>'
+    )
+
+    # Column header bar
+    cy = top_h + 18.5
     parts.extend(
         [
-            f'  <text x="20" y="{cy}" font-family="{font_mono}" font-size="10" font-weight="600" letter-spacing="0.6" fill="{muted}">ROLE</text>',
-            f'  <text x="140" y="{cy}" font-family="{font_mono}" font-size="10" font-weight="600" letter-spacing="0.6" fill="{muted}">#1 PICK</text>',
-            f'  <text x="358" y="{cy}" font-family="{font_mono}" font-size="10" font-weight="600" letter-spacing="0.6" fill="{muted}">EFFORT</text>',
-            f'  <text x="434" y="{cy}" font-family="{font_mono}" font-size="10" font-weight="600" letter-spacing="0.6" fill="{muted}">SCORE</text>',
-            f'  <text x="670" y="{cy}" text-anchor="end" font-family="{font_mono}" font-size="10" font-weight="600" letter-spacing="0.6" fill="{muted}">{metric_hdr}</text>',
-            f'  <text x="694" y="{cy}" font-family="{font_mono}" font-size="10" font-weight="600" letter-spacing="0.6" fill="{muted}">RUNNER-UP</text>',
+            f'  <text x="20" y="{cy}" font-family="{font_mono}" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="{muted}">ROLE</text>',
+            f'  <text x="216" y="{cy}" font-family="{font_mono}" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="{muted}">#1 PICK</text>',
+            f'  <text x="480" y="{cy}" font-family="{font_mono}" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="{muted}">SCORE &amp; LEAD</text>',
+            f'  <text x="720" y="{cy}" text-anchor="end" font-family="{font_mono}" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="{muted}">{metric_hdr}</text>',
+            f'  <text x="744" y="{cy}" font-family="{font_mono}" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="{muted}">RUNNER-UP</text>',
             f'  <line x1="1" y1="{top_h + col_h}" x2="{width - 1}" y2="{top_h + col_h}" stroke="{border}"/>',
         ]
     )
 
-    for idx, rname in enumerate(ordered):
-        y0 = top_h + col_h + idx * row_h
-        ym = y0 + row_h / 2.0 + 4.0
-        rdata = roles[rname]
-        cands = rdata.get("candidates") or []
-
-        if idx % 2 == 1:
-            parts.append(f'  <rect x="1" y="{y0}" width="{width - 2}" height="{row_h}" fill="{row_alt}"/>')
-        if idx > 0:
-            parts.append(f'  <line x1="1" y1="{y0}" x2="{width - 1}" y2="{y0}" stroke="{row_line}"/>')
-
-        if not cands:
-            parts.append(f'  <text x="20" y="{ym:.1f}" font-family="{font_mono}" font-size="12" font-weight="600" fill="{accent}">@{_esc(rname)}</text>')
-            parts.append(f'  <text x="140" y="{ym:.1f}" font-family="{font_sans}" font-size="12" font-style="italic" fill="{muted}">No eligible model in this lens</text>')
-            continue
-
-        top = cands[0]
-        alt = next((c for c in cands[1:] if c["model_id"] != top["model_id"]), cands[1] if len(cands) > 1 else None)
-        lcol = _lab_color(top.get("family", ""), dark)
-
-        # Left lab color stripe
-        parts.append(f'  <rect x="1" y="{y0 + 6}" width="3.5" height="{row_h - 12}" rx="1.5" fill="{lcol}"/>')
-        # Role name
-        parts.append(f'  <text x="20" y="{ym:.1f}" font-family="{font_mono}" font-size="12" font-weight="600" fill="{ink}">@{_esc(rname)}</text>')
-        # #1 Lab logo + pretty model name
-        parts.append("  " + _lab_icon_svg(top.get("family", ""), 140, y0 + 12, 16, lcol))
-        pretty_top = _pretty_model(top["model_id"])
-        parts.append(f'  <text x="163" y="{ym:.1f}" font-family="{font_sans}" font-size="12.5" font-weight="600" fill="{ink}">{_esc(pretty_top)}</text>')
-
-        # Effort chip
-        eff_txt = str(top["effort"])
-        chip_w = max(46, len(eff_txt) * 7 + 16)
-        parts.append(f'  <rect x="356" y="{y0 + 10}" width="{chip_w}" height="20" rx="4" fill="{chip_bg}" stroke="{chip_border}"/>')
-        parts.append(f'  <text x="{356 + chip_w / 2:.1f}" y="{y0 + 23.5}" text-anchor="middle" font-family="{font_mono}" font-size="10.5" font-weight="500" fill="{ink2}">{_esc(eff_txt)}</text>')
-
-        # Score bar + numeric score
-        score_val = float(top["role_score"])
-        bar_w = 88.0
-        fill_w = max(4.0, min(bar_w, (score_val / 100.0) * bar_w))
-        parts.append(f'  <rect x="434" y="{y0 + 16}" width="{bar_w:.0f}" height="8" rx="4" fill="{track}"/>')
-        parts.append(f'  <rect x="434" y="{y0 + 16}" width="{fill_w:.1f}" height="8" rx="4" fill="{lcol}"/>')
-        parts.append(f'  <text x="562" y="{ym:.1f}" text-anchor="end" font-family="{font_mono}" font-size="12.5" font-weight="700" fill="{ink}">{score_val:.1f}</text>')
-
-        # Cost / Time (or Time / Speed on fast lens)
-        ct_str = _fmt_cost_time(
-            top.get("effective_cents_per_turn"),
-            top.get("minutes_per_turn"),
-            lens_mode=lens_mode,
-            tok_s=top.get("output_tok_s"),
+    y_cur = top_h + col_h
+    for sec_idx, (sec_title, sec_roles) in enumerate(sections):
+        # Section band
+        if sec_idx > 0:
+            parts.append(f'  <line x1="1" y1="{y_cur}" x2="{width - 1}" y2="{y_cur}" stroke="{border}"/>')
+        parts.append(f'  <rect x="1" y="{y_cur}" width="{width - 2}" height="{sec_h}" fill="{sec_bg}"/>')
+        parts.append(
+            f'  <text x="20" y="{y_cur + 16.5}" font-family="{font_mono}" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="{muted}">{_esc(sec_title)}</text>'
         )
-        parts.append(f'  <text x="670" y="{ym:.1f}" text-anchor="end" font-family="{font_mono}" font-size="11.5" fill="{ink2}">{_esc(ct_str)}</text>')
+        y_cur += sec_h
+        parts.append(f'  <line x1="1" y1="{y_cur}" x2="{width - 1}" y2="{y_cur}" stroke="{row_line}"/>')
 
-        # Runner-up with mini lab icon
-        if alt:
-            acol = _lab_color(alt.get("family", ""), dark)
-            parts.append("  " + _lab_icon_svg(alt.get("family", ""), 694, y0 + 13.5, 13, acol))
-            alt_label = f"{_pretty_model(alt['model_id'])} · {alt['effort']}"
-            if len(alt_label) > 26:
-                alt_label = alt_label[:25] + "..."
-            parts.append(f'  <text x="713" y="{ym:.1f}" font-family="{font_sans}" font-size="11.5" fill="{muted}">{_esc(alt_label)}</text>')
-        else:
-            parts.append(f'  <text x="694" y="{ym:.1f}" font-family="{font_mono}" font-size="11.5" fill="{muted}">-</text>')
+        for r_idx, rname in enumerate(sec_roles):
+            y0 = y_cur
+            y_cur += row_h
+            if r_idx > 0:
+                parts.append(f'  <line x1="16" y1="{y0}" x2="{width - 16}" y2="{y0}" stroke="{row_line}"/>')
 
-    fy = top_h + col_h + row_h * max(len(ordered), 1)
-    parts.extend(
-        [
-            f'  <line x1="1" y1="{fy}" x2="{width - 1}" y2="{fy}" stroke="{border}"/>',
-            f'  <text x="20" y="{fy + 18}" font-family="{font_mono}" font-size="10" fill="{muted}">Closura/lineup · auto-generated from profiles/by-lens/{_esc(lens_name)}.json · interactive explorer in site/index.html</text>',
-            "</svg>",
-        ]
-    )
+            rdata = roles[rname]
+            cands = rdata.get("candidates") or []
+            sub = ROLE_SUBTITLES.get(rname, "")
+
+            # Col 1: Role handle + plain-English subtitle
+            parts.append(
+                f'  <text x="20" y="{y0 + 21}" font-family="{font_mono}" font-size="12.5" font-weight="600" fill="{ink}">@{_esc(rname)}</text>'
+            )
+            if sub:
+                parts.append(
+                    f'  <text x="20" y="{y0 + 36}" font-family="{font_sans}" font-size="10.5" fill="{muted}">{_esc(sub)}</text>'
+                )
+
+            if not cands:
+                parts.append(
+                    f'  <text x="216" y="{y0 + 28}" font-family="{font_sans}" font-size="12" font-style="italic" fill="{muted}">No eligible model in this lens</text>'
+                )
+                continue
+
+            top = cands[0]
+            alt = next((c for c in cands[1:] if c["model_id"] != top["model_id"]), cands[1] if len(cands) > 1 else None)
+            mcol = _model_color(top.get("family", ""), top["model_id"], dark)
+            pretty_top = _pretty_model(top["model_id"])
+            eff_txt = str(top["effort"])
+
+            # Col 2: Authentic Lab Logo + Vivid Color-Coded Model Name + subtle inline effort chip
+            parts.append("  " + _lab_icon_svg(top.get("family", ""), 216, y0 + 15, 18, mcol, dark=dark))
+            parts.append(
+                f'  <text x="242" y="{y0 + 28.5}" font-family="{font_sans}" font-size="13.5" font-weight="700" fill="{mcol}">{_esc(pretty_top)}</text>'
+            )
+            name_w = _approx_text_width(pretty_top, 13.8)
+            chip_x = min(414.0, 242.0 + name_w + 10.0)
+            chip_w = max(36.0, len(eff_txt) * 6.5 + 12.0)
+            parts.append(
+                f'  <rect x="{chip_x:.1f}" y="{y0 + 15.5}" width="{chip_w:.1f}" height="17" rx="3" fill="{eff_bg}"/>'
+            )
+            parts.append(
+                f'  <text x="{chip_x + chip_w / 2:.1f}" y="{y0 + 27}" text-anchor="middle" font-family="{font_mono}" font-size="10" font-weight="500" fill="{eff_ink}">{_esc(eff_txt)}</text>'
+            )
+
+            # Col 3: Score + Lead delta on top, crisp thin 4px MyPriors bar underneath (scaled 35..100 for real contrast)
+            score_val = float(top["role_score"])
+            parts.append(
+                f'  <text x="480" y="{y0 + 22}" font-family="{font_mono}" font-size="13" font-weight="700" fill="{ink}">{score_val:.1f}</text>'
+            )
+            if alt:
+                delta = round(score_val - float(alt["role_score"]), 1)
+                if delta < 0.2:
+                    d_txt = "tie"
+                    d_col = lead_tight
+                elif delta < 2.0:
+                    d_txt = f"+{delta:.1f}"
+                    d_col = lead_tight
+                else:
+                    d_txt = f"+{delta:.1f}"
+                    d_col = lead_good
+                parts.append(
+                    f'  <text x="606" y="{y0 + 22}" text-anchor="end" font-family="{font_mono}" font-size="10.5" font-weight="600" fill="{d_col}">{_esc(d_txt)}</text>'
+                )
+
+            bar_w = 126.0
+            norm = max(0.06, min(1.0, (score_val - 35.0) / 65.0))
+            fill_w = bar_w * norm
+            parts.append(f'  <rect x="480" y="{y0 + 30}" width="{bar_w:.0f}" height="4" rx="2" fill="{track}"/>')
+            parts.append(f'  <rect x="480" y="{y0 + 30}" width="{fill_w:.1f}" height="4" rx="2" fill="{mcol}"/>')
+
+            # Col 4: Two-line crisp Cost / Time (or Time / Speed on fast lens)
+            if lens_mode == "speed_first":
+                line1 = _fmt_time(top.get("minutes_per_turn"))
+                tok_s = top.get("output_tok_s")
+                line2 = f"{tok_s:.0f} tok/s" if tok_s is not None else "speed n/a"
+            else:
+                line1 = _fmt_cost(top.get("effective_cents_per_turn"))
+                t_str = _fmt_time(top.get("minutes_per_turn"))
+                line2 = f"{t_str} / turn" if t_str != "-" else "-"
+            parts.append(
+                f'  <text x="720" y="{y0 + 21.5}" text-anchor="end" font-family="{font_mono}" font-size="12.5" font-weight="600" fill="{ink}">{_esc(line1)}</text>'
+            )
+            parts.append(
+                f'  <text x="720" y="{y0 + 35.5}" text-anchor="end" font-family="{font_mono}" font-size="10" fill="{muted}">{_esc(line2)}</text>'
+            )
+
+            # Col 5: Two-line Runner-up with mini authentic logo + name on top, effort + score underneath
+            if alt:
+                acol = _model_color(alt.get("family", ""), alt["model_id"], dark)
+                alt_name = _pretty_model(alt["model_id"])
+                if len(alt_name) > 18:
+                    alt_name = alt_name[:17] + "..."
+                parts.append("  " + _lab_icon_svg(alt.get("family", ""), 744, y0 + 11, 13, acol, dark=dark))
+                parts.append(
+                    f'  <text x="762" y="{y0 + 21.5}" font-family="{font_sans}" font-size="11.5" font-weight="500" fill="{ink2}">{_esc(alt_name)}</text>'
+                )
+                parts.append(
+                    f'  <text x="762" y="{y0 + 35.5}" font-family="{font_mono}" font-size="10" fill="{muted}">{_esc(alt["effort"])} · {float(alt["role_score"]):.1f}</text>'
+                )
+            else:
+                parts.append(
+                    f'  <text x="744" y="{y0 + 28}" font-family="{font_mono}" font-size="11" fill="{muted}">-</text>'
+                )
+
+    parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
 
 def render_staging_table_svg(lineup: Dict[str, Any], theme: str) -> str:
-    """Render a crisp light/dark SVG card for the Staging Queue."""
+    """Render a crisp Slopalytics & MyPriors styled SVG card for the Staging Queue."""
     dark = theme == "dark"
     staging = (lineup.get("staging_candidates") or [])[:12]
 
-    bg = "#0d1117" if dark else "#ffffff"
-    header_bg = "#141922" if dark else "#f7f6f1"
-    row_alt = "#10151d" if dark else "#fbfbf9"
-    border = "#28303d" if dark else "#e0ded5"
-    row_line = "#1e2430" if dark else "#eceae2"
-    ink = "#f0f6fc" if dark else "#171716"
-    ink2 = "#c9d1d9" if dark else "#3c3c38"
-    muted = "#8b949e" if dark else "#626159"
-    track = "#1f2633" if dark else "#eae8e0"
-    warn_bg = "#2c2212" if dark else "#f7ebd7"
-    warn_ink = "#e6b464" if dark else "#8c520d"
-    good_bg = "#132918" if dark else "#e3f2e7"
-    good_ink = "#78c888" if dark else "#1f6b33"
+    bg = "#09090b" if dark else "#ffffff"
+    strip_bg = "#0f0f12" if dark else "#faf9f5"
+    border = "#232329" if dark else "#e4e2da"
+    row_line = "#18181d" if dark else "#eeece4"
+    ink = "#f4f4f5" if dark else "#161615"
+    ink2 = "#d4d4d8" if dark else "#3f3f3a"
+    muted = "#71717a" if dark else "#75736b"
+    track = "#1d1d24" if dark else "#e8e6de"
+    warn_bg = "#271d0e" if dark else "#f9edd9"
+    warn_ink = "#f0b45a" if dark else "#9a580c"
+    good_bg = "#0f2617" if dark else "#e3f3e8"
+    good_ink = "#4ade80" if dark else "#15803d"
 
     width = 896
-    top_h = 52
-    col_h = 30
+    top_h = 44
+    col_h = 28
     row_h = 38
-    foot_h = 26
-    height = top_h + col_h + row_h * max(len(staging), 1) + foot_h
-    font_sans = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+    pad_bottom = 8
+    height = top_h + col_h + row_h * max(len(staging), 1) + pad_bottom
+    font_sans = "-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif"
     font_mono = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
 
     parts: List[str] = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Staging Queue">',
-        f'  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="8" fill="{bg}" stroke="{border}"/>',
-        f'  <path d="M1 8a7 7 0 0 1 7-7h{width - 16}a7 7 0 0 1 7 7v{top_h - 8}H1V8Z" fill="{header_bg}"/>',
+        f'  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="6" fill="{bg}" stroke="{border}"/>',
+        f'  <path d="M1 6a5 5 0 0 1 5-5h{width - 12}a5 5 0 0 1 5 5v{top_h - 6}H1V6Z" fill="{strip_bg}"/>',
         f'  <line x1="1" y1="{top_h}" x2="{width - 1}" y2="{top_h}" stroke="{border}"/>',
-        f'  <text x="20" y="24" font-family="{font_sans}" font-size="14" font-weight="700" fill="{ink}">Staging Queue (Day-0 Quarantine)</text>',
-        f'  <text x="20" y="40" font-family="{font_mono}" font-size="10.5" fill="{muted}">{len(lineup.get("staging_candidates") or [])} recent launches held below 60% benchmark coverage or 1.5% tool-error gate</text>',
+        f'  <text x="20" y="26.5" font-family="{font_sans}" font-size="13" font-weight="600" fill="{ink}">Day-0 Quarantine ({len(lineup.get("staging_candidates") or [])} launches)</text>',
+        f'  <text x="{width - 20}" y="26.5" text-anchor="end" font-family="{font_mono}" font-size="10.5" fill="{muted}">60% coverage &amp; 1.5% tool-error gate · {_esc(lineup.get("snapshot_date", ""))}</text>',
     ]
 
-    cy = top_h + 20
+    cy = top_h + 18.5
     parts.extend(
         [
-            f'  <text x="20" y="{cy}" font-family="{font_mono}" font-size="10" font-weight="600" letter-spacing="0.6" fill="{muted}">MODEL</text>',
-            f'  <text x="278" y="{cy}" font-family="{font_mono}" font-size="10" font-weight="600" letter-spacing="0.6" fill="{muted}">LAB</text>',
-            f'  <text x="382" y="{cy}" font-family="{font_mono}" font-size="10" font-weight="600" letter-spacing="0.6" fill="{muted}">COVERAGE (60% GATE)</text>',
-            f'  <text x="536" y="{cy}" font-family="{font_mono}" font-size="10" font-weight="600" letter-spacing="0.6" fill="{muted}">STATUS</text>',
-            f'  <text x="642" y="{cy}" font-family="{font_mono}" font-size="10" font-weight="600" letter-spacing="0.6" fill="{muted}">GATE NOTES</text>',
+            f'  <text x="20" y="{cy}" font-family="{font_mono}" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="{muted}">MODEL</text>',
+            f'  <text x="280" y="{cy}" font-family="{font_mono}" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="{muted}">LAB</text>',
+            f'  <text x="382" y="{cy}" font-family="{font_mono}" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="{muted}">COVERAGE (60% GATE)</text>',
+            f'  <text x="542" y="{cy}" font-family="{font_mono}" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="{muted}">STATUS</text>',
+            f'  <text x="646" y="{cy}" font-family="{font_mono}" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="{muted}">GATE NOTES</text>',
             f'  <line x1="1" y1="{top_h + col_h}" x2="{width - 1}" y2="{top_h + col_h}" stroke="{border}"/>',
         ]
     )
@@ -470,57 +584,48 @@ def render_staging_table_svg(lineup: Dict[str, Any], theme: str) -> str:
     for idx, s in enumerate(staging):
         y0 = top_h + col_h + idx * row_h
         ym = y0 + row_h / 2.0 + 4.0
-        if idx % 2 == 1:
-            parts.append(f'  <rect x="1" y="{y0}" width="{width - 2}" height="{row_h}" fill="{row_alt}"/>')
         if idx > 0:
-            parts.append(f'  <line x1="1" y1="{y0}" x2="{width - 1}" y2="{y0}" stroke="{row_line}"/>')
+            parts.append(f'  <line x1="16" y1="{y0}" x2="{width - 16}" y2="{y0}" stroke="{row_line}"/>')
 
         lcol = _lab_color(s.get("lab") or s.get("model_id", ""), dark)
-        parts.append("  " + _lab_icon_svg(s.get("lab") or s.get("model_id", ""), 20, y0 + 11, 16, lcol))
+        parts.append("  " + _lab_icon_svg(s.get("lab") or s.get("model_id", ""), 20, y0 + 11, 16, lcol, dark=dark))
         display = str(s.get("name") or s["model_id"])
         if len(display) > 27:
             display = display[:26] + "..."
         parts.append(f'  <text x="43" y="{ym:.1f}" font-family="{font_sans}" font-size="12" font-weight="600" fill="{ink}">{_esc(display)}</text>')
-        parts.append(f'  <text x="278" y="{ym:.1f}" font-family="{font_sans}" font-size="11.5" fill="{ink2}">{_esc(s.get("lab", "-"))}</text>')
+        parts.append(f'  <text x="280" y="{ym:.1f}" font-family="{font_sans}" font-size="11.5" fill="{ink2}">{_esc(s.get("lab", "-"))}</text>')
 
         cov = float(s.get("coverage_pct") or 0.0)
         bar_w = 96.0
         fill_w = max(3.0, min(bar_w, (cov / 100.0) * bar_w))
         gate_x = 382.0 + 0.60 * bar_w
-        parts.append(f'  <rect x="382" y="{y0 + 15}" width="{bar_w:.0f}" height="8" rx="4" fill="{track}"/>')
-        parts.append(f'  <rect x="382" y="{y0 + 15}" width="{fill_w:.1f}" height="8" rx="4" fill="{good_ink if cov >= 60 else lcol}"/>')
+        parts.append(f'  <rect x="382" y="{y0 + 17}" width="{bar_w:.0f}" height="4.5" rx="2.2" fill="{track}"/>')
+        parts.append(f'  <rect x="382" y="{y0 + 17}" width="{fill_w:.1f}" height="4.5" rx="2.2" fill="{good_ink if cov >= 60 else lcol}"/>')
         parts.append(f'  <line x1="{gate_x:.1f}" y1="{y0 + 12}" x2="{gate_x:.1f}" y2="{y0 + 26}" stroke="{muted}" stroke-dasharray="2 2"/>')
-        parts.append(f'  <text x="514" y="{ym:.1f}" text-anchor="end" font-family="{font_mono}" font-size="11.5" font-weight="600" fill="{ink}">{cov:.0f}%</text>')
+        parts.append(f'  <text x="518" y="{ym:.1f}" text-anchor="end" font-family="{font_mono}" font-size="11.5" font-weight="600" fill="{ink}">{cov:.0f}%</text>')
 
         is_ready = s.get("status") == "ready_for_sort"
         pill_bg = good_bg if is_ready else warn_bg
         pill_ink = good_ink if is_ready else warn_ink
         pill_txt = "ready" if is_ready else "quarantined"
-        parts.append(f'  <rect x="536" y="{y0 + 9}" width="90" height="20" rx="4" fill="{pill_bg}"/>')
-        parts.append(f'  <text x="581" y="{y0 + 22.5}" text-anchor="middle" font-family="{font_mono}" font-size="10.5" font-weight="600" fill="{pill_ink}">{pill_txt}</text>')
+        parts.append(f'  <rect x="542" y="{y0 + 10}" width="88" height="18" rx="3" fill="{pill_bg}"/>')
+        parts.append(f'  <text x="586" y="{y0 + 22.5}" text-anchor="middle" font-family="{font_mono}" font-size="10" font-weight="600" fill="{pill_ink}">{pill_txt}</text>')
 
         raw_reasons = [
             r.replace("coverage ", "cov ").replace("tool_error unmeasured", "tool_err n/a").replace("tool_error ", "err ")
             for r in (s.get("quarantine_reasons") or [])
         ]
         reasons = "; ".join(raw_reasons) or "ready for curation"
-        if len(reasons) > 34:
-            reasons = reasons[:33] + "..."
-        parts.append(f'  <text x="642" y="{ym:.1f}" font-family="{font_mono}" font-size="10.5" fill="{muted}">{_esc(reasons)}</text>')
+        if len(reasons) > 33:
+            reasons = reasons[:32] + "..."
+        parts.append(f'  <text x="646" y="{ym:.1f}" font-family="{font_mono}" font-size="10.5" fill="{muted}">{_esc(reasons)}</text>')
 
-    fy = top_h + col_h + row_h * max(len(staging), 1)
-    parts.extend(
-        [
-            f'  <line x1="1" y1="{fy}" x2="{width - 1}" y2="{fy}" stroke="{border}"/>',
-            f'  <text x="20" y="{fy + 16}" font-family="{font_mono}" font-size="10" fill="{muted}">Auto-staged from Priors snapshot ({_esc(lineup.get("snapshot_date", ""))}) · dashed line marks 60% coverage gate</text>',
-            "</svg>",
-        ]
-    )
+    parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
 
-def _picture_block(light_path: str, dark_path: str, alt: str) -> List[str]:
-    return [
+def _picture_block(light_path: str, dark_path: str, alt: str, lens_name: Optional[str] = None) -> List[str]:
+    out = [
         "<p>",
         "  <picture>",
         f'    <source media="(prefers-color-scheme: dark)" srcset="{dark_path}" />',
@@ -529,39 +634,15 @@ def _picture_block(light_path: str, dark_path: str, alt: str) -> List[str]:
         "  </picture>",
         "</p>",
     ]
-
-
-def _render_lens_table(ldata: Dict[str, Any]) -> List[str]:
-    lens_mode = str(ldata.get("mode") or "")
-    metric_col = "Time / Speed" if lens_mode == "speed_first" else "Cost / Time"
-    lines: List[str] = [
-        f"| Role | #1 Pick | Effort | Score | {metric_col} | Runner-Up |",
-        "| :--- | :--- | :---: | ---: | ---: | :--- |",
-    ]
-    roles = ldata.get("roles") or {}
-    for rname in _ordered_roles(roles):
-        rdata = roles[rname]
-        cands = rdata.get("candidates") or []
-        if not cands:
-            lines.append(f"| `@{rname}` | *(none eligible)* | - | - | - | - |")
-            continue
-        top = cands[0]
-        alt = next(
-            (c for c in cands[1:] if c["model_id"] != top["model_id"]),
-            cands[1] if len(cands) > 1 else None,
+    if lens_name:
+        out.append(
+            f'<p align="right"><sub>'
+            f'<a href="profiles/by-lens/{lens_name}.json">Raw JSON (master)</a> &middot; '
+            f'<a href="https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/by-lens/{lens_name}.json">Pinned JSON (accepted)</a> &middot; '
+            f'<a href="profiles/lineup.yaml">Full YAML</a>'
+            f"</sub></p>"
         )
-        second = f"`{_short_model(alt['model_id'])}` `{alt['effort']}`" if alt else "-"
-        cost_time = _fmt_cost_time(
-            top.get("effective_cents_per_turn"),
-            top.get("minutes_per_turn"),
-            lens_mode=lens_mode,
-            tok_s=top.get("output_tok_s"),
-        )
-        lines.append(
-            f"| `@{rname}` | **`{top['model_id']}`** | `{top['effort']}` | "
-            f"**{top['role_score']:.1f}** | {cost_time} | {second} |"
-        )
-    return lines
+    return out
 
 
 def _load_latest_replay(repo_root: Optional[Path]) -> Optional[Dict[str, Any]]:
@@ -590,7 +671,6 @@ def render_tables_markdown(lineup: Dict[str, Any], repo_root: Optional[Path] = N
     meta_parts = [
         f"Snapshot `{lineup['snapshot_date']}`",
         f"Channel `{lineup['channel']}`",
-        f"Synthesis `{lineup['synthesis_mode']}`",
         f"{role_count} roles",
         f"{len(lenses)} lenses",
     ]
@@ -611,6 +691,7 @@ def render_tables_markdown(lineup: Dict[str, Any], repo_root: Optional[Path] = N
                 "assets/table-subs-standard-light.svg",
                 "assets/table-subs-standard-dark.svg",
                 "Standard Developer Subscriptions Lineup Leaderboard",
+                lens_name="subs-standard",
             )
         )
         lines.append("")
@@ -627,11 +708,29 @@ def render_tables_markdown(lineup: Dict[str, Any], repo_root: Optional[Path] = N
                 f"assets/table-{lname}-light.svg",
                 f"assets/table-{lname}-dark.svg",
                 f"{ldata['label']} Lineup Leaderboard",
+                lens_name=lname,
             )
         )
         lines.append("")
         lines.append("</details>")
         lines.append("")
+
+    # Concise LLM-authored analyst takeaways for key flagship roles in subs-standard
+    if primary:
+        key_roles = [r for r in ("advisor", "heavy", "orchestrator", "daily", "design", "vision") if r in (primary.get("roles") or {})]
+        interp_lines: List[str] = []
+        for r in key_roles:
+            interp = ((primary["roles"][r]).get("interpretation") or {})
+            if interp.get("summary"):
+                interp_lines.append(f"- **`@{r}`:** {interp['summary']}")
+        if interp_lines:
+            lines.append("<details>")
+            lines.append("<summary><strong>Analyst Notes</strong> (why #1 won, practical catches, and when to switch)</summary>")
+            lines.append("")
+            lines.extend(interp_lines)
+            lines.append("")
+            lines.append("</details>")
+            lines.append("")
 
     lines.append("<details>")
     lines.append(
@@ -649,38 +748,6 @@ def render_tables_markdown(lineup: Dict[str, Any], repo_root: Optional[Path] = N
             )
         )
     lines.append("")
-    lines.append("</details>")
-
-    # Keep concise grounded interpretations for key flagship roles in subs-standard
-    if primary:
-        key_roles = [r for r in ("advisor", "heavy", "orchestrator", "design", "vision") if r in (primary.get("roles") or {})]
-        interp_lines: List[str] = []
-        for r in key_roles:
-            interp = ((primary["roles"][r]).get("interpretation") or {})
-            if interp.get("summary"):
-                interp_lines.append(f"- **`@{r}`:** {interp['summary']} {interp.get('when_to_switch', '')}".strip())
-        if interp_lines:
-            lines.append("")
-            lines.append("<details>")
-            lines.append("<summary><strong>Grounded Role Interpretations</strong> (why #1 won, key catches, and when to switch)</summary>")
-            lines.append("")
-            lines.extend(interp_lines)
-            lines.append("")
-            lines.append("</details>")
-
-    # Plaintext markdown fallback for copy-paste, grep, and screen readers
-    lines.append("")
-    lines.append("<details>")
-    lines.append("<summary><strong>Plaintext Markdown Tables</strong> (copy-friendly fallback for all lenses)</summary>")
-    lines.append("")
-    for lname in LENS_ORDER:
-        ldata = lenses.get(lname)
-        if not ldata:
-            continue
-        lines.append(f"#### {ldata['label']} (`{lname}`)")
-        lines.append("")
-        lines.extend(_render_lens_table(ldata))
-        lines.append("")
     lines.append("</details>")
 
     replay = _load_latest_replay(repo_root)
@@ -726,7 +793,6 @@ def render_wordmark_svg(theme: str) -> str:
 '''
 
 
-# Kept as an alias for compatibility with older imports.
 def render_header_svg(lineup: Dict[str, Any], theme: str) -> str:
     return render_wordmark_svg(theme)
 
