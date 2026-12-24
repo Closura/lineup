@@ -9,9 +9,11 @@ from __future__ import annotations
 
 import datetime as dt
 import fnmatch
+import json
 import math
 import re
 from collections import defaultdict
+from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 EFFORT_RANK = {
@@ -43,6 +45,52 @@ DEFAULT_EFFORT_TIME_SCALE = {
     "xhigh": 1.75,
     "max": 2.40,
 }
+
+
+def merge_local_eval_overlays(snapshot: Dict[str, Any], evals_dir: Path) -> Dict[str, Any]:
+    """Merge Priors-compatible first-party eval JSON files from `data/evals/` into a snapshot copy."""
+    if not evals_dir.exists():
+        return snapshot
+    files = sorted(evals_dir.glob("*.json"))
+    if not files:
+        return snapshot
+    benchmarks = list(snapshot.get("benchmarks") or [])
+    variants = list(snapshot.get("variants") or [])
+    observations = list(snapshot.get("observations") or [])
+    seen_b = {b.get("id") for b in benchmarks}
+    seen_v = {v.get("id") for v in variants}
+    obs_idx = {(o.get("benchmarkId"), o.get("variantId")): i for i, o in enumerate(observations)}
+
+    for p in files:
+        try:
+            overlay = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(overlay, dict):
+            continue
+        for b in overlay.get("benchmarks") or []:
+            if isinstance(b, dict) and b.get("id") and b["id"] not in seen_b:
+                benchmarks.append(b)
+                seen_b.add(b["id"])
+        for v in overlay.get("variants") or []:
+            if isinstance(v, dict) and v.get("id") and v["id"] not in seen_v:
+                variants.append(v)
+                seen_v.add(v["id"])
+        for o in overlay.get("observations") or []:
+            if not isinstance(o, dict) or not o.get("benchmarkId") or not o.get("variantId"):
+                continue
+            key = (o["benchmarkId"], o["variantId"])
+            if key in obs_idx:
+                observations[obs_idx[key]] = o
+            else:
+                obs_idx[key] = len(observations)
+                observations.append(o)
+
+    merged = dict(snapshot)
+    merged["benchmarks"] = benchmarks
+    merged["variants"] = variants
+    merged["observations"] = observations
+    return merged
 
 
 def index_snapshot(snapshot: Dict[str, Any], as_of_date: Optional[str] = None) -> Dict[str, Any]:

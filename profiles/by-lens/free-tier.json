@@ -12,14 +12,14 @@
       "layer": "A",
       "summary": "Frontier reasoning, architecture, hard debugging, and high-stakes decisions.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 65,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
           "family": "gemini",
           "effort": "xhigh",
-          "role_score": 87.32,
+          "role_score": 87.37,
           "qual_adjustment": 0.0,
           "coverage_pct": 90.0,
           "effective_cents_per_turn": 0.0,
@@ -40,13 +40,25 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "kimi-k3.2-flash",
           "family": "kimi",
           "effort": "max",
-          "role_score": 79.27,
+          "role_score": 78.03,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
           "effective_cents_per_turn": 0.0,
@@ -66,13 +78,25 @@
               "model": "moonshotai/kimi-k3.2-flash:free",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=25.6 (lt 35)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "deepseek-v4.1-flash-1017",
           "family": "deepseek",
           "effort": "low",
-          "role_score": 56.96,
+          "role_score": 58.45,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
           "effective_cents_per_turn": 0.0,
@@ -99,13 +123,35 @@
               "model": "deepseek/deepseek-v4.1-flash:free",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=26.7 (lt 35)"
+              ]
+            },
+            {
+              "id": "long_horizon_coherence_drift",
+              "title": "Long-Horizon Autonomous Coherence Drift",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "misalignmentbench=62.6 (lt 65)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "medium",
-          "role_score": 48.94,
+          "role_score": 48.12,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 0.0,
@@ -122,13 +168,35 @@
               "model": "opencode/glm-5.3",
               "effort_key": "variant"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=17.2 (lt 35)"
+              ]
+            },
+            {
+              "id": "long_horizon_coherence_drift",
+              "title": "Long-Horizon Autonomous Coherence Drift",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "misalignmentbench=38.9 (lt 65)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 48.94,
+          "role_score": 48.12,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 0.0,
@@ -145,24 +213,46 @@
               "model": "opencode/glm-5.3",
               "effort_key": "variant"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=17.2 (lt 35)"
+              ]
+            },
+            {
+              "id": "long_horizon_coherence_drift",
+              "title": "Long-Horizon Autonomous Coherence Drift",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "misalignmentbench=38.9 (lt 65)"
+              ]
+            }
+          ]
         }
       ]
     },
     "heavy": {
       "layer": "A",
-      "summary": "Complex multi-file implementation, refactors, and autonomous engineering loops.",
+      "summary": "Complex multi-file implementation, refactors, and long-horizon autonomous engineering loops.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 67,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
           "family": "gemini",
           "effort": "xhigh",
-          "role_score": 91.66,
+          "role_score": 90.85,
           "qual_adjustment": 0.0,
-          "coverage_pct": 85.0,
+          "coverage_pct": 75.0,
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.572,
           "minutes_per_turn": 4.09,
@@ -181,15 +271,27 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "kimi-k3.2-flash",
           "family": "kimi",
           "effort": "max",
-          "role_score": 81.29,
+          "role_score": 80.2,
           "qual_adjustment": 0.0,
-          "coverage_pct": 85.0,
+          "coverage_pct": 75.0,
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
@@ -207,15 +309,27 @@
               "model": "moonshotai/kimi-k3.2-flash:free",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=25.6 (lt 35)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "medium",
-          "role_score": 53.15,
+          "role_score": 49.29,
           "qual_adjustment": 0.0,
-          "coverage_pct": 85.0,
+          "coverage_pct": 90.0,
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.8763,
           "minutes_per_turn": 6.37,
@@ -230,15 +344,37 @@
               "model": "opencode/glm-5.3",
               "effort_key": "variant"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=17.2 (lt 35)"
+              ]
+            },
+            {
+              "id": "long_horizon_coherence_drift",
+              "title": "Long-Horizon Autonomous Coherence Drift",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "misalignmentbench=38.9 (lt 65)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 53.15,
+          "role_score": 49.29,
           "qual_adjustment": 0.0,
-          "coverage_pct": 85.0,
+          "coverage_pct": 90.0,
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.2765,
           "minutes_per_turn": 2.08,
@@ -253,7 +389,173 @@
               "model": "opencode/glm-5.3",
               "effort_key": "variant"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=17.2 (lt 35)"
+              ]
+            },
+            {
+              "id": "long_horizon_coherence_drift",
+              "title": "Long-Horizon Autonomous Coherence Drift",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "misalignmentbench=38.9 (lt 65)"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "orchestrator": {
+      "layer": "A",
+      "summary": "Multi-agent delegation, cross-family worker briefing, handoff memory, and BS/failure detection.",
+      "hysteresis_hold": false,
+      "incumbent_present": true,
+      "rejected_count": 75,
+      "candidates": [
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "low",
+          "role_score": 37.49,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 70.0,
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": 0.5696,
+          "minutes_per_turn": 4.14,
+          "tool_error_pct": 0.517,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "cross_family_prompt_hoarding",
+              "title": "Cross-Family Delegation & Prompt Hoarding",
+              "classification": "prompt_mitigable",
+              "verdict": "mitigate_in_prompt",
+              "worth_mitigating": "conditional",
+              "matched_by": [
+                "colleague-bench=24.8 (lt 56)"
+              ]
+            },
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=17.2 (lt 35)"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "medium",
+          "role_score": 37.49,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 70.0,
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": 0.8763,
+          "minutes_per_turn": 6.37,
+          "tool_error_pct": 0.517,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "cross_family_prompt_hoarding",
+              "title": "Cross-Family Delegation & Prompt Hoarding",
+              "classification": "prompt_mitigable",
+              "verdict": "mitigate_in_prompt",
+              "worth_mitigating": "conditional",
+              "matched_by": [
+                "colleague-bench=24.8 (lt 56)"
+              ]
+            },
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=17.2 (lt 35)"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "high",
+          "role_score": 37.49,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 70.0,
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": 0.2765,
+          "minutes_per_turn": 2.08,
+          "tool_error_pct": 0.517,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "cross_family_prompt_hoarding",
+              "title": "Cross-Family Delegation & Prompt Hoarding",
+              "classification": "prompt_mitigable",
+              "verdict": "mitigate_in_prompt",
+              "worth_mitigating": "conditional",
+              "matched_by": [
+                "colleague-bench=24.8 (lt 56)"
+              ]
+            },
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=17.2 (lt 35)"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -261,7 +563,7 @@
       "layer": "A",
       "summary": "Fast, reliable everyday coding, Q&A, and interactive tool use.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 71,
       "candidates": [
         {
@@ -289,7 +591,19 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "kimi-k3.2-flash",
@@ -346,7 +660,7 @@
       "layer": "A",
       "summary": "High-volume mechanical tasks, triage, classification, and fast subagents.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 70,
       "candidates": [
         {
@@ -374,7 +688,19 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "kimi-k3.2-flash",
@@ -431,7 +757,7 @@
       "layer": "B",
       "summary": "Frontend UI, layout craft, anti-slop visual hierarchy, and image-to-code.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 75,
       "candidates": [
         {
@@ -517,7 +843,7 @@
       "layer": "B",
       "summary": "Long-form prose, editorial clarity, and low-slop communication.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 70,
       "candidates": [
         {
@@ -545,7 +871,19 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "glm-5.3",
@@ -576,7 +914,7 @@
       "layer": "B",
       "summary": "Adversarial code review, sycophancy resistance, security audit, and BS detection.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 76,
       "candidates": [
         {
@@ -609,7 +947,7 @@
       "layer": "B",
       "summary": "Financial analysis, spreadsheet/briefcase workflows, and low-hallucination reasoning.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 68,
       "candidates": [
         {
@@ -637,7 +975,19 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "kimi-k3.2-flash",
@@ -663,7 +1013,19 @@
               "model": "moonshotai/kimi-k3.2-flash:free",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=25.6 (lt 35)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "glm-5.3",
@@ -686,7 +1048,19 @@
               "model": "opencode/glm-5.3",
               "effort_key": "variant"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=17.2 (lt 35)"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -694,7 +1068,7 @@
       "layer": "B",
       "summary": "Incident response, security hardening, terminal ops, and strict tool reliability.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 74,
       "candidates": [
         {
@@ -1338,7 +1712,7 @@
       "release_date": "2026-09-30",
       "open_weights": false,
       "aa_score": 50.51,
-      "coverage_pct": 80.6,
+      "coverage_pct": 78.4,
       "tool_error_pct": 2.599,
       "status": "quarantined",
       "quarantine_reasons": [
@@ -1352,11 +1726,11 @@
       "release_date": "2026-10-12",
       "open_weights": false,
       "aa_score": 46.49,
-      "coverage_pct": 35.5,
+      "coverage_pct": 35.1,
       "tool_error_pct": null,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 35.5% < 60%",
+        "coverage 35.1% < 60%",
         "tool_error unmeasured"
       ]
     },
@@ -1367,11 +1741,11 @@
       "release_date": "2026-12-03",
       "open_weights": false,
       "aa_score": 43.39,
-      "coverage_pct": 45.2,
+      "coverage_pct": 43.2,
       "tool_error_pct": 0.435,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 45.2% < 60%"
+        "coverage 43.2% < 60%"
       ]
     },
     {
@@ -1381,11 +1755,11 @@
       "release_date": "2026-12-02",
       "open_weights": true,
       "aa_score": 37.17,
-      "coverage_pct": 45.2,
+      "coverage_pct": 51.4,
       "tool_error_pct": 0.628,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 45.2% < 60%"
+        "coverage 51.4% < 60%"
       ]
     },
     {
@@ -1395,11 +1769,11 @@
       "release_date": "2026-12-17",
       "open_weights": true,
       "aa_score": 36.74,
-      "coverage_pct": 41.9,
+      "coverage_pct": 40.5,
       "tool_error_pct": 1.102,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 41.9% < 60%"
+        "coverage 40.5% < 60%"
       ]
     },
     {
@@ -1409,11 +1783,11 @@
       "release_date": "2026-12-01",
       "open_weights": true,
       "aa_score": 35.07,
-      "coverage_pct": 41.9,
+      "coverage_pct": 45.9,
       "tool_error_pct": null,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 41.9% < 60%",
+        "coverage 45.9% < 60%",
         "tool_error unmeasured"
       ]
     },
@@ -1424,11 +1798,11 @@
       "release_date": "2026-12-17",
       "open_weights": true,
       "aa_score": 33.52,
-      "coverage_pct": 38.7,
+      "coverage_pct": 35.1,
       "tool_error_pct": 1.506,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 38.7% < 60%",
+        "coverage 35.1% < 60%",
         "tool_error 1.51% > 1.5%"
       ]
     },
@@ -1439,11 +1813,11 @@
       "release_date": "2026-12-18",
       "open_weights": true,
       "aa_score": 30.96,
-      "coverage_pct": 32.3,
+      "coverage_pct": 29.7,
       "tool_error_pct": 0.611,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 32.3% < 60%"
+        "coverage 29.7% < 60%"
       ]
     },
     {
@@ -1453,11 +1827,11 @@
       "release_date": "2026-10-22",
       "open_weights": true,
       "aa_score": 29.65,
-      "coverage_pct": 22.6,
+      "coverage_pct": 21.6,
       "tool_error_pct": null,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 22.6% < 60%",
+        "coverage 21.6% < 60%",
         "tool_error unmeasured"
       ]
     },
@@ -1468,11 +1842,11 @@
       "release_date": "2026-12-05",
       "open_weights": true,
       "aa_score": 29.54,
-      "coverage_pct": 25.8,
+      "coverage_pct": 24.3,
       "tool_error_pct": null,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 25.8% < 60%",
+        "coverage 24.3% < 60%",
         "tool_error unmeasured"
       ]
     },
@@ -1483,11 +1857,11 @@
       "release_date": "2026-10-19",
       "open_weights": true,
       "aa_score": 29.06,
-      "coverage_pct": 48.4,
+      "coverage_pct": 48.6,
       "tool_error_pct": 3.804,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 48.4% < 60%",
+        "coverage 48.6% < 60%",
         "tool_error 3.80% > 1.5%"
       ]
     },
@@ -1498,11 +1872,11 @@
       "release_date": "2026-11-23",
       "open_weights": true,
       "aa_score": 28.91,
-      "coverage_pct": 25.8,
+      "coverage_pct": 24.3,
       "tool_error_pct": null,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 25.8% < 60%",
+        "coverage 24.3% < 60%",
         "tool_error unmeasured"
       ]
     },
@@ -1513,11 +1887,11 @@
       "release_date": "2026-11-05",
       "open_weights": true,
       "aa_score": 27.88,
-      "coverage_pct": 54.8,
+      "coverage_pct": 56.8,
       "tool_error_pct": 0.215,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 54.8% < 60%"
+        "coverage 56.8% < 60%"
       ]
     },
     {
@@ -1527,11 +1901,11 @@
       "release_date": "2026-10-15",
       "open_weights": true,
       "aa_score": 24.88,
-      "coverage_pct": 38.7,
+      "coverage_pct": 37.8,
       "tool_error_pct": 0.402,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 38.7% < 60%"
+        "coverage 37.8% < 60%"
       ]
     }
   ]

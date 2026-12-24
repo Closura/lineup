@@ -117,6 +117,28 @@
                       "minutes_per_turn": { "type": ["number", "null"] },
                       "tool_error_pct": { "type": ["number", "null"] },
                       "caution_flags": { "type": "array", "items": { "type": "string" } },
+                      "failure_triage": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": ["id", "title", "classification", "verdict", "worth_mitigating", "matched_by"],
+                          "properties": {
+                            "id": { "type": "string", "minLength": 1 },
+                            "title": { "type": "string", "minLength": 1 },
+                            "classification": {
+                              "type": "string",
+                              "enum": ["intrinsic", "harness_mitigable", "prompt_mitigable", "routing_mitigable"]
+                            },
+                            "verdict": {
+                              "type": "string",
+                              "enum": ["switch_model", "mitigate_in_harness", "mitigate_in_prompt", "mitigate_in_routing", "monitor"]
+                            },
+                            "worth_mitigating": { "type": "string", "enum": ["yes", "conditional", "no"] },
+                            "matched_by": { "type": "array", "items": { "type": "string" } }
+                          }
+                        }
+                      },
                       "providers": { "type": "object" }
                     }
                   }

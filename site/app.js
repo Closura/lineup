@@ -40,6 +40,7 @@
   const ROLE_ORDER = [
     "advisor",
     "heavy",
+    "orchestrator",
     "daily",
     "small",
     "design",
@@ -786,6 +787,7 @@
     let providerBlockHtml = "";
     let cliffHtml = "";
     let flagsHtml = "";
+    let triageHtml = "";
 
     if (activeCand) {
       const provEntries = Object.entries(activeCand.providers || {}).sort((a, b) => a[0].localeCompare(b[0]));
@@ -877,6 +879,40 @@
               : `<span class="caution-badge clean">Clean · no caution flags</span>`
           }
         </div>`;
+
+      const triageItems = activeCand.failure_triage || [];
+      if (triageItems.length) {
+        const fmLookup = Object.fromEntries((state.bundle.failure_modes || []).map((x) => [x.id, x]));
+        triageHtml = `
+          <div>
+            <div class="sec-head">
+              <span class="sec-label">Failure-Mode Triage (${triageItems.length})</span>
+              <span class="sec-note">intrinsic vs mitigable</span>
+            </div>
+            <div class="triage-list">
+              ${triageItems
+                .map((t) => {
+                  const full = fmLookup[t.id] || {};
+                  const clsLabel = String(t.classification || "").replace(/_/g, " ");
+                  const verdictLabel = String(t.verdict || "").replace(/_/g, " ");
+                  const tone = t.classification === "intrinsic" ? "intrinsic" : "mitigable";
+                  return `
+                    <div class="triage-card ${tone}">
+                      <div class="triage-top">
+                        <span class="triage-title">${esc(t.title)}</span>
+                        <span class="triage-pill ${tone}">${esc(clsLabel)}</span>
+                      </div>
+                      <div class="triage-meta">
+                        <span>Action: <strong>${esc(verdictLabel)}</strong></span>
+                        <span>Worth mitigating: <strong>${esc(t.worth_mitigating)}</strong></span>
+                      </div>
+                      ${full.mitigation ? `<p class="triage-note">${esc(full.mitigation)}</p>` : ""}
+                    </div>`;
+                })
+                .join("")}
+            </div>
+          </div>`;
+      }
     }
 
     const weights = Object.entries(roleMeta.weights || {}).sort((a, b) => b[1] - a[1]);
@@ -940,6 +976,7 @@
       ${providerBlockHtml}
       ${cliffHtml}
       ${flagsHtml}
+      ${triageHtml}
       ${weightsHtml}
     `;
   }

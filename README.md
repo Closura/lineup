@@ -43,7 +43,7 @@
 
 ## Quick Start
 
-Resolve any role (`@advisor`, `@heavy`, `@daily`, `@small`, `@design`, `@3d`, `@writing`, `@review`, `@finance`, `@sre`) directly from git with zero SDK lock-in:
+Resolve any role (`@advisor`, `@heavy`, `@orchestrator`, `@daily`, `@small`, `@design`, `@3d`, `@writing`, `@review`, `@finance`, `@sre`) directly from git with zero SDK lock-in:
 
 ```bash
 # Verified production picks (accepted branch) or live auto-recommended (master branch)
@@ -72,6 +72,7 @@ curl -s "$BASE/profiles/by-lens/subs-standard.json" \
 - **Minutes-not-weeks freshness.** A 2-node HA external watcher polls OpenRouter, MyPriors, and accepted qualitative feeds with ETag (~45s effective latency) and triggers GitHub Actions only when real catalog or benchmark data changes.
 - **Two-branch safety (`master` vs `accepted`).** Everyone gets instant Day-0 recommendations on `master`, while production fleets pin `accepted` and only take changes through reviewed `master -> accepted` promotion PRs.
 - **Anti-overthinking & Day-0 quarantine gates.** Effort tiers that regress below lower effort settings (such as `gemini-4-neon` at `medium`) are automatically banned. Thin Day-0 releases wait in Staging until benchmark coverage passes 60% and tool errors stay `<= 1.5%`.
+- **Failure-mode triage (`intrinsic` vs `mitigable`).** Every benchmark or dossier failure mode in [`config/failure-modes.yaml`](config/failure-modes.yaml) records root cause, whether it is intrinsic (`switch_model`) or mitigable in harness/prompt/routing, concrete guardrails, and whether mitigating is worth the cost.
 - **Empirically backtested via blind historical replay.** Past launches are replayed point-in-time with model brand names stripped during LLM synthesis (`3A` deterministic + cited flags leads at **0.923 F1** across 25 releases).
 
 ---
@@ -79,14 +80,15 @@ curl -s "$BASE/profiles/by-lens/subs-standard.json" \
 ## Current Lineup
 
 <!-- LINEUP:AUTOGEN:START -->
-> Snapshot `2026-12-24` · Channel `auto-recommended` · Synthesis `3A` · 10 roles · 29 dossiers
+> Snapshot `2026-12-24` · Channel `auto-recommended` · Synthesis `3A` · 11 roles · 29 dossiers
 
 ### Standard Developer Subscriptions (`subs-standard`)
 
 | Role | #1 Pick | Effort | Score | Cost / Time | Runner-Up |
 | :--- | :--- | :---: | ---: | ---: | :--- |
-| `@advisor` | **`claude-opus-5.6`** | `xhigh` | **98.0** | 3.10c · 8.4m | `gpt-6.3-astra` `xhigh` |
-| `@heavy` | **`claude-opus-5.6`** | `high` | **93.9** | 2.07c · 6.0m | `gemini-4-neon` `high` |
+| `@advisor` | **`claude-opus-5.6`** | `xhigh` | **98.1** | 3.10c · 8.4m | `gpt-6.2-astra` `xhigh` |
+| `@heavy` | **`claude-opus-5.6`** | `high` | **93.7** | 2.07c · 6.0m | `gemini-4-neon` `high` |
+| `@orchestrator` | **`gemini-4-neon`** | `xhigh` | **85.8** | 5.31c · 7.4m | `opus-5.6` `high` |
 | `@daily` | **`gemini-4-helium`** | `high` | **89.7** | 0.76c · 3.2m | `gemini-4-neon` `low` |
 | `@small` | **`glm-5.3`** | `high` | **55.3** | $0 · 2.1m | `haiku-5.5` `high` |
 | `@design` | **`gpt-6.3-astra`** | `medium` | **96.1** | 2.06c · 3.6m | `opus-5.5` `medium` |
@@ -101,8 +103,9 @@ curl -s "$BASE/profiles/by-lens/subs-standard.json" \
 
 | Role | #1 Pick | Effort | Score | Cost / Time | Runner-Up |
 | :--- | :--- | :---: | ---: | ---: | :--- |
-| `@advisor` | **`claude-opus-5.6`** | `xhigh` | **98.0** | $1.78 · 8.4m | `gpt-6.3-astra` `xhigh` |
-| `@heavy` | **`claude-opus-5.6`** | `high` | **93.9** | $1.19 · 6.0m | `gemini-4-neon` `high` |
+| `@advisor` | **`claude-opus-5.6`** | `xhigh` | **98.1** | $1.78 · 8.4m | `gpt-6.2-astra` `xhigh` |
+| `@heavy` | **`claude-opus-5.6`** | `high` | **93.7** | $1.19 · 6.0m | `gemini-4-neon` `high` |
+| `@orchestrator` | **`claude-opus-5.6`** | `high` | **85.2** | $1.19 · 6.0m | `gpt-6.3-astra` `high` |
 | `@daily` | **`gemini-4-helium`** | `high` | **89.7** | 39.50c · 3.2m | `gemini-4-neon` `low` |
 | `@small` | **`gpt-6.1-terra`** | `medium` | **61.1** | 10.25c · 2.0m | `glm-5.3-flash` `low` |
 | `@design` | **`gpt-6.3-astra`** | `medium` | **96.1** | $1.08 · 3.6m | `fable-5.2` `high` |
@@ -119,8 +122,9 @@ curl -s "$BASE/profiles/by-lens/subs-standard.json" \
 
 | Role | #1 Pick | Effort | Score | Cost / Time | Runner-Up |
 | :--- | :--- | :---: | ---: | ---: | :--- |
-| `@advisor` | **`gemini-4-helium`** | `xhigh` | **87.3** | $0 · 4.1m | `kimi-k3.2-flash` `max` |
-| `@heavy` | **`gemini-4-helium`** | `xhigh` | **91.7** | $0 · 4.1m | `kimi-k3.2-flash` `max` |
+| `@advisor` | **`gemini-4-helium`** | `xhigh` | **87.4** | $0 · 4.1m | `kimi-k3.2-flash` `max` |
+| `@heavy` | **`gemini-4-helium`** | `xhigh` | **90.8** | $0 · 4.1m | `kimi-k3.2-flash` `max` |
+| `@orchestrator` | **`glm-5.3`** | `low` | **37.5** | $0 · 4.1m | `glm-5.3` `medium` |
 | `@daily` | **`gemini-4-helium`** | `high` | **89.7** | $0 · 3.2m | `kimi-k3.2-flash` `max` |
 | `@small` | **`gemini-4-helium`** | `high` | **87.9** | $0 · 3.2m | `kimi-k3.2-flash` `max` |
 | `@design` | **`glm-5.3`** | `low` | **52.8** | $0 · 4.1m | `glm-5.3` `medium` |
@@ -137,18 +141,18 @@ curl -s "$BASE/profiles/by-lens/subs-standard.json" \
 
 | Model | Lab | Coverage | Status | Gate Notes |
 | :--- | :--- | ---: | :---: | :--- |
-| `gemini-4` | Google | 81% | `quarantined` | tool_error 2.60% > 1.5% |
-| `aa-muse-wonder-full` | Meta | 36% | `quarantined` | coverage 35.5% < 60%; tool_error unmeasured |
-| `minimax-m4` | MiniMax | 45% | `quarantined` | coverage 45.2% < 60% |
-| `glm-5.4` | Zhipu | 45% | `quarantined` | coverage 45.2% < 60% |
-| `mistral-5-flash` | Mistral | 42% | `quarantined` | coverage 41.9% < 60% |
-| `aa-amazon-ergo` | Amazon | 42% | `quarantined` | coverage 41.9% < 60%; tool_error unmeasured |
-| `mistral-5-nano` | Mistral | 39% | `quarantined` | coverage 38.7% < 60%; tool_error 1.51% > 1.5% |
-| `aa-muse-glimmer-1-5` | Meta | 32% | `quarantined` | coverage 32.3% < 60% |
-| `ling-3.1-flash` | Ant Group | 23% | `quarantined` | coverage 22.6% < 60%; tool_error unmeasured |
-| `ling-3.2-flash` | Ant Group | 26% | `quarantined` | coverage 25.8% < 60%; tool_error unmeasured |
-| `minimax-m3.1` | MiniMax | 48% | `quarantined` | coverage 48.4% < 60%; tool_error 3.80% > 1.5% |
-| `ernie-5.5-flash` | Baidu | 26% | `quarantined` | coverage 25.8% < 60%; tool_error unmeasured |
+| `gemini-4` | Google | 78% | `quarantined` | tool_error 2.60% > 1.5% |
+| `aa-muse-wonder-full` | Meta | 35% | `quarantined` | coverage 35.1% < 60%; tool_error unmeasured |
+| `minimax-m4` | MiniMax | 43% | `quarantined` | coverage 43.2% < 60% |
+| `glm-5.4` | Zhipu | 51% | `quarantined` | coverage 51.4% < 60% |
+| `mistral-5-flash` | Mistral | 40% | `quarantined` | coverage 40.5% < 60% |
+| `aa-amazon-ergo` | Amazon | 46% | `quarantined` | coverage 45.9% < 60%; tool_error unmeasured |
+| `mistral-5-nano` | Mistral | 35% | `quarantined` | coverage 35.1% < 60%; tool_error 1.51% > 1.5% |
+| `aa-muse-glimmer-1-5` | Meta | 30% | `quarantined` | coverage 29.7% < 60% |
+| `ling-3.1-flash` | Ant Group | 22% | `quarantined` | coverage 21.6% < 60%; tool_error unmeasured |
+| `ling-3.2-flash` | Ant Group | 24% | `quarantined` | coverage 24.3% < 60%; tool_error unmeasured |
+| `minimax-m3.1` | MiniMax | 49% | `quarantined` | coverage 48.6% < 60%; tool_error 3.80% > 1.5% |
+| `ernie-5.5-flash` | Baidu | 24% | `quarantined` | coverage 24.3% < 60%; tool_error unmeasured |
 
 </details>
 
@@ -245,6 +249,10 @@ PYTHONPATH=src python3 -m lineup.cli build-site
 
 # Run point-in-time historical replay backtest
 PYTHONPATH=src python3 -m lineup.cli replay --modes 3A,3B --limit 25
+
+# Estimate token/USD budget or run Day-1 Fixed-Worker Orchestration Eval
+PYTHONPATH=src python3 -m lineup.cli eval-orch --estimate
+PYTHONPATH=src python3 -m lineup.cli eval-orch --dry-run
 
 # Run the unit and regression test suite
 PYTHONPATH=src python3 -m unittest discover -s tests -v

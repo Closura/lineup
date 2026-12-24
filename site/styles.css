@@ -2652,3 +2652,82 @@ kbd {
     padding: 16px 14px;
   }
 }
+
+/* ======================== FAILURE-MODE TRIAGE CARDS ======================== */
+
+.triage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.triage-card {
+  padding: 10px 11px;
+  border-radius: var(--radius);
+  border: 1px solid var(--hair);
+  background: var(--surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.triage-card.intrinsic {
+  border-left: 3px solid var(--danger, #c2410c);
+}
+
+.triage-card.mitigable {
+  border-left: 3px solid var(--accent);
+}
+
+.triage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.triage-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.triage-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+  text-transform: lowercase;
+}
+
+.triage-pill.intrinsic {
+  background: rgba(194, 65, 12, 0.12);
+  color: var(--danger, #c2410c);
+}
+
+.triage-pill.mitigable {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.triage-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.triage-meta strong {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.triage-note {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}

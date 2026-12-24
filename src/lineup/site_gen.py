@@ -103,6 +103,8 @@ def build_site_bundle(
     lenses_cfg = load_yaml(repo_root / "config/lenses.yaml")
     sources_cfg = load_yaml(repo_root / "config/sources.yaml")
     overrides_cfg = load_yaml(repo_root / "config/overrides.yaml")
+    fm_path = repo_root / "config/failure-modes.yaml"
+    failure_modes_cfg = load_yaml(fm_path) if fm_path.exists() else {"version": 1, "failure_modes": []}
     dossiers = _load_dossiers(repo_root)
     replay = _load_latest_replay(repo_root)
 
@@ -124,6 +126,7 @@ def build_site_bundle(
         },
         "lenses_meta": lenses_cfg.get("lenses") or {},
         "sources": sources_cfg,
+        "failure_modes": failure_modes_cfg.get("failure_modes") or [],
         "overrides": {
             "synthesis_mode": overrides_cfg.get("synthesis_mode") or {},
             "blacklist_patterns": overrides_cfg.get("blacklist_patterns") or [],

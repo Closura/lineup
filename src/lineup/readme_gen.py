@@ -9,7 +9,7 @@ START_MARKER = "<!-- LINEUP:AUTOGEN:START -->"
 END_MARKER = "<!-- LINEUP:AUTOGEN:END -->"
 
 LENS_ORDER = ("subs-standard", "api-payg", "free-tier")
-ROLE_ORDER = ("advisor", "heavy", "daily", "small", "design", "3d", "writing", "review", "finance", "sre")
+ROLE_ORDER = ("advisor", "heavy", "orchestrator", "daily", "small", "design", "3d", "writing", "review", "finance", "sre")
 
 
 def _fmt_cost(cost_val: Optional[float]) -> str:

@@ -43,6 +43,11 @@ def validate_repo_configs(repo_root: Path) -> List[str]:
 
     errors.extend(validate_json_schema(sources, repo_root / "schemas/sources.schema.json"))
 
+    fm_path = repo_root / "config/failure-modes.yaml"
+    if fm_path.exists():
+        failure_modes = load_yaml(fm_path)
+        errors.extend(validate_json_schema(failure_modes, repo_root / "schemas/failure-modes.schema.json"))
+
     role_map = roles.get("roles") or {}
     if not role_map:
         errors.append("config/roles.yaml: missing roles")

@@ -73,6 +73,34 @@ tiers:
         ingested_via: priors
         weight: 0.5
         triggers_dispatch: false
+      - id: perspective-gap
+        name: "PerspectiveGap (Subagent Prompt & Context Leakage)"
+        kind: benchmark_provider
+        url: "https://github.com/WhymustIhaveaname/PerspectiveGap"
+        paper_url: "https://arxiv.org/abs/2606.08878"
+        weight: 0.5
+        triggers_dispatch: false
+      - id: clawarena-team
+        name: "ClawArena-Team (Multi-Agent Manager Steering)"
+        kind: benchmark_provider
+        url: "https://www.clawarena.cc/"
+        paper_url: "https://arxiv.org/abs/2606.31174"
+        weight: 0.5
+        triggers_dispatch: false
+      - id: ms-eval
+        name: "MS-Eval (Main-Agent Delegation & Sub-Agent Execution)"
+        kind: benchmark_provider
+        url: "https://github.com/LINs-lab/MS-Eval"
+        paper_url: "https://arxiv.org/abs/2610.22869"
+        weight: 0.5
+        triggers_dispatch: false
+      - id: lineup-orch-eval
+        name: "Lineup Fixed-Worker Orchestration Eval (First-Party Day-1)"
+        kind: first_party_eval
+        url: "https://github.com/Closura/lineup"
+        local_path: "data/evals/orch-eval.json"
+        weight: 0.6
+        triggers_dispatch: false
     qualitative:
       - id: simon-willison
         name: "Simon Willison's Weblog"

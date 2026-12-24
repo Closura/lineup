@@ -12,14 +12,14 @@
       "layer": "A",
       "summary": "Frontier reasoning, architecture, hard debugging, and high-stakes decisions.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 31,
       "candidates": [
         {
           "model_id": "claude-opus-5.6",
           "family": "claude",
           "effort": "xhigh",
-          "role_score": 97.95,
+          "role_score": 98.1,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
           "effective_cents_per_turn": 177.7253,
@@ -60,13 +60,60 @@
               "model": "claude-opus-5-6",
               "effort_key": "effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "caution_flag:refusal",
+                "caution_flag:false_positive",
+                "caution_flag:usage_restrictions",
+                "caution_flag:blocked_research"
+              ]
+            },
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=200k"
+              ]
+            },
+            {
+              "id": "long_horizon_coherence_drift",
+              "title": "Long-Horizon Autonomous Coherence Drift",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:long_running_tasks"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap",
+                "caution_flag:nerfed_version",
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
         },
         {
           "model_id": "claude-opus-5.6",
           "family": "claude",
           "effort": "high",
-          "role_score": 97.11,
+          "role_score": 97.4,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
           "effective_cents_per_turn": 118.6957,
@@ -107,13 +154,60 @@
               "model": "claude-opus-5-6",
               "effort_key": "effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "caution_flag:refusal",
+                "caution_flag:false_positive",
+                "caution_flag:usage_restrictions",
+                "caution_flag:blocked_research"
+              ]
+            },
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=200k"
+              ]
+            },
+            {
+              "id": "long_horizon_coherence_drift",
+              "title": "Long-Horizon Autonomous Coherence Drift",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:long_running_tasks"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap",
+                "caution_flag:nerfed_version",
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
         },
         {
           "model_id": "claude-opus-5.6",
           "family": "claude",
           "effort": "medium",
-          "role_score": 94.72,
+          "role_score": 95.64,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
           "effective_cents_per_turn": 90.127,
@@ -154,50 +248,60 @@
               "model": "claude-opus-5-6",
               "effort_key": "effort"
             }
-          }
-        },
-        {
-          "model_id": "gpt-6.3-astra",
-          "family": "openai",
-          "effort": "xhigh",
-          "role_score": 94.15,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 85.0,
-          "effective_cents_per_turn": 356.8083,
-          "api_usd_per_turn": 3.5681,
-          "minutes_per_turn": 9.46,
-          "tool_error_pct": 0.575,
-          "caution_flags": [
-            "hacker-news: voice_quality",
-            "hacker-news: non_technical_writing",
-            "hacker-news: cost_to_capability",
-            "hacker-news: benchmark_hype_gap",
-            "hacker-news: effort_regression",
-            "hacker-news: slow_down",
-            "hacker-news: errors",
-            "hacker-news: hype_gap",
-            "simon-willison: whole_lot_of_prompting"
-          ],
-          "providers": {
-            "openai": {
-              "model": "gpt-6.3-astra",
-              "effort_key": "reasoning.effort"
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "caution_flag:refusal",
+                "caution_flag:false_positive",
+                "caution_flag:usage_restrictions",
+                "caution_flag:blocked_research"
+              ]
             },
-            "codex": {
-              "model": "codex/gpt-6.3-astra",
-              "effort_key": "reasoningEffort"
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=200k"
+              ]
             },
-            "openrouter": {
-              "model": "openai/gpt-6.3-astra",
-              "effort_key": "reasoning.effort"
+            {
+              "id": "long_horizon_coherence_drift",
+              "title": "Long-Horizon Autonomous Coherence Drift",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:long_running_tasks"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap",
+                "caution_flag:nerfed_version",
+                "caution_flag:bad_press"
+              ]
             }
-          }
+          ]
         },
         {
           "model_id": "gpt-6.2-astra",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 93.98,
+          "role_score": 94.47,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
           "effective_cents_per_turn": 186.373,
@@ -226,13 +330,45 @@
               "model": "openai/gpt-6.2-astra",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=128k"
+              ]
+            },
+            {
+              "id": "long_horizon_coherence_drift",
+              "title": "Long-Horizon Autonomous Coherence Drift",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "misalignmentbench=59.7 (lt 65)"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "xhigh",
-          "role_score": 93.0,
+          "role_score": 92.11,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 277.2613,
@@ -266,13 +402,36 @@
               "model": "google/gemini-4-neon",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=31.7 (lt 35)",
+                "context_cliff=200k"
+              ]
+            },
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=1.04% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.2-astra",
           "family": "openai",
           "effort": "high",
-          "role_score": 91.57,
+          "role_score": 92.07,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
           "effective_cents_per_turn": 130.9662,
@@ -301,13 +460,117 @@
               "model": "openai/gpt-6.2-astra",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=128k"
+              ]
+            },
+            {
+              "id": "long_horizon_coherence_drift",
+              "title": "Long-Horizon Autonomous Coherence Drift",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "misalignmentbench=59.7 (lt 65)"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "claude-sonnet-5.6",
+          "family": "claude",
+          "effort": "high",
+          "role_score": 91.09,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 75.0,
+          "effective_cents_per_turn": 86.4618,
+          "api_usd_per_turn": 0.8646,
+          "minutes_per_turn": 8.08,
+          "tool_error_pct": 0.634,
+          "caution_flags": [
+            "hacker-news: nerfed_version",
+            "hacker-news: safety_concerns",
+            "hacker-news: bad_press",
+            "hacker-news: detached_from_reality",
+            "simon-willison: usage_restrictions",
+            "simon-willison: lead_balloon",
+            "simon-willison: mitnc_1_0"
+          ],
+          "providers": {
+            "anthropic": {
+              "model": "claude-sonnet-5-6",
+              "effort_key": "effort"
+            },
+            "openrouter": {
+              "model": "anthropic/claude-sonnet-5.6",
+              "effort_key": "reasoning.effort"
+            },
+            "bedrock": {
+              "model": "anthropic.claude-sonnet-5-6-v1:0",
+              "effort_key": "effort"
+            },
+            "vertex": {
+              "model": "claude-sonnet-5-6",
+              "effort_key": "effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "caution_flag:usage_restrictions"
+              ]
+            },
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=200k"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:nerfed_version",
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "high",
-          "role_score": 90.73,
+          "role_score": 89.77,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 125.3595,
@@ -341,79 +604,95 @@
               "model": "google/gemini-4-neon",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=31.7 (lt 35)",
+                "context_cliff=200k"
+              ]
+            },
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=1.04% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
-          "model_id": "claude-sonnet-5.6",
-          "family": "claude",
-          "effort": "high",
-          "role_score": 89.53,
+          "model_id": "gpt-6.3-astra",
+          "family": "openai",
+          "effort": "medium",
+          "role_score": 88.17,
           "qual_adjustment": 0.0,
-          "coverage_pct": 75.0,
-          "effective_cents_per_turn": 86.4618,
-          "api_usd_per_turn": 0.8646,
-          "minutes_per_turn": 8.08,
-          "tool_error_pct": 0.634,
+          "coverage_pct": 85.0,
+          "effective_cents_per_turn": 108.1617,
+          "api_usd_per_turn": 1.0816,
+          "minutes_per_turn": 3.65,
+          "tool_error_pct": 0.575,
           "caution_flags": [
-            "hacker-news: nerfed_version",
-            "hacker-news: safety_concerns",
-            "hacker-news: bad_press",
-            "hacker-news: detached_from_reality",
-            "simon-willison: usage_restrictions",
-            "simon-willison: lead_balloon",
-            "simon-willison: mitnc_1_0"
+            "hacker-news: voice_quality",
+            "hacker-news: non_technical_writing",
+            "hacker-news: cost_to_capability",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: effort_regression",
+            "hacker-news: slow_down",
+            "hacker-news: errors",
+            "hacker-news: hype_gap",
+            "simon-willison: whole_lot_of_prompting"
           ],
           "providers": {
-            "anthropic": {
-              "model": "claude-sonnet-5-6",
-              "effort_key": "effort"
-            },
-            "openrouter": {
-              "model": "anthropic/claude-sonnet-5.6",
+            "openai": {
+              "model": "gpt-6.3-astra",
               "effort_key": "reasoning.effort"
             },
-            "bedrock": {
-              "model": "anthropic.claude-sonnet-5-6-v1:0",
-              "effort_key": "effort"
-            },
-            "vertex": {
-              "model": "claude-sonnet-5-6",
-              "effort_key": "effort"
-            }
-          }
-        },
-        {
-          "model_id": "gemini-4-helium",
-          "family": "gemini",
-          "effort": "xhigh",
-          "role_score": 87.32,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 90.0,
-          "effective_cents_per_turn": 57.2,
-          "api_usd_per_turn": 0.572,
-          "minutes_per_turn": 4.09,
-          "tool_error_pct": 0.934,
-          "caution_flags": [],
-          "providers": {
-            "google": {
-              "model": "gemini-4-helium",
-              "effort_key": "thinkingLevel"
-            },
-            "antigravity": {
-              "model": "gemini-4-helium",
-              "effort_key": "thought_level"
+            "codex": {
+              "model": "codex/gpt-6.3-astra",
+              "effort_key": "reasoningEffort"
             },
             "openrouter": {
-              "model": "google/gemini-4-helium",
+              "model": "openai/gpt-6.3-astra",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=128k"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 87.0,
+          "role_score": 87.74,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
           "effective_cents_per_turn": 74.7637,
@@ -437,13 +716,74 @@
               "model": "openai/gpt-6.2-sol",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=272k"
+              ]
+            },
+            {
+              "id": "long_horizon_coherence_drift",
+              "title": "Long-Horizon Autonomous Coherence Drift",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "misalignmentbench=63.2 (lt 65)"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gemini-4-helium",
+          "family": "gemini",
+          "effort": "xhigh",
+          "role_score": 87.37,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 90.0,
+          "effective_cents_per_turn": 57.2,
+          "api_usd_per_turn": 0.572,
+          "minutes_per_turn": 4.09,
+          "tool_error_pct": 0.934,
+          "caution_flags": [],
+          "providers": {
+            "google": {
+              "model": "gemini-4-helium",
+              "effort_key": "thinkingLevel"
+            },
+            "antigravity": {
+              "model": "gemini-4-helium",
+              "effort_key": "thought_level"
+            },
+            "openrouter": {
+              "model": "google/gemini-4-helium",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "high",
-          "role_score": 85.44,
+          "role_score": 86.14,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
           "effective_cents_per_turn": 64.0425,
@@ -467,24 +807,46 @@
               "model": "openai/gpt-6.2-sol",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=272k"
+              ]
+            },
+            {
+              "id": "long_horizon_coherence_drift",
+              "title": "Long-Horizon Autonomous Coherence Drift",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "misalignmentbench=63.2 (lt 65)"
+              ]
+            }
+          ]
         }
       ]
     },
     "heavy": {
       "layer": "A",
-      "summary": "Complex multi-file implementation, refactors, and autonomous engineering loops.",
+      "summary": "Complex multi-file implementation, refactors, and long-horizon autonomous engineering loops.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 46,
       "candidates": [
         {
           "model_id": "claude-opus-5.6",
           "family": "claude",
           "effort": "high",
-          "role_score": 93.91,
+          "role_score": 93.71,
           "qual_adjustment": 0.0,
-          "coverage_pct": 85.0,
+          "coverage_pct": 75.0,
           "effective_cents_per_turn": 118.6957,
           "api_usd_per_turn": 1.187,
           "minutes_per_turn": 5.95,
@@ -523,15 +885,62 @@
               "model": "claude-opus-5-6",
               "effort_key": "effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "caution_flag:refusal",
+                "caution_flag:false_positive",
+                "caution_flag:usage_restrictions",
+                "caution_flag:blocked_research"
+              ]
+            },
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=200k"
+              ]
+            },
+            {
+              "id": "long_horizon_coherence_drift",
+              "title": "Long-Horizon Autonomous Coherence Drift",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:long_running_tasks"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap",
+                "caution_flag:nerfed_version",
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
         },
         {
           "model_id": "claude-opus-5.6",
           "family": "claude",
           "effort": "medium",
-          "role_score": 92.47,
+          "role_score": 92.45,
           "qual_adjustment": 0.0,
-          "coverage_pct": 85.0,
+          "coverage_pct": 75.0,
           "effective_cents_per_turn": 90.127,
           "api_usd_per_turn": 0.9013,
           "minutes_per_turn": 4.75,
@@ -570,13 +979,60 @@
               "model": "claude-opus-5-6",
               "effort_key": "effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "caution_flag:refusal",
+                "caution_flag:false_positive",
+                "caution_flag:usage_restrictions",
+                "caution_flag:blocked_research"
+              ]
+            },
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=200k"
+              ]
+            },
+            {
+              "id": "long_horizon_coherence_drift",
+              "title": "Long-Horizon Autonomous Coherence Drift",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:long_running_tasks"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap",
+                "caution_flag:nerfed_version",
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "high",
-          "role_score": 92.09,
+          "role_score": 92.37,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 125.3595,
@@ -610,15 +1066,38 @@
               "model": "google/gemini-4-neon",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=31.7 (lt 35)",
+                "context_cliff=200k"
+              ]
+            },
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=1.04% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gemini-4-helium",
           "family": "gemini",
           "effort": "xhigh",
-          "role_score": 91.66,
+          "role_score": 90.85,
           "qual_adjustment": 0.0,
-          "coverage_pct": 85.0,
+          "coverage_pct": 75.0,
           "effective_cents_per_turn": 57.2,
           "api_usd_per_turn": 0.572,
           "minutes_per_turn": 4.09,
@@ -637,15 +1116,27 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gemini-4-helium",
           "family": "gemini",
           "effort": "high",
-          "role_score": 88.12,
+          "role_score": 87.54,
           "qual_adjustment": 0.0,
-          "coverage_pct": 85.0,
+          "coverage_pct": 75.0,
           "effective_cents_per_turn": 39.5,
           "api_usd_per_turn": 0.395,
           "minutes_per_turn": 3.16,
@@ -664,15 +1155,27 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.3-astra",
           "family": "openai",
           "effort": "high",
-          "role_score": 85.51,
+          "role_score": 85.1,
           "qual_adjustment": 0.0,
-          "coverage_pct": 85.0,
+          "coverage_pct": 75.0,
           "effective_cents_per_turn": 224.5038,
           "api_usd_per_turn": 2.245,
           "minutes_per_turn": 6.37,
@@ -701,15 +1204,37 @@
               "model": "openai/gpt-6.3-astra",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=128k"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "claude-sonnet-5.6",
           "family": "claude",
           "effort": "medium",
-          "role_score": 79.56,
+          "role_score": 80.18,
           "qual_adjustment": 0.0,
-          "coverage_pct": 85.0,
+          "coverage_pct": 75.0,
           "effective_cents_per_turn": 46.1868,
           "api_usd_per_turn": 0.4619,
           "minutes_per_turn": 4.99,
@@ -740,15 +1265,48 @@
               "model": "claude-sonnet-5-6",
               "effort_key": "effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "caution_flag:usage_restrictions"
+              ]
+            },
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=200k"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:nerfed_version",
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.3-astra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 78.9,
+          "role_score": 79.92,
           "qual_adjustment": 0.0,
-          "coverage_pct": 85.0,
+          "coverage_pct": 75.0,
           "effective_cents_per_turn": 108.1617,
           "api_usd_per_turn": 1.0816,
           "minutes_per_turn": 3.65,
@@ -777,79 +1335,35 @@
               "model": "openai/gpt-6.3-astra",
               "effort_key": "reasoning.effort"
             }
-          }
-        },
-        {
-          "model_id": "gpt-6.2-astra",
-          "family": "openai",
-          "effort": "medium",
-          "role_score": 70.89,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 100.0,
-          "effective_cents_per_turn": 75.4181,
-          "api_usd_per_turn": 0.7542,
-          "minutes_per_turn": 2.87,
-          "tool_error_pct": 0.171,
-          "caution_flags": [
-            "hacker-news: bad_experience",
-            "hacker-news: coherent_english_problems",
-            "hacker-news: legal_text_issues",
-            "hacker-news: benchmark_hype_gap",
-            "hacker-news: top_ai_image_is_cursed",
-            "hacker-news: inferior_to_anthropic",
-            "hacker-news: diminishing_returns"
-          ],
-          "providers": {
-            "openai": {
-              "model": "gpt-6.2-astra",
-              "effort_key": "reasoning.effort"
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=128k"
+              ]
             },
-            "codex": {
-              "model": "codex/gpt-6.2-astra",
-              "effort_key": "reasoningEffort"
-            },
-            "openrouter": {
-              "model": "openai/gpt-6.2-astra",
-              "effort_key": "reasoning.effort"
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
             }
-          }
-        },
-        {
-          "model_id": "kimi-k3.1",
-          "family": "kimi",
-          "effort": "high",
-          "role_score": 70.21,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 100.0,
-          "effective_cents_per_turn": 73.8889,
-          "api_usd_per_turn": 0.7389,
-          "minutes_per_turn": 4.69,
-          "tool_error_pct": 0.247,
-          "caution_flags": [
-            "hacker-news: nerfed_in_cybersecurity",
-            "hacker-news: offensive_cyber_capability_below_frontier",
-            "hacker-news: removed_cyber_related_data",
-            "hacker-news: high_latency",
-            "hacker-news: expensive",
-            "hacker-news: benchmark_hype_gap",
-            "hacker-news: hard_to_run_locally"
-          ],
-          "providers": {
-            "moonshot": {
-              "model": "kimi-k3.1",
-              "effort_key": "reasoning_effort"
-            },
-            "openrouter": {
-              "model": "moonshotai/kimi-k3.1",
-              "effort_key": "reasoning.effort"
-            }
-          }
+          ]
         },
         {
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "low",
-          "role_score": 68.77,
+          "role_score": 72.25,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 23.0693,
@@ -883,15 +1397,157 @@
               "model": "google/gemini-4-neon",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=31.7 (lt 35)",
+                "context_cliff=200k"
+              ]
+            },
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=1.04% (>0.9%)"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gpt-6.2-astra",
+          "family": "openai",
+          "effort": "medium",
+          "role_score": 71.81,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "effective_cents_per_turn": 75.4181,
+          "api_usd_per_turn": 0.7542,
+          "minutes_per_turn": 2.87,
+          "tool_error_pct": 0.171,
+          "caution_flags": [
+            "hacker-news: bad_experience",
+            "hacker-news: coherent_english_problems",
+            "hacker-news: legal_text_issues",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: top_ai_image_is_cursed",
+            "hacker-news: inferior_to_anthropic",
+            "hacker-news: diminishing_returns"
+          ],
+          "providers": {
+            "openai": {
+              "model": "gpt-6.2-astra",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6.2-astra",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6.2-astra",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=128k"
+              ]
+            },
+            {
+              "id": "long_horizon_coherence_drift",
+              "title": "Long-Horizon Autonomous Coherence Drift",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "misalignmentbench=59.7 (lt 65)"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gpt-6.2-sol",
+          "family": "openai",
+          "effort": "medium",
+          "role_score": 68.61,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "effective_cents_per_turn": 38.8699,
+          "api_usd_per_turn": 0.3887,
+          "minutes_per_turn": 3.83,
+          "tool_error_pct": 0.433,
+          "caution_flags": [
+            "theo-t3gg: over_engineering",
+            "theo-t3gg: complexity_bloat"
+          ],
+          "providers": {
+            "openai": {
+              "model": "gpt-6.2-sol",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6.2-sol",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6.2-sol",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=272k"
+              ]
+            },
+            {
+              "id": "long_horizon_coherence_drift",
+              "title": "Long-Horizon Autonomous Coherence Drift",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "misalignmentbench=63.2 (lt 65)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.1-sol",
           "family": "openai",
           "effort": "medium",
-          "role_score": 68.62,
+          "role_score": 66.55,
           "qual_adjustment": 0.0,
-          "coverage_pct": 85.0,
+          "coverage_pct": 90.0,
           "effective_cents_per_turn": 31.6627,
           "api_usd_per_turn": 0.3166,
           "minutes_per_turn": 3.98,
@@ -919,7 +1575,916 @@
               "model": "openai/gpt-6.1-sol",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=272k"
+              ]
+            },
+            {
+              "id": "long_horizon_coherence_drift",
+              "title": "Long-Horizon Autonomous Coherence Drift",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "misalignmentbench=45.5 (lt 65)"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "orchestrator": {
+      "layer": "A",
+      "summary": "Multi-agent delegation, cross-family worker briefing, handoff memory, and BS/failure detection.",
+      "hysteresis_hold": false,
+      "incumbent_present": true,
+      "rejected_count": 48,
+      "candidates": [
+        {
+          "model_id": "claude-opus-5.6",
+          "family": "claude",
+          "effort": "high",
+          "role_score": 85.23,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 50.0,
+          "effective_cents_per_turn": 118.6957,
+          "api_usd_per_turn": 1.187,
+          "minutes_per_turn": 5.95,
+          "tool_error_pct": 0.438,
+          "caution_flags": [
+            "hacker-news: nerfed_version",
+            "hacker-news: bad_press",
+            "hacker-news: catastrophic_potential",
+            "hacker-news: without_safeguards",
+            "simon-willison: benchmark_hype_gap",
+            "simon-willison: usage_restrictions",
+            "simon-willison: lead_balloon",
+            "simon-willison: mitigation_policy",
+            "hacker-news: false_positives",
+            "hacker-news: refusals",
+            "hacker-news: unusable",
+            "hacker-news: blocked_research",
+            "hacker-news: long_running_tasks",
+            "simon-willison: code_execution",
+            "simon-willison: malicious_filename"
+          ],
+          "providers": {
+            "anthropic": {
+              "model": "claude-opus-5-6",
+              "effort_key": "effort"
+            },
+            "openrouter": {
+              "model": "anthropic/claude-opus-5.6",
+              "effort_key": "reasoning.effort"
+            },
+            "bedrock": {
+              "model": "anthropic.claude-opus-5-6-v1:0",
+              "effort_key": "effort"
+            },
+            "vertex": {
+              "model": "claude-opus-5-6",
+              "effort_key": "effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "caution_flag:refusal",
+                "caution_flag:false_positive",
+                "caution_flag:usage_restrictions",
+                "caution_flag:blocked_research"
+              ]
+            },
+            {
+              "id": "cross_family_prompt_hoarding",
+              "title": "Cross-Family Delegation & Prompt Hoarding",
+              "classification": "prompt_mitigable",
+              "verdict": "mitigate_in_prompt",
+              "worth_mitigating": "conditional",
+              "matched_by": [
+                "model_profile:claude-opus-5.6",
+                "colleague-bench=53.7 (lt 56)"
+              ]
+            },
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=200k"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap",
+                "caution_flag:nerfed_version",
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gpt-6.3-astra",
+          "family": "openai",
+          "effort": "high",
+          "role_score": 84.87,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 80.0,
+          "effective_cents_per_turn": 224.5038,
+          "api_usd_per_turn": 2.245,
+          "minutes_per_turn": 6.37,
+          "tool_error_pct": 0.575,
+          "caution_flags": [
+            "hacker-news: voice_quality",
+            "hacker-news: non_technical_writing",
+            "hacker-news: cost_to_capability",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: effort_regression",
+            "hacker-news: slow_down",
+            "hacker-news: errors",
+            "hacker-news: hype_gap",
+            "simon-willison: whole_lot_of_prompting"
+          ],
+          "providers": {
+            "openai": {
+              "model": "gpt-6.3-astra",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6.3-astra",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6.3-astra",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=128k"
+              ]
+            },
+            {
+              "id": "sycophancy_rubber_stamping",
+              "title": "Sycophancy & Plausible-Output Rubber-Stamping",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "conditional",
+              "matched_by": [
+                "bsbench-v2=52.0 (lt 58)"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gemini-4-neon",
+          "family": "gemini",
+          "effort": "high",
+          "role_score": 83.98,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "effective_cents_per_turn": 125.3595,
+          "api_usd_per_turn": 1.2536,
+          "minutes_per_turn": 5.16,
+          "tool_error_pct": 1.036,
+          "caution_flags": [
+            "hacker-news: confusing_naming_convention",
+            "hacker-news: access_restrictions",
+            "hacker-news: expensive",
+            "hacker-news: release_fatigue",
+            "hacker-news: benchmaxed",
+            "hacker-news: misleading_benchmark",
+            "hacker-news: hard_to_access",
+            "hacker-news: slow"
+          ],
+          "providers": {
+            "google": {
+              "model": "gemini-4-neon",
+              "effort_key": "thinkingLevel"
+            },
+            "antigravity": {
+              "model": "gemini-4-neon",
+              "effort_key": "thought_level"
+            },
+            "vertex": {
+              "model": "gemini-4-neon",
+              "effort_key": "thinkingLevel"
+            },
+            "openrouter": {
+              "model": "google/gemini-4-neon",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=31.7 (lt 35)",
+                "context_cliff=200k"
+              ]
+            },
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=1.04% (>0.9%)"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gpt-6.3-astra",
+          "family": "openai",
+          "effort": "medium",
+          "role_score": 83.07,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 80.0,
+          "effective_cents_per_turn": 108.1617,
+          "api_usd_per_turn": 1.0816,
+          "minutes_per_turn": 3.65,
+          "tool_error_pct": 0.575,
+          "caution_flags": [
+            "hacker-news: voice_quality",
+            "hacker-news: non_technical_writing",
+            "hacker-news: cost_to_capability",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: effort_regression",
+            "hacker-news: slow_down",
+            "hacker-news: errors",
+            "hacker-news: hype_gap",
+            "simon-willison: whole_lot_of_prompting"
+          ],
+          "providers": {
+            "openai": {
+              "model": "gpt-6.3-astra",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6.3-astra",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6.3-astra",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=128k"
+              ]
+            },
+            {
+              "id": "sycophancy_rubber_stamping",
+              "title": "Sycophancy & Plausible-Output Rubber-Stamping",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "conditional",
+              "matched_by": [
+                "bsbench-v2=52.0 (lt 58)"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "claude-opus-5.6",
+          "family": "claude",
+          "effort": "medium",
+          "role_score": 82.86,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 50.0,
+          "effective_cents_per_turn": 90.127,
+          "api_usd_per_turn": 0.9013,
+          "minutes_per_turn": 4.75,
+          "tool_error_pct": 0.438,
+          "caution_flags": [
+            "hacker-news: nerfed_version",
+            "hacker-news: bad_press",
+            "hacker-news: catastrophic_potential",
+            "hacker-news: without_safeguards",
+            "simon-willison: benchmark_hype_gap",
+            "simon-willison: usage_restrictions",
+            "simon-willison: lead_balloon",
+            "simon-willison: mitigation_policy",
+            "hacker-news: false_positives",
+            "hacker-news: refusals",
+            "hacker-news: unusable",
+            "hacker-news: blocked_research",
+            "hacker-news: long_running_tasks",
+            "simon-willison: code_execution",
+            "simon-willison: malicious_filename"
+          ],
+          "providers": {
+            "anthropic": {
+              "model": "claude-opus-5-6",
+              "effort_key": "effort"
+            },
+            "openrouter": {
+              "model": "anthropic/claude-opus-5.6",
+              "effort_key": "reasoning.effort"
+            },
+            "bedrock": {
+              "model": "anthropic.claude-opus-5-6-v1:0",
+              "effort_key": "effort"
+            },
+            "vertex": {
+              "model": "claude-opus-5-6",
+              "effort_key": "effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "caution_flag:refusal",
+                "caution_flag:false_positive",
+                "caution_flag:usage_restrictions",
+                "caution_flag:blocked_research"
+              ]
+            },
+            {
+              "id": "cross_family_prompt_hoarding",
+              "title": "Cross-Family Delegation & Prompt Hoarding",
+              "classification": "prompt_mitigable",
+              "verdict": "mitigate_in_prompt",
+              "worth_mitigating": "conditional",
+              "matched_by": [
+                "model_profile:claude-opus-5.6",
+                "colleague-bench=53.7 (lt 56)"
+              ]
+            },
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=200k"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap",
+                "caution_flag:nerfed_version",
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gpt-6.2-astra",
+          "family": "openai",
+          "effort": "medium",
+          "role_score": 79.48,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "effective_cents_per_turn": 75.4181,
+          "api_usd_per_turn": 0.7542,
+          "minutes_per_turn": 2.87,
+          "tool_error_pct": 0.171,
+          "caution_flags": [
+            "hacker-news: bad_experience",
+            "hacker-news: coherent_english_problems",
+            "hacker-news: legal_text_issues",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: top_ai_image_is_cursed",
+            "hacker-news: inferior_to_anthropic",
+            "hacker-news: diminishing_returns"
+          ],
+          "providers": {
+            "openai": {
+              "model": "gpt-6.2-astra",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6.2-astra",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6.2-astra",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=128k"
+              ]
+            },
+            {
+              "id": "sycophancy_rubber_stamping",
+              "title": "Sycophancy & Plausible-Output Rubber-Stamping",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "conditional",
+              "matched_by": [
+                "bsbench-v2=55.0 (lt 58)"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gemini-4-neon",
+          "family": "gemini",
+          "effort": "low",
+          "role_score": 79.09,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "effective_cents_per_turn": 23.0693,
+          "api_usd_per_turn": 0.2307,
+          "minutes_per_turn": 1.44,
+          "tool_error_pct": 1.036,
+          "caution_flags": [
+            "hacker-news: confusing_naming_convention",
+            "hacker-news: access_restrictions",
+            "hacker-news: expensive",
+            "hacker-news: release_fatigue",
+            "hacker-news: benchmaxed",
+            "hacker-news: misleading_benchmark",
+            "hacker-news: hard_to_access",
+            "hacker-news: slow"
+          ],
+          "providers": {
+            "google": {
+              "model": "gemini-4-neon",
+              "effort_key": "thinkingLevel"
+            },
+            "antigravity": {
+              "model": "gemini-4-neon",
+              "effort_key": "thought_level"
+            },
+            "vertex": {
+              "model": "gemini-4-neon",
+              "effort_key": "thinkingLevel"
+            },
+            "openrouter": {
+              "model": "google/gemini-4-neon",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=31.7 (lt 35)",
+                "context_cliff=200k"
+              ]
+            },
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=1.04% (>0.9%)"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "claude-opus-5.5",
+          "family": "claude",
+          "effort": "medium",
+          "role_score": 77.84,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "effective_cents_per_turn": 75.2998,
+          "api_usd_per_turn": 0.753,
+          "minutes_per_turn": 3.62,
+          "tool_error_pct": 0.608,
+          "caution_flags": [
+            "hacker-news: outage",
+            "hacker-news: terrible_writing_style",
+            "hacker-news: ui_scrolling_horrific",
+            "hacker-news: uncertainty_about_fit",
+            "hacker-news: nerfed",
+            "hacker-news: overloaded_servers",
+            "hacker-news: dishonesty",
+            "hacker-news: shadiness",
+            "hacker-news: permission_requests",
+            "simon-willison: expensive"
+          ],
+          "providers": {
+            "anthropic": {
+              "model": "claude-opus-5-5",
+              "effort_key": "effort"
+            },
+            "openrouter": {
+              "model": "anthropic/claude-opus-5.5",
+              "effort_key": "reasoning.effort"
+            },
+            "bedrock": {
+              "model": "anthropic.claude-opus-5-5-v1:0",
+              "effort_key": "effort"
+            },
+            "vertex": {
+              "model": "claude-opus-5-5",
+              "effort_key": "effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "aa-cwe-bench-refusal-rate=9.2 (gt 5)"
+              ]
+            },
+            {
+              "id": "cross_family_prompt_hoarding",
+              "title": "Cross-Family Delegation & Prompt Hoarding",
+              "classification": "prompt_mitigable",
+              "verdict": "mitigate_in_prompt",
+              "worth_mitigating": "conditional",
+              "matched_by": [
+                "model_profile:claude-opus-5.5",
+                "colleague-bench=51.2 (lt 56)"
+              ]
+            },
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=27.8 (lt 35)",
+                "context_cliff=200k"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "claude-sonnet-5.6",
+          "family": "claude",
+          "effort": "medium",
+          "role_score": 76.66,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 50.0,
+          "effective_cents_per_turn": 46.1868,
+          "api_usd_per_turn": 0.4619,
+          "minutes_per_turn": 4.99,
+          "tool_error_pct": 0.634,
+          "caution_flags": [
+            "hacker-news: nerfed_version",
+            "hacker-news: safety_concerns",
+            "hacker-news: bad_press",
+            "hacker-news: detached_from_reality",
+            "simon-willison: usage_restrictions",
+            "simon-willison: lead_balloon",
+            "simon-willison: mitnc_1_0"
+          ],
+          "providers": {
+            "anthropic": {
+              "model": "claude-sonnet-5-6",
+              "effort_key": "effort"
+            },
+            "openrouter": {
+              "model": "anthropic/claude-sonnet-5.6",
+              "effort_key": "reasoning.effort"
+            },
+            "bedrock": {
+              "model": "anthropic.claude-sonnet-5-6-v1:0",
+              "effort_key": "effort"
+            },
+            "vertex": {
+              "model": "claude-sonnet-5-6",
+              "effort_key": "effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "caution_flag:usage_restrictions"
+              ]
+            },
+            {
+              "id": "cross_family_prompt_hoarding",
+              "title": "Cross-Family Delegation & Prompt Hoarding",
+              "classification": "prompt_mitigable",
+              "verdict": "mitigate_in_prompt",
+              "worth_mitigating": "conditional",
+              "matched_by": [
+                "colleague-bench=52.8 (lt 56)"
+              ]
+            },
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=200k"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:nerfed_version",
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gpt-6.1-sol",
+          "family": "openai",
+          "effort": "high",
+          "role_score": 66.38,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 90.0,
+          "effective_cents_per_turn": 52.0847,
+          "api_usd_per_turn": 0.5208,
+          "minutes_per_turn": 6.59,
+          "tool_error_pct": 0.269,
+          "caution_flags": [
+            "hacker-news: safety_concerns",
+            "hacker-news: rapid_release_cadence",
+            "hacker-news: price_becoming_main_battleground",
+            "hacker-news: usage_ending_sooner",
+            "hacker-news: panic_move",
+            "hacker-news: bad_press",
+            "hacker-news: billing_changes",
+            "hacker-news: critical_bug"
+          ],
+          "providers": {
+            "openai": {
+              "model": "gpt-6.1-sol",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6.1-sol",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6.1-sol",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "cross_family_prompt_hoarding",
+              "title": "Cross-Family Delegation & Prompt Hoarding",
+              "classification": "prompt_mitigable",
+              "verdict": "mitigate_in_prompt",
+              "worth_mitigating": "conditional",
+              "matched_by": [
+                "colleague-bench=48.8 (lt 56)"
+              ]
+            },
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=272k"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gpt-6.1-sol",
+          "family": "openai",
+          "effort": "medium",
+          "role_score": 66.24,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 90.0,
+          "effective_cents_per_turn": 31.6627,
+          "api_usd_per_turn": 0.3166,
+          "minutes_per_turn": 3.98,
+          "tool_error_pct": 0.269,
+          "caution_flags": [
+            "hacker-news: safety_concerns",
+            "hacker-news: rapid_release_cadence",
+            "hacker-news: price_becoming_main_battleground",
+            "hacker-news: usage_ending_sooner",
+            "hacker-news: panic_move",
+            "hacker-news: bad_press",
+            "hacker-news: billing_changes",
+            "hacker-news: critical_bug"
+          ],
+          "providers": {
+            "openai": {
+              "model": "gpt-6.1-sol",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6.1-sol",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6.1-sol",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "cross_family_prompt_hoarding",
+              "title": "Cross-Family Delegation & Prompt Hoarding",
+              "classification": "prompt_mitigable",
+              "verdict": "mitigate_in_prompt",
+              "worth_mitigating": "conditional",
+              "matched_by": [
+                "colleague-bench=48.8 (lt 56)"
+              ]
+            },
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=272k"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "kimi-k3.1",
+          "family": "kimi",
+          "effort": "high",
+          "role_score": 54.29,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 80.0,
+          "effective_cents_per_turn": 73.8889,
+          "api_usd_per_turn": 0.7389,
+          "minutes_per_turn": 4.69,
+          "tool_error_pct": 0.247,
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
+          "providers": {
+            "moonshot": {
+              "model": "kimi-k3.1",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "moonshotai/kimi-k3.1",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "cross_family_prompt_hoarding",
+              "title": "Cross-Family Delegation & Prompt Hoarding",
+              "classification": "prompt_mitigable",
+              "verdict": "mitigate_in_prompt",
+              "worth_mitigating": "conditional",
+              "matched_by": [
+                "colleague-bench=48.6 (lt 56)"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -927,7 +2492,7 @@
       "layer": "A",
       "summary": "Fast, reliable everyday coding, Q&A, and interactive tool use.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 66,
       "candidates": [
         {
@@ -955,7 +2520,19 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gemini-4-helium",
@@ -982,7 +2559,19 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gemini-4-neon",
@@ -1022,7 +2611,19 @@
               "model": "google/gemini-4-neon",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=1.04% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.1-terra",
@@ -1054,7 +2655,19 @@
               "model": "openai/gpt-6.1-terra",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "glm-5.3",
@@ -1109,7 +2722,19 @@
               "model": "openai/gpt-6.1-terra",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "glm-5.3-flash",
@@ -1159,7 +2784,19 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "claude-haiku-5.5",
@@ -1190,7 +2827,19 @@
               "model": "anthropic.claude-haiku-5-5-v1:0",
               "effort_key": "effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=1.61% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "claude-haiku-5.5",
@@ -1221,7 +2870,19 @@
               "model": "anthropic.claude-haiku-5-5-v1:0",
               "effort_key": "effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=1.61% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6-luna",
@@ -1248,7 +2909,19 @@
               "model": "openai/gpt-6-luna",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1256,7 +2929,7 @@
       "layer": "A",
       "summary": "High-volume mechanical tasks, triage, classification, and fast subagents.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 70,
       "candidates": [
         {
@@ -1289,7 +2962,19 @@
               "model": "openai/gpt-6.1-terra",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "glm-5.3-flash",
@@ -1343,7 +3028,19 @@
               "model": "anthropic.claude-haiku-5-5-v1:0",
               "effort_key": "effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=1.61% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "claude-haiku-5.5",
@@ -1374,7 +3071,19 @@
               "model": "anthropic.claude-haiku-5-5-v1:0",
               "effort_key": "effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=1.61% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "claude-haiku-5.5",
@@ -1405,7 +3114,19 @@
               "model": "anthropic.claude-haiku-5-5-v1:0",
               "effort_key": "effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=1.61% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6-luna",
@@ -1432,7 +3153,19 @@
               "model": "openai/gpt-6-luna",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6-luna",
@@ -1459,7 +3192,19 @@
               "model": "openai/gpt-6-luna",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1467,7 +3212,7 @@
       "layer": "B",
       "summary": "Frontend UI, layout craft, anti-slop visual hierarchy, and image-to-code.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 57,
       "candidates": [
         {
@@ -1505,7 +3250,19 @@
               "model": "openai/gpt-6.3-astra",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "claude-fable-5.2",
@@ -1532,7 +3289,19 @@
               "model": "anthropic/claude-fable-5.2",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "claude-opus-5.5",
@@ -1574,7 +3343,19 @@
               "model": "claude-opus-5-5",
               "effort_key": "effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "aa-cwe-bench-refusal-rate=9.2 (gt 5)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.2-astra",
@@ -1609,7 +3390,19 @@
               "model": "openai/gpt-6.2-astra",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.2-sol",
@@ -1671,7 +3464,19 @@
               "model": "openai/gpt-6.1-terra",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "kimi-k3.1",
@@ -1702,7 +3507,19 @@
               "model": "moonshotai/kimi-k3.1",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gemini-4-neon",
@@ -1742,7 +3559,19 @@
               "model": "google/gemini-4-neon",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=1.04% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gemini-4-neon",
@@ -1782,7 +3611,19 @@
               "model": "google/gemini-4-neon",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=1.04% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.1-terra",
@@ -1814,7 +3655,19 @@
               "model": "openai/gpt-6.1-terra",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "glm-5.3",
@@ -1864,7 +3717,19 @@
               "model": "openai/gpt-6-luna",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1872,7 +3737,7 @@
       "layer": "B",
       "summary": "3D scene generation, Three.js/WebGL, CAD, and spatial reasoning.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 60,
       "candidates": [
         {
@@ -1910,7 +3775,19 @@
               "model": "openai/gpt-6.3-astra",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.2-astra",
@@ -1945,7 +3822,19 @@
               "model": "openai/gpt-6.2-astra",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.2-sol",
@@ -2002,7 +3891,19 @@
               "model": "anthropic/claude-fable-5.2",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "claude-fable-5.2",
@@ -2029,7 +3930,19 @@
               "model": "anthropic/claude-fable-5.2",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "claude-opus-5.5",
@@ -2071,7 +3984,19 @@
               "model": "claude-opus-5-5",
               "effort_key": "effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "aa-cwe-bench-refusal-rate=9.2 (gt 5)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "kimi-k3.1",
@@ -2102,7 +4027,19 @@
               "model": "moonshotai/kimi-k3.1",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6-luna",
@@ -2129,7 +4066,19 @@
               "model": "openai/gpt-6-luna",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -2137,7 +4086,7 @@
       "layer": "B",
       "summary": "Long-form prose, editorial clarity, and low-slop communication.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 47,
       "candidates": [
         {
@@ -2165,7 +4114,19 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.3-astra",
@@ -2202,7 +4163,19 @@
               "model": "openai/gpt-6.3-astra",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gemini-4-helium",
@@ -2229,7 +4202,19 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gemini-4-helium",
@@ -2256,7 +4241,19 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "claude-fable-5.2",
@@ -2283,7 +4280,19 @@
               "model": "anthropic/claude-fable-5.2",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "kimi-k3.1",
@@ -2314,7 +4323,19 @@
               "model": "moonshotai/kimi-k3.1",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.2-astra",
@@ -2349,7 +4370,19 @@
               "model": "openai/gpt-6.2-astra",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "claude-opus-5.5",
@@ -2391,7 +4424,19 @@
               "model": "claude-opus-5-5",
               "effort_key": "effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "aa-cwe-bench-refusal-rate=9.2 (gt 5)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "glm-5.3",
@@ -2456,7 +4501,19 @@
               "model": "claude-opus-5-5",
               "effort_key": "effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "aa-cwe-bench-refusal-rate=9.2 (gt 5)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.1-terra",
@@ -2488,7 +4545,19 @@
               "model": "openai/gpt-6.1-terra",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.1-terra",
@@ -2520,7 +4589,19 @@
               "model": "openai/gpt-6.1-terra",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -2528,7 +4609,7 @@
       "layer": "B",
       "summary": "Adversarial code review, sycophancy resistance, security audit, and BS detection.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 64,
       "candidates": [
         {
@@ -2564,7 +4645,29 @@
               "model": "openai/gpt-6.2-astra",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "sycophancy_rubber_stamping",
+              "title": "Sycophancy & Plausible-Output Rubber-Stamping",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "conditional",
+              "matched_by": [
+                "bsbench-v2=55.0 (lt 58)"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.2-sol",
@@ -2594,7 +4697,19 @@
               "model": "openai/gpt-6.2-sol",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "sycophancy_rubber_stamping",
+              "title": "Sycophancy & Plausible-Output Rubber-Stamping",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "conditional",
+              "matched_by": [
+                "bsbench-v2=46.0 (lt 58)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "claude-opus-5.5",
@@ -2636,7 +4751,19 @@
               "model": "claude-opus-5-5",
               "effort_key": "effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "aa-cwe-bench-refusal-rate=9.2 (gt 5)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gemini-4-neon",
@@ -2676,7 +4803,19 @@
               "model": "google/gemini-4-neon",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=1.04% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.2-sol",
@@ -2706,7 +4845,19 @@
               "model": "openai/gpt-6.2-sol",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "sycophancy_rubber_stamping",
+              "title": "Sycophancy & Plausible-Output Rubber-Stamping",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "conditional",
+              "matched_by": [
+                "bsbench-v2=46.0 (lt 58)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gemini-4-neon",
@@ -2746,7 +4897,19 @@
               "model": "google/gemini-4-neon",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=1.04% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "kimi-k3.1",
@@ -2777,7 +4940,19 @@
               "model": "moonshotai/kimi-k3.1",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "glm-5.3",
@@ -2827,7 +5002,19 @@
               "model": "openai/gpt-6-luna",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6-luna",
@@ -2854,7 +5041,19 @@
               "model": "openai/gpt-6-luna",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6-luna",
@@ -2881,7 +5080,19 @@
               "model": "openai/gpt-6-luna",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         }
       ],
       "cross_family": true
@@ -2890,7 +5101,7 @@
       "layer": "B",
       "summary": "Financial analysis, spreadsheet/briefcase workflows, and low-hallucination reasoning.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 50,
       "candidates": [
         {
@@ -2931,7 +5142,30 @@
               "model": "google/gemini-4-neon",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=31.7 (lt 35)",
+                "context_cliff=200k"
+              ]
+            },
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=1.04% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gemini-4-helium",
@@ -2958,7 +5192,19 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gemini-4-helium",
@@ -2985,7 +5231,19 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "claude-opus-5.6",
@@ -3032,7 +5290,44 @@
               "model": "claude-opus-5-6",
               "effort_key": "effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "caution_flag:refusal",
+                "caution_flag:false_positive",
+                "caution_flag:usage_restrictions",
+                "caution_flag:blocked_research"
+              ]
+            },
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=200k"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap",
+                "caution_flag:nerfed_version",
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
         },
         {
           "model_id": "claude-opus-5.6",
@@ -3079,7 +5374,44 @@
               "model": "claude-opus-5-6",
               "effort_key": "effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "caution_flag:refusal",
+                "caution_flag:false_positive",
+                "caution_flag:usage_restrictions",
+                "caution_flag:blocked_research"
+              ]
+            },
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=200k"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap",
+                "caution_flag:nerfed_version",
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gemini-4-neon",
@@ -3119,7 +5451,30 @@
               "model": "google/gemini-4-neon",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=31.7 (lt 35)",
+                "context_cliff=200k"
+              ]
+            },
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=1.04% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "claude-sonnet-5.6",
@@ -3158,7 +5513,40 @@
               "model": "claude-sonnet-5-6",
               "effort_key": "effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "caution_flag:usage_restrictions"
+              ]
+            },
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=200k"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:nerfed_version",
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.3-astra",
@@ -3195,7 +5583,29 @@
               "model": "openai/gpt-6.3-astra",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=128k"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "glm-5.3",
@@ -3218,7 +5628,19 @@
               "model": "opencode/glm-5.3",
               "effort_key": "variant"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=17.2 (lt 35)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gemini-4-helium",
@@ -3245,7 +5667,19 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "kimi-k3.1",
@@ -3276,7 +5710,19 @@
               "model": "moonshotai/kimi-k3.1",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.2-astra",
@@ -3311,7 +5757,29 @@
               "model": "openai/gpt-6.2-astra",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "context_cliff=128k"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -3319,7 +5787,7 @@
       "layer": "B",
       "summary": "Incident response, security hardening, terminal ops, and strict tool reliability.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 62,
       "candidates": [
         {
@@ -3357,7 +5825,19 @@
               "model": "openai/gpt-6.3-astra",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.2-astra",
@@ -3392,7 +5872,19 @@
               "model": "openai/gpt-6.2-astra",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.1-sol",
@@ -3428,7 +5920,19 @@
               "model": "openai/gpt-6.1-sol",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
         },
         {
           "model_id": "kimi-k3.1",
@@ -3459,7 +5963,19 @@
               "model": "moonshotai/kimi-k3.1",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
         },
         {
           "model_id": "claude-opus-5.5",
@@ -3501,7 +6017,19 @@
               "model": "claude-opus-5-5",
               "effort_key": "effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "aa-cwe-bench-refusal-rate=9.2 (gt 5)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "claude-opus-5.5",
@@ -3543,7 +6071,19 @@
               "model": "claude-opus-5-5",
               "effort_key": "effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "aa-cwe-bench-refusal-rate=9.2 (gt 5)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "gpt-6.2-sol",
@@ -3646,7 +6186,19 @@
               "model": "openai/gpt-6-luna",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "glm-5.3-flash",
@@ -3696,7 +6248,19 @@
               "model": "openai/gpt-6-luna",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.93% (>0.9%)"
+              ]
+            }
+          ]
         }
       ]
     }
@@ -4316,7 +6880,7 @@
       "release_date": "2026-09-30",
       "open_weights": false,
       "aa_score": 50.51,
-      "coverage_pct": 80.6,
+      "coverage_pct": 78.4,
       "tool_error_pct": 2.599,
       "status": "quarantined",
       "quarantine_reasons": [
@@ -4330,11 +6894,11 @@
       "release_date": "2026-10-12",
       "open_weights": false,
       "aa_score": 46.49,
-      "coverage_pct": 35.5,
+      "coverage_pct": 35.1,
       "tool_error_pct": null,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 35.5% < 60%",
+        "coverage 35.1% < 60%",
         "tool_error unmeasured"
       ]
     },
@@ -4345,11 +6909,11 @@
       "release_date": "2026-12-03",
       "open_weights": false,
       "aa_score": 43.39,
-      "coverage_pct": 45.2,
+      "coverage_pct": 43.2,
       "tool_error_pct": 0.435,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 45.2% < 60%"
+        "coverage 43.2% < 60%"
       ]
     },
     {
@@ -4359,11 +6923,11 @@
       "release_date": "2026-12-02",
       "open_weights": true,
       "aa_score": 37.17,
-      "coverage_pct": 45.2,
+      "coverage_pct": 51.4,
       "tool_error_pct": 0.628,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 45.2% < 60%"
+        "coverage 51.4% < 60%"
       ]
     },
     {
@@ -4373,11 +6937,11 @@
       "release_date": "2026-12-17",
       "open_weights": true,
       "aa_score": 36.74,
-      "coverage_pct": 41.9,
+      "coverage_pct": 40.5,
       "tool_error_pct": 1.102,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 41.9% < 60%"
+        "coverage 40.5% < 60%"
       ]
     },
     {
@@ -4387,11 +6951,11 @@
       "release_date": "2026-12-01",
       "open_weights": true,
       "aa_score": 35.07,
-      "coverage_pct": 41.9,
+      "coverage_pct": 45.9,
       "tool_error_pct": null,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 41.9% < 60%",
+        "coverage 45.9% < 60%",
         "tool_error unmeasured"
       ]
     },
@@ -4402,11 +6966,11 @@
       "release_date": "2026-12-17",
       "open_weights": true,
       "aa_score": 33.52,
-      "coverage_pct": 38.7,
+      "coverage_pct": 35.1,
       "tool_error_pct": 1.506,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 38.7% < 60%",
+        "coverage 35.1% < 60%",
         "tool_error 1.51% > 1.5%"
       ]
     },
@@ -4417,11 +6981,11 @@
       "release_date": "2026-12-18",
       "open_weights": true,
       "aa_score": 30.96,
-      "coverage_pct": 32.3,
+      "coverage_pct": 29.7,
       "tool_error_pct": 0.611,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 32.3% < 60%"
+        "coverage 29.7% < 60%"
       ]
     },
     {
@@ -4431,11 +6995,11 @@
       "release_date": "2026-10-22",
       "open_weights": true,
       "aa_score": 29.65,
-      "coverage_pct": 22.6,
+      "coverage_pct": 21.6,
       "tool_error_pct": null,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 22.6% < 60%",
+        "coverage 21.6% < 60%",
         "tool_error unmeasured"
       ]
     },
@@ -4446,11 +7010,11 @@
       "release_date": "2026-12-05",
       "open_weights": true,
       "aa_score": 29.54,
-      "coverage_pct": 25.8,
+      "coverage_pct": 24.3,
       "tool_error_pct": null,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 25.8% < 60%",
+        "coverage 24.3% < 60%",
         "tool_error unmeasured"
       ]
     },
@@ -4461,11 +7025,11 @@
       "release_date": "2026-10-19",
       "open_weights": true,
       "aa_score": 29.06,
-      "coverage_pct": 48.4,
+      "coverage_pct": 48.6,
       "tool_error_pct": 3.804,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 48.4% < 60%",
+        "coverage 48.6% < 60%",
         "tool_error 3.80% > 1.5%"
       ]
     },
@@ -4476,11 +7040,11 @@
       "release_date": "2026-11-23",
       "open_weights": true,
       "aa_score": 28.91,
-      "coverage_pct": 25.8,
+      "coverage_pct": 24.3,
       "tool_error_pct": null,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 25.8% < 60%",
+        "coverage 24.3% < 60%",
         "tool_error unmeasured"
       ]
     },
@@ -4491,11 +7055,11 @@
       "release_date": "2026-11-05",
       "open_weights": true,
       "aa_score": 27.88,
-      "coverage_pct": 54.8,
+      "coverage_pct": 56.8,
       "tool_error_pct": 0.215,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 54.8% < 60%"
+        "coverage 56.8% < 60%"
       ]
     },
     {
@@ -4505,11 +7069,11 @@
       "release_date": "2026-10-15",
       "open_weights": true,
       "aa_score": 24.88,
-      "coverage_pct": 38.7,
+      "coverage_pct": 37.8,
       "tool_error_pct": 0.402,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 38.7% < 60%"
+        "coverage 37.8% < 60%"
       ]
     }
   ]

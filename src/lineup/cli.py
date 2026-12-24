@@ -10,7 +10,14 @@ from typing import Any, Dict, List
 
 import yaml
 
-from lineup.compiler import compile_lineup
+from lineup.compiler import compile_lineup, merge_local_eval_overlays
+from lineup.orch_eval import (
+    estimate_token_budget,
+    make_mock_callers,
+    openai_compat_chat,
+    run_orch_eval,
+    write_eval_overlay,
+)
 from lineup.qualitative import ingest_qualitative_dossiers
 from lineup.readme_gen import update_readme
 from lineup.replay import run_historical_replay
@@ -18,6 +25,7 @@ from lineup.schema import load_json, load_yaml, validate_json_schema, validate_r
 from lineup.site_gen import write_site_bundle
 from lineup.sources import load_priors_snapshot
 from lineup.synthesis import apply_synthesis_mode
+from lineup.triage import attach_failure_triage
 
 
 def _repo_root(arg: str | None) -> Path:
@@ -75,6 +83,9 @@ def cmd_compile(args: argparse.Namespace) -> int:
 
     snap_src = args.snapshot or _priors_url(sources_cfg)
     snapshot = load_priors_snapshot(snap_src)
+    snapshot = merge_local_eval_overlays(snapshot, root / "data/evals")
+    fm_path = root / "config/failure-modes.yaml"
+    failure_modes_cfg = load_yaml(fm_path) if fm_path.exists() else None
 
     prev_path = root / "profiles/lineup.json"
     prev_lineup = load_json(prev_path) if prev_path.exists() and not args.no_hysteresis else None
@@ -105,6 +116,7 @@ def cmd_compile(args: argparse.Namespace) -> int:
         min_score_gain=min_gain,
         min_cost_reduction_pct=min_cut,
     )
+    lineup = attach_failure_triage(lineup, snapshot, failure_modes_cfg)
 
     errs = validate_json_schema(lineup, root / "schemas/lineup.schema.json")
     if errs:
@@ -182,6 +194,9 @@ def cmd_replay(args: argparse.Namespace) -> int:
 
     snap_src = args.snapshot or _priors_url(sources_cfg)
     snapshot = load_priors_snapshot(snap_src)
+    snapshot = merge_local_eval_overlays(snapshot, root / "data/evals")
+    fm_path = root / "config/failure-modes.yaml"
+    failure_modes_cfg = load_yaml(fm_path) if fm_path.exists() else None
     modes = [m.strip() for m in args.modes.split(",") if m.strip()]
 
     report = run_historical_replay(
@@ -232,6 +247,9 @@ def cmd_fetch_qual(args: argparse.Namespace) -> int:
     sources_cfg = load_yaml(root / "config/sources.yaml")
     snap_src = args.snapshot or _priors_url(sources_cfg)
     snapshot = load_priors_snapshot(snap_src)
+    snapshot = merge_local_eval_overlays(snapshot, root / "data/evals")
+    fm_path = root / "config/failure-modes.yaml"
+    failure_modes_cfg = load_yaml(fm_path) if fm_path.exists() else None
 
     stats = ingest_qualitative_dossiers(
         root,
@@ -261,6 +279,65 @@ def cmd_build_site(args: argparse.Namespace) -> int:
         f"accepted={'yes' if (bundle.get('channels') or {}).get('accepted') else 'no'}, "
         f"channel_diffs={diff_n})."
     )
+    return 0
+
+
+def cmd_eval_orch(args: argparse.Namespace) -> int:
+    root = _repo_root(args.root)
+    workers = [w.strip() for w in args.workers.split(",") if w.strip()]
+    if args.estimate:
+        est = estimate_token_budget(
+            num_workers=len(workers),
+            orch_in_per_m=args.orch_in_price,
+            orch_out_per_m=args.orch_out_price,
+            worker_in_per_m=args.worker_in_price,
+            worker_out_per_m=args.worker_out_price,
+        )
+        print(json.dumps(est, indent=2))
+        return 0
+
+    if args.dry_run:
+        orch_caller, w_callers = make_mock_callers(args.mock_profile)
+        res = run_orch_eval(
+            candidate_model=args.model,
+            effort=args.effort,
+            fixed_workers=list(w_callers.keys()),
+            orch_caller=orch_caller,
+            worker_callers=w_callers,
+        )
+        print(json.dumps({k: v for k, v in res.items() if k != "details"}, indent=2))
+        return 0
+
+    orch_caller = lambda sp, up: openai_compat_chat(
+        model=args.model,
+        system_prompt=sp,
+        user_prompt=up,
+        base_url=args.base_url,
+        api_key=args.api_key,
+    )
+    w_callers = {
+        w: (
+            lambda sp, up, wm=w: openai_compat_chat(
+                model=wm,
+                system_prompt=sp,
+                user_prompt=up,
+                base_url=args.worker_base_url or args.base_url,
+                api_key=args.worker_api_key or args.api_key,
+            )
+        )
+        for w in workers
+    }
+    res = run_orch_eval(
+        candidate_model=args.model,
+        effort=args.effort,
+        fixed_workers=workers,
+        orch_caller=orch_caller,
+        worker_callers=w_callers,
+    )
+    if args.write_overlay:
+        out_path = Path(args.out) if args.out else (root / "data/evals/orch-eval.json")
+        write_eval_overlay(out_path, res)
+    print(json.dumps({k: v for k, v in res.items() if k != "details"}, indent=2))
     return 0
 
 
@@ -308,6 +385,29 @@ def build_parser() -> argparse.ArgumentParser:
     p_qual.add_argument("--max-hn-threads", type=int, default=2)
     p_qual.add_argument("--hn-min-points", type=int, default=40)
     p_qual.set_defaults(func=cmd_fetch_qual)
+
+    p_orch = sub.add_parser("eval-orch", help="Run or cost-estimate the Day-1 Fixed-Worker Orchestration Eval")
+    p_orch.add_argument("--model", default="mock-orchestrator", help="Candidate orchestrator model ID")
+    p_orch.add_argument("--effort", default="high", help="Effort tag recorded in variantId")
+    p_orch.add_argument(
+        "--workers",
+        default="deepseek-v4.1-flash-free,gpt-5.4-mini",
+        help="Comma-separated cross-family fixed worker model IDs",
+    )
+    p_orch.add_argument("--estimate", action="store_true", help="Print token and USD cost estimate without calling APIs")
+    p_orch.add_argument("--dry-run", action="store_true", help="Run full 20-task suite offline with mock callers")
+    p_orch.add_argument("--mock-profile", default="strong", choices=["strong", "hoarder", "leaky", "rubber_stamp"])
+    p_orch.add_argument("--base-url", default=None, help="OpenAI-compatible base URL for candidate orchestrator")
+    p_orch.add_argument("--api-key", default=None)
+    p_orch.add_argument("--worker-base-url", default=None, help="Optional separate base URL for fixed workers")
+    p_orch.add_argument("--worker-api-key", default=None)
+    p_orch.add_argument("--write-overlay", action="store_true", help="Write Priors-compatible overlay to data/evals/orch-eval.json")
+    p_orch.add_argument("--out", default=None, help="Custom overlay output path")
+    p_orch.add_argument("--orch-in-price", type=float, default=5.0)
+    p_orch.add_argument("--orch-out-price", type=float, default=25.0)
+    p_orch.add_argument("--worker-in-price", type=float, default=0.25)
+    p_orch.add_argument("--worker-out-price", type=float, default=1.0)
+    p_orch.set_defaults(func=cmd_eval_orch)
 
     return p
 

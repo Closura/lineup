@@ -34,14 +34,15 @@ roles:
       aa-frontiercode-2-0: 20
       aa-terminalbench-v4-1: 15
       frontierswe-v2: 15
-      aa-briefcase: 15
-      aa-terminalbench-science: 15
+      aa-briefcase: 10
+      aa-terminalbench-science: 10
+      aa-mlcr-aa: 10
       aa-hle-diamond: 10
       honeybench-v0.2.2: 10
 
   heavy:
     layer: A
-    summary: "Complex multi-file implementation, refactors, and autonomous engineering loops."
+    summary: "Complex multi-file implementation, refactors, and long-horizon autonomous engineering loops."
     max_effective_cents_per_turn:
       subs-standard: 4.5
       api-payg: 230.0
@@ -52,9 +53,27 @@ roles:
       aa-frontiercode-2-0: 25
       aa-terminalbench-v4-1: 20
       swe-atlas-v1-1: 15
-      aa-automationbench-aa: 15
-      aa-briefcase: 15
+      aa-automationbench-aa: 10
+      aa-briefcase: 10
+      misalignmentbench: 10
       aa-omniscience-v1-1-non-hallucination: 10
+
+  orchestrator:
+    layer: A
+    summary: "Multi-agent delegation, cross-family worker briefing, handoff memory, and BS/failure detection."
+    max_effective_cents_per_turn:
+      subs-standard: 8.0
+      api-payg: 260.0
+      free-tier: 0.0
+    max_minutes_per_turn: 8.0
+    max_tool_error_pct: 1.5
+    weights:
+      colleague-bench: 25
+      corpo-index-orchestrator: 20
+      frontiermemory-v1.2: 15
+      arena-agent-steerability: 15
+      bsbench-v2: 15
+      aa-automationbench-aa: 10
 
   daily:
     layer: A
