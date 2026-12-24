@@ -81,8 +81,8 @@ jobs:
         env:
           TRIGGER_REASON: ${{ github.event.inputs.trigger_reason || github.event.client_payload.trigger_reason || github.event_name }}
         run: |
-          # Safety boundary: automated bot commits may touch ONLY generated profile/dossier/README/site-data/banner paths.
-          UNEXPECTED=$(git status --porcelain -uall | cut -c4- | grep -vE '^(profiles/|dossiers/|site/data/|assets/header-(light|dark)\.svg$|README\.md$)' || true)
+          # Safety boundary: automated bot commits may touch ONLY generated profile/dossier/README/site-data/wordmark paths.
+          UNEXPECTED=$(git status --porcelain -uall | cut -c4- | grep -vE '^(profiles/|dossiers/|site/data/|assets/(wordmark|header)-(light|dark)\.svg$|README\.md$)' || true)
           if [ -n "$UNEXPECTED" ]; then
             echo "ERROR: unexpected modified paths: $UNEXPECTED" >&2
             exit 1

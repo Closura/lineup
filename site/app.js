@@ -19,6 +19,24 @@
     minimax: "var(--lab-minimax)",
   };
 
+  const LAB_LABELS = {
+    claude: "Anthropic",
+    anthropic: "Anthropic",
+    openai: "OpenAI",
+    gemini: "Google",
+    google: "Google",
+    meta: "Meta",
+    deepseek: "DeepSeek",
+    glm: "Zhipu",
+    zhipu: "Zhipu",
+    kimi: "Moonshot",
+    moonshot: "Moonshot",
+    mistral: "Mistral",
+    grok: "xAI",
+    xai: "xAI",
+    minimax: "MiniMax",
+  };
+
   const ROLE_ORDER = [
     "advisor",
     "heavy",
@@ -33,6 +51,7 @@
   ];
 
   const EFFORT_ORDER = ["minimal", "low", "medium", "high", "xhigh", "max"];
+  const VIEW_ORDER = ["lineup", "frontier", "dossiers", "replay", "staging"];
 
   const state = {
     bundle: null,
@@ -42,20 +61,27 @@
     selectedRole: "advisor",
     selectedCandidateIdx: 0,
     barMode: "roles", // "roles" | "candidates"
+    consumeMode: "humans", // "humans" | "agents" | "json"
+    consumeLang: "curl", // "curl" | "ts" | "py"
+    inspectorTab: "providers", // "providers" | "json"
+    flagsExpanded: false,
     search: "",
     // Frontier view state
     frontierRole: "all",
     frontierMetric: "cost", // "cost" | "time"
     frontierScale: "log", // "log" | "linear"
+    frontierPreset: "all", // "all" | "pareto" | "free" | "fast"
     frontierPareto: true,
     frontierHiddenModels: new Set(),
     frontierEfforts: new Set(EFFORT_ORDER),
     frontierSearch: "",
+    frontierHoverModel: null,
+    frontierPinned: null,
     // Dossier view state
-    dossierFilter: "all", // "all" | "cautions" | "negative" | "positive" | "accepted"
+    dossierFilter: "all",
     dossierSearch: "",
     // Replay view state
-    replayFilter: "all", // "all" | "keepers" | "diff" | "dossiers"
+    replayFilter: "all",
   };
 
   function esc(str) {
@@ -68,8 +94,12 @@
   }
 
   function labColor(family) {
-    const key = String(family || "").toLowerCase();
-    return LAB_COLORS[key] || "var(--lab-default)";
+    return LAB_COLORS[String(family || "").toLowerCase()] || "var(--lab-default)";
+  }
+
+  function labLabel(family) {
+    const k = String(family || "").toLowerCase();
+    return LAB_LABELS[k] || (family ? String(family) : "Other");
   }
 
   function labSvg(family) {
@@ -169,19 +199,67 @@
   }
 
   function orderedRoles(rolesMap) {
-    const keys = Object.keys(rolesMap || {});
-    return keys.sort((a, b) => {
+    return Object.keys(rolesMap || {}).sort((a, b) => {
       const ia = ROLE_ORDER.indexOf(a);
       const ib = ROLE_ORDER.indexOf(b);
       return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
     });
   }
 
+  function copyText(text, btn) {
+    const done = () => {
+      if (!btn) return;
+      const prev = btn.textContent;
+      btn.textContent = "Copied";
+      setTimeout(() => {
+        btn.textContent = prev;
+      }, 1300);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+    } catch (_) {}
+    document.body.removeChild(ta);
+    if (cb) cb();
+  }
+
+  function showTooltip(evt, html) {
+    const tt = document.getElementById("chart-tooltip");
+    if (!tt) return;
+    tt.innerHTML = html;
+    tt.hidden = false;
+    const pad = 14;
+    const rect = tt.getBoundingClientRect();
+    let x = evt.clientX + pad;
+    let y = evt.clientY - rect.height - pad;
+    if (x + rect.width > window.innerWidth - 10) x = evt.clientX - rect.width - pad;
+    if (y < 10) y = evt.clientY + pad;
+    tt.style.left = Math.max(8, x) + "px";
+    tt.style.top = Math.max(8, y) + "px";
+  }
+
+  function hideTooltip() {
+    const tt = document.getElementById("chart-tooltip");
+    if (tt) tt.hidden = true;
+  }
+
   function syncHeaderControls() {
     document.querySelectorAll(".nav-tab").forEach((el) => {
       el.classList.toggle("active", el.dataset.view === state.view);
     });
-
     const hasAccepted = Boolean(state.bundle && state.bundle.channels && state.bundle.channels.accepted);
     document.querySelectorAll("#channel-control .seg-btn").forEach((el) => {
       const ch = el.dataset.channel;
@@ -191,7 +269,6 @@
       }
       el.classList.toggle("active", ch === state.channel);
     });
-
     document.querySelectorAll("#lens-control .seg-btn").forEach((el) => {
       el.classList.toggle("active", el.dataset.lens === state.lens);
     });
@@ -199,6 +276,7 @@
 
   function render() {
     if (!state.bundle) return;
+    hideTooltip();
     syncHeaderControls();
     const root = document.getElementById("app-root");
     if (state.view === "lineup") {
@@ -222,9 +300,127 @@
     const leftMeta = document.getElementById("footer-meta-left");
     if (leftMeta) {
       leftMeta.textContent =
-        `Closura Lineup · Snapshot ${lu.snapshot_date} · Channel ${state.channel} · Mode ${lu.synthesis_mode}` +
-        (diffs.length ? ` · ${diffs.length} master/accepted diffs` : " · master and accepted in sync");
+        `Closura Lineup · Snapshot ${lu.snapshot_date} · Branch ${state.channel} · Synthesis ${lu.synthesis_mode}` +
+        (diffs.length ? ` · ${diffs.length} pending master \u2192 accepted diff` : " · master and accepted in sync");
     }
+  }
+
+  /* ======================== CONSUME SNIPPET GENERATOR ======================== */
+
+  function buildConsumePayload(roleName, cand, modelMeta) {
+    const rawUrl = `https://raw.githubusercontent.com/Closura/lineup/${state.channel}/profiles/by-lens/${state.lens}.json`;
+    if (state.consumeMode === "json") {
+      const obj = cand
+        ? {
+            role: "@" + roleName,
+            channel: state.channel,
+            lens: state.lens,
+            model_id: cand.model_id,
+            effort: cand.effort,
+            role_score: cand.role_score,
+            auto_compact_at: modelMeta && modelMeta.context ? modelMeta.context.auto_compact_at : null,
+            providers: cand.providers || {},
+          }
+        : { role: "@" + roleName, status: "none_eligible" };
+      const raw = JSON.stringify(obj, null, 2);
+      const html = esc(raw)
+        .replace(/(&quot;[^&]+&quot;)(\s*:)/g, '<span class="tok-k">$1</span>$2')
+        .replace(/:\s*(&quot;[^&]*&quot;)/g, ': <span class="tok-s">$1</span>')
+        .replace(/:\s*(\d+(?:\.\d+)?)/g, ': <span class="tok-n">$1</span>');
+      return { raw, html };
+    }
+
+    if (state.consumeMode === "agents") {
+      const raw = [
+        `# Add to CLAUDE.md, AGENTS.md, or your orchestrator:`,
+        `Fetch ${rawUrl}`,
+        `Resolve role "@${roleName}" -> candidates[0].`,
+        `Use providers.<your_provider>.model + effort_key.`,
+        `Compact context at models[model_id].context.auto_compact_at.`,
+      ].join("\n");
+      const html = [
+        `<span class="tok-c"># Add to CLAUDE.md, AGENTS.md, or your orchestrator:</span>`,
+        `<span class="tok-k">Fetch</span> <span class="tok-s">${esc(rawUrl)}</span>`,
+        `Resolve role <span class="tok-s">"@${esc(roleName)}"</span> -&gt; candidates[<span class="tok-n">0</span>].`,
+        `Use <span class="tok-k">providers.&lt;your_provider&gt;.model</span> + <span class="tok-k">effort_key</span>.`,
+        `Compact context at <span class="tok-k">context.auto_compact_at</span>.`,
+      ].join("\n");
+      return { raw, html };
+    }
+
+    // For humans: curl / ts / py
+    const firstProv = cand && cand.providers ? Object.entries(cand.providers)[0] : null;
+    const provSample = firstProv ? `${firstProv[0]}: "${firstProv[1].model}"` : `model: "none"`;
+    const compactAt = modelMeta && modelMeta.context && modelMeta.context.auto_compact_at ? fmtTokens(modelMeta.context.auto_compact_at) : "none";
+
+    if (state.consumeLang === "ts") {
+      const raw = [
+        `const BASE = "https://raw.githubusercontent.com/Closura/lineup";`,
+        `const url = \`\${BASE}/${state.channel}/profiles/by-lens/${state.lens}.json\`;`,
+        `const { roles } = await fetch(url).then(r => r.json());`,
+        `const pick = roles["${roleName}"].candidates[0];`,
+        ``,
+        `// Resolved @${roleName} (${state.channel} / ${state.lens}):`,
+        `// ${cand ? cand.model_id + " · effort=" + cand.effort + " · score=" + cand.role_score.toFixed(1) : "n/a"}`,
+        `// ${provSample} · compact_at=${compactAt}`,
+      ].join("\n");
+      const html = [
+        `<span class="tok-k">const</span> BASE = <span class="tok-s">"https://raw.githubusercontent.com/Closura/lineup"</span>;`,
+        `<span class="tok-k">const</span> url = <span class="tok-s">\`\${BASE}/${esc(state.channel)}/profiles/by-lens/${esc(state.lens)}.json\`</span>;`,
+        `<span class="tok-k">const</span> { roles } = <span class="tok-k">await</span> fetch(url).then(r =&gt; r.json());`,
+        `<span class="tok-k">const</span> pick = roles[<span class="tok-s">"${esc(roleName)}"</span>].candidates[<span class="tok-n">0</span>];`,
+        ``,
+        `<span class="tok-c">// Resolved @${esc(roleName)} (${esc(state.channel)} / ${esc(state.lens)}):</span>`,
+        `<span class="tok-c">// ${esc(cand ? cand.model_id + " · effort=" + cand.effort + " · score=" + cand.role_score.toFixed(1) : "n/a")}</span>`,
+        `<span class="tok-c">// ${esc(provSample)} · compact_at=${esc(compactAt)}</span>`,
+      ].join("\n");
+      return { raw, html };
+    }
+
+    if (state.consumeLang === "py") {
+      const raw = [
+        `import json, urllib.request`,
+        `url = (`,
+        `  "https://raw.githubusercontent.com/Closura/lineup/"`,
+        `  "${state.channel}/profiles/by-lens/${state.lens}.json"`,
+        `)`,
+        `pick = json.load(urllib.request.urlopen(url))["roles"]["${roleName}"]["candidates"][0]`,
+        `# -> ${cand ? cand.model_id + " (" + cand.effort + ", " + cand.role_score.toFixed(1) + ")" : "n/a"}`,
+      ].join("\n");
+      const html = [
+        `<span class="tok-k">import</span> json, urllib.request`,
+        `url = (`,
+        `  <span class="tok-s">"https://raw.githubusercontent.com/Closura/lineup/"</span>`,
+        `  <span class="tok-s">"${esc(state.channel)}/profiles/by-lens/${esc(state.lens)}.json"</span>`,
+        `)`,
+        `pick = json.load(urllib.request.urlopen(url))[<span class="tok-s">"roles"</span>][<span class="tok-s">"${esc(roleName)}"</span>][<span class="tok-s">"candidates"</span>][<span class="tok-n">0</span>]`,
+        `<span class="tok-c"># -&gt; ${esc(cand ? cand.model_id + " (" + cand.effort + ", " + cand.role_score.toFixed(1) + ")" : "n/a")}</span>`,
+      ].join("\n");
+      return { raw, html };
+    }
+
+    // Default curl (cleanly broken across short lines + live output preview)
+    const raw = [
+      `BASE=https://raw.githubusercontent.com/Closura/lineup/${state.channel}`,
+      `curl -s "$BASE/profiles/by-lens/${state.lens}.json" \\`,
+      `  | jq '.roles.${roleName}.candidates[0] | {model_id, effort, providers}'`,
+      ``,
+      `# Live resolution for @${roleName}:`,
+      `# model_id:   ${cand ? cand.model_id : "none"}`,
+      `# effort:     ${cand ? cand.effort : "-"}  (score ${cand ? cand.role_score.toFixed(1) : "-"})`,
+      `# provider:   ${provSample} · compact_at ${compactAt}`,
+    ].join("\n");
+    const html = [
+      `BASE=<span class="tok-s">https://raw.githubusercontent.com/Closura/lineup/${esc(state.channel)}</span>`,
+      `<span class="tok-k">curl</span> -s <span class="tok-s">"$BASE/profiles/by-lens/${esc(state.lens)}.json"</span> \\`,
+      `  | <span class="tok-k">jq</span> <span class="tok-s">'.roles.${esc(roleName)}.candidates[0] | {model_id, effort, providers}'</span>`,
+      ``,
+      `<span class="tok-c"># Live resolution for @${esc(roleName)}:</span>`,
+      `<span class="tok-c"># model_id:   </span><span class="tok-s">${esc(cand ? cand.model_id : "none")}</span>`,
+      `<span class="tok-c"># effort:     </span><span class="tok-n">${esc(cand ? cand.effort : "-")}</span><span class="tok-c">  (score ${esc(cand ? cand.role_score.toFixed(1) : "-")})</span>`,
+      `<span class="tok-c"># provider:   ${esc(provSample)} · compact_at ${esc(compactAt)}</span>`,
+    ].join("\n");
+    return { raw, html };
   }
 
   /* ======================== VIEW 1: LINEUP ======================== */
@@ -236,654 +432,976 @@
     const roles = orderedRoles(rolesMap);
     if (!rolesMap[state.selectedRole] && roles.length) {
       state.selectedRole = roles[0];
+      state.selectedCandidateIdx = 0;
     }
 
-    const diffs = (state.bundle.channel_diffs || []).filter((d) => d.lens === state.lens);
-    const diffRoles = new Set(diffs.map((d) => d.role));
+    const allDiffs = state.bundle.channel_diffs || [];
+    const lensDiffs = allDiffs.filter((d) => d.lens === state.lens);
+    const diffRoles = new Set(lensDiffs.map((d) => d.role));
     const dossierCount = Object.keys(state.bundle.dossiers || {}).length;
     const stagingCount = (lu.staging_candidates || []).length;
+    const replaySummary = (state.bundle.replay && state.bundle.replay.summary) || {};
+    const f1Active = replaySummary["3A"] ? replaySummary["3A"].f1.toFixed(3) : "0.923";
 
+    const selRoleData = rolesMap[state.selectedRole] || { candidates: [] };
+    const selCands = selRoleData.candidates || [];
+    if (state.selectedCandidateIdx >= selCands.length) state.selectedCandidateIdx = 0;
+    const activeCand = selCands[state.selectedCandidateIdx] || null;
+    const activeModelMeta = activeCand && lu.models ? lu.models[activeCand.model_id] : null;
+    const consume = buildConsumePayload(state.selectedRole, activeCand, activeModelMeta);
+
+    // Hero diff badge
+    const diffBadgeHtml = allDiffs.length
+      ? `<button type="button" class="diff-pill" id="jump-first-diff" title="Inspect pending change between master and accepted">
+          <span>${allDiffs.length} pending master &rarr; accepted diff</span>
+        </button>`
+      : `<span class="sync-pill">master = accepted</span>`;
+
+    // Bar chart items
+    const barItems = [];
+    const legendFamilies = [];
+    if (state.barMode === "roles") {
+      for (const r of roles) {
+        const top = (rolesMap[r].candidates || [])[0];
+        if (!top) {
+          barItems.push({ key: r, label: "@" + r, model: "None", effort: "-", score: 0, family: "default", cand: null, selected: r === state.selectedRole });
+          continue;
+        }
+        if (!legendFamilies.includes(top.family)) legendFamilies.push(top.family);
+        barItems.push({
+          key: r,
+          label: "@" + r,
+          model: prettyModelName(top.model_id),
+          effort: top.effort,
+          score: Number(top.role_score || 0),
+          family: top.family,
+          cand: top,
+          selected: r === state.selectedRole,
+        });
+      }
+    } else {
+      for (let i = 0; i < selCands.length; i++) {
+        const c = selCands[i];
+        if (!legendFamilies.includes(c.family)) legendFamilies.push(c.family);
+        barItems.push({
+          key: String(i),
+          label: "#" + (i + 1),
+          model: prettyModelName(c.model_id),
+          effort: c.effort,
+          score: Number(c.role_score || 0),
+          family: c.family,
+          cand: c,
+          selected: i === state.selectedCandidateIdx,
+        });
+      }
+    }
+
+    const legendHtml = legendFamilies
+      .slice(0, 5)
+      .map(
+        (fam) =>
+          `<span class="lab-legend-item"><span class="lab-swatch" style="background:${labColor(fam)}"></span>${esc(labLabel(fam))}</span>`
+      )
+      .join("");
+
+    const barsHtml = barItems
+      .map((item) => {
+        const h = item.score > 0 ? Math.max(8, Math.round((item.score / 100) * 160)) : 4;
+        const fill = item.score > 0 ? labColor(item.family) : "var(--hair)";
+        return `
+          <button
+            type="button"
+            class="bar-col${item.selected ? " selected" : ""}"
+            data-bar-key="${esc(item.key)}"
+            data-bar-mode="${esc(state.barMode)}"
+            data-tt-title="${esc(item.label + " · " + item.model)}"
+            data-tt-meta="${esc(item.cand ? "Score " + item.score.toFixed(1) + " · Effort " + item.effort + " · Cost " + fmtCost(item.cand.effective_cents_per_turn) + " · Time " + fmtTime(item.cand.minutes_per_turn) : "No eligible model in this lens")}"
+          >
+            <div class="bar-plot-area">
+              <span class="bar-score num">${item.score > 0 ? item.score.toFixed(1) : "-"}</span>
+              <span class="bar-rect" style="height:${h}px;background:${fill}"></span>
+            </div>
+            <div class="bar-meta">
+              <span class="bar-role">${esc(item.label)}</span>
+              ${item.cand ? labSvg(item.family) : ""}
+              <span class="bar-model">${esc(item.model)}</span>
+              <span class="bar-effort">${esc(item.effort)}</span>
+              <span class="bar-mobile-bar" style="display:none"><span class="bar-mobile-fill" style="width:${Math.max(4, Math.min(100, Math.round(item.score)))}%;background:${fill}"></span></span>
+            </div>
+          </button>`;
+      })
+      .join("");
+
+    // Filtered matrix rows
     const q = state.search.trim().toLowerCase();
     const filteredRoles = roles.filter((r) => {
       if (!q) return true;
       const rd = rolesMap[r];
       const top = (rd.candidates || [])[0];
-      return (
-        r.toLowerCase().includes(q) ||
-        String(rd.summary || "").toLowerCase().includes(q) ||
-        (top && String(top.model_id || "").toLowerCase().includes(q)) ||
-        (top && String(top.family || "").toLowerCase().includes(q))
-      );
+      const hay = [r, rd.summary, top && top.model_id, top && top.family, top && top.effort].filter(Boolean).join(" ").toLowerCase();
+      return hay.includes(q);
     });
 
-    const syncPill = state.bundle.channels.accepted
-      ? diffs.length
-        ? `<span class="inline-pill accent">${diffs.length} pending PR</span>`
-        : `<span class="inline-pill good">master = accepted</span>`
-      : "";
-
-    return `
-      <section class="view-head">
-        <div class="view-title-block">
-          <h1 class="view-title">${esc(ldata.label)}</h1>
-          <div class="view-subtitle">
-            <span>Snapshot <code class="num">${esc(lu.snapshot_date)}</code></span>
-            <span>Branch <code>${esc(state.channel)}</code></span>
-            <span>Synthesis <code>${esc(lu.synthesis_mode)}</code></span>
-            <span class="num">${roles.length} roles · ${dossierCount} dossiers · ${stagingCount} staged</span>
-            ${syncPill}
-          </div>
-        </div>
-        <div class="view-actions">
-          <div class="search-wrap">
-            <input
-              type="search"
-              id="lineup-search"
-              class="search-input"
-              placeholder="Filter roles or models..."
-              value="${esc(state.search)}"
-              aria-label="Filter roles or models"
-            />
-            <span class="search-kbd">/</span>
-          </div>
-        </div>
-      </section>
-
-      <div class="workspace-grid">
-        <div class="main-pane">
-          ${renderPriorsBarChart(rolesMap, roles)}
-          <div class="mobile-inspect-bar">
-            <span>Selected: <code>@${esc(state.selectedRole)}</code></span>
-            <button type="button" class="mobile-inspect-btn" id="mobile-jump-inspector">Inspect role ↓</button>
-          </div>
-          ${renderLineupTable(rolesMap, filteredRoles, diffRoles)}
-        </div>
-        <aside class="inspector-pane" id="role-inspector" aria-label="Role inspector">
-          ${renderRoleInspector(rolesMap[state.selectedRole], state.selectedRole, lu)}
-        </aside>
-      </div>
-    `;
-  }
-
-  function renderPriorsBarChart(rolesMap, roles) {
-    let items = [];
-    if (state.barMode === "roles") {
-      items = roles.map((rname) => {
-        const cands = (rolesMap[rname] && rolesMap[rname].candidates) || [];
-        const top = cands[0] || null;
-        return {
-          key: rname,
-          isSelected: rname === state.selectedRole,
-          score: top ? Number(top.role_score) : 0,
-          family: top ? top.family : "default",
-          topLabel: "@" + rname,
-          modelLabel: top ? prettyModelName(top.model_id) : "None",
-          effortLabel: top ? top.effort : "-",
-          dataAttr: `data-bar-role="${esc(rname)}"`,
-          empty: !top,
-        };
-      });
-    } else {
-      const cands = ((rolesMap[state.selectedRole] && rolesMap[state.selectedRole].candidates) || []).slice(0, 10);
-      items = cands.map((c, idx) => ({
-        key: `${c.model_id}@${c.effort}`,
-        isSelected: idx === state.selectedCandidateIdx,
-        score: Number(c.role_score),
-        family: c.family,
-        topLabel: "#" + (idx + 1),
-        modelLabel: prettyModelName(c.model_id),
-        effortLabel: `${c.effort} · ${fmtCost(c.effective_cents_per_turn)}`,
-        dataAttr: `data-bar-cand="${idx}"`,
-        empty: false,
-      }));
-    }
-
-    const maxScore = Math.max(100, ...items.map((i) => i.score || 0));
-
-    return `
-      <div class="bar-section">
-        <div class="section-toolbar">
-          <div class="section-label">
-            <span>${state.barMode === "roles" ? "Role Frontier Scores" : `@${esc(state.selectedRole)} Candidate Ladder`}</span>
-            <span class="section-hint">${state.barMode === "roles" ? "Click any bar to inspect role" : "Click any bar to inspect provider IDs"}</span>
-          </div>
-          <div class="sub-tabs" role="tablist">
-            <button type="button" class="sub-tab ${state.barMode === "roles" ? "active" : ""}" data-barmode="roles">All 10 Roles</button>
-            <button type="button" class="sub-tab ${state.barMode === "candidates" ? "active" : ""}" data-barmode="candidates">@${esc(state.selectedRole)} Ladder</button>
-          </div>
-        </div>
-        <div class="priors-bars-wrap">
-        <div class="priors-bars">
-          ${items
-            .map((item) => {
-              const h = item.empty ? 4 : Math.max(10, Math.round((item.score / maxScore) * 132));
-              const color = item.empty ? "var(--hair)" : labColor(item.family);
-              return `
-                <button type="button" class="bar-col ${item.isSelected ? "selected" : ""}" ${item.dataAttr}>
-                  <div class="bar-plot">
-                    <span class="bar-score num">${item.empty ? "-" : item.score.toFixed(1)}</span>
-                    <div class="bar-fill" style="height:${h}px;background:${color}"></div>
-                  </div>
-                  <div class="bar-foot">
-                    <span class="bar-role">${esc(item.topLabel)}</span>
-                    ${item.empty ? "" : labSvg(item.family)}
-                    <span class="bar-model" title="${esc(item.modelLabel)}">${esc(item.modelLabel)}</span>
-                    <span class="bar-effort">${esc(item.effortLabel)}</span>
-                  </div>
-                </button>
-              `;
-            })
-            .join("")}
-        </div>
-        </div>
-      </div>
-    `;
-  }
-
-  function renderLineupTable(rolesMap, filteredRoles, diffRoles) {
-    if (!filteredRoles.length) {
-      return `<div class="loading-state">No roles match "${esc(state.search)}".</div>`;
-    }
-
-    const rows = filteredRoles
-      .map((rname) => {
-        const rd = rolesMap[rname];
+    const rowsHtml = filteredRoles
+      .map((r) => {
+        const rd = rolesMap[r];
         const cands = rd.candidates || [];
         const top = cands[0];
-        const isSel = rname === state.selectedRole;
+        const alt = cands.slice(1).find((c) => c.model_id !== (top && top.model_id)) || cands[1] || null;
+        const isSel = r === state.selectedRole;
+        const hasDiff = diffRoles.has(r);
         const layerLabel = rd.layer === "A" ? "Core" : "Specialist";
-        const diffMark = diffRoles.has(rname) ? `<span class="diff-badge">diff</span>` : "";
-
         if (!top) {
           return `
-            <tr class="${isSel ? "selected" : ""}" data-select-role="${esc(rname)}">
-              <td><div class="role-cell"><span class="role-tag">@${esc(rname)}</span><span class="role-layer">${layerLabel}</span></div></td>
-              <td colspan="7" style="color:var(--muted);font-style:italic">No eligible model clears lens gates</td>
-            </tr>
-          `;
+            <tr class="${isSel ? "selected" : ""}" data-role="${esc(r)}">
+              <td><div class="role-cell"><span class="role-handle">@${esc(r)}</span><span class="role-layer">${layerLabel}</span></div></td>
+              <td colspan="6" class="mono-muted">No model eligible under ${esc(state.lens)} constraints</td>
+              <td class="r"><span class="row-arrow">&rarr;</span></td>
+            </tr>`;
         }
-
-        const runner = cands.find((c) => c.model_id !== top.model_id) || cands[1] || null;
-        const flags = top.caution_flags || [];
-        const flagHtml = flags.length
-          ? `<span class="flag-chip ${flags.length >= 6 ? "danger" : "warn"}">${flags.length} flags</span>`
-          : `<span class="flag-chip clean">clean</span>`;
-        const barW = Math.min(100, Math.max(8, Number(top.role_score || 0)));
-
+        const flags = dedupeHumanFlags(top.caution_flags);
+        const cautionHtml = flags.length
+          ? `<span class="caution-badge ${flags.length >= 10 ? "warn" : "note"}" title="Cited qualitative watchouts from community dossiers">${flags.length} note${flags.length === 1 ? "" : "s"}</span>`
+          : `<span class="caution-badge clean">clean</span>`;
+        const fillW = Math.max(4, Math.min(100, Math.round(top.role_score || 0)));
         return `
-          <tr class="${isSel ? "selected" : ""}" data-select-role="${esc(rname)}">
+          <tr class="${isSel ? "selected" : ""}" data-role="${esc(r)}">
             <td>
               <div class="role-cell">
-                <span class="role-tag">@${esc(rname)}</span>
+                <span class="role-handle">@${esc(r)}${hasDiff ? '<span class="diff-dot" title="Differs from accepted"></span>' : ""}</span>
                 <span class="role-layer">${layerLabel}</span>
               </div>
             </td>
             <td>
               <div class="model-cell">
-                ${labSvg(top.family)}
-                <div class="model-name-wrap">
-                  <span class="model-name">${esc(top.model_id)}</span>
-                  ${diffMark}
-                </div>
-                <div class="score-underline"><span style="width:${barW}%;background:${labColor(top.family)}"></span></div>
+                <span class="model-line">${labSvg(top.family)}<span>${esc(top.model_id)}</span><span class="mobile-effort-inline" style="display:none">${esc(top.effort)}</span></span>
+                <div class="score-bar-track"><div class="score-bar-fill" style="width:${fillW}%;background:${labColor(top.family)}"></div></div>
               </div>
             </td>
-            <td><span class="effort-tag">${esc(top.effort)}</span></td>
-            <td class="num"><strong>${Number(top.role_score).toFixed(1)}</strong></td>
-            <td class="num">${esc(fmtCost(top.effective_cents_per_turn))}</td>
-            <td class="num col-hide-sm">${esc(fmtTime(top.minutes_per_turn))}</td>
-            <td class="num col-hide-sm">${esc(fmtPct(top.tool_error_pct, 2))}</td>
-            <td class="col-hide-sm">${flagHtml}</td>
-            <td class="runner-up col-hide-sm">${runner ? `${esc(runner.model_id)} <span style="opacity:.7">${esc(runner.effort)}</span>` : "n/a"}</td>
-          </tr>
-        `;
+            <td class="c col-effort-sm"><span class="effort-chip">${esc(top.effort)}</span></td>
+            <td class="r"><span class="score-num num">${top.role_score.toFixed(1)}</span></td>
+            <td class="r mono-muted num">${esc(fmtCost(top.effective_cents_per_turn))}</td>
+            <td class="c col-hide-sm">${cautionHtml}</td>
+            <td class="runner-cell col-hide-sm">${alt ? esc(prettyModelName(alt.model_id) + " · " + alt.effort) : "-"}</td>
+            <td class="r col-arrow-sm"><span class="row-arrow">&rarr;</span></td>
+          </tr>`;
       })
       .join("");
 
     return `
-      <div class="table-wrap">
-        <table class="data-table clickable">
-          <thead>
-            <tr>
-              <th>Role</th>
-              <th>#1 Pick</th>
-              <th>Effort</th>
-              <th class="num">Score</th>
-              <th class="num">Cost</th>
-              <th class="num col-hide-sm">Time</th>
-              <th class="num col-hide-sm">Tool Err</th>
-              <th class="col-hide-sm">Caution</th>
-              <th class="col-hide-sm">Runner-Up</th>
-            </tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </div>
-    `;
-  }
-
-  function renderRoleInspector(rdata, rname, lu) {
-    if (!rdata) return `<div class="loading-state">Select a role to inspect.</div>`;
-    const meta = ((state.bundle.roles_meta || {}).roles || {})[rname] || {};
-    const cands = rdata.candidates || [];
-    if (state.selectedCandidateIdx >= cands.length) state.selectedCandidateIdx = 0;
-    const cand = cands[state.selectedCandidateIdx] || null;
-    const modelMeta = cand ? (lu.models || {})[cand.model_id] || {} : {};
-    const ctx = modelMeta.context || {};
-    const dossier = cand ? (state.bundle.dossiers || {})[cand.model_id] || null : null;
-
-    const costCap = meta.max_effective_cents_per_turn ? meta.max_effective_cents_per_turn[state.lens] : null;
-    const weights = meta.weights || {};
-    const totalW = Object.values(weights).reduce((acc, v) => acc + Number(v || 0), 0) || 100;
-
-    return `
-      <div class="insp-head">
-        <div class="insp-kicker">
-          <span class="insp-role-id">@${esc(rname)}</span>
-          <span class="inline-pill">${rdata.layer === "A" ? "Core · Layer A" : "Specialist · Layer B"}</span>
-        </div>
-        <p class="insp-summary">${esc(rdata.summary || meta.summary || "")}</p>
-        <div class="gate-strip">
-          <div class="gate-kv">
-            <span class="gate-k">Cost cap</span>
-            <span class="gate-v num">${esc(fmtCost(costCap))}</span>
+      <section class="hero-band">
+        <div class="hero-left">
+          <div class="hero-kicker-row">
+            <span class="live-pill">
+              <span class="status-dot live"></span>
+              <span>LIVE · ${esc(lu.snapshot_date)} · SYNTHESIS ${esc(lu.synthesis_mode)}</span>
+            </span>
+            ${diffBadgeHtml}
           </div>
-          <div class="gate-kv">
-            <span class="gate-k">Max time</span>
-            <span class="gate-v num">${meta.max_minutes_per_turn != null ? esc(meta.max_minutes_per_turn + "m") : "-"}</span>
+
+          <div>
+            <h1 class="hero-headline">The right <i>model</i> for every job.</h1>
+            <p class="hero-lead">
+              Versioned intent-to-model profiles across Anthropic, OpenAI, Google, DeepSeek, and OpenRouter.
+              Auto-updated on <code>master</code> within minutes of launch; verified production picks on <code>accepted</code>. Not a proxy router.
+            </p>
           </div>
-          <div class="gate-kv">
-            <span class="gate-k">Tool err</span>
-            <span class="gate-v num">${meta.max_tool_error_pct != null ? esc("<=" + meta.max_tool_error_pct + "%") : "-"}</span>
+
+          <div class="hero-actions">
+            <a href="#role-studio" class="btn-primary">Explore ${roles.length} Roles &darr;</a>
+            <button type="button" class="btn-secondary" id="hero-open-frontier">Cost / Time Frontier &rarr;</button>
+            <button type="button" class="btn-secondary" id="hero-open-replay">Replay Backtest (${esc(f1Active)} F1)</button>
           </div>
         </div>
-      </div>
 
-      <div class="insp-block">
-        <div class="insp-block-head">
-          <span class="insp-block-title">Ranked Candidates (${cands.length})</span>
-          <span class="section-hint num">${rdata.rejected_count || 0} filtered</span>
-        </div>
-        ${
-          cands.length
-            ? `<div class="cand-list">
-                ${cands
-                  .slice(0, 6)
-                  .map(
-                    (c, i) => `
-                    <button type="button" class="cand-row ${i === state.selectedCandidateIdx ? "active" : ""}" data-insp-cand="${i}">
-                      <span class="cand-rank">#${i + 1}</span>
-                      <span class="cand-name">
-                        ${labSvg(c.family)}
-                        <span class="cand-name-text" title="${esc(c.model_id)}">${esc(c.model_id)}</span>
-                        <span class="cand-effort">${esc(c.effort)}</span>
-                      </span>
-                      <span class="cand-score num">${Number(c.role_score).toFixed(1)}</span>
-                      <span class="cand-cost num">${esc(fmtCost(c.effective_cents_per_turn))}</span>
-                    </button>
-                  `
-                  )
-                  .join("")}
-              </div>`
-            : `<p class="insp-summary">No candidate meets this lens cost and reliability budget.</p>`
-        }
-      </div>
-
-      ${
-        cand
-          ? `
-        <div class="insp-block">
-          <div class="insp-block-head">
-            <span class="insp-block-title">Providers · ${esc(cand.model_id)} (${esc(cand.effort)})</span>
-            <button type="button" class="copy-btn" id="copy-profile-btn">Copy JSON</button>
-          </div>
-          <div class="provider-list">
-            ${Object.entries(cand.providers || {})
-              .sort(([a], [b]) => a.localeCompare(b))
-              .map(
-                ([pname, pspec]) => `
-                <div class="provider-row">
-                  <div class="provider-left">
-                    <span class="provider-key">${esc(pname)}</span>
-                    <span class="provider-effort-key">${esc(pspec.effort_key)}=${esc(cand.effort)}</span>
-                  </div>
-                  <span class="provider-val">${esc(pspec.model)}</span>
-                </div>
-              `
-              )
-              .join("")}
-          </div>
-          ${
-            ctx.max_context
-              ? `
-            <div class="context-grid">
-              <div class="gate-kv">
-                <span class="gate-k">Max ctx</span>
-                <span class="gate-v num">${esc(fmtTokens(ctx.max_context))}</span>
-              </div>
-              <div class="gate-kv">
-                <span class="gate-k">Compact at</span>
-                <span class="gate-v num">${esc(fmtTokens(ctx.auto_compact_at))}</span>
-              </div>
-              <div class="gate-kv">
-                <span class="gate-k">Price cliff</span>
-                <span class="gate-v num">${esc(fmtTokens(ctx.cliff_tokens))}</span>
-              </div>
+        <div class="consume-card" aria-label="Quick consume code snippet">
+          <div class="consume-header">
+            <div class="consume-tabs" role="tablist">
+              <button type="button" class="consume-tab${state.consumeMode === "humans" ? " active" : ""}" data-consume="humans">For Humans</button>
+              <button type="button" class="consume-tab${state.consumeMode === "agents" ? " active" : ""}" data-consume="agents">For Agents</button>
+              <button type="button" class="consume-tab${state.consumeMode === "json" ? " active" : ""}" data-consume="json">Live JSON</button>
             </div>
-            ${ctx.cliff_note ? `<p class="context-note">${esc(ctx.cliff_note)}</p>` : ""}
-          `
-              : ""
-          }
-        </div>
-      `
-          : ""
-      }
-
-      ${
-        cand && ((cand.caution_flags && cand.caution_flags.length) || (dossier && dossier.evidence && dossier.evidence.length))
-          ? `
-        <div class="insp-block">
-          <div class="insp-block-head">
-            <span class="insp-block-title">Qualitative Dossier</span>
-            <button type="button" class="copy-btn" data-jump-dossier="${esc(cand.model_id)}">Open full</button>
+            <div class="consume-header-right">
+              ${
+                state.consumeMode === "humans"
+                  ? `<div class="consume-subtabs">
+                      <button type="button" class="consume-subtab${state.consumeLang === "curl" ? " active" : ""}" data-lang="curl">curl</button>
+                      <button type="button" class="consume-subtab${state.consumeLang === "ts" ? " active" : ""}" data-lang="ts">TS</button>
+                      <button type="button" class="consume-subtab${state.consumeLang === "py" ? " active" : ""}" data-lang="py">Python</button>
+                    </div>`
+                  : `<span class="sec-note">@${esc(state.selectedRole)}</span>`
+              }
+              <button type="button" class="consume-copy" id="copy-consume-btn" data-copy-raw="${esc(consume.raw)}">Copy</button>
+            </div>
           </div>
-          ${(() => {
-            const humanFlags = dedupeHumanFlags(cand.caution_flags);
-            if (!humanFlags.length) return "";
-            const shown = humanFlags.slice(0, 4);
-            const extra = humanFlags.length - shown.length;
-            return `<div class="caution-tags">
-              ${shown.map((f) => `<span class="caution-tag">${esc(f)}</span>`).join("")}
-              ${extra > 0 ? `<button type="button" class="caution-tag" data-jump-dossier="${esc(cand.model_id)}" style="cursor:pointer">+${extra} more</button>` : ""}
-            </div>`;
-          })()}
-          ${
-            dossier && dossier.evidence && dossier.evidence.length
-              ? `<div class="mini-evidence">
-                  ${dossier.evidence
-                    .slice(0, 1)
-                    .map(
-                      (ev) => `
-                      <div class="mini-ev-item">
-                        <a class="mini-ev-title" href="${esc(ev.url)}" target="_blank" rel="noopener noreferrer">${esc(ev.title)}</a>
-                        <div class="mini-ev-meta">
-                          <span>${esc(ev.source_id)}</span>
-                          <span>${esc(ev.published_at || "")}</span>
-                          <span>sentiment ${Number(ev.sentiment || 0) >= 0 ? "+" : ""}${Number(ev.sentiment || 0).toFixed(2)}</span>
-                        </div>
-                        <p class="mini-ev-summary">${esc(ev.summary || "")}</p>
-                      </div>
-                    `
-                    )
-                    .join("")}
-                </div>`
-              : ""
-          }
-        </div>
-      `
-          : ""
-      }
-
-      <div class="insp-block">
-        <div class="insp-block-head">
-          <span class="insp-block-title">Benchmark Weights</span>
-          <span class="section-hint">${Object.keys(weights).length} evals</span>
-        </div>
-        <div class="weight-list">
-          ${Object.entries(weights)
-            .sort(([, a], [, b]) => Number(b) - Number(a))
-            .map(([bname, w]) => {
-              const pct = Math.round((Number(w) / totalW) * 100);
-              return `
-                <div class="weight-item">
-                  <div class="weight-row">
-                    <span class="weight-name">${esc(bname)}</span>
-                    <span class="weight-pct num">${pct}%</span>
-                  </div>
-                  <div class="weight-bar"><span style="width:${pct}%"></span></div>
-                </div>
-              `;
-            })
-            .join("")}
-        </div>
-      </div>
-    `;
-  }
-
-  function bindLineupEvents() {
-    const search = document.getElementById("lineup-search");
-    if (search) {
-      search.addEventListener("input", (e) => {
-        state.search = e.target.value;
-        render();
-        const next = document.getElementById("lineup-search");
-        if (next) {
-          next.focus();
-          next.setSelectionRange(next.value.length, next.value.length);
-        }
-      });
-    }
-
-    document.querySelectorAll("[data-select-role]").forEach((el) => {
-      el.addEventListener("click", () => {
-        state.selectedRole = el.dataset.selectRole;
-        state.selectedCandidateIdx = 0;
-        render();
-      });
-    });
-
-    document.querySelectorAll("[data-bar-role]").forEach((el) => {
-      el.addEventListener("click", () => {
-        state.selectedRole = el.dataset.barRole;
-        state.selectedCandidateIdx = 0;
-        render();
-      });
-    });
-
-    document.querySelectorAll("[data-bar-cand]").forEach((el) => {
-      el.addEventListener("click", () => {
-        state.selectedCandidateIdx = Number(el.dataset.barCand);
-        render();
-      });
-    });
-
-    document.querySelectorAll("[data-barmode]").forEach((el) => {
-      el.addEventListener("click", () => {
-        state.barMode = el.dataset.barmode;
-        render();
-      });
-    });
-
-    document.querySelectorAll("[data-insp-cand]").forEach((el) => {
-      el.addEventListener("click", () => {
-        state.selectedCandidateIdx = Number(el.dataset.inspCand);
-        render();
-      });
-    });
-
-    const copyBtn = document.getElementById("copy-profile-btn");
-    if (copyBtn) {
-      copyBtn.addEventListener("click", () => {
-        const ldata = activeLensData();
-        const rd = ldata.roles[state.selectedRole];
-        const cand = rd && rd.candidates && rd.candidates[state.selectedCandidateIdx];
-        if (!cand) return;
-        const snippet = JSON.stringify(
-          {
-            role: "@" + state.selectedRole,
-            channel: state.channel,
-            lens: state.lens,
-            model_id: cand.model_id,
-            effort: cand.effort,
-            role_score: cand.role_score,
-            providers: cand.providers,
-            context: ((activeLineup().models || {})[cand.model_id] || {}).context || null,
-          },
-          null,
-          2
-        );
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(snippet).catch(() => {});
-        }
-        copyBtn.textContent = "Copied";
-        setTimeout(() => {
-          copyBtn.textContent = "Copy JSON";
-        }, 1200);
-      });
-    }
-
-    const jumpInsp = document.getElementById("mobile-jump-inspector");
-    if (jumpInsp) {
-      jumpInsp.addEventListener("click", () => {
-        const el = document.getElementById("role-inspector");
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-    }
-
-    document.querySelectorAll("[data-jump-dossier]").forEach((el) => {
-      el.addEventListener("click", () => {
-        state.view = "dossiers";
-        state.dossierSearch = el.dataset.jumpDossier;
-        state.dossierFilter = "all";
-        render();
-      });
-    });
-  }
-
-  /* ======================== VIEW 2: FRONTIER (SLOPALYTICS STYLE) ======================== */
-
-  function renderFrontierView() {
-    const lu = activeLineup();
-    const ldata = activeLensData();
-    const rolesMap = (ldata && ldata.roles) || {};
-    const roles = orderedRoles(rolesMap);
-    if (state.frontierRole !== "all" && !rolesMap[state.frontierRole] && roles.length) {
-      state.frontierRole = "all";
-    }
-
-    let allCands = [];
-    if (state.frontierRole === "all") {
-      // Collect every unique (model_id, effort) across all roles using its highest role score + best role tag.
-      const bestByPair = new Map();
-      for (const rname of roles) {
-        const cands = (rolesMap[rname] && rolesMap[rname].candidates) || [];
-        for (const c of cands) {
-          const key = `${c.model_id}@@${c.effort}`;
-          const prev = bestByPair.get(key);
-          if (!prev || Number(c.role_score) > Number(prev.role_score)) {
-            bestByPair.set(key, { ...c, best_role: rname });
-          }
-        }
-      }
-      allCands = Array.from(bestByPair.values()).sort((a, b) => Number(b.role_score) - Number(a.role_score));
-    } else {
-      const rd = rolesMap[state.frontierRole] || { candidates: [] };
-      allCands = (rd.candidates || []).map((c) => ({ ...c, best_role: state.frontierRole }));
-    }
-
-    // Unique models in this role
-    const modelMap = new Map();
-    for (const c of allCands) {
-      if (!modelMap.has(c.model_id)) {
-        modelMap.set(c.model_id, { model_id: c.model_id, family: c.family, maxScore: c.role_score });
-      } else if (c.role_score > modelMap.get(c.model_id).maxScore) {
-        modelMap.get(c.model_id).maxScore = c.role_score;
-      }
-    }
-    const uniqueModels = Array.from(modelMap.values()).sort((a, b) => b.maxScore - a.maxScore);
-    const mq = state.frontierSearch.trim().toLowerCase();
-    const sidebarModels = uniqueModels.filter((m) => !mq || m.model_id.toLowerCase().includes(mq));
-
-    const visibleCands = allCands.filter(
-      (c) => !state.frontierHiddenModels.has(c.model_id) && state.frontierEfforts.has(c.effort)
-    );
-
-    const xLabel =
-      state.frontierMetric === "cost"
-        ? `Effective cost per turn (${state.lens === "api-payg" ? "raw API" : "lens adjusted"}, ${state.frontierScale} scale)`
-        : `Time per turn (minutes, ${state.frontierScale} scale)`;
-
-    return `
-      <section class="view-head">
-        <div class="view-title-block">
-          <h1 class="view-title">${state.frontierMetric === "cost" ? "Cost vs role score" : "Time vs role score"}</h1>
-          <div class="view-subtitle">
-            <span>${state.frontierRole === "all" ? "All 10 roles (peak role score per model & effort)" : `Role <code>@${esc(state.frontierRole)}</code>`}</span>
-            <span class="meta-sep">/</span>
-            <span>${esc(ldata.label)}</span>
-            <span class="meta-sep">/</span>
-            <span class="num">${visibleCands.length} of ${allCands.length} candidate points plotted</span>
+          <div class="consume-body">
+            <pre><code>${consume.html}</code></pre>
           </div>
-        </div>
-        <div class="view-actions">
-          <div class="seg-group" role="group" aria-label="X axis metric">
-            <button type="button" class="seg-btn ${state.frontierMetric === "cost" ? "active" : ""}" data-fmetric="cost">Cost vs score</button>
-            <button type="button" class="seg-btn ${state.frontierMetric === "time" ? "active" : ""}" data-fmetric="time">Time vs score</button>
-          </div>
-          <div class="seg-group" role="group" aria-label="Axis scale">
-            <button type="button" class="seg-btn ${state.frontierScale === "linear" ? "active" : ""}" data-fscale="linear">Linear</button>
-            <button type="button" class="seg-btn ${state.frontierScale === "log" ? "active" : ""}" data-fscale="log">Log</button>
+          <div class="consume-footer">
+            <span>Branch: <strong>${esc(state.channel)}</strong> · Lens: <strong>${esc(state.lens)}</strong></span>
+            <span>Zero runtime SDK · MIT</span>
           </div>
         </div>
       </section>
 
-      <div class="frontier-toolbar">
-        <div class="role-strip">
-          <button type="button" class="role-strip-btn ${state.frontierRole === "all" ? "active" : ""}" data-frole="all">All roles</button>
-          ${roles
-            .map(
-              (r) =>
-                `<button type="button" class="role-strip-btn ${r === state.frontierRole ? "active" : ""}" data-frole="${esc(r)}">@${esc(r)}</button>`
-            )
-            .join("")}
+      <section class="proof-strip" aria-label="Registry telemetry summary">
+        <a href="#role-studio" class="proof-cell is-link">
+          <div class="proof-top"><span class="proof-value num">${roles.length}</span><span class="proof-arrow">&darr;</span></div>
+          <span class="proof-label">Intent Roles</span>
+          <span class="proof-sub">Core + Specialist across 3 lenses</span>
+        </a>
+        <button type="button" class="proof-cell is-link" data-nav-view="replay">
+          <div class="proof-top"><span class="proof-value num">${esc(f1Active)}</span><span class="proof-arrow">&rarr;</span></div>
+          <span class="proof-label">Replay Backtest F1</span>
+          <span class="proof-sub">25 releases scored point-in-time</span>
+        </button>
+        <button type="button" class="proof-cell is-link" data-nav-view="dossiers">
+          <div class="proof-top"><span class="proof-value num">${dossierCount}</span><span class="proof-arrow">&rarr;</span></div>
+          <span class="proof-label">Cited Dossiers</span>
+          <span class="proof-sub">Theo, Simon Willison, HN, MyPriors</span>
+        </button>
+        <button type="button" class="proof-cell is-link" data-nav-view="staging">
+          <div class="proof-top"><span class="proof-value num">${stagingCount}</span><span class="proof-arrow">&rarr;</span></div>
+          <span class="proof-label">Staged &amp; Guarded</span>
+          <span class="proof-sub">60% coverage gate + effort ban</span>
+        </button>
+      </section>
+
+      <section class="surface-panel chart-panel">
+        <div class="panel-head">
+          <div class="panel-title-group">
+            <span class="panel-eyebrow">${esc(ldata ? ldata.label : state.lens)} · ${esc(state.channel === "master" ? "AUTO-RECOMMENDED LIVE" : "VERIFIED PRODUCTION")}</span>
+            <h2 class="panel-title">${state.barMode === "roles" ? "Role Frontier Scores" : "@" + esc(state.selectedRole) + " Candidate Ladder"}</h2>
+          </div>
+          <div class="panel-head-right">
+            <div class="lab-legend">${legendHtml}</div>
+            <div class="mode-switch">
+              <button type="button" class="mode-tab${state.barMode === "roles" ? " active" : ""}" data-barmode="roles">All ${roles.length} Roles</button>
+              <button type="button" class="mode-tab${state.barMode === "candidates" ? " active" : ""}" data-barmode="candidates">@${esc(state.selectedRole)} Ladder</button>
+            </div>
+          </div>
         </div>
-        <div class="frontier-controls">
-          <label class="check-label">
-            <input type="checkbox" id="pareto-toggle" ${state.frontierPareto ? "checked" : ""} />
-            <span>Pareto frontier</span>
-          </label>
+        <div class="bar-chart-wrap">
+          <div class="bar-chart-scroll">
+            <div class="bar-chart-stage">
+              <div class="bar-grid-lines">
+                <div class="bar-grid-line" style="top:0%"><span>100</span></div>
+                <div class="bar-grid-line" style="top:25%"><span>75</span></div>
+                <div class="bar-grid-line" style="top:50%"><span>50</span></div>
+              </div>
+              <div class="bar-grid" style="--bar-count:${Math.max(1, barItems.length)}">
+                ${barsHtml}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace-grid" id="role-studio">
+        <div class="surface-panel matrix-panel">
+          <div class="matrix-toolbar">
+            <div class="matrix-heading">
+              <h3 class="matrix-title">Role Matrix</h3>
+              <span class="matrix-sub">Click any role to inspect candidates, provider IDs, and context cliffs.</span>
+            </div>
+            <div class="search-box">
+              <input
+                type="search"
+                class="search-input"
+                id="lineup-search"
+                placeholder="Filter roles or models..."
+                value="${esc(state.search)}"
+              />
+              <kbd class="search-kbd">/</kbd>
+            </div>
+          </div>
+
+          <div class="mobile-inspect-bar">
+            <span>Selected: <strong>@${esc(state.selectedRole)}</strong></span>
+            <a href="#role-inspector" class="link-btn">Inspect role &darr;</a>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Role</th>
+                  <th>#1 Pick</th>
+                  <th class="c col-effort-sm">Effort</th>
+                  <th class="r">Score</th>
+                  <th class="r">Cost</th>
+                  <th class="c col-hide-sm">Watchouts</th>
+                  <th class="col-hide-sm">Runner-Up</th>
+                  <th class="col-arrow-sm"></th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml || '<tr><td colspan="8" class="mono-muted" style="padding:24px;text-align:center;">No roles match your filter.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="surface-panel inspector-panel" id="role-inspector">
+          ${renderInspector(state.selectedRole, selRoleData, activeCand, lu)}
+        </aside>
+      </section>
+    `;
+  }
+
+  function renderInspector(roleName, roleData, activeCand, lu) {
+    const roleMeta = ((state.bundle.roles_meta || {}).roles || {})[roleName] || {};
+    const cands = roleData.candidates || [];
+    const cap = (roleMeta.max_effective_cents_per_turn || {})[state.lens];
+    const maxTime = roleMeta.max_minutes_per_turn;
+    const maxErr = roleMeta.max_tool_error_pct;
+
+    const diff = (state.bundle.channel_diffs || []).find((d) => d.lens === state.lens && d.role === roleName);
+    const diffHtml = diff
+      ? `<div class="diff-callout">
+          <strong>Channel diff:</strong>
+          <code>master</code> picks <code>${esc(diff.master.model_id)} (${esc(diff.master.effort)})</code>
+          vs <code>accepted</code> <code>${esc(diff.accepted.model_id)} (${esc(diff.accepted.effort)})</code>.
+        </div>`
+      : "";
+
+    const candListHtml = cands.length
+      ? cands
+          .map(
+            (c, idx) => `
+          <button type="button" class="cand-row${idx === state.selectedCandidateIdx ? " active" : ""}" data-cand-idx="${idx}">
+            <span class="cand-rank">#${idx + 1}</span>
+            <span class="cand-main">
+              ${labSvg(c.family)}
+              <span class="cand-name">${esc(c.model_id)}</span>
+              <span class="cand-eff">${esc(c.effort)}</span>
+            </span>
+            <span class="cand-score num">${c.role_score.toFixed(1)}</span>
+            <span class="cand-cost num">${esc(fmtCost(c.effective_cents_per_turn))}</span>
+          </button>`
+          )
+          .join("")
+      : `<div class="mono-muted" style="padding:12px;">No eligible candidates in this lens.</div>`;
+
+    let providerBlockHtml = "";
+    let cliffHtml = "";
+    let flagsHtml = "";
+
+    if (activeCand) {
+      const provEntries = Object.entries(activeCand.providers || {}).sort((a, b) => a[0].localeCompare(b[0]));
+      const modelMeta = (lu.models || {})[activeCand.model_id] || {};
+      const ctx = modelMeta.context || {};
+      const jsonObj = {
+        role: "@" + roleName,
+        channel: state.channel,
+        lens: state.lens,
+        model_id: activeCand.model_id,
+        effort: activeCand.effort,
+        role_score: activeCand.role_score,
+        context: ctx,
+        providers: activeCand.providers || {},
+      };
+      const jsonStr = JSON.stringify(jsonObj, null, 2);
+
+      providerBlockHtml = `
+        <div>
+          <div class="sec-head">
+            <span class="sec-label">Providers · ${esc(activeCand.model_id)} (${esc(activeCand.effort)})</span>
+            <div style="display:flex;gap:5px;">
+              <button type="button" class="mini-btn${state.inspectorTab === "providers" ? " active" : ""}" data-insp-tab="providers">Map</button>
+              <button type="button" class="mini-btn${state.inspectorTab === "json" ? " active" : ""}" data-insp-tab="json">JSON</button>
+              <button type="button" class="mini-btn" id="copy-inspector-json" data-copy-raw="${esc(jsonStr)}">Copy</button>
+            </div>
+          </div>
+          ${
+            state.inspectorTab === "json"
+              ? `<pre class="inspector-json"><code>${esc(jsonStr)}</code></pre>`
+              : `<div class="provider-list">
+                  ${provEntries
+                    .map(
+                      ([pname, pval]) => `
+                    <div class="provider-row">
+                      <div class="provider-top">
+                        <span class="provider-name">${esc(pname)}</span>
+                        <span class="provider-effort">${esc((pval.effort_key || "effort") + "=" + activeCand.effort)}</span>
+                      </div>
+                      <div class="provider-bottom">
+                        <span class="provider-id">${esc(pval.model)}</span>
+                        <button type="button" class="mini-btn copy-inline" data-copy-raw="${esc(pval.model)}">Copy</button>
+                      </div>
+                    </div>`
+                    )
+                    .join("")}
+                </div>`
+          }
+        </div>`;
+
+      if (ctx && (ctx.max_context || ctx.auto_compact_at)) {
+        const maxC = Number(ctx.max_context || 200000);
+        const compC = Number(ctx.auto_compact_at || maxC * 0.8);
+        const cliffC = Number(ctx.cliff_tokens || maxC);
+        const safePct = Math.min(100, Math.max(4, Math.round((compC / maxC) * 100)));
+        const warnPct = Math.min(100 - safePct, Math.max(0, Math.round(((cliffC - compC) / maxC) * 100)));
+        cliffHtml = `
+          <div class="cliff-card">
+            <div class="cliff-stats">
+              <div><span class="constraint-k">Max Context</span><span class="constraint-v num">${esc(fmtTokens(ctx.max_context))}</span></div>
+              <div><span class="constraint-k">Compact At</span><span class="constraint-v num">${esc(fmtTokens(ctx.auto_compact_at))}</span></div>
+              <div><span class="constraint-k">Price Cliff</span><span class="constraint-v num">${esc(fmtTokens(ctx.cliff_tokens))}</span></div>
+            </div>
+            <div class="cliff-bar" title="Safe zone vs compaction buffer vs max context">
+              <div class="cliff-safe" style="width:${safePct}%"></div>
+              <div class="cliff-warn" style="left:${safePct}%;width:${warnPct}%"></div>
+            </div>
+            ${ctx.cliff_note ? `<p class="cliff-note">${esc(ctx.cliff_note)}</p>` : ""}
+          </div>`;
+      }
+
+      const flags = dedupeHumanFlags(activeCand.caution_flags);
+      const visibleFlags = state.flagsExpanded ? flags : flags.slice(0, 4);
+      const hiddenCount = flags.length - visibleFlags.length;
+      const hasDossier = Boolean((state.bundle.dossiers || {})[activeCand.model_id]);
+      flagsHtml = `
+        <div>
+          <div class="sec-head">
+            <span class="sec-label">Qualitative Signals</span>
+            ${hasDossier ? `<button type="button" class="link-btn" data-open-dossier="${esc(activeCand.model_id)}">Open full dossier &rarr;</button>` : ""}
+          </div>
+          ${
+            flags.length
+              ? `<div class="flag-chips">
+                  ${visibleFlags.map((f) => `<span class="flag-chip">${esc(f)}</span>`).join("")}
+                  ${hiddenCount > 0 ? `<button type="button" class="flag-chip more-btn" id="toggle-flags">+${hiddenCount} more</button>` : ""}
+                  ${state.flagsExpanded && flags.length > 4 ? `<button type="button" class="flag-chip more-btn" id="toggle-flags">Show less</button>` : ""}
+                </div>`
+              : `<span class="caution-badge clean">Clean · no caution flags</span>`
+          }
+        </div>`;
+    }
+
+    const weights = Object.entries(roleMeta.weights || {}).sort((a, b) => b[1] - a[1]);
+    const maxW = weights.length ? weights[0][1] : 20;
+    const weightsHtml = weights.length
+      ? `
+        <div>
+          <div class="sec-head">
+            <span class="sec-label">Benchmark Weights</span>
+            <span class="sec-note">${weights.length} evals</span>
+          </div>
+          <div class="weight-list">
+            ${weights
+              .map(
+                ([k, v]) => `
+              <div class="weight-row">
+                <span class="weight-name">${esc(k)}</span>
+                <span class="weight-track"><span class="weight-fill" style="width:${Math.round((v / maxW) * 100)}%"></span></span>
+                <span class="weight-pct num">${v}%</span>
+              </div>`
+              )
+              .join("")}
+          </div>
+        </div>`
+      : "";
+
+    return `
+      <div class="inspector-head">
+        <div>
+          <h3 class="inspector-role">@${esc(roleName)}</h3>
+          <p class="inspector-summary">${esc(roleData.summary || roleMeta.summary || "")}</p>
+        </div>
+        <span class="layer-tag">${roleData.layer === "A" ? "Core · Layer A" : "Specialist · Layer B"}</span>
+      </div>
+
+      ${diffHtml}
+
+      <div class="constraints-row">
+        <div class="constraint-box">
+          <span class="constraint-k">Cost Cap</span>
+          <span class="constraint-v num">${esc(cap != null ? fmtCost(cap) : "none")}</span>
+        </div>
+        <div class="constraint-box">
+          <span class="constraint-k">Max Time</span>
+          <span class="constraint-v num">${esc(maxTime != null ? maxTime + "m" : "none")}</span>
+        </div>
+        <div class="constraint-box">
+          <span class="constraint-k">Tool Error</span>
+          <span class="constraint-v num">${esc(maxErr != null ? "<=" + maxErr + "%" : "none")}</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-head">
+          <span class="sec-label">Ranked Candidates (${cands.length})</span>
+          <span class="sec-note">${roleData.rejected_count || 0} filtered</span>
+        </div>
+        <div class="candidate-list">${candListHtml}</div>
+      </div>
+
+      ${providerBlockHtml}
+      ${cliffHtml}
+      ${flagsHtml}
+      ${weightsHtml}
+    `;
+  }
+
+  function bindLineupEvents() {
+    const jumpDiff = document.getElementById("jump-first-diff");
+    if (jumpDiff) {
+      jumpDiff.addEventListener("click", () => {
+        const first = (state.bundle.channel_diffs || [])[0];
+        if (!first) return;
+        state.lens = first.lens;
+        state.selectedRole = first.role;
+        state.selectedCandidateIdx = 0;
+        render();
+        const studio = document.getElementById("role-studio");
+        if (studio) studio.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    const openFrontier = document.getElementById("hero-open-frontier");
+    if (openFrontier) {
+      openFrontier.addEventListener("click", () => {
+        state.view = "frontier";
+        render();
+      });
+    }
+    const openReplay = document.getElementById("hero-open-replay");
+    if (openReplay) {
+      openReplay.addEventListener("click", () => {
+        state.view = "replay";
+        render();
+      });
+    }
+
+    document.querySelectorAll("[data-nav-view]").forEach((el) => {
+      el.addEventListener("click", () => {
+        state.view = el.dataset.navView;
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-consume]").forEach((el) => {
+      el.addEventListener("click", () => {
+        state.consumeMode = el.dataset.consume;
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-lang]").forEach((el) => {
+      el.addEventListener("click", () => {
+        state.consumeLang = el.dataset.lang;
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-copy-raw]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        copyText(btn.dataset.copyRaw, btn);
+      });
+    });
+
+    document.querySelectorAll("[data-barmode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.barMode = btn.dataset.barmode;
+        render();
+      });
+    });
+
+    document.querySelectorAll(".bar-col").forEach((bar) => {
+      bar.addEventListener("click", () => {
+        if (bar.dataset.barMode === "roles") {
+          state.selectedRole = bar.dataset.barKey;
+          state.selectedCandidateIdx = 0;
+          state.flagsExpanded = false;
+        } else {
+          state.selectedCandidateIdx = Number(bar.dataset.barKey) || 0;
+          state.flagsExpanded = false;
+        }
+        render();
+      });
+      bar.addEventListener("mousemove", (e) => {
+        showTooltip(e, `<div class="tt-title">${esc(bar.dataset.ttTitle)}</div><div class="tt-mono">${esc(bar.dataset.ttMeta)}</div>`);
+      });
+      bar.addEventListener("mouseleave", hideTooltip);
+    });
+
+    document.querySelectorAll(".data-table tbody tr[data-role]").forEach((tr) => {
+      tr.addEventListener("click", () => {
+        state.selectedRole = tr.dataset.role;
+        state.selectedCandidateIdx = 0;
+        state.flagsExpanded = false;
+        render();
+      });
+    });
+
+    document.querySelectorAll(".cand-row[data-cand-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.selectedCandidateIdx = Number(btn.dataset.candIdx) || 0;
+        state.flagsExpanded = false;
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-insp-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.inspectorTab = btn.dataset.inspTab;
+        render();
+      });
+    });
+
+    const toggleFlags = document.getElementById("toggle-flags");
+    if (toggleFlags) {
+      toggleFlags.addEventListener("click", () => {
+        state.flagsExpanded = !state.flagsExpanded;
+        render();
+      });
+    }
+
+    document.querySelectorAll("[data-open-dossier]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.dossierSearch = btn.dataset.openDossier;
+        state.dossierFilter = "all";
+        state.view = "dossiers";
+        render();
+      });
+    });
+
+    const searchEl = document.getElementById("lineup-search");
+    if (searchEl) {
+      searchEl.addEventListener("input", () => {
+        state.search = searchEl.value;
+        const pos = searchEl.selectionStart;
+        render();
+        const next = document.getElementById("lineup-search");
+        if (next) {
+          next.focus();
+          next.setSelectionRange(pos, pos);
+        }
+      });
+    }
+  }
+
+  /* ======================== VIEW 2: FRONTIER (SLOPALYTICS) ======================== */
+
+  function collectFrontierPoints() {
+    const ldata = activeLensData();
+    const rolesMap = (ldata && ldata.roles) || {};
+    const byKey = new Map();
+    const roles = state.frontierRole === "all" ? orderedRoles(rolesMap) : [state.frontierRole];
+    for (const r of roles) {
+      const rd = rolesMap[r];
+      if (!rd) continue;
+      for (const c of rd.candidates || []) {
+        const key = `${c.model_id}::${c.effort}`;
+        const cur = byKey.get(key);
+        if (!cur || c.role_score > cur.role_score) {
+          byKey.set(key, {
+            model_id: c.model_id,
+            family: c.family,
+            effort: c.effort,
+            role: r,
+            role_score: Number(c.role_score || 0),
+            cost: c.effective_cents_per_turn != null ? Number(c.effective_cents_per_turn) : null,
+            time: c.minutes_per_turn != null ? Number(c.minutes_per_turn) : null,
+            tool_error_pct: c.tool_error_pct,
+          });
+        }
+      }
+    }
+    return Array.from(byKey.values());
+  }
+
+  function computeParetoIds(points, metric) {
+    const valid = points.filter((p) => p[metric] != null);
+    valid.sort((a, b) => a[metric] - b[metric] || b.role_score - a.role_score);
+    const frontier = [];
+    let bestY = -Infinity;
+    for (const p of valid) {
+      if (p.role_score > bestY + 0.01) {
+        frontier.push(p);
+        bestY = p.role_score;
+      }
+    }
+    return frontier;
+  }
+
+  function renderFrontierView() {
+    const ldata = activeLensData();
+    const roles = orderedRoles((ldata && ldata.roles) || {});
+    const rawPoints = collectFrontierPoints();
+    const metric = state.frontierMetric;
+
+    const allModels = Array.from(
+      new Map(rawPoints.map((p) => [p.model_id, { model_id: p.model_id, family: p.family }])).values()
+    ).sort((a, b) => a.model_id.localeCompare(b.model_id));
+
+    const paretoAll = computeParetoIds(rawPoints, metric);
+    const paretoKeySet = new Set(paretoAll.map((p) => `${p.model_id}::${p.effort}`));
+
+    const filtered = rawPoints.filter((p) => {
+      if (p[metric] == null) return false;
+      if (state.frontierHiddenModels.has(p.model_id)) return false;
+      if (!state.frontierEfforts.has(p.effort)) return false;
+      if (state.frontierPreset === "pareto" && !paretoKeySet.has(`${p.model_id}::${p.effort}`)) return false;
+      if (state.frontierPreset === "free" && p.cost !== 0) return false;
+      if (state.frontierPreset === "fast" && (p.time == null || p.time > 3.0)) return false;
+      return true;
+    });
+
+    const W = 900;
+    const H = 500;
+    const padL = 62;
+    const padR = 96;
+    const padT = 32;
+    const padB = 56;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const ys = filtered.map((p) => p.role_score);
+    const minY = Math.max(0, Math.floor((Math.min(...ys, 40) - 6) / 10) * 10);
+    const maxY = Math.min(100, Math.ceil((Math.max(...ys, 98) + 2) / 10) * 10);
+    const yScale = (y) => padT + plotH - ((y - minY) / Math.max(1, maxY - minY)) * plotH;
+
+    const hasZero = metric === "cost" && filtered.some((p) => p.cost === 0);
+    const posVals = filtered.map((p) => p[metric]).filter((v) => v > 0);
+    const minPos = posVals.length ? Math.min(...posVals) : 0.05;
+    const maxPos = posVals.length ? Math.max(...posVals) : 10;
+
+    const gutterW = hasZero ? 66 : 0;
+    const xStart = padL + gutterW;
+    const xSpan = plotW - gutterW;
+
+    const xScale = (val) => {
+      if (hasZero && val === 0) return padL + 22;
+      if (state.frontierScale === "log") {
+        const lo = Math.log10(Math.max(0.01, minPos * 0.72));
+        const hi = Math.log10(Math.max(maxPos * 1.25, minPos * 2));
+        const t = (Math.log10(Math.max(0.01, val)) - lo) / Math.max(0.001, hi - lo);
+        return xStart + Math.max(0, Math.min(1, t)) * xSpan;
+      }
+      const lo = hasZero ? 0 : Math.max(0, minPos * 0.85);
+      const hi = Math.max(maxPos * 1.12, lo + 1);
+      return xStart + ((val - lo) / (hi - lo)) * xSpan;
+    };
+
+    // Grid Y
+    const yTicks = [];
+    for (let y = minY; y <= maxY; y += 10) yTicks.push(y);
+    const yGridSvg = yTicks
+      .map(
+        (y) => `
+        <line x1="${padL}" y1="${yScale(y).toFixed(1)}" x2="${W - padR}" y2="${yScale(y).toFixed(1)}" stroke="var(--hair-2)" stroke-width="1"/>
+        <text x="${padL - 10}" y="${(yScale(y) + 4).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">${y}</text>`
+      )
+      .join("");
+
+    // Grid X
+    let xTicks = [];
+    if (metric === "cost") {
+      const candidates = [0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10, 25, 50, 100, 200, 400];
+      xTicks = candidates.filter((v) => v >= minPos * 0.65 && v <= maxPos * 1.3);
+      if (xTicks.length < 3 && posVals.length) xTicks = [minPos, (minPos + maxPos) / 2, maxPos];
+    } else {
+      const candidates = [0.5, 1, 2, 3, 5, 8, 10, 15];
+      xTicks = candidates.filter((v) => v >= minPos * 0.6 && v <= maxPos * 1.3);
+      if (xTicks.length < 3 && posVals.length) xTicks = [minPos, (minPos + maxPos) / 2, maxPos];
+    }
+
+    const xGridSvg = [
+      hasZero
+        ? `<line x1="${(padL + 48).toFixed(1)}" y1="${padT}" x2="${(padL + 48).toFixed(1)}" y2="${H - padB}" stroke="var(--hair)" stroke-width="1" stroke-dasharray="3 3"/>
+           <text x="${padL + 22}" y="${H - padB + 20}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)">$0 free</text>`
+        : "",
+      ...xTicks.map((v) => {
+        const xp = xScale(v);
+        const lbl = metric === "cost" ? fmtCost(v) : fmtTime(v);
+        return `
+          <line x1="${xp.toFixed(1)}" y1="${padT}" x2="${xp.toFixed(1)}" y2="${H - padB}" stroke="var(--hair-2)" stroke-width="1"/>
+          <text x="${xp.toFixed(1)}" y="${H - padB + 20}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">${esc(lbl)}</text>`;
+      }),
+    ].join("");
+
+    // Pareto frontier polyline (drawn behind curves)
+    const activePareto = computeParetoIds(filtered, metric);
+    const paretoSvg =
+      state.frontierPareto && activePareto.length > 1
+        ? `<polyline fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.65" points="${activePareto
+            .map((p) => `${xScale(p[metric]).toFixed(1)},${yScale(p.role_score).toFixed(1)}`)
+            .join(" ")}" />`
+        : "";
+
+    // Group trajectories by model
+    const byModel = new Map();
+    for (const p of filtered) {
+      if (!byModel.has(p.model_id)) byModel.set(p.model_id, []);
+      byModel.get(p.model_id).push(p);
+    }
+
+    // Collision-avoided right-edge labels
+    const labelPlacements = [];
+    const modelEntries = Array.from(byModel.entries());
+    for (const [mid, arr] of modelEntries) {
+      arr.sort((a, b) => a[metric] - b[metric] || EFFORT_ORDER.indexOf(a.effort) - EFFORT_ORDER.indexOf(b.effort));
+      const anchor = arr[arr.length - 1];
+      labelPlacements.push({
+        model_id: mid,
+        family: anchor.family,
+        x: xScale(anchor[metric]) + 9,
+        y: yScale(anchor.role_score) + 4,
+      });
+    }
+    labelPlacements.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < labelPlacements.length; i++) {
+      const prev = labelPlacements[i - 1];
+      const cur = labelPlacements[i];
+      if (Math.abs(cur.x - prev.x) < 120 && cur.y - prev.y < 14) {
+        cur.y = prev.y + 14;
+      }
+    }
+    const labelMap = new Map(labelPlacements.map((l) => [l.model_id, l]));
+
+    const curvesSvg = modelEntries
+      .map(([mid, arr]) => {
+        const col = labColor(arr[0].family);
+        const dimmed = state.frontierHoverModel && state.frontierHoverModel !== mid;
+        const line =
+          arr.length > 1
+            ? `<polyline fill="none" stroke="${col}" stroke-width="1.8" opacity="0.88" points="${arr
+                .map((p) => `${xScale(p[metric]).toFixed(1)},${yScale(p.role_score).toFixed(1)}`)
+                .join(" ")}" />`
+            : "";
+        const dots = arr
+          .map((p) => {
+            const cx = xScale(p[metric]).toFixed(1);
+            const cy = yScale(p.role_score).toFixed(1);
+            const isPinned = state.frontierPinned && state.frontierPinned.model_id === p.model_id && state.frontierPinned.effort === p.effort;
+            return `<circle
+              class="scatter-point"
+              cx="${cx}" cy="${cy}" r="${isPinned ? 6.5 : 4.5}"
+              fill="${col}" stroke="var(--surface)" stroke-width="1.6"
+              data-model="${esc(p.model_id)}"
+              data-effort="${esc(p.effort)}"
+              data-role="${esc(p.role)}"
+              data-score="${p.role_score.toFixed(1)}"
+              data-cost="${esc(fmtCost(p.cost))}"
+              data-time="${esc(fmtTime(p.time))}"
+              data-err="${esc(p.tool_error_pct != null ? fmtPct(p.tool_error_pct, 2) : "-")}"
+              data-cx="${cx}" data-cy="${cy}"
+            />`;
+          })
+          .join("");
+        const lp = labelMap.get(mid);
+        const label = lp
+          ? `<text x="${lp.x.toFixed(1)}" y="${lp.y.toFixed(1)}" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="500" fill="var(--ink)">${esc(prettyModelName(mid))}</text>`
+          : "";
+        return `<g class="scatter-curve${dimmed ? " dimmed" : ""}" data-curve-model="${esc(mid)}">${line}${dots}${label}</g>`;
+      })
+      .join("");
+
+    const pinned = state.frontierPinned || activePareto[activePareto.length - 1] || filtered[0] || null;
+    const pinBarHtml = pinned
+      ? `<div class="scatter-pin-bar">
+          <div class="pin-left">
+            ${labSvg(pinned.family)}
+            <strong>${esc(pinned.model_id)}</strong>
+            <span class="effort-chip">${esc(pinned.effort)}</span>
+            <span class="mono-muted">Best in @${esc(pinned.role)}</span>
+          </div>
+          <div class="pin-metrics">
+            <span>Score <strong>${Number(pinned.role_score).toFixed(1)}</strong></span>
+            <span>Cost <strong>${esc(fmtCost(pinned.cost))}</strong></span>
+            <span>Time <strong>${esc(fmtTime(pinned.time))}</strong></span>
+            <button type="button" class="link-btn" id="pin-inspect-role" data-role="${esc(pinned.role)}">Inspect @${esc(pinned.role)} &rarr;</button>
+          </div>
+        </div>`
+      : "";
+
+    const rq = state.frontierSearch.trim().toLowerCase();
+    const visibleRailModels = allModels.filter((m) => !rq || m.model_id.toLowerCase().includes(rq));
+
+    return `
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">${metric === "cost" ? "Cost vs <i>role score</i>" : "Time vs <i>role score</i>"}</h1>
+          <p class="view-subtitle">
+            ${state.frontierRole === "all" ? "All 10 roles (peak role score per model &amp; effort)" : "Role @" + esc(state.frontierRole)}
+            · ${esc(ldata ? ldata.label : state.lens)} · ${filtered.length} of ${rawPoints.length} candidates plotted
+          </p>
+        </div>
+        <div class="view-controls">
+          <div class="seg-group">
+            <button type="button" class="seg-btn${metric === "cost" ? " active" : ""}" data-fmetric="cost">Cost vs score</button>
+            <button type="button" class="seg-btn${metric === "time" ? " active" : ""}" data-fmetric="time">Time vs score</button>
+          </div>
+          <div class="seg-group">
+            <button type="button" class="seg-btn${state.frontierScale === "linear" ? " active" : ""}" data-fscale="linear">Linear</button>
+            <button type="button" class="seg-btn${state.frontierScale === "log" ? " active" : ""}" data-fscale="log">Log</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="frontier-bar">
+        <div class="role-pills">
+          <button type="button" class="role-pill${state.frontierRole === "all" ? " active" : ""}" data-frole="all">All roles</button>
+          ${roles.map((r) => `<button type="button" class="role-pill${state.frontierRole === r ? " active" : ""}" data-frole="${esc(r)}">@${esc(r)}</button>`).join("")}
+        </div>
+        <div class="preset-row">
+          <button type="button" class="preset-chip${state.frontierPreset === "all" ? " active" : ""}" data-fpreset="all">All</button>
+          <button type="button" class="preset-chip${state.frontierPreset === "pareto" ? " active" : ""}" data-fpreset="pareto">Pareto Only</button>
+          <button type="button" class="preset-chip${state.frontierPreset === "free" ? " active" : ""}" data-fpreset="free">Free ($0)</button>
+          <button type="button" class="preset-chip${state.frontierPreset === "fast" ? " active" : ""}" data-fpreset="fast">Fast (&le;3m)</button>
+          <button type="button" class="custom-check${state.frontierPareto ? " checked" : ""}" id="toggle-pareto" style="margin-left:8px;">
+            <span class="custom-check-box">${state.frontierPareto ? "&#10003;" : ""}</span>
+            <span>Pareto line</span>
+          </button>
         </div>
       </div>
 
       <div class="frontier-layout">
-        <div class="scatter-pane">
-          ${renderScatterSvg(visibleCands, xLabel, lu)}
+        <div class="surface-panel scatter-card">
+          <svg class="scatter-svg" id="frontier-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pareto frontier scatter plot">
+            <text x="${padL}" y="16" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">Role score</text>
+            ${yGridSvg}
+            ${xGridSvg}
+            <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="var(--ink)" stroke-width="1"/>
+            <line id="xhair-x" x1="${padL}" y1="0" x2="${W - padR}" y2="0" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2 3" opacity="0"/>
+            <line id="xhair-y" x1="0" y1="${padT}" x2="0" y2="${H - padB}" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2 3" opacity="0"/>
+            ${paretoSvg}
+            ${curvesSvg}
+            <text x="${padL + plotW / 2}" y="${H - 12}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">
+              ${metric === "cost" ? "Effective cost per turn (" + state.frontierScale + " scale)" : "Inference time per turn (" + state.frontierScale + " scale)"}
+            </text>
+          </svg>
+          ${pinBarHtml}
         </div>
-        <aside class="frontier-sidebar">
-          <div class="sidebar-head">
-            <div><span class="sidebar-title">Models</span><span class="sidebar-count num">${uniqueModels.length}</span></div>
-            <button type="button" class="copy-btn" id="frontier-reset">Reset</button>
+
+        <aside class="surface-panel frontier-rail">
+          <div class="rail-head">
+            <span class="rail-title">Models (${allModels.length})</span>
+            <button type="button" class="mini-btn" id="frontier-reset">Reset</button>
           </div>
-          <input
-            type="search"
-            id="frontier-search"
-            class="search-input"
-            style="width:100%"
-            placeholder="Find models..."
-            value="${esc(state.frontierSearch)}"
-          />
+          <input type="search" class="rail-search" id="frontier-search" placeholder="Find models..." value="${esc(state.frontierSearch)}" />
+
           <div>
-            <div class="insp-block-title" style="margin-bottom:6px">Reasoning Effort</div>
-            <div class="effort-filter-row">
+            <span class="sec-label" style="display:block;margin-bottom:7px;">Reasoning Effort</span>
+            <div class="effort-toggles">
               ${EFFORT_ORDER.map(
-                (ef) =>
-                  `<button type="button" class="effort-filter-btn ${state.frontierEfforts.has(ef) ? "active" : ""}" data-feffort="${ef}">${ef}</button>`
+                (eff) =>
+                  `<button type="button" class="effort-toggle${state.frontierEfforts.has(eff) ? " active" : ""}" data-feffort="${eff}">${eff}</button>`
               ).join("")}
             </div>
           </div>
-          <div class="model-toggle-list">
-            ${sidebarModels
+
+          <div class="model-checklist">
+            ${visibleRailModels
               .map((m) => {
-                const hidden = state.frontierHiddenModels.has(m.model_id);
-                return `
-                  <button type="button" class="model-toggle-row ${hidden ? "dimmed" : ""}" data-fmodel="${esc(m.model_id)}">
-                    <span class="model-toggle-left">
-                      ${labSvg(m.family)}
-                      <span title="${esc(m.model_id)}">${esc(m.model_id)}</span>
-                    </span>
-                    <span class="model-dot" style="background:${hidden ? "transparent" : labColor(m.family)};border:1.5px solid ${labColor(m.family)}"></span>
-                  </button>
-                `;
+                const isHidden = state.frontierHiddenModels.has(m.model_id);
+                return `<button type="button" class="model-check-row${isHidden ? " hidden-model" : ""}" data-fmodel="${esc(m.model_id)}">
+                  <span class="model-check-left">${labSvg(m.family)}<span>${esc(m.model_id)}</span></span>
+                  <span class="model-dot" style="background:${labColor(m.family)}"></span>
+                </button>`;
               })
               .join("")}
           </div>
@@ -892,881 +1410,640 @@
     `;
   }
 
-  function renderScatterSvg(cands, xLabel, lu) {
-    const W = 940;
-    const H = 490;
-    const pad = { top: 28, right: 110, bottom: 52, left: 56 };
-    const plotW = W - pad.left - pad.right;
-    const plotH = H - pad.top - pad.bottom;
-
-    const getXVal = (c) => {
-      if (state.frontierMetric === "cost") {
-        const v = c.effective_cents_per_turn;
-        return v == null ? null : Math.max(0, Number(v));
-      }
-      const t = c.minutes_per_turn;
-      return t == null ? null : Math.max(0, Number(t));
-    };
-
-    const pts = cands
-      .map((c, idx) => ({ c, idx, xVal: getXVal(c), yVal: Number(c.role_score) }))
-      .filter((p) => p.xVal != null && Number.isFinite(p.yVal));
-
-    if (!pts.length) {
-      return `<div class="loading-state">No plotted candidates for this filter combination.</div>`;
-    }
-
-    const useLog = state.frontierScale === "log";
-    const hasZeroX = useLog && state.frontierMetric === "cost" && pts.some((p) => p.xVal === 0);
-    const gutterW = hasZeroX ? 66 : 0;
-    const logStart = pad.left + gutterW;
-    const logPlotW = plotW - gutterW;
-
-    const posVals = pts.map((p) => p.xVal).filter((v) => v > 0);
-    const minPosX = posVals.length ? Math.min(...posVals) : 0.1;
-    const xRawMin = useLog ? Math.max(0.02, minPosX * 0.65) : 0;
-    const xRawMax = Math.max(...pts.map((p) => p.xVal), xRawMin + 1) * (useLog ? 1.35 : 1.08);
-
-    const yMin = Math.max(0, Math.floor((Math.min(...pts.map((p) => p.yVal)) - 6) / 10) * 10);
-    const yMax = Math.min(100, Math.ceil((Math.max(...pts.map((p) => p.yVal)) + 4) / 10) * 10);
-
-    const mapX = (val) => {
-      if (hasZeroX && val <= 0) return pad.left + 22;
-      if (useLog) {
-        const clamped = Math.max(xRawMin, val);
-        const ratio = (Math.log10(clamped) - Math.log10(xRawMin)) / (Math.log10(xRawMax) - Math.log10(xRawMin) || 1);
-        return logStart + Math.max(0, Math.min(1, ratio)) * logPlotW;
-      }
-      const ratio = (val - xRawMin) / (xRawMax - xRawMin || 1);
-      return pad.left + Math.max(0, Math.min(1, ratio)) * plotW;
-    };
-
-    const mapY = (val) => {
-      const ratio = (val - yMin) / (yMax - yMin || 1);
-      return pad.top + plotH - Math.max(0, Math.min(1, ratio)) * plotH;
-    };
-
-    const yTicks = [];
-    for (let y = yMin; y <= yMax; y += 10) yTicks.push(y);
-
-    const xTicks = [];
-    if (useLog) {
-      const candidates =
-        state.frontierMetric === "cost"
-          ? [0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10, 25, 50, 100, 200, 500]
-          : [0.2, 0.5, 1, 2, 3, 5, 8, 12];
-      for (const tv of candidates) {
-        if (tv >= xRawMin * 0.95 && tv <= xRawMax * 1.02) {
-          xTicks.push({ x: mapX(tv), label: state.frontierMetric === "cost" ? fmtCost(tv) : fmtTime(tv) });
-        }
-      }
-      if (!xTicks.length) {
-        xTicks.push(
-          { x: mapX(xRawMin), label: state.frontierMetric === "cost" ? fmtCost(xRawMin) : fmtTime(xRawMin) },
-          { x: mapX(xRawMax), label: state.frontierMetric === "cost" ? fmtCost(xRawMax) : fmtTime(xRawMax) }
-        );
-      }
-    } else {
-      const steps = 5;
-      for (let i = 0; i <= steps; i++) {
-        const tv = xRawMin + ((xRawMax - xRawMin) * i) / steps;
-        xTicks.push({ x: mapX(tv), label: state.frontierMetric === "cost" ? fmtCost(tv) : fmtTime(tv) });
-      }
-    }
-
-    // Group points by model_id for effort trajectories
-    const byModel = new Map();
-    for (const p of pts) {
-      if (!byModel.has(p.c.model_id)) byModel.set(p.c.model_id, []);
-      byModel.get(p.c.model_id).push(p);
-    }
-
-    const linesSvg = [];
-    const inlineLabels = [];
-    for (const [mid, arr] of byModel.entries()) {
-      arr.sort((a, b) => a.xVal - b.xVal || a.yVal - b.yVal);
-      const color = labColor(arr[0].c.family);
-      if (arr.length > 1) {
-        const d = arr.map((p, i) => `${i === 0 ? "M" : "L"}${mapX(p.xVal).toFixed(1)},${mapY(p.yVal).toFixed(1)}`).join(" ");
-        linesSvg.push(`<path d="${d}" fill="none" stroke="${color}" stroke-width="1.8" stroke-opacity="0.88" />`);
-      }
-      // Anchor label next to the rightmost point of this model's trajectory so it never crosses its own line
-      const anchor = arr[arr.length - 1];
-      const px = mapX(anchor.xVal);
-      const py = mapY(anchor.yVal);
-      inlineLabels.push({
-        model_id: mid,
-        text: prettyModelName(mid),
-        color,
-        px,
-        py,
-        lx: px + 10,
-        ly: py,
-      });
-    }
-
-    // Local collision avoidance among nearby inline labels (never spanning full chart width)
-    inlineLabels.sort((a, b) => a.ly - b.ly);
-    for (let i = 0; i < inlineLabels.length; i++) {
-      for (let j = 0; j < i; j++) {
-        const prev = inlineLabels[j];
-        const cur = inlineLabels[i];
-        const xOverlap = Math.abs(cur.lx - prev.lx) < 125;
-        if (xOverlap && Math.abs(cur.ly - prev.ly) < 16) {
-          cur.ly = prev.ly + 16;
-        }
-      }
-    }
-
-    // Pareto frontier polyline (drawn cleanly behind trajectories; only across paid log space when gutter break exists)
-    let paretoSvg = "";
-    if (state.frontierPareto && pts.length > 1) {
-      const paretoPool = hasZeroX ? pts.filter((p) => p.xVal > 0) : pts;
-      const sorted = [...paretoPool].sort((a, b) => a.xVal - b.xVal || b.yVal - a.yVal);
-      const hull = [];
-      let bestY = -Infinity;
-      for (const p of sorted) {
-        if (p.yVal > bestY + 0.01) {
-          hull.push(p);
-          bestY = p.yVal;
-        }
-      }
-      if (hull.length > 1) {
-        const pd = hull.map((p, i) => `${i === 0 ? "M" : "L"}${mapX(p.xVal).toFixed(1)},${mapY(p.yVal).toFixed(1)}`).join(" ");
-        paretoSvg = `<path d="${pd}" fill="none" stroke="var(--accent)" stroke-width="1.25" stroke-dasharray="4 4" stroke-opacity="0.55" />`;
-      }
-    }
-
-    return `
-      <svg class="scatter-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(xLabel)}">
-        <!-- Y Gridlines & labels -->
-        ${yTicks
-          .map((yv) => {
-            const py = mapY(yv).toFixed(1);
-            return `
-              <line class="scatter-gridline" x1="${pad.left}" y1="${py}" x2="${W - pad.right}" y2="${py}" />
-              <text x="${pad.left - 10}" y="${Number(py) + 4}" text-anchor="end" font-size="11">${yv}</text>
-            `;
-          })
-          .join("")}
-
-        <!-- $0 free gutter separator when plotting $0 models on log axis -->
-        ${
-          hasZeroX
-            ? `
-          <line class="scatter-break" x1="${logStart - 16}" y1="${pad.top}" x2="${logStart - 16}" y2="${pad.top + plotH}" />
-          <text x="${pad.left + 22}" y="${pad.top + plotH + 19}" text-anchor="middle" font-size="10.5" style="fill:var(--ink-2);font-weight:500">$0 free</text>
-        `
-            : ""
-        }
-
-        <!-- X Axis & ticks -->
-        <line class="scatter-axis" x1="${hasZeroX ? logStart - 16 : pad.left}" y1="${pad.top + plotH}" x2="${W - pad.right}" y2="${pad.top + plotH}" />
-        ${
-          hasZeroX
-            ? `<line class="scatter-axis" x1="${pad.left}" y1="${pad.top + plotH}" x2="${logStart - 24}" y2="${pad.top + plotH}" />`
-            : ""
-        }
-        ${xTicks
-          .map((xt) => {
-            const px = xt.x.toFixed(1);
-            return `
-              <line class="scatter-axis" x1="${px}" y1="${pad.top + plotH}" x2="${px}" y2="${pad.top + plotH + 5}" />
-              <text x="${px}" y="${pad.top + plotH + 19}" text-anchor="middle" font-size="10.5">${esc(xt.label)}</text>
-            `;
-          })
-          .join("")}
-
-        <text class="scatter-axis-label" x="${pad.left}" y="15">Role score</text>
-        <text class="scatter-axis-label" x="${pad.left + plotW / 2}" y="${H - 8}" text-anchor="middle">${esc(xLabel)}</text>
-
-        <!-- Pareto frontier (underneath curves) -->
-        ${paretoSvg}
-
-        <!-- Model effort curves -->
-        ${linesSvg.join("")}
-
-        <!-- Direct inline collision-avoided labels -->
-        ${inlineLabels
-          .map((l) => {
-            const needsTick = Math.abs(l.ly - l.py) > 4;
-            return `
-              ${needsTick ? `<line x1="${l.px.toFixed(1)}" y1="${l.py.toFixed(1)}" x2="${(l.lx - 3).toFixed(1)}" y2="${l.ly.toFixed(1)}" stroke="${l.color}" stroke-opacity="0.45" stroke-width="1" />` : ""}
-              <text x="${l.lx.toFixed(1)}" y="${(l.ly + 4).toFixed(1)}" font-size="11.5" style="fill:${l.color};font-weight:500">${esc(l.text)}</text>
-            `;
-          })
-          .join("")}
-
-        <!-- Plotted candidate points -->
-        ${pts
-          .map((p, i) => {
-            const cx = mapX(p.xVal).toFixed(1);
-            const cy = mapY(p.yVal).toFixed(1);
-            const color = labColor(p.c.family);
-            const banned = ((lu.models || {})[p.c.model_id] || {}).banned_efforts || [];
-            const isWarn = (p.c.caution_flags || []).length > 0;
-            return `
-              <circle
-                class="scatter-pt"
-                data-pt-idx="${i}"
-                data-model="${esc(p.c.model_id)}"
-                data-effort="${esc(p.c.effort)}"
-                data-score="${p.c.role_score}"
-                data-cost="${esc(fmtCost(p.c.effective_cents_per_turn))}"
-                data-time="${esc(fmtTime(p.c.minutes_per_turn))}"
-                data-err="${esc(fmtPct(p.c.tool_error_pct, 2))}"
-                data-flags="${(p.c.caution_flags || []).length}"
-                data-banned="${esc(banned.join(", "))}"
-                cx="${cx}"
-                cy="${cy}"
-                r="${i === 0 ? 5.2 : 4.2}"
-                fill="${color}"
-                stroke="var(--canvas)"
-                stroke-width="${isWarn ? 1.8 : 1.2}"
-                style="cursor:pointer"
-              />
-            `;
-          })
-          .join("")}
-      </svg>
-    `;
-  }
-
   function bindFrontierEvents() {
-    document.querySelectorAll("[data-frole]").forEach((el) => {
-      el.addEventListener("click", () => {
-        state.frontierRole = el.dataset.frole;
+    document.querySelectorAll("[data-fmetric]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        state.frontierMetric = btn.dataset.fmetric;
+        state.frontierPinned = null;
         render();
-      });
-    });
-
-    document.querySelectorAll("[data-fmetric]").forEach((el) => {
-      el.addEventListener("click", () => {
-        state.frontierMetric = el.dataset.fmetric;
+      })
+    );
+    document.querySelectorAll("[data-fscale]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        state.frontierScale = btn.dataset.fscale;
         render();
-      });
-    });
-
-    document.querySelectorAll("[data-fscale]").forEach((el) => {
-      el.addEventListener("click", () => {
-        state.frontierScale = el.dataset.fscale;
+      })
+    );
+    document.querySelectorAll("[data-frole]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        state.frontierRole = btn.dataset.frole;
+        state.frontierPinned = null;
         render();
-      });
-    });
-
-    const pToggle = document.getElementById("pareto-toggle");
-    if (pToggle) {
-      pToggle.addEventListener("change", (e) => {
-        state.frontierPareto = e.target.checked;
+      })
+    );
+    document.querySelectorAll("[data-fpreset]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        state.frontierPreset = btn.dataset.fpreset;
+        render();
+      })
+    );
+    const togglePareto = document.getElementById("toggle-pareto");
+    if (togglePareto) {
+      togglePareto.addEventListener("click", () => {
+        state.frontierPareto = !state.frontierPareto;
         render();
       });
     }
-
     const resetBtn = document.getElementById("frontier-reset");
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
         state.frontierHiddenModels.clear();
         state.frontierEfforts = new Set(EFFORT_ORDER);
+        state.frontierPreset = "all";
         state.frontierSearch = "";
+        state.frontierRole = "all";
+        state.frontierPinned = null;
+        render();
+      });
+    }
+    document.querySelectorAll("[data-feffort]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const eff = btn.dataset.feffort;
+        if (state.frontierEfforts.has(eff)) state.frontierEfforts.delete(eff);
+        else state.frontierEfforts.add(eff);
+        render();
+      })
+    );
+
+    const setHoverModel = (mid) => {
+      document.querySelectorAll(".scatter-curve").forEach((g) => {
+        g.classList.toggle("dimmed", Boolean(mid) && g.dataset.curveModel !== mid);
+      });
+    };
+
+    document.querySelectorAll("[data-fmodel]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const m = btn.dataset.fmodel;
+        if (state.frontierHiddenModels.has(m)) state.frontierHiddenModels.delete(m);
+        else state.frontierHiddenModels.add(m);
+        render();
+      });
+      btn.addEventListener("mouseenter", () => setHoverModel(btn.dataset.fmodel));
+      btn.addEventListener("mouseleave", () => setHoverModel(null));
+    });
+
+    const xhX = document.getElementById("xhair-x");
+    const xhY = document.getElementById("xhair-y");
+
+    document.querySelectorAll(".scatter-point").forEach((pt) => {
+      pt.addEventListener("mouseenter", (e) => {
+        setHoverModel(pt.dataset.model);
+        if (xhX && xhY) {
+          xhX.setAttribute("y1", pt.dataset.cy);
+          xhX.setAttribute("y2", pt.dataset.cy);
+          xhX.setAttribute("opacity", "0.5");
+          xhY.setAttribute("x1", pt.dataset.cx);
+          xhY.setAttribute("x2", pt.dataset.cx);
+          xhY.setAttribute("opacity", "0.5");
+        }
+        showTooltip(
+          e,
+          `<div class="tt-title">${esc(pt.dataset.model)} (${esc(pt.dataset.effort)})</div>
+           <div class="tt-mono">Role @${esc(pt.dataset.role)} · Score ${esc(pt.dataset.score)}<br/>Cost ${esc(pt.dataset.cost)} · Time ${esc(pt.dataset.time)} · Err ${esc(pt.dataset.err)}</div>`
+        );
+      });
+      pt.addEventListener("mousemove", (e) => {
+        showTooltip(
+          e,
+          `<div class="tt-title">${esc(pt.dataset.model)} (${esc(pt.dataset.effort)})</div>
+           <div class="tt-mono">Role @${esc(pt.dataset.role)} · Score ${esc(pt.dataset.score)}<br/>Cost ${esc(pt.dataset.cost)} · Time ${esc(pt.dataset.time)} · Err ${esc(pt.dataset.err)}</div>`
+        );
+      });
+      pt.addEventListener("mouseleave", () => {
+        setHoverModel(null);
+        if (xhX && xhY) {
+          xhX.setAttribute("opacity", "0");
+          xhY.setAttribute("opacity", "0");
+        }
+        hideTooltip();
+      });
+      pt.addEventListener("click", () => {
+        const all = collectFrontierPoints();
+        state.frontierPinned = all.find((p) => p.model_id === pt.dataset.model && p.effort === pt.dataset.effort) || null;
+        render();
+      });
+    });
+
+    const pinBtn = document.getElementById("pin-inspect-role");
+    if (pinBtn) {
+      pinBtn.addEventListener("click", () => {
+        state.selectedRole = pinBtn.dataset.role;
+        state.selectedCandidateIdx = 0;
+        state.view = "lineup";
         render();
       });
     }
 
     const fSearch = document.getElementById("frontier-search");
     if (fSearch) {
-      fSearch.addEventListener("input", (e) => {
-        state.frontierSearch = e.target.value;
+      fSearch.addEventListener("input", () => {
+        state.frontierSearch = fSearch.value;
+        const pos = fSearch.selectionStart;
         render();
         const next = document.getElementById("frontier-search");
         if (next) {
           next.focus();
-          next.setSelectionRange(next.value.length, next.value.length);
+          next.setSelectionRange(pos, pos);
         }
       });
     }
-
-    document.querySelectorAll("[data-feffort]").forEach((el) => {
-      el.addEventListener("click", () => {
-        const ef = el.dataset.feffort;
-        if (state.frontierEfforts.has(ef) && state.frontierEfforts.size > 1) {
-          state.frontierEfforts.delete(ef);
-        } else {
-          state.frontierEfforts.add(ef);
-        }
-        render();
-      });
-    });
-
-    document.querySelectorAll("[data-fmodel]").forEach((el) => {
-      el.addEventListener("click", () => {
-        const mid = el.dataset.fmodel;
-        if (state.frontierHiddenModels.has(mid)) {
-          state.frontierHiddenModels.delete(mid);
-        } else {
-          state.frontierHiddenModels.add(mid);
-        }
-        render();
-      });
-    });
-
-    const tooltip = document.getElementById("chart-tooltip");
-    document.querySelectorAll(".scatter-pt").forEach((pt) => {
-      pt.addEventListener("mouseenter", (e) => {
-        if (!tooltip) return;
-        const d = pt.dataset;
-        tooltip.innerHTML = `
-          <div class="tt-head">
-            <span>${esc(d.model)}</span>
-            <span class="effort-tag">${esc(d.effort)}</span>
-          </div>
-          <div class="tt-grid">
-            <span class="tt-k">Role score</span><span class="tt-v">${Number(d.score).toFixed(2)}</span>
-            <span class="tt-k">Cost / turn</span><span class="tt-v">${esc(d.cost)}</span>
-            <span class="tt-k">Time / turn</span><span class="tt-v">${esc(d.time)}</span>
-            <span class="tt-k">Tool error</span><span class="tt-v">${esc(d.err)}</span>
-            <span class="tt-k">Caution flags</span><span class="tt-v">${Number(d.flags) > 0 ? d.flags + " flags" : "clean"}</span>
-          </div>
-        `;
-        tooltip.hidden = false;
-        positionTooltip(e, tooltip);
-      });
-      pt.addEventListener("mousemove", (e) => {
-        if (tooltip && !tooltip.hidden) positionTooltip(e, tooltip);
-      });
-      pt.addEventListener("mouseleave", () => {
-        if (tooltip) tooltip.hidden = true;
-      });
-    });
-  }
-
-  function positionTooltip(e, tooltip) {
-    const pad = 14;
-    let left = e.clientX + pad;
-    let top = e.clientY + pad;
-    const rect = tooltip.getBoundingClientRect();
-    if (left + rect.width > window.innerWidth - 10) left = e.clientX - rect.width - pad;
-    if (top + rect.height > window.innerHeight - 10) top = e.clientY - rect.height - pad;
-    tooltip.style.left = Math.max(8, left) + "px";
-    tooltip.style.top = Math.max(8, top) + "px";
   }
 
   /* ======================== VIEW 3: DOSSIERS ======================== */
 
   function renderDossiersView() {
-    const dossiersObj = state.bundle.dossiers || {};
-    const lu = activeLineup();
-    const modelsMap = lu.models || {};
-
-    const list = Object.values(dossiersObj).map((d) => {
+    const dossiers = Object.values(state.bundle.dossiers || {});
+    const enriched = dossiers.map((d) => {
       const ev = d.evidence || [];
-      const avgSent = ev.length ? ev.reduce((s, x) => s + Number(x.sentiment || 0), 0) / ev.length : 0;
-      const flags = [];
-      for (const item of ev) {
-        for (const f of item.caution_flags || []) {
-          if (!flags.includes(f)) flags.push(f);
-        }
-      }
-      const hasAccepted = ev.some((x) => x.tier === "accepted");
-      const family = (modelsMap[d.model_id] && modelsMap[d.model_id].family) || guessFamily(d.model_id);
-      return { ...d, avgSent, flags, hasAccepted, family };
+      const avgSent = ev.length ? ev.reduce((s, e) => s + Number(e.sentiment || 0), 0) / ev.length : 0;
+      const flags = dedupeHumanFlags(ev.flatMap((e) => e.caution_flags || []));
+      const hasAccepted = ev.some((e) => e.tier === "accepted");
+      const fam = (d.model_id || "").split("-")[0];
+      return { ...d, ev, avgSent, flags, hasAccepted, fam };
     });
 
     const q = state.dossierSearch.trim().toLowerCase();
-    const filtered = list
+    const filtered = enriched
       .filter((d) => {
         if (state.dossierFilter === "cautions" && !d.flags.length) return false;
-        if (state.dossierFilter === "negative" && d.avgSent >= 0) return false;
-        if (state.dossierFilter === "positive" && d.avgSent <= 0.15) return false;
+        if (state.dossierFilter === "positive" && d.avgSent < 0.35) return false;
+        if (state.dossierFilter === "negative" && d.avgSent >= 0.35) return false;
         if (state.dossierFilter === "accepted" && !d.hasAccepted) return false;
-        if (!q) return true;
-        return (
-          d.model_id.toLowerCase().includes(q) ||
-          d.flags.some((f) => f.toLowerCase().includes(q)) ||
-          (d.evidence || []).some(
-            (ev) =>
-              String(ev.title || "").toLowerCase().includes(q) ||
-              String(ev.summary || "").toLowerCase().includes(q) ||
-              String(ev.source_id || "").toLowerCase().includes(q)
-          )
-        );
+        if (q) {
+          const hay = [d.model_id, ...d.flags, ...d.ev.map((e) => e.title + " " + e.summary + " " + e.source_id)]
+            .join(" ")
+            .toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
       })
-      .sort((a, b) => (b.evidence || []).length - (a.evidence || []).length || a.model_id.localeCompare(b.model_id));
+      .sort((a, b) => b.ev.length - a.ev.length || a.model_id.localeCompare(b.model_id));
 
-    const totalItems = list.reduce((s, d) => s + (d.evidence || []).length, 0);
+    const cardsHtml = filtered
+      .map((d) => {
+        const sentPct = Math.round(((d.avgSent + 1) / 2) * 100);
+        const sentColor = d.avgSent >= 0.35 ? "var(--good)" : d.avgSent <= 0 ? "var(--danger)" : "var(--warn)";
+        const flagsHtml = d.flags.length
+          ? `<div class="flag-chips">${d.flags.slice(0, 6).map((f) => `<span class="flag-chip">${esc(f)}</span>`).join("")}</div>`
+          : `<span class="caution-badge clean">Clean · no caution flags</span>`;
+        const evHtml = d.ev
+          .slice(0, 3)
+          .map(
+            (e) => `
+            <div class="evidence-item">
+              <div class="evidence-meta">
+                <span><span class="source-badge ${e.tier === "accepted" ? "accepted" : ""}">${esc(e.source_id)}</span> · ${esc(e.published_at || "")}</span>
+                <span class="num">${e.sentiment != null ? (e.sentiment >= 0 ? "+" : "") + Number(e.sentiment).toFixed(2) : ""}</span>
+              </div>
+              ${
+                e.url
+                  ? `<a class="evidence-title" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.title || "Source evidence")} &nearr;</a>`
+                  : `<span class="evidence-title">${esc(e.title || "Source evidence")}</span>`
+              }
+              <p class="evidence-summary">${esc(e.summary || "")}</p>
+            </div>`
+          )
+          .join("");
+        return `
+          <article class="surface-panel dossier-card">
+            <div class="dossier-top">
+              <div>
+                <div class="dossier-model">${labSvg(d.fam)}<span>${esc(d.model_id)}</span></div>
+                <div class="dossier-sub">${d.ev.length} cited source${d.ev.length === 1 ? "" : "s"}</div>
+              </div>
+              <div class="sentiment-box">
+                <span class="sentiment-num num" style="color:${sentColor}">${d.avgSent >= 0 ? "+" : ""}${d.avgSent.toFixed(2)}</span>
+                <div class="sentiment-meter"><div class="sentiment-fill" style="left:0;width:${sentPct}%;background:${sentColor}"></div></div>
+              </div>
+            </div>
+            ${flagsHtml}
+            <div class="evidence-list">${evHtml}</div>
+          </article>`;
+      })
+      .join("");
 
     return `
-      <section class="view-head">
-        <div class="view-title-block">
-          <h1 class="view-title">Qualitative Dossiers</h1>
-          <div class="view-subtitle">
-            <span class="num">${list.length} models · ${totalItems} cited primary-source items</span>
-            <span class="meta-sep">/</span>
-            <span>Theo (t3.gg) · Simon Willison · Hacker News launch threads</span>
-          </div>
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Qualitative <i>dossiers</i></h1>
+          <p class="view-subtitle">Point-in-time reviews, transcripts, and launch threads from Theo (t3.gg), Simon Willison, and Hacker News.</p>
         </div>
-        <div class="view-actions">
-          <div class="search-wrap">
-            <input
-              type="search"
-              id="dossier-search"
-              class="search-input"
-              placeholder="Search models, flags, quotes..."
-              value="${esc(state.dossierSearch)}"
-            />
-          </div>
+        <div class="search-box">
+          <input type="search" class="search-input" id="dossier-search" placeholder="Search models or quotes..." value="${esc(state.dossierSearch)}" />
         </div>
-      </section>
-
-      <div class="filter-bar">
-        <div class="sub-tabs">
-          <button type="button" class="sub-tab ${state.dossierFilter === "all" ? "active" : ""}" data-dfilter="all">All (${list.length})</button>
-          <button type="button" class="sub-tab ${state.dossierFilter === "cautions" ? "active" : ""}" data-dfilter="cautions">Has cautions</button>
-          <button type="button" class="sub-tab ${state.dossierFilter === "negative" ? "active" : ""}" data-dfilter="negative">Net negative</button>
-          <button type="button" class="sub-tab ${state.dossierFilter === "positive" ? "active" : ""}" data-dfilter="positive">Net positive</button>
-          <button type="button" class="sub-tab ${state.dossierFilter === "accepted" ? "active" : ""}" data-dfilter="accepted">Accepted tier</button>
-        </div>
-        <span class="section-hint num">Showing ${filtered.length} models</span>
       </div>
 
-      <div class="dossier-list">
-        ${
-          filtered.length
-            ? filtered
-                .map((d) => {
-                  const pct = Math.min(50, Math.abs(d.avgSent) * 50);
-                  const left = d.avgSent >= 0 ? 50 : 50 - pct;
-                  const fillCol = d.avgSent >= 0.1 ? "var(--good)" : d.avgSent <= -0.1 ? "var(--danger)" : "var(--muted)";
-                  return `
-                    <article class="dossier-section">
-                      <div class="dossier-header">
-                        <div class="dossier-title-group">
-                          ${labSvg(d.family)}
-                          <h2 class="dossier-model-title">${esc(d.model_id)}</h2>
-                          <span class="inline-pill num">${(d.evidence || []).length} sources</span>
-                        </div>
-                        <div class="sentiment-meter">
-                          <span style="color:var(--muted)">avg sentiment</span>
-                          <div class="sentiment-track">
-                            <span class="sentiment-mid"></span>
-                            <span class="sentiment-fill" style="left:${left}%;width:${pct}%;background:${fillCol}"></span>
-                          </div>
-                          <span class="num" style="color:${fillCol}">${d.avgSent >= 0 ? "+" : ""}${d.avgSent.toFixed(2)}</span>
-                        </div>
-                      </div>
-                      ${
-                        d.flags.length
-                          ? `<div class="caution-tags">${d.flags.slice(0, 12).map((f) => `<span class="caution-tag">${esc(f)}</span>`).join("")}</div>`
-                          : ""
-                      }
-                      <div class="evidence-grid">
-                        ${(d.evidence || [])
-                          .map((ev) => {
-                            const s = Number(ev.sentiment || 0);
-                            const sCol = s >= 0.15 ? "var(--good)" : s <= -0.15 ? "var(--danger)" : "var(--muted)";
-                            return `
-                              <div class="evidence-item">
-                                <a class="mini-ev-title" href="${esc(ev.url)}" target="_blank" rel="noopener noreferrer">${esc(ev.title)}</a>
-                                <div class="mini-ev-meta">
-                                  <span>${esc(ev.source_id)} (${esc(ev.tier || "provisional")})</span>
-                                  <span>${esc(ev.published_at || "")}</span>
-                                  ${ev.points ? `<span>${ev.points} pts</span>` : ""}
-                                  <span style="color:${sCol}">${s >= 0 ? "+" : ""}${s.toFixed(2)}</span>
-                                </div>
-                                <p class="mini-ev-summary">${esc(ev.summary || "")}</p>
-                              </div>
-                            `;
-                          })
-                          .join("")}
-                      </div>
-                    </article>
-                  `;
-                })
-                .join("")
-            : `<div class="loading-state">No dossiers match the active filter.</div>`
-        }
+      <div class="filter-strip">
+        <div class="preset-row">
+          <button type="button" class="preset-chip${state.dossierFilter === "all" ? " active" : ""}" data-dfilter="all">All (${enriched.length})</button>
+          <button type="button" class="preset-chip${state.dossierFilter === "accepted" ? " active" : ""}" data-dfilter="accepted">Accepted Tier</button>
+          <button type="button" class="preset-chip${state.dossierFilter === "cautions" ? " active" : ""}" data-dfilter="cautions">With Cautions</button>
+          <button type="button" class="preset-chip${state.dossierFilter === "positive" ? " active" : ""}" data-dfilter="positive">Positive (&ge;0.35)</button>
+          <button type="button" class="preset-chip${state.dossierFilter === "negative" ? " active" : ""}" data-dfilter="negative">Mixed / Negative</button>
+        </div>
+        <span class="sec-note">Showing ${filtered.length} models</span>
+      </div>
+
+      <div class="dossier-grid">
+        ${cardsHtml || '<div class="surface-panel" style="padding:28px;grid-column:1/-1;text-align:center;color:var(--muted);">No dossiers match your current filter.</div>'}
       </div>
     `;
   }
 
   function bindDossierEvents() {
-    const search = document.getElementById("dossier-search");
-    if (search) {
-      search.addEventListener("input", (e) => {
-        state.dossierSearch = e.target.value;
+    document.querySelectorAll("[data-dfilter]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        state.dossierFilter = btn.dataset.dfilter;
+        render();
+      })
+    );
+    const ds = document.getElementById("dossier-search");
+    if (ds) {
+      ds.addEventListener("input", () => {
+        state.dossierSearch = ds.value;
+        const pos = ds.selectionStart;
         render();
         const next = document.getElementById("dossier-search");
         if (next) {
           next.focus();
-          next.setSelectionRange(next.value.length, next.value.length);
+          next.setSelectionRange(pos, pos);
         }
       });
     }
-    document.querySelectorAll("[data-dfilter]").forEach((el) => {
-      el.addEventListener("click", () => {
-        state.dossierFilter = el.dataset.dfilter;
-        render();
-      });
-    });
   }
 
   /* ======================== VIEW 4: REPLAY ======================== */
 
   function renderReplayView() {
-    const rep = state.bundle.replay;
-    if (!rep) return `<div class="loading-state">No replay benchmark receipt bundled.</div>`;
-
+    const rep = state.bundle.replay || {};
     const summary = rep.summary || {};
-    const activeMode = (state.bundle.channels.master || {}).synthesis_mode || "3A";
-    const modeMeta = {
-      "3A": {
-        name: "3A · Deterministic + Advisory Flags",
-        desc: "Pure quantitative Pareto + coverage + hysteresis compiler; qualitative dossiers surface as cited warnings without moving rank.",
-      },
-      "3B": {
-        name: "3B · Bounded +/-3pt Qualitative Nudge",
-        desc: "Applies weighted dossier sentiment bounded to +/-3 points on top of deterministic scores with incumbent hysteresis protection.",
-      },
-      "3C": {
-        name: "3C · Blind LLM Synthesis",
-        desc: "Anonymized candidate IDs (brand names stripped) judged by an LLM reading quantitative telemetry + point-in-time dossiers.",
-      },
-    };
-
     const records = rep.records || [];
+
+    const modes = [
+      { key: "3A", label: "3A · Deterministic + Cited Flags", desc: "Pure benchmark gates, anti-overthinking ban, and cited qualitative caution flags.", active: true },
+      { key: "3B", label: "3B · Bounded +/-3pt Nudge", desc: "Deterministic base with bounded +/-3pt qualitative nudge and incumbent hysteresis.", active: false },
+      { key: "3C", label: "3C · Blind LLM Synthesis", desc: "Anonymized LLM synthesis weighing benchmark scores and point-in-time dossiers.", active: false },
+    ];
+
+    const modeCardsHtml = modes
+      .map((m) => {
+        const s = summary[m.key];
+        if (!s) return "";
+        return `
+          <div class="surface-panel mode-card${m.active ? " winner" : ""}">
+            <div class="mode-card-top">
+              <span class="mode-id">${esc(m.label)}</span>
+              ${m.active ? '<span class="active-tag">ACTIVE ON MASTER</span>' : ""}
+            </div>
+            <div class="mode-f1 num">${s.f1.toFixed(3)} <span style="font-family:var(--font-mono);font-size:12px;color:var(--muted);">F1</span></div>
+            <p class="mode-desc" style="margin:0;">${esc(m.desc)}</p>
+            <div class="metric-bars">
+              <div class="metric-bar-row"><span>Precision</span><span class="metric-track"><span class="metric-fill" style="width:${Math.round(s.precision * 100)}%"></span></span><span class="num">${s.precision.toFixed(3)}</span></div>
+              <div class="metric-bar-row"><span>Recall</span><span class="metric-track"><span class="metric-fill" style="width:${Math.round(s.recall * 100)}%"></span></span><span class="num">${s.recall.toFixed(3)}</span></div>
+            </div>
+            <div class="mode-tallies">
+              <span>TP <strong>${s.tp}</strong></span>
+              <span>FP <strong>${s.fp}</strong></span>
+              <span>TN <strong>${s.tn}</strong></span>
+              <span>FN <strong>${s.fn}</strong></span>
+            </div>
+          </div>`;
+      })
+      .join("");
+
     const filtered = records.filter((rec) => {
-      if (state.replayFilter === "keepers") return Boolean(rec.hindsight_keeper);
-      if (state.replayFilter === "dossiers") return Boolean(rec.has_pit_dossier);
+      if (state.replayFilter === "keepers") return rec.hindsight_keeper;
+      if (state.replayFilter === "dossiers") return rec.has_pit_dossier;
       if (state.replayFilter === "diff") {
         const d = rec.decisions || {};
-        const vals = ["3A", "3B", "3C"].map((m) => Boolean(d[m] && d[m].accepted));
-        return !(vals[0] === vals[1] && vals[1] === vals[2]);
+        const a = d["3A"] && d["3A"].accepted;
+        const b = d["3B"] && d["3B"].accepted;
+        const c = d["3C"] && d["3C"].accepted;
+        return !(a === b && b === c);
       }
       return true;
     });
 
-    const renderVerdict = (rec, mode) => {
-      const dec = (rec.decisions || {})[mode];
+    const badgeFor = (rec, modeKey) => {
+      const dec = (rec.decisions || {})[modeKey];
       if (!dec) return "-";
       const acc = Boolean(dec.accepted);
-      const keep = Boolean(rec.hindsight_keeper);
-      const cls = acc && keep ? "tp" : acc && !keep ? "fp" : !acc && keep ? "fn" : "tn";
-      const label = acc ? `ACCEPT (${(dec.top1_roles || []).join(", ")})` : "SKIP";
-      return `<span class="verdict-chip ${cls}" title="${esc(dec.reason || "")}">${esc(label)}</span>`;
+      const truth = Boolean(rec.hindsight_keeper);
+      const cls = acc && truth ? "tp" : !acc && !truth ? "tn" : acc && !truth ? "fp" : "fn";
+      const txt = acc ? (truth ? "ACCEPT" : "FP") : truth ? "FN" : "SKIP";
+      return `<span class="verdict-pill ${cls}" title="${esc(dec.reason || "")}">${txt}</span>`;
     };
 
+    const rowsHtml = filtered
+      .map(
+        (r) => `
+        <tr>
+          <td class="mono-muted num">${esc(r.release_date || "")}</td>
+          <td><span class="model-line">${labSvg(r.lab)}<span style="font-family:var(--font-mono);font-size:12.5px;">${esc(r.model_id)}</span></span></td>
+          <td class="c">${r.has_pit_dossier ? `<span class="caution-badge clean">${r.pit_evidence_count || 1} cite${(r.pit_evidence_count || 1) === 1 ? "" : "s"}</span>` : '<span class="mono-muted">none</span>'}</td>
+          <td class="c">${r.hindsight_keeper ? '<span class="verdict-pill tp">KEEPER</span>' : '<span class="verdict-pill tn">PASS</span>'}</td>
+          <td class="c">${badgeFor(r, "3A")}</td>
+          <td class="c">${badgeFor(r, "3B")}</td>
+          <td class="c">${badgeFor(r, "3C")}</td>
+          <td class="mono-muted col-hide-sm">${esc((r.hindsight_top2_roles || []).map((x) => "@" + x).join(", ") || "-")}</td>
+        </tr>`
+      )
+      .join("");
+
     return `
-      <section class="view-head">
-        <div class="view-title-block">
-          <h1 class="view-title">Historical Replay Backtest</h1>
-          <div class="view-subtitle">
-            <span class="num">${rep.releases_tested} launches replayed point-in-time · ${rep.releases_with_pit_dossiers || 0} with point-in-time dossiers</span>
-            <span class="meta-sep">/</span>
-            <span>Lens <code>${esc(rep.lens)}</code></span>
-            <span class="meta-sep">/</span>
-            <span>Brand names stripped during LLM synthesis</span>
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Historical <i>replay</i> backtest</h1>
+          <p class="view-subtitle">
+            ${rep.releases_tested || records.length} point-in-time releases (${rep.releases_with_pit_dossiers || 0} with cited dossiers), brand names stripped during LLM synthesis, scored against hindsight ground truth.
+          </p>
+        </div>
+      </div>
+
+      <div class="mode-cards">${modeCardsHtml}</div>
+
+      <div class="surface-panel matrix-panel">
+        <div class="matrix-toolbar">
+          <div class="matrix-heading">
+            <h3 class="matrix-title">Release-by-Release Audit</h3>
+            <span class="matrix-sub">Lens: ${esc(rep.lens || "subs-standard")} · Snapshot ${esc(rep.snapshot_date || "")}</span>
+          </div>
+          <div class="preset-row">
+            <button type="button" class="preset-chip${state.replayFilter === "all" ? " active" : ""}" data-rfilter="all">All (${records.length})</button>
+            <button type="button" class="preset-chip${state.replayFilter === "keepers" ? " active" : ""}" data-rfilter="keepers">Hindsight Keepers</button>
+            <button type="button" class="preset-chip${state.replayFilter === "diff" ? " active" : ""}" data-rfilter="diff">Disagreements</button>
+            <button type="button" class="preset-chip${state.replayFilter === "dossiers" ? " active" : ""}" data-rfilter="dossiers">With Dossiers</button>
           </div>
         </div>
-      </section>
-
-      <div class="scorecard-grid">
-        ${["3A", "3B", "3C"]
-          .map((m) => {
-            const st = summary[m];
-            if (!st) return "";
-            const isAct = m === activeMode;
-            return `
-              <div class="scorecard-col">
-                <div class="sc-head">
-                  <span class="sc-mode">${esc(modeMeta[m].name)}</span>
-                  ${isAct ? `<span class="inline-pill good">Active on master</span>` : ""}
-                </div>
-                <div class="sc-f1 num">${Number(st.f1).toFixed(3)} <span style="font-size:13px;font-family:var(--font-mono);color:var(--muted)">F1</span></div>
-                <div class="sc-bar"><span style="width:${Math.round(Number(st.f1) * 100)}%"></span></div>
-                <div class="sc-stats num">
-                  <span>P ${Number(st.precision).toFixed(3)}</span>
-                  <span>R ${Number(st.recall).toFixed(3)}</span>
-                  <span>TP ${st.tp}</span>
-                  <span>FP ${st.fp}</span>
-                  <span>TN ${st.tn}</span>
-                  <span>FN ${st.fn}</span>
-                </div>
-                <p class="sc-desc">${esc(modeMeta[m].desc)}</p>
-              </div>
-            `;
-          })
-          .join("")}
-      </div>
-
-      <div class="filter-bar">
-        <div class="sub-tabs">
-          <button type="button" class="sub-tab ${state.replayFilter === "all" ? "active" : ""}" data-rfilter="all">All (${records.length})</button>
-          <button type="button" class="sub-tab ${state.replayFilter === "keepers" ? "active" : ""}" data-rfilter="keepers">Hindsight keepers</button>
-          <button type="button" class="sub-tab ${state.replayFilter === "diff" ? "active" : ""}" data-rfilter="diff">Mode disagreements</button>
-          <button type="button" class="sub-tab ${state.replayFilter === "dossiers" ? "active" : ""}" data-rfilter="dossiers">Has PIT dossier</button>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Released</th>
+                <th>Model</th>
+                <th class="c">PIT Dossier</th>
+                <th class="c">Hindsight</th>
+                <th class="c">3A</th>
+                <th class="c">3B</th>
+                <th class="c">3C</th>
+                <th class="col-hide-sm">Hindsight Roles</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
         </div>
-        <span class="section-hint">Green = TP · Amber = FP · Red = FN</span>
-      </div>
-
-      <div class="table-wrap" style="margin-top:12px">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Released</th>
-              <th>Model</th>
-              <th class="num">Dossier</th>
-              <th>Hindsight</th>
-              <th>Mode 3A</th>
-              <th>Mode 3B</th>
-              <th>Mode 3C</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${filtered
-              .map(
-                (rec) => `
-                <tr>
-                  <td class="num" style="font-family:var(--font-mono);font-size:11.5px;color:var(--muted)">${esc(rec.release_date)}</td>
-                  <td>
-                    <div style="display:flex;align-items:center;gap:7px">
-                      ${labSvg(rec.lab)}
-                      <strong>${esc(rec.model_id)}</strong>
-                    </div>
-                  </td>
-                  <td class="num" style="font-family:var(--font-mono);color:var(--muted)">${rec.pit_evidence_count || 0}</td>
-                  <td>${rec.hindsight_keeper ? `<span class="inline-pill good">keeper</span>` : `<span style="color:var(--muted);font-size:11.5px">no</span>`}</td>
-                  <td>${renderVerdict(rec, "3A")}</td>
-                  <td>${renderVerdict(rec, "3B")}</td>
-                  <td>${renderVerdict(rec, "3C")}</td>
-                </tr>
-              `
-              )
-              .join("")}
-          </tbody>
-        </table>
       </div>
     `;
   }
 
   function bindReplayEvents() {
-    document.querySelectorAll("[data-rfilter]").forEach((el) => {
-      el.addEventListener("click", () => {
-        state.replayFilter = el.dataset.rfilter;
+    document.querySelectorAll("[data-rfilter]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        state.replayFilter = btn.dataset.rfilter;
         render();
-      });
-    });
+      })
+    );
   }
 
-  /* ======================== VIEW 5: STAGING & SOURCES ======================== */
+  /* ======================== VIEW 5: STAGING & PIPELINE ======================== */
 
   function renderStagingView() {
     const lu = activeLineup();
     const staging = lu.staging_candidates || [];
     const tiers = (state.bundle.sources && state.bundle.sources.tiers) || {};
-    const watcher = (state.bundle.sources && state.bundle.sources.watcher) || {};
+
+    const rowsHtml = staging
+      .map((s) => {
+        const cov = Number(s.coverage_pct || 0);
+        const low = cov < 60;
+        const reasons = (s.quarantine_reasons || []).join("; ") || "ready";
+        return `
+          <tr>
+            <td><span class="model-line">${labSvg(s.lab)}<span style="font-family:var(--font-mono);font-size:12.5px;">${esc(s.model_id)}</span></span></td>
+            <td class="mono-muted">${esc(s.lab || "")}</td>
+            <td class="mono-muted num">${esc(s.release_date || "")}</td>
+            <td class="r mono-muted num">${s.aa_score != null ? Number(s.aa_score).toFixed(1) : "-"}</td>
+            <td>
+              <div class="cov-cell">
+                <div class="cov-track">
+                  <div class="cov-fill${low ? " low" : ""}" style="width:${Math.min(100, Math.round(cov))}%"></div>
+                  <div class="cov-gate-mark" title="60% promotion floor"></div>
+                </div>
+                <span class="mono-muted num">${Math.round(cov)}%</span>
+              </div>
+            </td>
+            <td class="c"><span class="caution-badge ${s.status === "ready" ? "clean" : "warn"}">${esc(s.status)}</span></td>
+            <td class="mono-muted col-hide-sm">${esc(reasons)}</td>
+          </tr>`;
+      })
+      .join("");
+
+    const tierConfigs = [
+      { key: "accepted", title: "Accepted Sources", weight: "Weight 1.0x · Triggers dispatch" },
+      { key: "provisional", title: "Provisional Sources", weight: "Weight 0.4x - 0.5x · Cited only" },
+      { key: "candidate", title: "Candidate Sources", weight: "Weight 0.0x · Passive watch" },
+    ];
+
+    const tiersHtml = tierConfigs
+      .map((tc) => {
+        const td = tiers[tc.key] || {};
+        const items = [...(td.quantitative || []), ...(td.qualitative || [])];
+        return `
+          <div class="surface-panel tier-card">
+            <div>
+              <span class="sec-label">${esc(tc.weight)}</span>
+              <h3 class="matrix-title" style="margin-top:4px;">${esc(tc.title)}</h3>
+              <p class="matrix-sub" style="margin:4px 0 0;">${esc(td.description || "")}</p>
+            </div>
+            <div class="tier-list">
+              ${items
+                .map(
+                  (it) => `
+                <div class="tier-row">
+                  <span>${esc(it.name || it.id)}</span>
+                  <span class="mono-muted num">${it.weight != null ? Number(it.weight).toFixed(1) + "x" : "-"}</span>
+                </div>`
+                )
+                .join("")}
+            </div>
+          </div>`;
+      })
+      .join("");
 
     return `
-      <section class="view-head">
-        <div class="view-title-block">
-          <h1 class="view-title">Staging Queue &amp; Source Registry</h1>
-          <div class="view-subtitle">
-            <span class="num">${staging.length} recently released models held until coverage >= 60% and tool errors <= 1.5%</span>
-            <span class="meta-sep">/</span>
-            <span>2-node HA watcher polling every ${watcher.poll_interval_seconds || 90}s</span>
-          </div>
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Staging &amp; live <i>pipeline</i></h1>
+          <p class="view-subtitle">How Day-0 releases move from launch detection through deterministic gates into <code>master</code> and <code>accepted</code>.</p>
         </div>
-      </section>
-
-      <div class="table-wrap" style="margin-top:18px">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Model</th>
-              <th>Lab</th>
-              <th>Released</th>
-              <th class="num">AA Score</th>
-              <th>Coverage (60% gate)</th>
-              <th>Status</th>
-              <th>Quarantine Reasons</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${staging
-              .map((s) => {
-                const cov = Math.min(100, Math.max(0, Number(s.coverage_pct || 0)));
-                const reasons = (s.quarantine_reasons || []).join("; ") || "ready";
-                return `
-                  <tr>
-                    <td><strong>${esc(s.model_id)}</strong></td>
-                    <td>${esc(s.lab)}</td>
-                    <td style="font-family:var(--font-mono);font-size:11.5px;color:var(--muted)">${esc(s.release_date)}</td>
-                    <td class="num">${s.aa_score != null ? Number(s.aa_score).toFixed(1) : "-"}</td>
-                    <td>
-                      <div class="cov-bar-wrap">
-                        <div class="cov-track">
-                          <div class="cov-fill" style="width:${cov}%"></div>
-                          <span class="cov-gate-mark" title="60% readiness threshold"></span>
-                        </div>
-                        <span class="num" style="font-family:var(--font-mono);font-size:11px;width:32px;text-align:right">${Math.round(cov)}%</span>
-                      </div>
-                    </td>
-                    <td><span class="inline-pill ${s.status === "ready_for_sort" ? "good" : "warn"}">${esc(s.status)}</span></td>
-                    <td style="font-size:12px;color:var(--ink-2)">${esc(reasons)}</td>
-                  </tr>
-                `;
-              })
-              .join("")}
-          </tbody>
-        </table>
       </div>
 
-      <section class="sources-section">
-        <div class="section-toolbar">
-          <div class="section-label">
-            <span>3-Tier Source Registry</span>
-            <span class="section-hint">Read directly from config/sources.yaml on master by both HA watcher nodes</span>
-          </div>
+      <section class="pipeline-strip" aria-label="Update pipeline stages">
+        <div class="pipe-step">
+          <span class="pipe-num">01 / WATCH</span>
+          <span class="pipe-title">2-Node HA Watcher</span>
+          <span class="pipe-desc">Staggered ETag polling (~45s effective latency) across OpenRouter, MyPriors, and YouTube.</span>
         </div>
-
-        <div class="tier-grid">
-          ${["accepted", "provisional", "candidate"]
-            .map((tname) => {
-              const tdata = tiers[tname] || {};
-              const items = [
-                ...(tdata.quantitative || []).map((x) => ({ ...x, bucket: "quant" })),
-                ...(tdata.qualitative || []).map((x) => ({ ...x, bucket: "qual" })),
-              ];
-              const badgeCls = tname === "accepted" ? "good" : tname === "provisional" ? "accent" : "";
-              return `
-                <div class="tier-col">
-                  <div class="tier-title">
-                    <span class="tier-name">${esc(tname)}</span>
-                    <span class="inline-pill ${badgeCls} num">${items.length} sources</span>
-                  </div>
-                  <p class="tier-desc">${esc(tdata.description || "")}</p>
-                  ${items
-                    .map(
-                      (src) => `
-                      <div class="source-item">
-                        <div class="source-item-head">
-                          <a class="source-item-name" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">${esc(src.name)}</a>
-                          <span class="source-item-meta num">w=${Number(src.weight || 0).toFixed(1)}</span>
-                        </div>
-                        <div class="source-item-meta">
-                          ${esc(src.bucket)} · ${esc(src.kind)}${src.triggers_dispatch ? " · triggers dispatch" : ""}
-                        </div>
-                      </div>
-                    `
-                    )
-                    .join("")}
-                </div>
-              `;
-            })
-            .join("")}
+        <div class="pipe-step">
+          <span class="pipe-num">02 / DISPATCH</span>
+          <span class="pipe-title">GitHub Actions</span>
+          <span class="pipe-desc">Triggers only when a real catalog, snapshot, or accepted-source change lands.</span>
+        </div>
+        <div class="pipe-step">
+          <span class="pipe-num">03 / GATE</span>
+          <span class="pipe-title">Deterministic Checks</span>
+          <span class="pipe-desc">60% coverage floor, &le;1.5% tool-error ceiling, cost caps, and effort-regression ban.</span>
+        </div>
+        <div class="pipe-step">
+          <span class="pipe-num">04 / LIVE</span>
+          <span class="pipe-title">master Branch</span>
+          <span class="pipe-desc">Auto-commits updated JSON, YAML, README, and web explorer immediately.</span>
+        </div>
+        <div class="pipe-step">
+          <span class="pipe-num">05 / VERIFY</span>
+          <span class="pipe-title">accepted Branch</span>
+          <span class="pipe-desc">Rolling promotion PR merges into production picks only after review.</span>
         </div>
       </section>
+
+      <div class="surface-panel matrix-panel">
+        <div class="matrix-toolbar">
+          <div class="matrix-heading">
+            <h3 class="matrix-title">Day-0 Quarantine Queue (${staging.length})</h3>
+            <span class="matrix-sub">Recent frontier models held back until benchmark coverage crosses the 60% vertical gate mark and tool errors stay &le;1.5%.</span>
+          </div>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Lab</th>
+                <th>Released</th>
+                <th class="r">AA Score</th>
+                <th>Coverage (60% gate)</th>
+                <th class="c">Status</th>
+                <th class="col-hide-sm">Gate Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml || '<tr><td colspan="7" class="mono-muted" style="padding:24px;text-align:center;">No models currently quarantined.</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <section class="tiers-grid">${tiersHtml}</section>
     `;
   }
 
-  function guessFamily(modelId) {
-    const id = String(modelId || "").toLowerCase();
-    if (id.includes("claude")) return "claude";
-    if (id.includes("gpt")) return "openai";
-    if (id.includes("gemini")) return "gemini";
-    if (id.includes("deepseek")) return "deepseek";
-    if (id.includes("glm")) return "glm";
-    if (id.includes("kimi")) return "kimi";
-    if (id.includes("grok")) return "grok";
-    if (id.includes("mistral")) return "mistral";
-    if (id.includes("minimax")) return "minimax";
-    if (id.includes("muse")) return "meta";
-    return "default";
-  }
+  /* ======================== BOOTSTRAP & GLOBAL EVENTS ======================== */
 
-  function bindGlobalEvents() {
-    document.querySelectorAll(".nav-tab").forEach((el) => {
-      el.addEventListener("click", () => {
-        state.view = el.dataset.view;
-        window.location.hash = state.view;
+  function initGlobalEvents() {
+    document.querySelectorAll(".nav-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.view = btn.dataset.view;
         render();
       });
     });
 
-    const home = document.getElementById("brand-home");
-    if (home) {
-      home.addEventListener("click", (e) => {
+    const brand = document.getElementById("brand-home");
+    if (brand) {
+      brand.addEventListener("click", (e) => {
         e.preventDefault();
         state.view = "lineup";
-        window.location.hash = "lineup";
         render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
 
-    document.querySelectorAll("#channel-control .seg-btn").forEach((el) => {
-      el.addEventListener("click", () => {
-        if (el.disabled) return;
-        state.channel = el.dataset.channel;
+    document.querySelectorAll("#channel-control .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        state.channel = btn.dataset.channel;
         state.selectedCandidateIdx = 0;
         render();
       });
     });
 
-    document.querySelectorAll("#lens-control .seg-btn").forEach((el) => {
-      el.addEventListener("click", () => {
-        state.lens = el.dataset.lens;
+    document.querySelectorAll("#lens-control .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.lens = btn.dataset.lens;
         state.selectedCandidateIdx = 0;
+        state.frontierPinned = null;
         render();
       });
     });
 
     const themeBtn = document.getElementById("theme-toggle");
     if (themeBtn) {
-      themeBtn.addEventListener("click", () => {
-        const cur = document.documentElement.getAttribute("data-theme") || "light";
-        const next = cur === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", next);
-        try {
-          if (window.localStorage) localStorage.setItem("closura-lineup-theme", next);
-        } catch (e) {}
-      });
+      themeBtn.addEventListener("click", toggleTheme);
     }
 
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "/" && document.activeElement && document.activeElement.tagName !== "INPUT") {
-        const inp = document.getElementById("lineup-search") || document.getElementById("frontier-search") || document.getElementById("dossier-search");
-        if (inp) {
-          e.preventDefault();
-          inp.focus();
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+        if (e.key === "Escape") e.target.blur();
+        return;
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "/") {
+        e.preventDefault();
+        const inp = document.querySelector("#lineup-search, #frontier-search, #dossier-search");
+        if (inp) inp.focus();
+      } else if (e.key >= "1" && e.key <= "5") {
+        state.view = VIEW_ORDER[Number(e.key) - 1];
+        render();
+      } else if (e.key === "d") {
+        toggleTheme();
+      } else if (e.key === "m") {
+        const hasAcc = Boolean(state.bundle && state.bundle.channels && state.bundle.channels.accepted);
+        if (hasAcc) {
+          state.channel = state.channel === "master" ? "accepted" : "master";
+          state.selectedCandidateIdx = 0;
+          render();
+        }
+      } else if ((e.key === "j" || e.key === "k") && state.view === "lineup") {
+        const roles = orderedRoles((activeLensData() || {}).roles || {});
+        const idx = roles.indexOf(state.selectedRole);
+        if (idx !== -1 && roles.length) {
+          const nextIdx = e.key === "j" ? (idx + 1) % roles.length : (idx - 1 + roles.length) % roles.length;
+          state.selectedRole = roles[nextIdx];
+          state.selectedCandidateIdx = 0;
+          state.flagsExpanded = false;
+          render();
         }
       }
     });
   }
 
-  async function init() {
-    const hash = (window.location.hash || "").replace(/^#/, "");
-    if (["lineup", "frontier", "dossiers", "replay", "staging"].includes(hash)) {
-      state.view = hash;
-    }
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute("data-theme") || "light";
+    const next = cur === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      if (window.localStorage) localStorage.setItem("closura-lineup-theme", next);
+    } catch (_) {}
+  }
 
-    bindGlobalEvents();
-
+  async function boot() {
+    initGlobalEvents();
     if (window.__LINEUP_BUNDLE__) {
       state.bundle = window.__LINEUP_BUNDLE__;
       render();
       return;
     }
-
     try {
-      const resp = await fetch("data/lineup-bundle.json", { cache: "no-store" });
-      if (!resp.ok) throw new Error("HTTP " + resp.status);
-      state.bundle = await resp.json();
+      const res = await fetch("data/lineup-bundle.json");
+      state.bundle = await res.json();
       render();
     } catch (err) {
       const root = document.getElementById("app-root");
       if (root) {
-        root.innerHTML = `<div class="loading-state">Failed to load site/data/lineup-bundle.json: ${esc(err.message)}</div>`;
+        root.innerHTML = `<div class="loading-state">Failed to load lineup bundle: ${esc(err.message)}</div>`;
       }
     }
   }
 
-  init();
+  boot();
 })();

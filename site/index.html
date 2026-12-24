@@ -6,9 +6,9 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Closura Lineup: Which AI model, at what effort setting, on which provider, for each job. Auto-updated within minutes of every launch and empirically backtested."
+      content="Closura Lineup: Versioned intent-to-model profiles across every major AI lab and provider. Updated within minutes of launch, effort-verified, and empirically backtested."
     />
-    <title>Lineup · AI model profiles by role, effort, and cost</title>
+    <title>Lineup · The right AI model for every job</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,14 +30,14 @@
     </script>
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
+  <body id="top">
     <header class="top-bar">
       <div class="top-bar-inner">
         <div class="brand-cluster">
           <a href="#lineup" class="wordmark" id="brand-home" aria-label="Closura Lineup home">
-            l<i>i</i>neup
+            l<i>i</i>neup<span class="wordmark-dot">.</span>
           </a>
-          <span class="brand-sub">Closura</span>
+          <span class="brand-sub">by Closura</span>
         </div>
 
         <nav class="primary-tabs" aria-label="Primary sections">
@@ -64,7 +64,7 @@
             <button type="button" class="seg-btn" data-lens="free-tier">Free</button>
           </div>
 
-          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme (d)">
             <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
@@ -98,34 +98,37 @@
     <footer class="site-footer">
       <div class="footer-inner">
         <details class="method-details">
-          <summary>Methodology, two-branch contract, and raw endpoints</summary>
+          <summary>Methodology, two-branch contract, and direct raw endpoints</summary>
           <div class="method-grid">
             <div class="method-col">
-              <h4>Two-Branch Model</h4>
+              <h4>Two-Branch Contract</h4>
               <p>
                 <strong>master</strong> is the live auto-recommended branch updated by GitHub Actions within minutes of a launch via a 2-node HA external watcher.
-                <strong>accepted</strong> is the verified production branch updated only through reviewed <code>master -&gt; accepted</code> promotion PRs.
+                <strong>accepted</strong> is the verified production branch updated exclusively via reviewed <code>master -&gt; accepted</code> promotion PRs.
               </p>
             </div>
             <div class="method-col">
-              <h4>Deterministic Gates &amp; Anti-Overthinking</h4>
+              <h4>Deterministic Gates &amp; Effort Guard</h4>
               <p>
-                Every model must pass minimum benchmark coverage (50%+), tool-error ceilings, lens cost caps, and Pareto filtering. Effort levels that regress below lower effort levels are banned automatically. Thin Day-0 releases stay quarantined in Staging until real benchmarks land.
+                Every model must clear minimum benchmark coverage (50%+), tool-error ceilings, lens cost caps, and Pareto filtering. Effort levels that regress below lower tiers are banned automatically. Thin Day-0 releases stay quarantined in Staging until real benchmarks arrive.
               </p>
             </div>
             <div class="method-col">
               <h4>Direct Consumption (Not a Proxy)</h4>
               <p>
-                Consume versioned manifests directly from git:
+                Read versioned manifests directly from git:
                 <code>profiles/lineup.json</code>, <code>profiles/lineup.yaml</code>, or per-lens JSON under <code>profiles/by-lens/</code>.
-                Quantitative inputs come from MyPriors, Artificial Analysis, Slopalytics, and OpenRouter.
+                Quantitative data comes from MyPriors, Artificial Analysis, Slopalytics, and OpenRouter.
               </p>
             </div>
           </div>
         </details>
         <div class="footer-meta">
           <span id="footer-meta-left">Closura Lineup · Intent-to-model profile registry</span>
-          <span id="footer-meta-right">Data via MyPriors · Artificial Analysis · Slopalytics · OpenRouter</span>
+          <div class="footer-right">
+            <span class="kbd-legend"><kbd>/</kbd> search · <kbd>1-5</kbd> views · <kbd>j</kbd>/<kbd>k</kbd> roles · <kbd>m</kbd> branch · <kbd>d</kbd> theme</span>
+            <a href="#top" class="back-to-top" id="back-to-top">Back to top &uarr;</a>
+          </div>
         </div>
       </div>
     </footer>
