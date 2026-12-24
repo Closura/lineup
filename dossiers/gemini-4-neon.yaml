@@ -56,3 +56,14 @@ evidence:
     he can't wait to talk about what it has been doing for him lately.
   caution_flags: []
   extractor: llm
+- source_id: theo-t3gg
+  tier: accepted
+  published_at: '2026-12-17'
+  url: https://www.youtube.com/watch?v=eyyFQYk_mvA
+  title: Neon Changed My Criteria for Frontier Models
+  sentiment: 0.0
+  summary: 'Neon Changed My Criteria for Frontier Models: Frontier models can no longer just be "capable" they have to be
+    "coherent" now as well   Want to sponsor a video? Learn more here: https://soydev.link/sponsor-me  Check out my Twitch,
+    Twitter, Discord more at https://t3.gg  #ai #programming'
+  caution_flags: []
+  extractor: heuristic
