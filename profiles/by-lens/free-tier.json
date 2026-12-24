@@ -2,7 +2,7 @@
   "schema": "schemas/lineup.schema.json",
   "version": 1,
   "channel": "auto-recommended",
-  "snapshot_date": "2026-12-23",
+  "snapshot_date": "2026-12-24",
   "synthesis_mode": "3A",
   "lens": "free-tier",
   "label": "Free Tier ($0)",
@@ -25,7 +25,7 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
-          "tool_error_pct": 0.931,
+          "tool_error_pct": 0.934,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -61,7 +61,7 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
-          "tool_error_pct": 0.931,
+          "tool_error_pct": 0.934,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -97,7 +97,7 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
-          "tool_error_pct": 0.931,
+          "tool_error_pct": 0.934,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -133,7 +133,7 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
-          "tool_error_pct": 0.931,
+          "tool_error_pct": 0.934,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -236,7 +236,7 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
-          "tool_error_pct": 0.931,
+          "tool_error_pct": 0.934,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -914,10 +914,10 @@
       "open_weights": false,
       "aa_score": 50.51,
       "coverage_pct": 81.2,
-      "tool_error_pct": 2.637,
+      "tool_error_pct": 2.599,
       "status": "quarantined",
       "quarantine_reasons": [
-        "tool_error 2.64% > 1.5%"
+        "tool_error 2.60% > 1.5%"
       ]
     },
     {
@@ -942,11 +942,11 @@
       "release_date": "2026-12-03",
       "open_weights": false,
       "aa_score": 43.39,
-      "coverage_pct": 43.8,
+      "coverage_pct": 46.9,
       "tool_error_pct": 0.435,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 43.8% < 60%"
+        "coverage 46.9% < 60%"
       ]
     },
     {
@@ -956,11 +956,11 @@
       "release_date": "2026-12-02",
       "open_weights": true,
       "aa_score": 37.17,
-      "coverage_pct": 43.8,
-      "tool_error_pct": 0.632,
+      "coverage_pct": 46.9,
+      "tool_error_pct": 0.628,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 43.8% < 60%"
+        "coverage 46.9% < 60%"
       ]
     },
     {
@@ -971,7 +971,7 @@
       "open_weights": true,
       "aa_score": 36.74,
       "coverage_pct": 40.6,
-      "tool_error_pct": 1.111,
+      "tool_error_pct": 1.102,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 40.6% < 60%"
@@ -1000,11 +1000,11 @@
       "open_weights": true,
       "aa_score": 33.52,
       "coverage_pct": 37.5,
-      "tool_error_pct": 1.522,
+      "tool_error_pct": 1.506,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 37.5% < 60%",
-        "tool_error 1.52% > 1.5%"
+        "tool_error 1.51% > 1.5%"
       ]
     },
     {
@@ -1015,7 +1015,7 @@
       "open_weights": true,
       "aa_score": 30.96,
       "coverage_pct": 31.2,
-      "tool_error_pct": 0.597,
+      "tool_error_pct": 0.611,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 31.2% < 60%"
@@ -1089,7 +1089,7 @@
       "open_weights": true,
       "aa_score": 27.88,
       "coverage_pct": 56.2,
-      "tool_error_pct": 0.216,
+      "tool_error_pct": 0.215,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 56.2% < 60%"
@@ -1103,7 +1103,7 @@
       "open_weights": true,
       "aa_score": 24.88,
       "coverage_pct": 37.5,
-      "tool_error_pct": 0.404,
+      "tool_error_pct": 0.402,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 37.5% < 60%"

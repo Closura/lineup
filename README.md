@@ -18,37 +18,37 @@
 ## Current Lineup
 
 <!-- LINEUP:AUTOGEN:START -->
-_Snapshot: `2026-12-23` · Channel: `auto-recommended` · Synthesis mode: `3A` · Updated: `2026-12-24T05:11:39Z`_
+_Snapshot: `2026-12-24` · Channel: `auto-recommended` · Synthesis mode: `3A` · Updated: `2026-12-24T05:17:31Z`_
 
 ### Lens: `subs-standard` — Standard Developer Subscriptions
 
 | Role | #1 Pick | Effort | Score | Est. Cost/Turn | Runner-Up | Providers |
 | --- | --- | --- | ---: | ---: | --- | --- |
-| `@advisor` | `claude-opus-5.6` | `xhigh` | 98.0 | 2.42¢ | `claude-sonnet-5.6` (high) | anthropic, bedrock, openrouter, vertex |
-| `@heavy` | `claude-opus-5.6` | `high` | 93.9 | 1.58¢ | `gemini-4-helium` (high) | anthropic, bedrock, openrouter, vertex |
+| `@advisor` | `claude-opus-5.6` | `xhigh` | 98.0 | 2.31¢ | `claude-sonnet-5.6` (high) | anthropic, bedrock, openrouter, vertex |
+| `@heavy` | `claude-opus-5.6` | `high` | 93.9 | 1.55¢ | `gemini-4-helium` (high) | anthropic, bedrock, openrouter, vertex |
 | `@daily` | `gemini-4-helium` | `high` | 89.7 | $0 | — | antigravity, google, openrouter |
 | `@small` | `gemini-4-helium` | `high` | 87.9 | $0 | — | antigravity, google, openrouter |
-| `@design` | `gpt-6.2-astra` | `medium` | 77.2 | 5.31¢ | `gpt-6.2-sol` (low) | codex, openai, openrouter |
-| `@3d` | `gpt-6.2-astra` | `medium` | 91.3 | 5.31¢ | `claude-opus-5.5` (medium) | codex, openai, openrouter |
+| `@design` | `gpt-6.2-astra` | `medium` | 78.4 | 4.93¢ | `gpt-6.2-sol` (low) | codex, openai, openrouter |
+| `@3d` | `gpt-6.2-astra` | `medium` | 91.3 | 4.93¢ | `claude-opus-5.5` (medium) | codex, openai, openrouter |
 | `@writing` | `claude-opus-5.5` | `high` | 77.9 | 1.44¢ | `claude-haiku-5.5` (high) | anthropic, bedrock, openrouter, vertex |
-| `@review` | `gpt-6.2-sol` | `medium` | 76.8 | 2.02¢ | `claude-opus-5.5` (medium) | codex, openai, openrouter |
+| `@review` | `gpt-6.2-sol` | `medium` | 76.8 | 2.00¢ | `claude-opus-5.5` (medium) | codex, openai, openrouter |
 | `@finance` | `gemini-4-helium` | `high` | 89.2 | $0 | — | antigravity, google, openrouter |
-| `@sre` | `gpt-6.2-astra` | `medium` | 91.6 | 5.31¢ | `gpt-6.1-sol` (medium) | codex, openai, openrouter |
+| `@sre` | `gpt-6.2-astra` | `medium` | 91.6 | 4.93¢ | `gpt-6.1-sol` (medium) | codex, openai, openrouter |
 
 ### Lens: `api-payg` — API Pay-As-You-Go
 
 | Role | #1 Pick | Effort | Score | Est. Cost/Turn | Runner-Up | Providers |
 | --- | --- | --- | ---: | ---: | --- | --- |
-| `@advisor` | `claude-opus-5.6` | `xhigh` | 98.0 | 185.93¢ | `claude-sonnet-5.6` (high) | anthropic, bedrock, openrouter, vertex |
-| `@heavy` | `claude-opus-5.6` | `high` | 93.9 | 121.00¢ | `claude-sonnet-5.6` (medium) | anthropic, bedrock, openrouter, vertex |
-| `@daily` | `gemini-4-neon` | `low` | 67.9 | 26.06¢ | `gpt-6.1-terra` (high) | antigravity, google, openrouter, vertex |
-| `@small` | `gpt-6.1-terra` | `medium` | 61.1 | 10.22¢ | `glm-5.3-flash` (low) | codex, openai, openrouter |
-| `@design` | `claude-fable-5.2` | `high` | 85.0 | 172.97¢ | `gpt-6.2-astra` (medium) | anthropic, openrouter |
-| `@3d` | `gpt-6.2-astra` | `xhigh` | 93.8 | 184.36¢ | `claude-opus-5.5` (medium) | codex, openai, openrouter |
-| `@writing` | `glm-5.3` | `high` | 80.2 | 27.72¢ | `claude-haiku-5.5` (high) | opencode, openrouter |
-| `@review` | `gpt-6.2-astra` | `medium` | 83.9 | 81.29¢ | `gpt-6.2-sol` (medium) | codex, openai, openrouter |
-| `@finance` | `claude-opus-5.6` | `medium` | 80.0 | 92.91¢ | `claude-opus-5.5` (medium) | anthropic, bedrock, openrouter, vertex |
-| `@sre` | `gpt-6.3-astra` | `medium` | 93.5 | 109.58¢ | `gpt-6.2-astra` (medium) | codex, openai, openrouter |
+| `@advisor` | `claude-opus-5.6` | `xhigh` | 98.0 | 177.73¢ | `claude-sonnet-5.6` (high) | anthropic, bedrock, openrouter, vertex |
+| `@heavy` | `claude-opus-5.6` | `high` | 93.9 | 118.70¢ | `claude-sonnet-5.6` (medium) | anthropic, bedrock, openrouter, vertex |
+| `@daily` | `gemini-4-neon` | `low` | 67.9 | 23.07¢ | `gpt-6.1-terra` (high) | antigravity, google, openrouter, vertex |
+| `@small` | `gpt-6.1-terra` | `medium` | 61.1 | 10.25¢ | `glm-5.3-flash` (low) | codex, openai, openrouter |
+| `@design` | `claude-fable-5.2` | `high` | 84.8 | 175.39¢ | `gpt-6.2-astra` (medium) | anthropic, openrouter |
+| `@3d` | `gpt-6.2-astra` | `xhigh` | 93.8 | 186.37¢ | `gpt-6-luna` (low) | codex, openai, openrouter |
+| `@writing` | `glm-5.3` | `high` | 80.1 | 27.65¢ | `claude-haiku-5.5` (high) | opencode, openrouter |
+| `@review` | `gpt-6.2-astra` | `medium` | 83.9 | 75.42¢ | `gpt-6.2-sol` (medium) | codex, openai, openrouter |
+| `@finance` | `claude-opus-5.6` | `high` | 83.4 | 118.70¢ | `claude-opus-5.5` (medium) | anthropic, bedrock, openrouter, vertex |
+| `@sre` | `gpt-6.3-astra` | `medium` | 93.5 | 108.16¢ | `gpt-6.2-astra` (medium) | codex, openai, openrouter |
 
 ### Lens: `free-tier` — Free Tier ($0)
 
@@ -69,13 +69,13 @@ _Snapshot: `2026-12-23` · Channel: `auto-recommended` · Synthesis mode: `3A` �
 
 | Model | Lab | Released | AA Score | Coverage | Status | Quarantine Reasons |
 | --- | --- | --- | ---: | ---: | --- | --- |
-| `gemini-4` | Google | 2026-09-30 | 50.5 | 81% | `quarantined` | tool_error 2.64% > 1.5% |
+| `gemini-4` | Google | 2026-09-30 | 50.5 | 81% | `quarantined` | tool_error 2.60% > 1.5% |
 | `aa-muse-wonder-full` | Meta | 2026-10-12 | 46.5 | 34% | `quarantined` | coverage 34.4% < 60%; tool_error unmeasured |
-| `minimax-m4` | MiniMax | 2026-12-03 | 43.4 | 44% | `quarantined` | coverage 43.8% < 60% |
-| `glm-5.4` | Zhipu | 2026-12-02 | 37.2 | 44% | `quarantined` | coverage 43.8% < 60% |
+| `minimax-m4` | MiniMax | 2026-12-03 | 43.4 | 47% | `quarantined` | coverage 46.9% < 60% |
+| `glm-5.4` | Zhipu | 2026-12-02 | 37.2 | 47% | `quarantined` | coverage 46.9% < 60% |
 | `mistral-5-flash` | Mistral | 2026-12-17 | 36.7 | 41% | `quarantined` | coverage 40.6% < 60% |
 | `aa-amazon-ergo` | Amazon | 2026-12-01 | 35.1 | 38% | `quarantined` | coverage 37.5% < 60%; tool_error unmeasured |
-| `mistral-5-nano` | Mistral | 2026-12-17 | 33.5 | 38% | `quarantined` | coverage 37.5% < 60%; tool_error 1.52% > 1.5% |
+| `mistral-5-nano` | Mistral | 2026-12-17 | 33.5 | 38% | `quarantined` | coverage 37.5% < 60%; tool_error 1.51% > 1.5% |
 | `aa-muse-glimmer-1-5` | Meta | 2026-12-18 | 31.0 | 31% | `quarantined` | coverage 31.2% < 60% |
 | `ling-3.1-flash` | Ant Group | 2026-10-22 | 29.6 | 22% | `quarantined` | coverage 21.9% < 60%; tool_error unmeasured |
 | `ling-3.2-flash` | Ant Group | 2026-12-05 | 29.5 | 25% | `quarantined` | coverage 25.0% < 60%; tool_error unmeasured |
