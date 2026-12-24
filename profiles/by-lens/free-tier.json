@@ -12,7 +12,7 @@
       "layer": "A",
       "summary": "Frontier reasoning, architecture, hard debugging, and high-stakes decisions.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 64,
       "candidates": [
         {
@@ -48,7 +48,7 @@
       "layer": "A",
       "summary": "Complex multi-file implementation, refactors, and autonomous engineering loops.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 68,
       "candidates": [
         {
@@ -84,7 +84,7 @@
       "layer": "A",
       "summary": "Fast, reliable everyday coding, Q&A, and interactive tool use.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 69,
       "candidates": [
         {
@@ -120,7 +120,7 @@
       "layer": "A",
       "summary": "High-volume mechanical tasks, triage, classification, and fast subagents.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 68,
       "candidates": [
         {
@@ -180,7 +180,7 @@
       "layer": "B",
       "summary": "Adversarial code review, sycophancy resistance, security audit, and BS detection.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 77,
       "candidates": [
         {
@@ -223,7 +223,7 @@
       "layer": "B",
       "summary": "Financial analysis, spreadsheet/briefcase workflows, and low-hallucination reasoning.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 70,
       "candidates": [
         {
@@ -259,7 +259,7 @@
       "layer": "B",
       "summary": "Incident response, security hardening, terminal ops, and strict tool reliability.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 75,
       "candidates": [
         {

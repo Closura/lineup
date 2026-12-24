@@ -46,3 +46,15 @@ evidence:
     excerpt does not mention any specific drawbacks or caution flags.
   caution_flags: []
   extractor: llm
+- source_id: simon-willison
+  tier: provisional
+  published_at: '2026-12-21'
+  url: https://simonwillison.net/2026/Dec/21/artificial-analysis/
+  title: Quoting Artificial Analysis
+  sentiment: 0.33
+  summary: 'Quoting Artificial Analysis: Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking
+    the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task versus Fable 5.2 Claude
+    Opus 5.6 (max) scores 65 on the Intelli'
+  caution_flags:
+  - expensive
+  extractor: heuristic

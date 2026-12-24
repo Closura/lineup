@@ -3,6 +3,19 @@ model_id: gpt-6.2-astra
 evidence:
 - source_id: hacker-news
   tier: provisional
+  published_at: '2026-11-17'
+  url: https://news.ycombinator.com/item?id=50535230
+  title: "GPT\u20116.2 Astra and Sol"
+  points: 1348
+  num_comments: 869
+  sentiment: 0.0
+  summary: "GPT\u20116.2 Astra and Sol: HN Points: 1348, Comments: 869 Top developer comments: I thought OpenAI would drop\
+    \ an awesome model on the day of Anthropic IPO, just to troll them --- Waiting for the pelicans benchmark. --- Another\
+    \ wave of Openai just killed .... Also, is"
+  caution_flags: []
+  extractor: heuristic
+- source_id: hacker-news
+  tier: provisional
   published_at: '2026-11-22'
   url: https://news.ycombinator.com/item?id=50601280
   title: GPT-6.2 Astra is the first model to beat Googlers' code golf records
@@ -34,3 +47,12 @@ evidence:
   - inferior_to_anthropic
   - diminishing_returns
   extractor: llm
+- source_id: theo-t3gg
+  tier: accepted
+  published_at: '2026-12-08'
+  url: https://www.youtube.com/watch?v=z2m8RI1upl4
+  title: GPT-6.2 Is Destroying Your Codebase
+  sentiment: 0.0
+  summary: GPT-6.2 Is Destroying Your Codebase
+  caution_flags: []
+  extractor: heuristic

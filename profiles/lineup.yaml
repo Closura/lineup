@@ -2,7 +2,7 @@
 schema: schemas/lineup.schema.json
 version: 1
 channel: auto-recommended
-generated_at: '2026-12-24T05:04:17Z'
+generated_at: '2026-12-24T05:11:39Z'
 snapshot_date: '2026-12-23'
 snapshot_source: https://raw.githubusercontent.com/adamholter/priors/data-live/data/snapshots/latest.json.gz
 synthesis_mode: 3A
@@ -478,7 +478,7 @@ lenses:
         layer: A
         summary: Frontier reasoning, architecture, hard debugging, and high-stakes decisions.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 47
         candidates:
         - model_id: claude-opus-5.6
@@ -685,7 +685,7 @@ lenses:
         layer: A
         summary: Complex multi-file implementation, refactors, and autonomous engineering loops.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 62
         candidates:
         - model_id: claude-opus-5.6
@@ -841,7 +841,7 @@ lenses:
         layer: A
         summary: Fast, reliable everyday coding, Q&A, and interactive tool use.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 71
         candidates:
         - model_id: gemini-4-neon
@@ -911,7 +911,7 @@ lenses:
         layer: A
         summary: High-volume mechanical tasks, triage, classification, and fast subagents.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 72
         candidates:
         - model_id: gpt-6.1-terra
@@ -973,7 +973,7 @@ lenses:
         layer: B
         summary: Frontend UI, layout craft, anti-slop visual hierarchy, and image-to-code.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 71
         candidates:
         - model_id: claude-fable-5.2
@@ -1028,7 +1028,7 @@ lenses:
         layer: B
         summary: 3D scene generation, Three.js/WebGL, CAD, and spatial reasoning.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 67
         candidates:
         - model_id: gpt-6.2-astra
@@ -1108,6 +1108,7 @@ lenses:
           - 'hacker-news: dishonesty'
           - 'hacker-news: shadiness'
           - 'hacker-news: permission_requests'
+          - 'simon-willison: expensive'
           providers: *id012
         - model_id: gpt-6-luna
           family: openai
@@ -1149,7 +1150,7 @@ lenses:
         layer: B
         summary: Long-form prose, editorial clarity, and low-slop communication.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 70
         candidates:
         - model_id: glm-5.3
@@ -1183,7 +1184,7 @@ lenses:
         layer: B
         summary: Adversarial code review, sycophancy resistance, security audit, and BS detection.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 67
         candidates:
         - model_id: gpt-6.2-astra
@@ -1274,7 +1275,7 @@ lenses:
         layer: B
         summary: Financial analysis, spreadsheet/briefcase workflows, and low-hallucination reasoning.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 63
         candidates:
         - model_id: claude-opus-5.6
@@ -1324,6 +1325,7 @@ lenses:
           - 'hacker-news: dishonesty'
           - 'hacker-news: shadiness'
           - 'hacker-news: permission_requests'
+          - 'simon-willison: expensive'
           providers: *id012
         - model_id: glm-5.3
           family: glm
@@ -1397,7 +1399,7 @@ lenses:
         layer: B
         summary: Incident response, security hardening, terminal ops, and strict tool reliability.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 71
         candidates:
         - model_id: gpt-6.3-astra
@@ -1482,7 +1484,7 @@ lenses:
         layer: A
         summary: Frontier reasoning, architecture, hard debugging, and high-stakes decisions.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 64
         candidates:
         - model_id: gemini-4-helium
@@ -1501,7 +1503,7 @@ lenses:
         layer: A
         summary: Complex multi-file implementation, refactors, and autonomous engineering loops.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 68
         candidates:
         - model_id: gemini-4-helium
@@ -1520,7 +1522,7 @@ lenses:
         layer: A
         summary: Fast, reliable everyday coding, Q&A, and interactive tool use.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 69
         candidates:
         - model_id: gemini-4-helium
@@ -1539,7 +1541,7 @@ lenses:
         layer: A
         summary: High-volume mechanical tasks, triage, classification, and fast subagents.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 68
         candidates:
         - model_id: gemini-4-helium
@@ -1579,7 +1581,7 @@ lenses:
         layer: B
         summary: Adversarial code review, sycophancy resistance, security audit, and BS detection.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 77
         candidates:
         - model_id: deepseek-v4.1-flash-1017
@@ -1604,7 +1606,7 @@ lenses:
         layer: B
         summary: Financial analysis, spreadsheet/briefcase workflows, and low-hallucination reasoning.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 70
         candidates:
         - model_id: gemini-4-helium
@@ -1623,7 +1625,7 @@ lenses:
         layer: B
         summary: Incident response, security hardening, terminal ops, and strict tool reliability.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 75
         candidates:
         - model_id: deepseek-v4.1-flash-1017
@@ -1651,7 +1653,7 @@ lenses:
         layer: A
         summary: Frontier reasoning, architecture, hard debugging, and high-stakes decisions.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 39
         candidates:
         - model_id: claude-opus-5.6
@@ -1743,7 +1745,7 @@ lenses:
         layer: A
         summary: Complex multi-file implementation, refactors, and autonomous engineering loops.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 57
         candidates:
         - model_id: claude-opus-5.6
@@ -1816,7 +1818,7 @@ lenses:
         layer: A
         summary: Fast, reliable everyday coding, Q&A, and interactive tool use.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 64
         candidates:
         - model_id: gemini-4-helium
@@ -1835,7 +1837,7 @@ lenses:
         layer: A
         summary: High-volume mechanical tasks, triage, classification, and fast subagents.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 65
         candidates:
         - model_id: gemini-4-helium
@@ -1854,7 +1856,7 @@ lenses:
         layer: B
         summary: Frontend UI, layout craft, anti-slop visual hierarchy, and image-to-code.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 74
         candidates:
         - model_id: gpt-6.2-astra
@@ -1894,7 +1896,7 @@ lenses:
         layer: B
         summary: 3D scene generation, Three.js/WebGL, CAD, and spatial reasoning.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 68
         candidates:
         - model_id: gpt-6.2-astra
@@ -1955,6 +1957,7 @@ lenses:
           - 'hacker-news: dishonesty'
           - 'hacker-news: shadiness'
           - 'hacker-news: permission_requests'
+          - 'simon-willison: expensive'
           providers: *id012
         - model_id: claude-opus-5.5
           family: claude
@@ -1976,6 +1979,7 @@ lenses:
           - 'hacker-news: dishonesty'
           - 'hacker-news: shadiness'
           - 'hacker-news: permission_requests'
+          - 'simon-willison: expensive'
           providers: *id012
         - model_id: claude-opus-5.5
           family: claude
@@ -1997,6 +2001,7 @@ lenses:
           - 'hacker-news: dishonesty'
           - 'hacker-news: shadiness'
           - 'hacker-news: permission_requests'
+          - 'simon-willison: expensive'
           providers: *id012
         - model_id: gpt-6-luna
           family: openai
@@ -2038,7 +2043,7 @@ lenses:
         layer: B
         summary: Long-form prose, editorial clarity, and low-slop communication.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 74
         candidates:
         - model_id: claude-opus-5.5
@@ -2061,6 +2066,7 @@ lenses:
           - 'hacker-news: dishonesty'
           - 'hacker-news: shadiness'
           - 'hacker-news: permission_requests'
+          - 'simon-willison: expensive'
           providers: *id012
         - model_id: claude-opus-5.5
           family: claude
@@ -2082,6 +2088,7 @@ lenses:
           - 'hacker-news: dishonesty'
           - 'hacker-news: shadiness'
           - 'hacker-news: permission_requests'
+          - 'simon-willison: expensive'
           providers: *id012
         - model_id: claude-haiku-5.5
           family: claude
@@ -2102,7 +2109,7 @@ lenses:
         layer: B
         summary: Adversarial code review, sycophancy resistance, security audit, and BS detection.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 69
         candidates:
         - model_id: gpt-6.2-sol
@@ -2139,6 +2146,7 @@ lenses:
           - 'hacker-news: dishonesty'
           - 'hacker-news: shadiness'
           - 'hacker-news: permission_requests'
+          - 'simon-willison: expensive'
           providers: *id012
         - model_id: deepseek-v4.1-flash-1017
           family: deepseek
@@ -2162,7 +2170,7 @@ lenses:
         layer: B
         summary: Financial analysis, spreadsheet/briefcase workflows, and low-hallucination reasoning.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 61
         candidates:
         - model_id: gemini-4-helium
@@ -2181,7 +2189,7 @@ lenses:
         layer: B
         summary: Incident response, security hardening, terminal ops, and strict tool reliability.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 71
         candidates:
         - model_id: gpt-6.2-astra
