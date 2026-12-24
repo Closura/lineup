@@ -13,6 +13,7 @@ evidence:
     that huggingnews.com is a separate business entity from Hugging Face. The thread comments were moved to another HN item,
     so no model-specific sentiment is shown here.
   caution_flags: []
+  extractor: llm
 - source_id: hacker-news
   tier: provisional
   published_at: '2026-12-17'
@@ -27,3 +28,4 @@ evidence:
   caution_flags:
   - data_retention
   - zdr_endpoint_missing
+  extractor: llm

@@ -8,11 +8,16 @@ evidence:
   title: GPT-6.2 Astra is the first model to beat Googlers' code golf records
   points: 473
   num_comments: 139
-  sentiment: 0.0
-  summary: 'GPT-6.2 Astra is the first model to beat Googlers'' code golf records: HN Points: 473, Comments: 139 Top developer
-    comments: Can''t they just train the model on solutions to make them win benchmarks? I find Astra (extra high) having
-    problems writing basic, understandable, coherent English when working with lega'
-  caution_flags: []
+  sentiment: 0.1
+  summary: 'The comments are mixed: one developer says Astra now beats them at programming tasks and code golf, while others
+    criticize it as a bad experience and say it struggles with basic, coherent English in legal texts. The thread also questions
+    whether the result is truly record-breaking versus just beating the human average.'
+  caution_flags:
+  - bad_experience
+  - coherent_english_problems
+  - legal_text_issues
+  - benchmark_hype_gap
+  extractor: llm
 - source_id: hacker-news
   tier: provisional
   published_at: '2026-11-25'
@@ -20,8 +25,12 @@ evidence:
   title: GPT 6.2 Astra Solves a Historical Mystery
   points: 561
   num_comments: 351
-  sentiment: 0.33
-  summary: 'GPT 6.2 Astra Solves a Historical Mystery: HN Points: 561, Comments: 351 Top developer comments: Thought this
-    was interesting. You hear so much about AI solving math problems, but here it solved an open history question, pretty
-    definitively. --- > to autonomously identify the creato'
-  caution_flags: []
+  sentiment: 0.72
+  summary: The comments are broadly positive about GPT-6.2 Astra, highlighting that it solved an open history question quickly
+    using publicly available sources and even found a little-known archival source. Some commenters also describe it as very
+    good at research tasks and useful for discovery work.
+  caution_flags:
+  - top_ai_image_is_cursed
+  - inferior_to_anthropic
+  - diminishing_returns
+  extractor: llm

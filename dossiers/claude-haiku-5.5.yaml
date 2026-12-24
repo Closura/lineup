@@ -8,9 +8,12 @@ evidence:
   title: Claude Haiku 5.5
   points: 1049
   num_comments: 489
-  sentiment: 0.0
-  summary: 'Claude Haiku 5.5: HN Points: 1049, Comments: 489 Top developer comments: I wonder if we have an AI LLM equivalent
-    to Moore''s Law. Like how often do we expect improvement in this technology and with what timing? --- Happy about the
-    Sonnet cache read price cut'
+  sentiment: 0.62
+  summary: The comments are mostly positive, with developers calling the release a nice update, congratulating Anthropic,
+    and saying the model looks stronger on selected benchmarks. Some discussion is critical of the pricing, especially the
+    low 100k-token cutoff and higher rates beyond it.
   caution_flags:
+  - pricing_is_weird
+  - low_token_cutoff
   - expensive
+  extractor: llm

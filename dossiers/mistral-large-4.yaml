@@ -8,11 +8,14 @@ evidence:
   title: Mistral Large 4
   points: 2044
   num_comments: 1214
-  sentiment: 1.0
-  summary: 'Mistral Large 4: HN Points: 2044, Comments: 1214 Top developer comments: Woah, this seems like a big deal (assuming
-    the benchmarks are as good as claimed)? Mistral slightly proving me wrong (and I''m not mad). --- Claims to be on par
-    with GLM 5.3 in DeepSWE '
-  caution_flags: []
+  sentiment: 0.86
+  summary: The Hacker News discussion is strongly positive, with commenters calling Mistral Large 4 a big deal and saying
+    the benchmarks look better than expected. They also describe it as competitive on price and strong across vision and cyber
+    benchmarks, with some saying it is good enough to use as a daily driver.
+  caution_flags:
+  - benchmark_hype_gap
+  - price_competitive
+  extractor: llm
 - source_id: hacker-news
   tier: provisional
   published_at: '2026-10-06'
@@ -21,6 +24,8 @@ evidence:
   points: 522
   num_comments: 5
   sentiment: 0.0
-  summary: 'Mistral Large 4: "Le Chonk": HN Points: 522, Comments: 5 Top developer comments: Did they release it again? https://news.ycombinator.com/item?id=49977979
-    --- Some more discussion: https://news.ycombinator.com/item?id=49977979 --- Dupe. https://news.ycombinator.com/item'
-  caution_flags: []
+  summary: The Hacker News excerpt shows very limited developer discussion, with comments mainly noting that the post appears
+    to be a duplicate. The only cited reactions are "Did they release it again?", "Dupe.", and a pointer to more discussion.
+  caution_flags:
+  - dupe
+  extractor: llm

@@ -15,3 +15,4 @@ evidence:
   caution_flags:
   - refusals_or_slop
   - access_limited
+  extractor: llm

@@ -17,3 +17,4 @@ evidence:
   - expensive
   - major_issues
   - widening_gap
+  extractor: llm

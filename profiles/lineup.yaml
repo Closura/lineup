@@ -2,9 +2,9 @@
 schema: schemas/lineup.schema.json
 version: 1
 channel: auto-recommended
-generated_at: '2026-12-24T04:43:29Z'
+generated_at: '2026-12-24T04:46:01Z'
 snapshot_date: '2026-12-23'
-snapshot_source: https://raw.githubusercontent.com/adamholter/priors/data-live/data/snapshots/latest.json.gz
+snapshot_source: /tmp/priors_latest.json
 synthesis_mode: 3A
 blacklist_patterns:
 - pattern: '*-fast'
@@ -489,9 +489,23 @@ lenses:
           effective_cents_per_turn: 185.925
           api_usd_per_turn: 1.8593
           minutes_per_turn: 8.74
-          tool_error_pct: 0.442
+          tool_error_pct: 0.508
           caution_flags:
-          - 'simon-willison: expensive'
+          - 'hacker-news: nerfed_version'
+          - 'hacker-news: bad_press'
+          - 'hacker-news: catastrophic_potential'
+          - 'hacker-news: without_safeguards'
+          - 'simon-willison: benchmark_hype_gap'
+          - 'simon-willison: usage_restrictions'
+          - 'simon-willison: lead_balloon'
+          - 'simon-willison: mitigation_policy'
+          - 'hacker-news: false_positives'
+          - 'hacker-news: refusals'
+          - 'hacker-news: unusable'
+          - 'hacker-news: blocked_research'
+          - 'hacker-news: long_running_tasks'
+          - 'simon-willison: code_execution'
+          - 'simon-willison: malicious_filename'
           providers: *id001
         - model_id: claude-opus-5.6
           family: claude
@@ -502,9 +516,23 @@ lenses:
           effective_cents_per_turn: 120.9977
           api_usd_per_turn: 1.21
           minutes_per_turn: 6.04
-          tool_error_pct: 0.442
+          tool_error_pct: 0.508
           caution_flags:
-          - 'simon-willison: expensive'
+          - 'hacker-news: nerfed_version'
+          - 'hacker-news: bad_press'
+          - 'hacker-news: catastrophic_potential'
+          - 'hacker-news: without_safeguards'
+          - 'simon-willison: benchmark_hype_gap'
+          - 'simon-willison: usage_restrictions'
+          - 'simon-willison: lead_balloon'
+          - 'simon-willison: mitigation_policy'
+          - 'hacker-news: false_positives'
+          - 'hacker-news: refusals'
+          - 'hacker-news: unusable'
+          - 'hacker-news: blocked_research'
+          - 'hacker-news: long_running_tasks'
+          - 'simon-willison: code_execution'
+          - 'simon-willison: malicious_filename'
           providers: *id001
         - model_id: claude-sonnet-5.6
           family: claude
@@ -515,9 +543,15 @@ lenses:
           effective_cents_per_turn: 87.9836
           api_usd_per_turn: 0.8798
           minutes_per_turn: 8.11
-          tool_error_pct: 0.634
+          tool_error_pct: 0.675
           caution_flags:
-          - 'simon-willison: expensive'
+          - 'hacker-news: nerfed_version'
+          - 'hacker-news: safety_concerns'
+          - 'hacker-news: bad_press'
+          - 'hacker-news: detached_from_reality'
+          - 'simon-willison: usage_restrictions'
+          - 'simon-willison: lead_balloon'
+          - 'simon-willison: mitnc_1_0'
           providers: *id002
         - model_id: gemini-4-helium
           family: gemini
@@ -528,7 +562,7 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.931
+          tool_error_pct: 0.743
           caution_flags: []
           providers: *id003
         - model_id: kimi-k3.1
@@ -540,9 +574,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -553,9 +593,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -566,9 +612,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: grok-4.7
           family: grok
@@ -579,8 +631,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -591,8 +647,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: glm-5.3
           family: glm
@@ -603,7 +663,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: glm-5.3
@@ -615,7 +675,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: grok-4.7
@@ -627,8 +687,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
       heavy:
         layer: A
@@ -645,9 +709,23 @@ lenses:
           effective_cents_per_turn: 120.9977
           api_usd_per_turn: 1.21
           minutes_per_turn: 6.04
-          tool_error_pct: 0.442
+          tool_error_pct: 0.508
           caution_flags:
-          - 'simon-willison: expensive'
+          - 'hacker-news: nerfed_version'
+          - 'hacker-news: bad_press'
+          - 'hacker-news: catastrophic_potential'
+          - 'hacker-news: without_safeguards'
+          - 'simon-willison: benchmark_hype_gap'
+          - 'simon-willison: usage_restrictions'
+          - 'simon-willison: lead_balloon'
+          - 'simon-willison: mitigation_policy'
+          - 'hacker-news: false_positives'
+          - 'hacker-news: refusals'
+          - 'hacker-news: unusable'
+          - 'hacker-news: blocked_research'
+          - 'hacker-news: long_running_tasks'
+          - 'simon-willison: code_execution'
+          - 'simon-willison: malicious_filename'
           providers: *id001
         - model_id: claude-opus-5.6
           family: claude
@@ -658,9 +736,23 @@ lenses:
           effective_cents_per_turn: 92.9073
           api_usd_per_turn: 0.9291
           minutes_per_turn: 4.85
-          tool_error_pct: 0.442
+          tool_error_pct: 0.508
           caution_flags:
-          - 'simon-willison: expensive'
+          - 'hacker-news: nerfed_version'
+          - 'hacker-news: bad_press'
+          - 'hacker-news: catastrophic_potential'
+          - 'hacker-news: without_safeguards'
+          - 'simon-willison: benchmark_hype_gap'
+          - 'simon-willison: usage_restrictions'
+          - 'simon-willison: lead_balloon'
+          - 'simon-willison: mitigation_policy'
+          - 'hacker-news: false_positives'
+          - 'hacker-news: refusals'
+          - 'hacker-news: unusable'
+          - 'hacker-news: blocked_research'
+          - 'hacker-news: long_running_tasks'
+          - 'simon-willison: code_execution'
+          - 'simon-willison: malicious_filename'
           providers: *id001
         - model_id: gemini-4-helium
           family: gemini
@@ -671,7 +763,7 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.931
+          tool_error_pct: 0.743
           caution_flags: []
           providers: *id003
         - model_id: kimi-k3.1
@@ -683,9 +775,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -696,9 +794,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -709,9 +813,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: grok-4.7
           family: grok
@@ -722,8 +832,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -734,8 +848,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: glm-5.3
           family: glm
@@ -746,7 +864,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: glm-5.3
@@ -758,7 +876,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: grok-4.7
@@ -770,8 +888,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: glm-5.3
           family: glm
@@ -782,7 +904,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
       daily:
@@ -800,7 +922,7 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.931
+          tool_error_pct: 0.743
           caution_flags: []
           providers: *id003
         - model_id: kimi-k3.1
@@ -812,9 +934,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -825,9 +953,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -838,9 +972,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: grok-4.7
           family: grok
@@ -851,8 +991,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -863,8 +1007,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: glm-5.3
           family: glm
@@ -875,7 +1023,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: glm-5.3
@@ -887,7 +1035,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: grok-4.7
@@ -899,8 +1047,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: glm-5.3
           family: glm
@@ -911,7 +1063,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
       small:
@@ -929,7 +1081,7 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.931
+          tool_error_pct: 0.743
           caution_flags: []
           providers: *id003
         - model_id: kimi-k3.1
@@ -941,9 +1093,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -954,9 +1112,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -967,9 +1131,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: grok-4.7
           family: grok
@@ -980,8 +1150,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -992,8 +1166,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: glm-5.3
           family: glm
@@ -1004,7 +1182,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: glm-5.3
@@ -1016,7 +1194,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: grok-4.7
@@ -1028,8 +1206,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: glm-5.3
           family: glm
@@ -1040,7 +1222,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
       design:
@@ -1058,9 +1240,11 @@ lenses:
           effective_cents_per_turn: 172.9721
           api_usd_per_turn: 1.7297
           minutes_per_turn: 5.16
-          tool_error_pct: 0.244
+          tool_error_pct: 0.223
           caution_flags:
-          - 'simon-willison: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: writing_style_terrible'
+          - 'simon-willison: benchmark_hype_gap'
           providers: *id007
         - model_id: gpt-6.2-astra
           family: openai
@@ -1071,8 +1255,15 @@ lenses:
           effective_cents_per_turn: 81.2881
           api_usd_per_turn: 0.8129
           minutes_per_turn: 2.87
-          tool_error_pct: 0.171
-          caution_flags: []
+          tool_error_pct: 0.149
+          caution_flags:
+          - 'hacker-news: bad_experience'
+          - 'hacker-news: coherent_english_problems'
+          - 'hacker-news: legal_text_issues'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: top_ai_image_is_cursed'
+          - 'hacker-news: inferior_to_anthropic'
+          - 'hacker-news: diminishing_returns'
           providers: *id008
         - model_id: gpt-6.2-sol
           family: openai
@@ -1083,7 +1274,7 @@ lenses:
           effective_cents_per_turn: 18.6119
           api_usd_per_turn: 0.1861
           minutes_per_turn: 2.05
-          tool_error_pct: 0.433
+          tool_error_pct: 0.278
           caution_flags:
           - 'theo-t3gg: over_engineering'
           - 'theo-t3gg: complexity_bloat'
@@ -1097,9 +1288,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -1110,9 +1307,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -1123,9 +1326,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: glm-5.3
           family: glm
@@ -1136,7 +1345,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: glm-5.3
@@ -1148,7 +1357,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: glm-5.3
@@ -1160,7 +1369,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: grok-4.7
@@ -1172,8 +1381,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -1184,8 +1397,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
       3d:
         layer: B
@@ -1202,8 +1419,15 @@ lenses:
           effective_cents_per_turn: 184.3615
           api_usd_per_turn: 1.8436
           minutes_per_turn: 7.91
-          tool_error_pct: 0.171
-          caution_flags: []
+          tool_error_pct: 0.149
+          caution_flags:
+          - 'hacker-news: bad_experience'
+          - 'hacker-news: coherent_english_problems'
+          - 'hacker-news: legal_text_issues'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: top_ai_image_is_cursed'
+          - 'hacker-news: inferior_to_anthropic'
+          - 'hacker-news: diminishing_returns'
           providers: *id008
         - model_id: gpt-6.2-astra
           family: openai
@@ -1214,8 +1438,15 @@ lenses:
           effective_cents_per_turn: 81.2881
           api_usd_per_turn: 0.8129
           minutes_per_turn: 2.87
-          tool_error_pct: 0.171
-          caution_flags: []
+          tool_error_pct: 0.149
+          caution_flags:
+          - 'hacker-news: bad_experience'
+          - 'hacker-news: coherent_english_problems'
+          - 'hacker-news: legal_text_issues'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: top_ai_image_is_cursed'
+          - 'hacker-news: inferior_to_anthropic'
+          - 'hacker-news: diminishing_returns'
           providers: *id008
         - model_id: gpt-6.2-astra
           family: openai
@@ -1226,8 +1457,15 @@ lenses:
           effective_cents_per_turn: 131.1167
           api_usd_per_turn: 1.3112
           minutes_per_turn: 5.32
-          tool_error_pct: 0.171
-          caution_flags: []
+          tool_error_pct: 0.149
+          caution_flags:
+          - 'hacker-news: bad_experience'
+          - 'hacker-news: coherent_english_problems'
+          - 'hacker-news: legal_text_issues'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: top_ai_image_is_cursed'
+          - 'hacker-news: inferior_to_anthropic'
+          - 'hacker-news: diminishing_returns'
           providers: *id008
         - model_id: claude-opus-5.5
           family: claude
@@ -1240,7 +1478,18 @@ lenses:
           minutes_per_turn: 3.61
           tool_error_pct: 0.609
           caution_flags:
-          - 'simon-willison: expensive'
+          - 'hacker-news: outage'
+          - 'hacker-news: terrible_writing_style'
+          - 'hacker-news: ui_scrolling_horrific'
+          - 'hacker-news: uncertainty_about_fit'
+          - 'hacker-news: nerfed'
+          - 'hacker-news: overloaded_servers'
+          - 'hacker-news: dishonesty'
+          - 'hacker-news: shadiness'
+          - 'hacker-news: permission_requests'
+          - 'simon-willison: cost_per_task'
+          - 'simon-willison: code_execution_risk'
+          - 'simon-willison: malicious_filename'
           providers: *id010
         - model_id: gpt-6-luna
           family: openai
@@ -1251,7 +1500,7 @@ lenses:
           effective_cents_per_turn: 0.8507
           api_usd_per_turn: 0.0085
           minutes_per_turn: 1.73
-          tool_error_pct: 0.933
+          tool_error_pct: 0.872
           caution_flags: []
           providers: *id011
         - model_id: gpt-6-luna
@@ -1263,7 +1512,7 @@ lenses:
           effective_cents_per_turn: 1.6117
           api_usd_per_turn: 0.0161
           minutes_per_turn: 3.64
-          tool_error_pct: 0.933
+          tool_error_pct: 0.872
           caution_flags: []
           providers: *id011
         - model_id: gpt-6-luna
@@ -1275,7 +1524,7 @@ lenses:
           effective_cents_per_turn: 3.4008
           api_usd_per_turn: 0.034
           minutes_per_turn: 5.86
-          tool_error_pct: 0.933
+          tool_error_pct: 0.872
           caution_flags: []
           providers: *id011
       writing:
@@ -1293,7 +1542,7 @@ lenses:
           effective_cents_per_turn: 27.723
           api_usd_per_turn: 0.2772
           minutes_per_turn: 2.08
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: glm-5.3
@@ -1305,7 +1554,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: glm-5.3
@@ -1317,7 +1566,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: glm-5.3
@@ -1329,7 +1578,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: kimi-k3.1
@@ -1341,9 +1590,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -1354,9 +1609,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -1367,9 +1628,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: grok-4.7
           family: grok
@@ -1380,8 +1647,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -1392,8 +1663,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -1404,8 +1679,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: claude-haiku-5.5
           family: claude
@@ -1416,8 +1695,10 @@ lenses:
           effective_cents_per_turn: 4.4566
           api_usd_per_turn: 0.0446
           minutes_per_turn: 3.68
-          tool_error_pct: 1.609
+          tool_error_pct: 1.674
           caution_flags:
+          - 'hacker-news: pricing_is_weird'
+          - 'hacker-news: low_token_cutoff'
           - 'hacker-news: expensive'
           providers: *id012
       review:
@@ -1435,8 +1716,15 @@ lenses:
           effective_cents_per_turn: 81.2881
           api_usd_per_turn: 0.8129
           minutes_per_turn: 2.87
-          tool_error_pct: 0.171
-          caution_flags: []
+          tool_error_pct: 0.149
+          caution_flags:
+          - 'hacker-news: bad_experience'
+          - 'hacker-news: coherent_english_problems'
+          - 'hacker-news: legal_text_issues'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: top_ai_image_is_cursed'
+          - 'hacker-news: inferior_to_anthropic'
+          - 'hacker-news: diminishing_returns'
           providers: *id008
         - model_id: gpt-6.2-sol
           family: openai
@@ -1447,7 +1735,7 @@ lenses:
           effective_cents_per_turn: 39.1352
           api_usd_per_turn: 0.3914
           minutes_per_turn: 3.84
-          tool_error_pct: 0.433
+          tool_error_pct: 0.278
           caution_flags:
           - 'theo-t3gg: over_engineering'
           - 'theo-t3gg: complexity_bloat'
@@ -1461,7 +1749,7 @@ lenses:
           effective_cents_per_turn: 18.6119
           api_usd_per_turn: 0.1861
           minutes_per_turn: 2.05
-          tool_error_pct: 0.433
+          tool_error_pct: 0.278
           caution_flags:
           - 'theo-t3gg: over_engineering'
           - 'theo-t3gg: complexity_bloat'
@@ -1475,9 +1763,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -1488,9 +1782,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -1501,9 +1801,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: grok-4.7
           family: grok
@@ -1514,8 +1820,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -1526,8 +1836,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -1538,8 +1852,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: glm-5.3
           family: glm
@@ -1550,7 +1868,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: glm-5.3
@@ -1562,7 +1880,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: gpt-6-luna
@@ -1574,7 +1892,7 @@ lenses:
           effective_cents_per_turn: 3.4008
           api_usd_per_turn: 0.034
           minutes_per_turn: 5.86
-          tool_error_pct: 0.933
+          tool_error_pct: 0.872
           caution_flags: []
           providers: *id011
         cross_family: true
@@ -1593,7 +1911,7 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.931
+          tool_error_pct: 0.743
           caution_flags: []
           providers: *id003
         - model_id: grok-4.7
@@ -1605,8 +1923,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -1617,8 +1939,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: glm-5.3
           family: glm
@@ -1629,7 +1955,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: glm-5.3
@@ -1641,7 +1967,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: grok-4.7
@@ -1653,8 +1979,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: kimi-k3.1
           family: kimi
@@ -1665,9 +1995,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -1678,9 +2014,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -1691,9 +2033,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: glm-5.3
           family: glm
@@ -1704,7 +2052,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
       sre:
@@ -1722,10 +2070,19 @@ lenses:
           effective_cents_per_turn: 109.5801
           api_usd_per_turn: 1.0958
           minutes_per_turn: 3.67
-          tool_error_pct: 0.576
+          tool_error_pct: 0.514
           caution_flags:
           - 'theo-t3gg: over_engineering'
           - 'theo-t3gg: destroying_your_codebase'
+          - 'hacker-news: voice_quality'
+          - 'hacker-news: non_technical_writing'
+          - 'hacker-news: cost_to_capability'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: effort_regression'
+          - 'hacker-news: slow_down'
+          - 'hacker-news: errors'
+          - 'hacker-news: hype_gap'
+          - 'simon-willison: whole_lot_of_prompting'
           providers: *id013
         - model_id: gpt-6.2-astra
           family: openai
@@ -1736,8 +2093,15 @@ lenses:
           effective_cents_per_turn: 81.2881
           api_usd_per_turn: 0.8129
           minutes_per_turn: 2.87
-          tool_error_pct: 0.171
-          caution_flags: []
+          tool_error_pct: 0.149
+          caution_flags:
+          - 'hacker-news: bad_experience'
+          - 'hacker-news: coherent_english_problems'
+          - 'hacker-news: legal_text_issues'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: top_ai_image_is_cursed'
+          - 'hacker-news: inferior_to_anthropic'
+          - 'hacker-news: diminishing_returns'
           providers: *id008
         - model_id: gpt-6.1-sol
           family: openai
@@ -1748,8 +2112,16 @@ lenses:
           effective_cents_per_turn: 31.3688
           api_usd_per_turn: 0.3137
           minutes_per_turn: 3.99
-          tool_error_pct: 0.269
-          caution_flags: []
+          tool_error_pct: 0.218
+          caution_flags:
+          - 'hacker-news: safety_concerns'
+          - 'hacker-news: rapid_release_cadence'
+          - 'hacker-news: price_becoming_main_battleground'
+          - 'hacker-news: usage_ending_sooner'
+          - 'hacker-news: panic_move'
+          - 'hacker-news: bad_press'
+          - 'hacker-news: billing_changes'
+          - 'hacker-news: critical_bug'
           providers: *id014
         - model_id: kimi-k3.1
           family: kimi
@@ -1760,9 +2132,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -1773,9 +2151,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -1786,9 +2170,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: deepseek-v4.1-flash-1017
           family: deepseek
@@ -1799,9 +2189,13 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.466
+          tool_error_pct: 0.469
           caution_flags:
-          - 'hacker-news: refusals_or_slop'
+          - 'hacker-news: verbose'
+          - 'hacker-news: expensive'
+          - 'hacker-news: high_latency'
+          - 'hacker-news: effort_regression'
+          - 'hacker-news: task_failure'
           providers: *id015
         - model_id: deepseek-v4.1-flash-1017
           family: deepseek
@@ -1812,9 +2206,13 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.466
+          tool_error_pct: 0.469
           caution_flags:
-          - 'hacker-news: refusals_or_slop'
+          - 'hacker-news: verbose'
+          - 'hacker-news: expensive'
+          - 'hacker-news: high_latency'
+          - 'hacker-news: effort_regression'
+          - 'hacker-news: task_failure'
           providers: *id015
         - model_id: grok-4.7
           family: grok
@@ -1825,8 +2223,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -1837,8 +2239,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -1849,8 +2255,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: glm-5.3
           family: glm
@@ -1861,7 +2271,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
   free-tier:
@@ -1883,7 +2293,7 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.931
+          tool_error_pct: 0.743
           caution_flags: []
           providers: *id003
       heavy:
@@ -1901,7 +2311,7 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.931
+          tool_error_pct: 0.743
           caution_flags: []
           providers: *id003
       daily:
@@ -1919,7 +2329,7 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.931
+          tool_error_pct: 0.743
           caution_flags: []
           providers: *id003
       small:
@@ -1937,7 +2347,7 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.931
+          tool_error_pct: 0.743
           caution_flags: []
           providers: *id003
       design:
@@ -1973,9 +2383,13 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.466
+          tool_error_pct: 0.469
           caution_flags:
-          - 'hacker-news: refusals_or_slop'
+          - 'hacker-news: verbose'
+          - 'hacker-news: expensive'
+          - 'hacker-news: high_latency'
+          - 'hacker-news: effort_regression'
+          - 'hacker-news: task_failure'
           providers: *id015
         cross_family: true
       finance:
@@ -1993,7 +2407,7 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.931
+          tool_error_pct: 0.743
           caution_flags: []
           providers: *id003
       sre:
@@ -2011,9 +2425,13 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.466
+          tool_error_pct: 0.469
           caution_flags:
-          - 'hacker-news: refusals_or_slop'
+          - 'hacker-news: verbose'
+          - 'hacker-news: expensive'
+          - 'hacker-news: high_latency'
+          - 'hacker-news: effort_regression'
+          - 'hacker-news: task_failure'
           providers: *id015
         - model_id: deepseek-v4.1-flash-1017
           family: deepseek
@@ -2024,9 +2442,13 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.466
+          tool_error_pct: 0.469
           caution_flags:
-          - 'hacker-news: refusals_or_slop'
+          - 'hacker-news: verbose'
+          - 'hacker-news: expensive'
+          - 'hacker-news: high_latency'
+          - 'hacker-news: effort_regression'
+          - 'hacker-news: task_failure'
           providers: *id015
   subs-standard:
     label: Standard Developer Subscriptions
@@ -2047,9 +2469,23 @@ lenses:
           effective_cents_per_turn: 2.4209
           api_usd_per_turn: 1.8593
           minutes_per_turn: 8.74
-          tool_error_pct: 0.442
+          tool_error_pct: 0.508
           caution_flags:
-          - 'simon-willison: expensive'
+          - 'hacker-news: nerfed_version'
+          - 'hacker-news: bad_press'
+          - 'hacker-news: catastrophic_potential'
+          - 'hacker-news: without_safeguards'
+          - 'simon-willison: benchmark_hype_gap'
+          - 'simon-willison: usage_restrictions'
+          - 'simon-willison: lead_balloon'
+          - 'simon-willison: mitigation_policy'
+          - 'hacker-news: false_positives'
+          - 'hacker-news: refusals'
+          - 'hacker-news: unusable'
+          - 'hacker-news: blocked_research'
+          - 'hacker-news: long_running_tasks'
+          - 'simon-willison: code_execution'
+          - 'simon-willison: malicious_filename'
           providers: *id001
         - model_id: claude-opus-5.6
           family: claude
@@ -2060,9 +2496,23 @@ lenses:
           effective_cents_per_turn: 1.5755
           api_usd_per_turn: 1.21
           minutes_per_turn: 6.04
-          tool_error_pct: 0.442
+          tool_error_pct: 0.508
           caution_flags:
-          - 'simon-willison: expensive'
+          - 'hacker-news: nerfed_version'
+          - 'hacker-news: bad_press'
+          - 'hacker-news: catastrophic_potential'
+          - 'hacker-news: without_safeguards'
+          - 'simon-willison: benchmark_hype_gap'
+          - 'simon-willison: usage_restrictions'
+          - 'simon-willison: lead_balloon'
+          - 'simon-willison: mitigation_policy'
+          - 'hacker-news: false_positives'
+          - 'hacker-news: refusals'
+          - 'hacker-news: unusable'
+          - 'hacker-news: blocked_research'
+          - 'hacker-news: long_running_tasks'
+          - 'simon-willison: code_execution'
+          - 'simon-willison: malicious_filename'
           providers: *id001
         - model_id: claude-sonnet-5.6
           family: claude
@@ -2073,9 +2523,15 @@ lenses:
           effective_cents_per_turn: 1.1456
           api_usd_per_turn: 0.8798
           minutes_per_turn: 8.11
-          tool_error_pct: 0.634
+          tool_error_pct: 0.675
           caution_flags:
-          - 'simon-willison: expensive'
+          - 'hacker-news: nerfed_version'
+          - 'hacker-news: safety_concerns'
+          - 'hacker-news: bad_press'
+          - 'hacker-news: detached_from_reality'
+          - 'simon-willison: usage_restrictions'
+          - 'simon-willison: lead_balloon'
+          - 'simon-willison: mitnc_1_0'
           providers: *id002
         - model_id: gemini-4-helium
           family: gemini
@@ -2086,7 +2542,7 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.931
+          tool_error_pct: 0.743
           caution_flags: []
           providers: *id003
         - model_id: kimi-k3.1
@@ -2098,9 +2554,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -2111,9 +2573,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -2124,9 +2592,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: grok-4.7
           family: grok
@@ -2137,8 +2611,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -2149,8 +2627,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: glm-5.3
           family: glm
@@ -2161,7 +2643,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: glm-5.3
@@ -2173,7 +2655,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: grok-4.7
@@ -2185,8 +2667,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
       heavy:
         layer: A
@@ -2203,9 +2689,23 @@ lenses:
           effective_cents_per_turn: 1.5755
           api_usd_per_turn: 1.21
           minutes_per_turn: 6.04
-          tool_error_pct: 0.442
+          tool_error_pct: 0.508
           caution_flags:
-          - 'simon-willison: expensive'
+          - 'hacker-news: nerfed_version'
+          - 'hacker-news: bad_press'
+          - 'hacker-news: catastrophic_potential'
+          - 'hacker-news: without_safeguards'
+          - 'simon-willison: benchmark_hype_gap'
+          - 'simon-willison: usage_restrictions'
+          - 'simon-willison: lead_balloon'
+          - 'simon-willison: mitigation_policy'
+          - 'hacker-news: false_positives'
+          - 'hacker-news: refusals'
+          - 'hacker-news: unusable'
+          - 'hacker-news: blocked_research'
+          - 'hacker-news: long_running_tasks'
+          - 'simon-willison: code_execution'
+          - 'simon-willison: malicious_filename'
           providers: *id001
         - model_id: claude-opus-5.6
           family: claude
@@ -2216,9 +2716,23 @@ lenses:
           effective_cents_per_turn: 1.2097
           api_usd_per_turn: 0.9291
           minutes_per_turn: 4.85
-          tool_error_pct: 0.442
+          tool_error_pct: 0.508
           caution_flags:
-          - 'simon-willison: expensive'
+          - 'hacker-news: nerfed_version'
+          - 'hacker-news: bad_press'
+          - 'hacker-news: catastrophic_potential'
+          - 'hacker-news: without_safeguards'
+          - 'simon-willison: benchmark_hype_gap'
+          - 'simon-willison: usage_restrictions'
+          - 'simon-willison: lead_balloon'
+          - 'simon-willison: mitigation_policy'
+          - 'hacker-news: false_positives'
+          - 'hacker-news: refusals'
+          - 'hacker-news: unusable'
+          - 'hacker-news: blocked_research'
+          - 'hacker-news: long_running_tasks'
+          - 'simon-willison: code_execution'
+          - 'simon-willison: malicious_filename'
           providers: *id001
         - model_id: gemini-4-helium
           family: gemini
@@ -2229,7 +2743,7 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.931
+          tool_error_pct: 0.743
           caution_flags: []
           providers: *id003
         - model_id: kimi-k3.1
@@ -2241,9 +2755,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -2254,9 +2774,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -2267,9 +2793,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: grok-4.7
           family: grok
@@ -2280,8 +2812,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -2292,8 +2828,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: glm-5.3
           family: glm
@@ -2304,7 +2844,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: glm-5.3
@@ -2316,7 +2856,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: grok-4.7
@@ -2328,8 +2868,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: glm-5.3
           family: glm
@@ -2340,7 +2884,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
       daily:
@@ -2358,7 +2902,7 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.931
+          tool_error_pct: 0.743
           caution_flags: []
           providers: *id003
         - model_id: kimi-k3.1
@@ -2370,9 +2914,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -2383,9 +2933,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -2396,9 +2952,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: grok-4.7
           family: grok
@@ -2409,8 +2971,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -2421,8 +2987,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: glm-5.3
           family: glm
@@ -2433,7 +3003,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: glm-5.3
@@ -2445,7 +3015,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: grok-4.7
@@ -2457,8 +3027,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: glm-5.3
           family: glm
@@ -2469,7 +3043,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
       small:
@@ -2487,7 +3061,7 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.931
+          tool_error_pct: 0.743
           caution_flags: []
           providers: *id003
         - model_id: kimi-k3.1
@@ -2499,9 +3073,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -2512,9 +3092,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -2525,9 +3111,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: grok-4.7
           family: grok
@@ -2538,8 +3130,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -2550,8 +3146,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: glm-5.3
           family: glm
@@ -2562,7 +3162,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: glm-5.3
@@ -2574,7 +3174,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: grok-4.7
@@ -2586,8 +3186,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: glm-5.3
           family: glm
@@ -2598,7 +3202,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
       design:
@@ -2616,8 +3220,15 @@ lenses:
           effective_cents_per_turn: 5.3129
           api_usd_per_turn: 0.8129
           minutes_per_turn: 2.87
-          tool_error_pct: 0.171
-          caution_flags: []
+          tool_error_pct: 0.149
+          caution_flags:
+          - 'hacker-news: bad_experience'
+          - 'hacker-news: coherent_english_problems'
+          - 'hacker-news: legal_text_issues'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: top_ai_image_is_cursed'
+          - 'hacker-news: inferior_to_anthropic'
+          - 'hacker-news: diminishing_returns'
           providers: *id008
         - model_id: gpt-6.2-sol
           family: openai
@@ -2628,7 +3239,7 @@ lenses:
           effective_cents_per_turn: 0.9594
           api_usd_per_turn: 0.1861
           minutes_per_turn: 2.05
-          tool_error_pct: 0.433
+          tool_error_pct: 0.278
           caution_flags:
           - 'theo-t3gg: over_engineering'
           - 'theo-t3gg: complexity_bloat'
@@ -2642,9 +3253,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -2655,9 +3272,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -2668,9 +3291,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: glm-5.3
           family: glm
@@ -2681,7 +3310,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: glm-5.3
@@ -2693,7 +3322,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: glm-5.3
@@ -2705,7 +3334,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: grok-4.7
@@ -2717,8 +3346,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -2729,8 +3362,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
       3d:
         layer: B
@@ -2747,8 +3384,15 @@ lenses:
           effective_cents_per_turn: 5.3129
           api_usd_per_turn: 0.8129
           minutes_per_turn: 2.87
-          tool_error_pct: 0.171
-          caution_flags: []
+          tool_error_pct: 0.149
+          caution_flags:
+          - 'hacker-news: bad_experience'
+          - 'hacker-news: coherent_english_problems'
+          - 'hacker-news: legal_text_issues'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: top_ai_image_is_cursed'
+          - 'hacker-news: inferior_to_anthropic'
+          - 'hacker-news: diminishing_returns'
           providers: *id008
         - model_id: gpt-6.2-astra
           family: openai
@@ -2759,8 +3403,15 @@ lenses:
           effective_cents_per_turn: 8.5697
           api_usd_per_turn: 1.3112
           minutes_per_turn: 5.32
-          tool_error_pct: 0.171
-          caution_flags: []
+          tool_error_pct: 0.149
+          caution_flags:
+          - 'hacker-news: bad_experience'
+          - 'hacker-news: coherent_english_problems'
+          - 'hacker-news: legal_text_issues'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: top_ai_image_is_cursed'
+          - 'hacker-news: inferior_to_anthropic'
+          - 'hacker-news: diminishing_returns'
           providers: *id008
         - model_id: claude-opus-5.5
           family: claude
@@ -2773,7 +3424,18 @@ lenses:
           minutes_per_turn: 3.61
           tool_error_pct: 0.609
           caution_flags:
-          - 'simon-willison: expensive'
+          - 'hacker-news: outage'
+          - 'hacker-news: terrible_writing_style'
+          - 'hacker-news: ui_scrolling_horrific'
+          - 'hacker-news: uncertainty_about_fit'
+          - 'hacker-news: nerfed'
+          - 'hacker-news: overloaded_servers'
+          - 'hacker-news: dishonesty'
+          - 'hacker-news: shadiness'
+          - 'hacker-news: permission_requests'
+          - 'simon-willison: cost_per_task'
+          - 'simon-willison: code_execution_risk'
+          - 'simon-willison: malicious_filename'
           providers: *id010
         - model_id: claude-opus-5.5
           family: claude
@@ -2786,7 +3448,18 @@ lenses:
           minutes_per_turn: 4.8
           tool_error_pct: 0.609
           caution_flags:
-          - 'simon-willison: expensive'
+          - 'hacker-news: outage'
+          - 'hacker-news: terrible_writing_style'
+          - 'hacker-news: ui_scrolling_horrific'
+          - 'hacker-news: uncertainty_about_fit'
+          - 'hacker-news: nerfed'
+          - 'hacker-news: overloaded_servers'
+          - 'hacker-news: dishonesty'
+          - 'hacker-news: shadiness'
+          - 'hacker-news: permission_requests'
+          - 'simon-willison: cost_per_task'
+          - 'simon-willison: code_execution_risk'
+          - 'simon-willison: malicious_filename'
           providers: *id010
         - model_id: claude-opus-5.5
           family: claude
@@ -2799,7 +3472,18 @@ lenses:
           minutes_per_turn: 6.49
           tool_error_pct: 0.609
           caution_flags:
-          - 'simon-willison: expensive'
+          - 'hacker-news: outage'
+          - 'hacker-news: terrible_writing_style'
+          - 'hacker-news: ui_scrolling_horrific'
+          - 'hacker-news: uncertainty_about_fit'
+          - 'hacker-news: nerfed'
+          - 'hacker-news: overloaded_servers'
+          - 'hacker-news: dishonesty'
+          - 'hacker-news: shadiness'
+          - 'hacker-news: permission_requests'
+          - 'simon-willison: cost_per_task'
+          - 'simon-willison: code_execution_risk'
+          - 'simon-willison: malicious_filename'
           providers: *id010
         - model_id: gpt-6-luna
           family: openai
@@ -2810,7 +3494,7 @@ lenses:
           effective_cents_per_turn: 0.063
           api_usd_per_turn: 0.0085
           minutes_per_turn: 1.73
-          tool_error_pct: 0.933
+          tool_error_pct: 0.872
           caution_flags: []
           providers: *id011
         - model_id: gpt-6-luna
@@ -2822,7 +3506,7 @@ lenses:
           effective_cents_per_turn: 0.1194
           api_usd_per_turn: 0.0161
           minutes_per_turn: 3.64
-          tool_error_pct: 0.933
+          tool_error_pct: 0.872
           caution_flags: []
           providers: *id011
         - model_id: gpt-6-luna
@@ -2834,7 +3518,7 @@ lenses:
           effective_cents_per_turn: 0.2519
           api_usd_per_turn: 0.034
           minutes_per_turn: 5.86
-          tool_error_pct: 0.933
+          tool_error_pct: 0.872
           caution_flags: []
           providers: *id011
       writing:
@@ -2852,7 +3536,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: glm-5.3
@@ -2864,7 +3548,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: glm-5.3
@@ -2876,7 +3560,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: gpt-6.2-astra
@@ -2888,8 +3572,15 @@ lenses:
           effective_cents_per_turn: 5.3129
           api_usd_per_turn: 0.8129
           minutes_per_turn: 2.87
-          tool_error_pct: 0.171
-          caution_flags: []
+          tool_error_pct: 0.149
+          caution_flags:
+          - 'hacker-news: bad_experience'
+          - 'hacker-news: coherent_english_problems'
+          - 'hacker-news: legal_text_issues'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: top_ai_image_is_cursed'
+          - 'hacker-news: inferior_to_anthropic'
+          - 'hacker-news: diminishing_returns'
           providers: *id008
         - model_id: claude-opus-5.5
           family: claude
@@ -2902,7 +3593,18 @@ lenses:
           minutes_per_turn: 4.8
           tool_error_pct: 0.609
           caution_flags:
-          - 'simon-willison: expensive'
+          - 'hacker-news: outage'
+          - 'hacker-news: terrible_writing_style'
+          - 'hacker-news: ui_scrolling_horrific'
+          - 'hacker-news: uncertainty_about_fit'
+          - 'hacker-news: nerfed'
+          - 'hacker-news: overloaded_servers'
+          - 'hacker-news: dishonesty'
+          - 'hacker-news: shadiness'
+          - 'hacker-news: permission_requests'
+          - 'simon-willison: cost_per_task'
+          - 'simon-willison: code_execution_risk'
+          - 'simon-willison: malicious_filename'
           providers: *id010
         - model_id: kimi-k3.1
           family: kimi
@@ -2913,9 +3615,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -2926,9 +3634,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -2939,9 +3653,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: claude-opus-5.5
           family: claude
@@ -2954,7 +3674,18 @@ lenses:
           minutes_per_turn: 3.61
           tool_error_pct: 0.609
           caution_flags:
-          - 'simon-willison: expensive'
+          - 'hacker-news: outage'
+          - 'hacker-news: terrible_writing_style'
+          - 'hacker-news: ui_scrolling_horrific'
+          - 'hacker-news: uncertainty_about_fit'
+          - 'hacker-news: nerfed'
+          - 'hacker-news: overloaded_servers'
+          - 'hacker-news: dishonesty'
+          - 'hacker-news: shadiness'
+          - 'hacker-news: permission_requests'
+          - 'simon-willison: cost_per_task'
+          - 'simon-willison: code_execution_risk'
+          - 'simon-willison: malicious_filename'
           providers: *id010
         - model_id: grok-4.7
           family: grok
@@ -2965,8 +3696,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -2977,8 +3712,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -2989,8 +3728,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
       review:
         layer: B
@@ -3007,7 +3750,7 @@ lenses:
           effective_cents_per_turn: 2.0173
           api_usd_per_turn: 0.3914
           minutes_per_turn: 3.84
-          tool_error_pct: 0.433
+          tool_error_pct: 0.278
           caution_flags:
           - 'theo-t3gg: over_engineering'
           - 'theo-t3gg: complexity_bloat'
@@ -3023,7 +3766,18 @@ lenses:
           minutes_per_turn: 3.61
           tool_error_pct: 0.609
           caution_flags:
-          - 'simon-willison: expensive'
+          - 'hacker-news: outage'
+          - 'hacker-news: terrible_writing_style'
+          - 'hacker-news: ui_scrolling_horrific'
+          - 'hacker-news: uncertainty_about_fit'
+          - 'hacker-news: nerfed'
+          - 'hacker-news: overloaded_servers'
+          - 'hacker-news: dishonesty'
+          - 'hacker-news: shadiness'
+          - 'hacker-news: permission_requests'
+          - 'simon-willison: cost_per_task'
+          - 'simon-willison: code_execution_risk'
+          - 'simon-willison: malicious_filename'
           providers: *id010
         - model_id: kimi-k3.1
           family: kimi
@@ -3034,9 +3788,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -3047,9 +3807,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -3060,9 +3826,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: grok-4.7
           family: grok
@@ -3073,8 +3845,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -3085,8 +3861,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -3097,8 +3877,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: glm-5.3
           family: glm
@@ -3109,7 +3893,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: glm-5.3
@@ -3121,7 +3905,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: gpt-6-luna
@@ -3133,7 +3917,7 @@ lenses:
           effective_cents_per_turn: 0.2519
           api_usd_per_turn: 0.034
           minutes_per_turn: 5.86
-          tool_error_pct: 0.933
+          tool_error_pct: 0.872
           caution_flags: []
           providers: *id011
         - model_id: deepseek-v4.1-flash-1017
@@ -3145,9 +3929,13 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.466
+          tool_error_pct: 0.469
           caution_flags:
-          - 'hacker-news: refusals_or_slop'
+          - 'hacker-news: verbose'
+          - 'hacker-news: expensive'
+          - 'hacker-news: high_latency'
+          - 'hacker-news: effort_regression'
+          - 'hacker-news: task_failure'
           providers: *id015
         cross_family: true
       finance:
@@ -3165,7 +3953,7 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.931
+          tool_error_pct: 0.743
           caution_flags: []
           providers: *id003
         - model_id: grok-4.7
@@ -3177,8 +3965,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -3189,8 +3981,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: glm-5.3
           family: glm
@@ -3201,7 +3997,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: glm-5.3
@@ -3213,7 +4009,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: grok-4.7
@@ -3225,8 +4021,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: kimi-k3.1
           family: kimi
@@ -3237,9 +4037,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -3250,9 +4056,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -3263,9 +4075,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: glm-5.3
           family: glm
@@ -3276,7 +4094,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
       sre:
@@ -3294,8 +4112,15 @@ lenses:
           effective_cents_per_turn: 5.3129
           api_usd_per_turn: 0.8129
           minutes_per_turn: 2.87
-          tool_error_pct: 0.171
-          caution_flags: []
+          tool_error_pct: 0.149
+          caution_flags:
+          - 'hacker-news: bad_experience'
+          - 'hacker-news: coherent_english_problems'
+          - 'hacker-news: legal_text_issues'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: top_ai_image_is_cursed'
+          - 'hacker-news: inferior_to_anthropic'
+          - 'hacker-news: diminishing_returns'
           providers: *id008
         - model_id: gpt-6.1-sol
           family: openai
@@ -3306,8 +4131,16 @@ lenses:
           effective_cents_per_turn: 1.0491
           api_usd_per_turn: 0.3137
           minutes_per_turn: 3.99
-          tool_error_pct: 0.269
-          caution_flags: []
+          tool_error_pct: 0.218
+          caution_flags:
+          - 'hacker-news: safety_concerns'
+          - 'hacker-news: rapid_release_cadence'
+          - 'hacker-news: price_becoming_main_battleground'
+          - 'hacker-news: usage_ending_sooner'
+          - 'hacker-news: panic_move'
+          - 'hacker-news: bad_press'
+          - 'hacker-news: billing_changes'
+          - 'hacker-news: critical_bug'
           providers: *id014
         - model_id: kimi-k3.1
           family: kimi
@@ -3318,9 +4151,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -3331,9 +4170,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: kimi-k3.1
           family: kimi
@@ -3344,9 +4189,15 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.245
+          tool_error_pct: 0.059
           caution_flags:
+          - 'hacker-news: nerfed_in_cybersecurity'
+          - 'hacker-news: offensive_cyber_capability_below_frontier'
+          - 'hacker-news: removed_cyber_related_data'
+          - 'hacker-news: high_latency'
           - 'hacker-news: expensive'
+          - 'hacker-news: benchmark_hype_gap'
+          - 'hacker-news: hard_to_run_locally'
           providers: *id004
         - model_id: deepseek-v4.1-flash-1017
           family: deepseek
@@ -3357,9 +4208,13 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.466
+          tool_error_pct: 0.469
           caution_flags:
-          - 'hacker-news: refusals_or_slop'
+          - 'hacker-news: verbose'
+          - 'hacker-news: expensive'
+          - 'hacker-news: high_latency'
+          - 'hacker-news: effort_regression'
+          - 'hacker-news: task_failure'
           providers: *id015
         - model_id: deepseek-v4.1-flash-1017
           family: deepseek
@@ -3370,9 +4225,13 @@ lenses:
           effective_cents_per_turn: 0.0
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.466
+          tool_error_pct: 0.469
           caution_flags:
-          - 'hacker-news: refusals_or_slop'
+          - 'hacker-news: verbose'
+          - 'hacker-news: expensive'
+          - 'hacker-news: high_latency'
+          - 'hacker-news: effort_regression'
+          - 'hacker-news: task_failure'
           providers: *id015
         - model_id: grok-4.7
           family: grok
@@ -3383,8 +4242,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -3395,8 +4258,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: grok-4.7
           family: grok
@@ -3407,8 +4274,12 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.013
-          caution_flags: []
+          tool_error_pct: 0.014
+          caution_flags:
+          - 'hacker-news: low_trust'
+          - 'hacker-news: high_price'
+          - 'hacker-news: release_delay'
+          - 'hacker-news: benchmark_hype_gap'
           providers: *id005
         - model_id: glm-5.3
           family: glm
@@ -3419,7 +4290,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
         - model_id: glm-5.3
@@ -3431,7 +4302,7 @@ lenses:
           effective_cents_per_turn: null
           api_usd_per_turn: null
           minutes_per_turn: null
-          tool_error_pct: 0.518
+          tool_error_pct: 0.57
           caution_flags: []
           providers: *id006
 staging_candidates:
@@ -3442,10 +4313,10 @@ staging_candidates:
   open_weights: false
   aa_score: 50.51
   coverage_pct: 81.2
-  tool_error_pct: 2.637
+  tool_error_pct: 2.719
   status: quarantined
   quarantine_reasons:
-  - tool_error 2.64% > 1.5%
+  - tool_error 2.72% > 1.5%
 - model_id: aa-muse-wonder-full
   name: Muse Wonder Full
   lab: Meta
@@ -3465,7 +4336,7 @@ staging_candidates:
   open_weights: false
   aa_score: 43.39
   coverage_pct: 43.8
-  tool_error_pct: 0.435
+  tool_error_pct: 0.463
   status: quarantined
   quarantine_reasons:
   - coverage 43.8% < 60%
@@ -3476,7 +4347,7 @@ staging_candidates:
   open_weights: true
   aa_score: 37.17
   coverage_pct: 43.8
-  tool_error_pct: 0.632
+  tool_error_pct: 0.81
   status: quarantined
   quarantine_reasons:
   - coverage 43.8% < 60%
@@ -3487,7 +4358,7 @@ staging_candidates:
   open_weights: true
   aa_score: 36.74
   coverage_pct: 40.6
-  tool_error_pct: 1.111
+  tool_error_pct: 1.042
   status: quarantined
   quarantine_reasons:
   - coverage 40.6% < 60%
@@ -3510,11 +4381,11 @@ staging_candidates:
   open_weights: true
   aa_score: 33.52
   coverage_pct: 37.5
-  tool_error_pct: 1.522
+  tool_error_pct: 1.589
   status: quarantined
   quarantine_reasons:
   - coverage 37.5% < 60%
-  - tool_error 1.52% > 1.5%
+  - tool_error 1.59% > 1.5%
 - model_id: aa-muse-glimmer-1-5
   name: Muse Glimmer 1.5
   lab: Meta
@@ -3522,7 +4393,7 @@ staging_candidates:
   open_weights: true
   aa_score: 30.96
   coverage_pct: 31.2
-  tool_error_pct: 0.597
+  tool_error_pct: 1.062
   status: quarantined
   quarantine_reasons:
   - coverage 31.2% < 60%
@@ -3557,7 +4428,7 @@ staging_candidates:
   open_weights: true
   aa_score: 29.06
   coverage_pct: 43.8
-  tool_error_pct: 3.804
+  tool_error_pct: 3.8
   status: quarantined
   quarantine_reasons:
   - coverage 43.8% < 60%
@@ -3581,7 +4452,7 @@ staging_candidates:
   open_weights: true
   aa_score: 27.88
   coverage_pct: 56.2
-  tool_error_pct: 0.216
+  tool_error_pct: 0.246
   status: quarantined
   quarantine_reasons:
   - coverage 56.2% < 60%
@@ -3592,7 +4463,7 @@ staging_candidates:
   open_weights: true
   aa_score: 24.88
   coverage_pct: 37.5
-  tool_error_pct: 0.404
+  tool_error_pct: 0.293
   status: quarantined
   quarantine_reasons:
   - coverage 37.5% < 60%

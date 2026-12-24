@@ -8,11 +8,15 @@ evidence:
   title: 'GPT 6.1 Sol: Near-Astra intelligence for a fifth of the price'
   points: 1067
   num_comments: 955
-  sentiment: 0.0
-  summary: 'GPT 6.1 Sol: Near-Astra intelligence for a fifth of the price: HN Points: 1067, Comments: 955 Top developer comments:
-    Weren''t there headlines just yesterday that they weren''t releasing this due to safety concerns? --- API price cuts were
-    obvious once they made their announcement changing how usage is c'
-  caution_flags: []
+  sentiment: 0.1
+  summary: "Developer reaction is mixed to mildly positive, with comments emphasizing the model\u2019s low price and aggressive\
+    \ pricing compared with competitors. Several remarks also express confusion about the rapid release cadence and reference\
+    \ prior safety concerns."
+  caution_flags:
+  - safety_concerns
+  - rapid_release_cadence
+  - price_becoming_main_battleground
+  extractor: llm
 - source_id: hacker-news
   tier: provisional
   published_at: '2026-09-30'
@@ -20,8 +24,14 @@ evidence:
   title: GPT-6.1 Sol replaces GPT-6 Sol after just 7 days, with near-Astra intelligence
   points: 80
   num_comments: 103
-  sentiment: 1.0
-  summary: "GPT-6.1 Sol replaces GPT-6 Sol after just 7 days, with near-Astra intelligence: HN Points: 80, Comments: 103 Top\
-    \ developer comments: After 5.5, I basically don't notice a jump in model performance, other than my usage ending sooner.\
-    \ --- This has got to be a panic move from OpenAI, right? They\u2019ve had some bad press late"
-  caution_flags: []
+  sentiment: 0.1
+  summary: The comments are mixed, with some users saying they barely notice a performance jump and suspect the release was
+    a panic move tied to recent bad press and billing changes. Others describe the release pace as wild and suggest there
+    may have been a critical bug or quick win behind the fast rollout.
+  caution_flags:
+  - usage_ending_sooner
+  - panic_move
+  - bad_press
+  - billing_changes
+  - critical_bug
+  extractor: llm

@@ -13,3 +13,4 @@ evidence:
   caution_flags:
   - over_engineering
   - complexity_bloat
+  extractor: llm

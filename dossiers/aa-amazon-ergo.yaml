@@ -15,6 +15,7 @@ evidence:
   caution_flags:
   - benchmark_hype_gap
   - model_size_limit
+  extractor: llm
 - source_id: hacker-news
   tier: provisional
   published_at: '2026-12-01'
@@ -26,3 +27,4 @@ evidence:
   summary: The source text only reports Hacker News points and notes that comments were moved to another thread. It contains
     no substantive developer feedback about Amazon Ergo itself.
   caution_flags: []
+  extractor: llm

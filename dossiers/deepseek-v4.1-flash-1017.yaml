@@ -8,10 +8,11 @@ evidence:
   title: 'DeepSeek: DeepSeek v4.1 Flash 1017'
   points: 520
   num_comments: 5
-  sentiment: 0.0
-  summary: 'DeepSeek: DeepSeek v4.1 Flash 1017: HN Points: 520, Comments: 5 Top developer comments: Hugging Face link: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017
-    --- Other discussion: https://news.ycombinator.com/item?id=50129045 --- This model is why OpenAI and Anthropi'
+  sentiment: 0.8
+  summary: The excerpt is strongly positive, praising the model as an example of needed diversity in the AI ecosystem. It
+    frames the model as part of a diverse long-term solution to complex problems.
   caution_flags: []
+  extractor: llm
 - source_id: hacker-news
   tier: provisional
   published_at: '2026-10-19'
@@ -19,9 +20,14 @@ evidence:
   title: DeepSeek V4.1 Flash 1017 (Max)
   points: 191
   num_comments: 96
-  sentiment: 0.5
-  summary: 'DeepSeek V4.1 Flash 1017 (Max): HN Points: 191, Comments: 96 Top developer comments: Really wild that Deepseek''s
-    model is 536+16B (passive+active) parameter model and its really comparable to Mimo v2.6 Pro which is the current open
-    source SOTA model which is at (978+42) T'
+  sentiment: 0.42
+  summary: Commenters describe the model as fast, smaller than some comparable open-source models, and close in capability
+    to Mimo v2.6 Pro on many tasks. They also note it can be very verbose, is slower and more expensive per task than a cited
+    alternative in max-effort mode, and still fails on sheet music recognition.
   caution_flags:
-  - refusals_or_slop
+  - verbose
+  - expensive
+  - high_latency
+  - effort_regression
+  - task_failure
+  extractor: llm

@@ -8,11 +8,15 @@ evidence:
   title: Kimi K3.1 Pro and K3.1 Pro Highspeed
   points: 1096
   num_comments: 681
-  sentiment: 0.33
-  summary: 'Kimi K3.1 Pro and K3.1 Pro Highspeed: HN Points: 1096, Comments: 681 Top developer comments: Tech blog and benchmark
-    scores now available here: https://www.kimi.ai/blog/kimi-k3-1-pro It appears to be generally frontier-level. --- Hallu
-    Bench Hard: K3 at 23.4%, K3.1 at 8.3% whic'
-  caution_flags: []
+  sentiment: 0.62
+  summary: Commenters describe Kimi K3.1 Pro as generally frontier-level and note a strong improvement on Hallu Bench Hard
+    versus K3. Some comments also criticize the open-weight release for being nerfed in cybersecurity and for intentionally
+    keeping offensive cyber capability below frontier proprietary models.
+  caution_flags:
+  - nerfed_in_cybersecurity
+  - offensive_cyber_capability_below_frontier
+  - removed_cyber_related_data
+  extractor: llm
 - source_id: hacker-news
   tier: provisional
   published_at: '2026-11-04'
@@ -20,9 +24,13 @@ evidence:
   title: Kimi K3.1 Pro model weights are out
   points: 641
   num_comments: 191
-  sentiment: 0.0
-  summary: 'Kimi K3.1 Pro model weights are out: HN Points: 641, Comments: 191 Top developer comments: Subtle quote from their
-    website: > Advancing the Frontier of Open Intelligence. Too bad you probably need something like an 8x B300 node to run
-    this. Black Friday is coming soon though, '
+  sentiment: 0.2
+  summary: Commenters describe Kimi K3.1 as impressive for coding and as a step toward commoditization and diversification
+    of inference. However, several remarks say it is hard to run locally, expensive to operate, and not clearly ahead of competing
+    models on benchmarks.
   caution_flags:
+  - high_latency
   - expensive
+  - benchmark_hype_gap
+  - hard_to_run_locally
+  extractor: llm

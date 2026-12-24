@@ -8,11 +8,15 @@ evidence:
   title: GPT-6.1 Terra
   points: 638
   num_comments: 428
-  sentiment: -0.33
-  summary: 'GPT-6.1 Terra: HN Points: 638, Comments: 428 Top developer comments: Wow. If those charts are true, this effectively
-    matches GPT-6-Astra at a fraction of the cost, and is neck-and-neck with 6.1-Sol. --- People keep asking OpenAI for a
-    mode that''s as good '
-  caution_flags: []
+  sentiment: 0.2
+  summary: The comments are mixed but lean positive on cost efficiency, with several developers saying Terra matches or approaches
+    higher-end models at a fraction of the cost. Others express confusion about its positioning and note that some benchmark
+    and cost-per-task results look bad or confusing.
+  caution_flags:
+  - benchmark_hype_gap
+  - confusing_positioning
+  - cost_per_task_confusion
+  extractor: llm
 - source_id: hacker-news
   tier: provisional
   published_at: '2026-10-26'
@@ -25,3 +29,4 @@ evidence:
     base model. The excerpt provides no positive developer reception and only a small amount of discussion activity.
   caution_flags:
   - many_versions_of_same_base_model
+  extractor: llm

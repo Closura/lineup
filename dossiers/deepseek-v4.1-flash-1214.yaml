@@ -8,8 +8,11 @@ evidence:
   title: DeepSeek v4.1 Flash 1214 after an hour of use
   points: 194
   num_comments: 83
-  sentiment: 0.67
-  summary: 'DeepSeek v4.1 Flash 1214 after an hour of use: HN Points: 194, Comments: 83 Top developer comments: After using
-    DeepSeek V4.1 Flash 1214 for about an hour, I think where this model really shines is parallel task execution and long-running
-    tasks. It was immediately apparent that it handl'
-  caution_flags: []
+  sentiment: 0.78
+  summary: Developers describe DeepSeek V4.1 Flash 1214 as especially strong for parallel task execution, long-running tasks,
+    and parallel tool calling, with fewer tool call errors than the previous model. Comments also note it is very fast and
+    concise, though one user mentions it can still switch from English to Chinese.
+  caution_flags:
+  - tool_call_errors
+  - english_to_chinese_switch
+  extractor: llm

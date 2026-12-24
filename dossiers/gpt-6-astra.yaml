@@ -8,11 +8,16 @@ evidence:
   title: GPT-6 Astra
   points: 2279
   num_comments: 2081
-  sentiment: 0.33
-  summary: 'GPT-6 Astra: HN Points: 2279, Comments: 2081 Top developer comments: I''m seeing reporting it gets 98.6% on ARC-AGI3[1]
-    (previously like 30% with Fable) https://venturebeat.com/technology/welcome-to-the-agi-era-op... --- > The company also
-    emphasized tha'
-  caution_flags: []
+  sentiment: 0.7
+  summary: The comments are broadly positive, with multiple developers praising the reported benchmark gains and saying performance
+    is significantly higher than the prior model. Some commenters also note the model is faster and more efficient, but there
+    is skepticism about whether the benchmark was gamed and confusion about the launch timing.
+  caution_flags:
+  - benchmark_hype_gap
+  - benchmark_gamed_suspicion
+  - later_availability
+  - pricing_concern
+  extractor: llm
 - source_id: hacker-news
   tier: provisional
   published_at: '2026-09-09'
@@ -20,8 +25,8 @@ evidence:
   title: GPT-6 Astra, looped transformers, and hidden reasoning
   points: 521
   num_comments: 162
-  sentiment: 0.33
-  summary: "GPT-6 Astra, looped transformers, and hidden reasoning: HN Points: 521, Comments: 162 Top developer comments:\
-    \ Everyone interested in LLM internals should read Sebastian. He's great. The tldr here is that the recent \"The Information\"\
-    \ article[0] reporting GPT 6 Astra was using \u201Crecurrent depth\u201D or"
+  sentiment: 0.0
+  summary: The provided source text only includes Hacker News points and comment count, but no actual developer comments or
+    model feedback. There is not enough evidence in the excerpt to assess reception or identify caution flags.
   caution_flags: []
+  extractor: llm

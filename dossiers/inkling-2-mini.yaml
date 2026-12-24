@@ -16,6 +16,7 @@ evidence:
   - benchmarks_may_not_hold_up
   - hardware_market_wait
   - local_usage_constraints
+  extractor: llm
 - source_id: hacker-news
   tier: provisional
   published_at: '2026-11-27'
@@ -32,3 +33,4 @@ evidence:
   - performance_not_good_on_rustingstrata
   - output_is_crap
   - extremely_lazy
+  extractor: llm

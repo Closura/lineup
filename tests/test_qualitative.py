@@ -162,6 +162,47 @@ class TestQualitativeAndGuards(unittest.TestCase):
         self.assertTrue(_matches_model_text("Opus is back on top? Claude 5.5", "claude-opus-5.5", "Opus 5.5"))
         self.assertFalse(_matches_model_text("Neon Postgres database release", "gemini-4-neon", "Gemini 4 Neon"))
 
+    def test_merge_dossier_never_downgrades_llm_with_heuristic(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "claude-opus-5.6.yaml"
+            _merge_dossier_file(
+                p,
+                "claude-opus-5.6",
+                [
+                    {
+                        "source_id": "hacker-news",
+                        "tier": "provisional",
+                        "published_at": "2026-12-22",
+                        "url": "https://news.ycombinator.com/item?id=51000903",
+                        "title": "Safeguards thread",
+                        "sentiment": -0.86,
+                        "summary": "High-quality LLM summary of refusal complaints.",
+                        "caution_flags": ["false_positives", "refusals"],
+                        "extractor": "llm",
+                    }
+                ],
+            )
+            _merge_dossier_file(
+                p,
+                "claude-opus-5.6",
+                [
+                    {
+                        "source_id": "hacker-news",
+                        "tier": "provisional",
+                        "published_at": "2026-12-22",
+                        "url": "https://news.ycombinator.com/item?id=51000903",
+                        "title": "Safeguards thread",
+                        "sentiment": 0.0,
+                        "summary": "Noisy heuristic snippet",
+                        "caution_flags": [],
+                        "extractor": "heuristic",
+                    }
+                ],
+            )
+            text = p.read_text(encoding="utf-8")
+            self.assertIn("High-quality LLM summary", text)
+            self.assertNotIn("Noisy heuristic snippet", text)
+
     def test_watcher_youtube_html_fallback_signature(self) -> None:
         html1 = b'<!doctype html><html><script>var ytInitialData={"contentId":"ezKv7ToxU60","contentId":"fpjDwg-1ATA"};</script></html>'
         html2 = b'<!doctype html><html><script>var ytInitialData={"contentId":"NEWVID12345","contentId":"ezKv7ToxU60"};</script></html>'

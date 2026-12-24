@@ -16,3 +16,4 @@ evidence:
   - high_latency
   - benchmark_hype_gap
   - refusals_or_slop
+  extractor: llm

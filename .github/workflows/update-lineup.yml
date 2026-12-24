@@ -9,6 +9,18 @@ on:
         description: "Optional synthesis mode override (3A, 3B, 3C)"
         required: false
         default: ""
+      trigger_reason:
+        description: "Source or reason that triggered this update"
+        required: false
+        default: "workflow_dispatch"
+      change_fingerprint:
+        description: "Cross-node HA deduplication fingerprint"
+        required: false
+        default: ""
+      detected_by:
+        description: "Watcher node that detected the change"
+        required: false
+        default: ""
   schedule:
     # Fallback safety net if both external HA watcher nodes are unreachable.
     - cron: "17 */6 * * *"
@@ -18,7 +30,7 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: lineup-update-${{ github.event.client_payload.change_fingerprint || 'scheduled' }}
+  group: lineup-update-${{ github.event.inputs.change_fingerprint || github.event.client_payload.change_fingerprint || 'scheduled' }}
   cancel-in-progress: false
 
 jobs:
@@ -78,7 +90,7 @@ jobs:
           git config user.email "bot@closura.ai"
           git add profiles/ dossiers/ README.md
           SNAP_DATE=$(python -c 'import json; print(json.load(open("profiles/lineup.json"))["snapshot_date"])')
-          TRIGGER="${{ github.event.client_payload.trigger_reason || github.event_name }}"
+          TRIGGER="${{ github.event.inputs.trigger_reason || github.event.client_payload.trigger_reason || github.event_name }}"
           git commit -m "chore(lineup): auto-update recommendations (${SNAP_DATE}) [${TRIGGER}]"
           git push origin HEAD:master
           echo "changed=true" >> "$GITHUB_OUTPUT"

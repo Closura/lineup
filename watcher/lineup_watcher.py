@@ -130,6 +130,36 @@ def load_watch_sources(
     return interval, event_type, cooldown, targets
 
 
+def send_workflow_dispatch(
+    repo: str,
+    branch: str,
+    payload: Dict[str, Any],
+    token: str,
+    workflow: str = "update-lineup.yml",
+    timeout: float = 20.0,
+) -> int:
+    url = f"https://api.github.com/repos/{repo}/actions/workflows/{workflow}/dispatches"
+    inputs = {
+        "trigger_reason": str(payload.get("trigger_reason", "watcher"))[:120],
+        "change_fingerprint": str(payload.get("change_fingerprint", ""))[:64],
+        "detected_by": str(payload.get("detected_by", ""))[:64],
+    }
+    body = json.dumps({"ref": branch, "inputs": inputs}).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=body,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json",
+            "User-Agent": USER_AGENT,
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
+        return resp.status
+
+
 def send_repository_dispatch(
     repo: str,
     event_type: str,
@@ -278,9 +308,9 @@ class LineupWatcher:
                     print(f"[{self.node_id}] DRY-RUN dispatch {event_type}: {json.dumps(payload)}")
                 else:
                     if not self.token:
-                        raise RuntimeError("GITHUB_TOKEN is required to send repository_dispatch")
-                    send_repository_dispatch(self.repo, event_type, payload, self.token)
-                    print(f"[{self.node_id}] Dispatched {event_type} (fp={fp}, changed={list(changed.keys())})")
+                        raise RuntimeError("GITHUB_TOKEN is required to dispatch workflow")
+                    send_workflow_dispatch(self.repo, self.branch, payload, self.token)
+                    print(f"[{self.node_id}] Dispatched update-lineup.yml on {self.branch} (fp={fp}, changed={list(changed.keys())})")
                 self.state["last_dispatch_ts"] = now
                 self.state["last_fingerprint"] = fp
                 result["dispatched"] = True

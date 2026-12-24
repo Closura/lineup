@@ -13,6 +13,7 @@ evidence:
     interesting than very large models. One commenter says the 1.1 max is a clear improvement over the 1 max.
   caution_flags:
   - open_weight_lack
+  extractor: llm
 - source_id: hacker-news
   tier: provisional
   published_at: '2026-12-16'
@@ -28,3 +29,4 @@ evidence:
   - batch_processing_discounts
   - api_prices
   - subscription_inference_provider
+  extractor: llm

@@ -130,6 +130,7 @@ def _heuristic_extract(title: str, text: str) -> Dict[str, Any]:
         "sentiment": sentiment,
         "summary": summary[:320],
         "caution_flags": flags[:4],
+        "extractor": "heuristic",
     }
 
 
@@ -164,7 +165,12 @@ def _llm_extract(
     sent = max(-1.0, min(1.0, float(parsed.get("sentiment", 0.0))))
     flags = [str(f).strip() for f in (parsed.get("caution_flags") or []) if str(f).strip()][:5]
     summary = str(parsed.get("summary") or title).strip()[:360]
-    return {"sentiment": round(sent, 2), "summary": summary, "caution_flags": flags}
+    return {
+        "sentiment": round(sent, 2),
+        "summary": summary,
+        "caution_flags": flags,
+        "extractor": "llm",
+    }
 
 
 def _merge_dossier_file(path: Path, model_id: str, new_items: List[Dict[str, Any]]) -> Tuple[int, int]:
@@ -194,9 +200,17 @@ def _merge_dossier_file(path: Path, model_id: str, new_items: List[Dict[str, Any
             ordered_urls.append(u)
             added += 1
         else:
-            # Refresh auto-extracted fields if existing was auto-extracted (not marked manual).
-            if not by_url[u].get("manual"):
-                by_url[u] = ev
+            # Never overwrite manual entries, and never downgrade an LLM-extracted entry with heuristic extraction.
+            prev_ev = by_url[u]
+            prev_ext = prev_ev.get("extractor")
+            new_ext = ev.get("extractor")
+            if prev_ev.get("manual"):
+                continue
+            if prev_ext == "llm" and new_ext != "llm":
+                continue
+            if prev_ext is None and new_ext == "heuristic":
+                continue
+            by_url[u] = ev
 
     merged = [by_url[u] for u in ordered_urls]
     merged.sort(key=lambda e: (str(e.get("published_at") or ""), str(e.get("source_id") or "")))
@@ -333,6 +347,7 @@ def ingest_qualitative_dossiers(
                         "sentiment": ext["sentiment"],
                         "summary": ext["summary"],
                         "caution_flags": ext["caution_flags"],
+                        "extractor": ext.get("extractor", "heuristic"),
                     }
                 )
                 stats["theo_hits"] += 1
@@ -351,6 +366,7 @@ def ingest_qualitative_dossiers(
                         "sentiment": ext["sentiment"],
                         "summary": ext["summary"],
                         "caution_flags": ext["caution_flags"],
+                        "extractor": ext.get("extractor", "heuristic"),
                     }
                 )
                 stats["simon_hits"] += 1
@@ -407,6 +423,7 @@ def ingest_qualitative_dossiers(
                         "sentiment": ext["sentiment"],
                         "summary": ext["summary"],
                         "caution_flags": ext["caution_flags"],
+                        "extractor": ext.get("extractor", "heuristic"),
                     }
                 )
                 stats["hn_hits"] += 1
