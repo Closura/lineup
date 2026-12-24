@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Closura/lineup/schemas/sources.schema.json",
+  "title": "Closura Lineup 3-tier quantitative and qualitative source registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "watcher", "tiers"],
+  "properties": {
+    "version": { "type": "integer", "const": 1 },
+    "description": { "type": "string" },
+    "watcher": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["poll_interval_seconds", "dispatch_event_type", "cooldown_seconds"],
+      "properties": {
+        "poll_interval_seconds": { "type": "integer", "minimum": 30, "maximum": 3600 },
+        "dispatch_event_type": { "type": "string", "minLength": 1 },
+        "cooldown_seconds": { "type": "integer", "minimum": 30, "maximum": 3600 }
+      }
+    },
+    "tiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["accepted", "provisional", "candidate"],
+      "properties": {
+        "accepted": { "$ref": "#/$defs/tier" },
+        "provisional": { "$ref": "#/$defs/tier" },
+        "candidate": { "$ref": "#/$defs/tier" }
+      }
+    }
+  },
+  "$defs": {
+    "tier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "quantitative", "qualitative"],
+      "properties": {
+        "description": { "type": "string" },
+        "quantitative": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+        "qualitative": { "type": "array", "items": { "$ref": "#/$defs/source" } }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id", "name", "kind", "url", "weight", "triggers_dispatch"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "kind": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "pattern": "^https?://" },
+        "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+        "triggers_dispatch": { "type": "boolean" }
+      }
+    }
+  }
+}

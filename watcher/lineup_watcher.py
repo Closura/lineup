@@ -1,0 +1,272 @@
+#!/usr/bin/env python3
+"""External 2-node HA watcher for Closura/lineup.
+
+Runs outside GitHub Actions (active-active across primary-r720 and primary-asus with
+staggered poll offsets). Reads its watch configuration directly from `config/sources.yaml`
+on `Closura/lineup@master` using HTTP ETag caching, polls model/benchmark/YouTube feeds
+every ~90 seconds, and fires a deduplicated `repository_dispatch` event on any real change.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import socket
+import sys
+import time
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+import yaml
+
+USER_AGENT = "closura-lineup-watcher/0.1 (+https://github.com/Closura/lineup)"
+
+
+def http_get_conditional(
+    url: str,
+    *,
+    etag: Optional[str] = None,
+    last_modified: Optional[str] = None,
+    token: Optional[str] = None,
+    timeout: float = 20.0,
+) -> Tuple[int, Optional[bytes], Optional[str], Optional[str]]:
+    headers = {"User-Agent": USER_AGENT}
+    if etag:
+        headers["If-None-Match"] = etag
+    if last_modified:
+        headers["If-Modified-Since"] = last_modified
+    if token and "api.github.com" in url or (token and "raw.githubusercontent.com" in url):
+        headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
+            return (
+                resp.status,
+                resp.read(),
+                resp.headers.get("ETag"),
+                resp.headers.get("Last-Modified"),
+            )
+    except urllib.error.HTTPError as exc:
+        if exc.code == 304:
+            return 304, None, etag, last_modified
+        raise
+
+
+def extract_source_signature(kind: str, body: bytes) -> str:
+    """Compute a stable semantic fingerprint (ignoring noisy timestamps/headers)."""
+    if kind == "github_branch_head":
+        data = json.loads(body.decode("utf-8"))
+        return str(data.get("sha") or hashlib.sha256(body).hexdigest())
+    if kind == "json_model_ids":
+        data = json.loads(body.decode("utf-8"))
+        ids = sorted({m["id"] for m in (data.get("data") or []) if isinstance(m, dict) and m.get("id")})
+        return hashlib.sha256("\n".join(ids).encode("utf-8")).hexdigest()[:16] + f":n={len(ids)}"
+    if kind == "youtube_rss":
+        root = ET.fromstring(body)
+        ns = {"atom": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+        vids = [e.findtext("yt:videoId", default="", namespaces=ns) for e in root.findall("atom:entry", ns)[:10]]
+        return hashlib.sha256(",".join(vids).encode("utf-8")).hexdigest()[:16]
+    return hashlib.sha256(body).hexdigest()[:16]
+
+
+def compute_change_fingerprint(changed_sources: Dict[str, str]) -> str:
+    """Deterministic cross-node fingerprint so two HA nodes detecting the same event collapse cleanly."""
+    canonical = json.dumps(changed_sources, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
+
+
+def load_watch_sources(
+    sources_cfg: Dict[str, Any],
+) -> Tuple[int, str, int, List[Dict[str, Any]]]:
+    w = sources_cfg.get("watcher") or {}
+    interval = int(w.get("poll_interval_seconds", 90))
+    event_type = str(w.get("dispatch_event_type", "lineup_source_changed"))
+    cooldown = int(w.get("cooldown_seconds", 180))
+
+    targets: List[Dict[str, Any]] = []
+    for tier_name, tier_data in (sources_cfg.get("tiers") or {}).items():
+        for bucket in ("quantitative", "qualitative"):
+            for src in tier_data.get(bucket) or []:
+                if src.get("triggers_dispatch"):
+                    targets.append({**src, "_tier": tier_name, "_bucket": bucket})
+    return interval, event_type, cooldown, targets
+
+
+def send_repository_dispatch(
+    repo: str,
+    event_type: str,
+    payload: Dict[str, Any],
+    token: str,
+    timeout: float = 20.0,
+) -> int:
+    url = f"https://api.github.com/repos/{repo}/dispatches"
+    body = json.dumps({"event_type": event_type, "client_payload": payload}).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=body,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json",
+            "User-Agent": USER_AGENT,
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
+        return resp.status
+
+
+class LineupWatcher:
+    def __init__(
+        self,
+        *,
+        repo: str,
+        branch: str,
+        state_path: Path,
+        token: Optional[str],
+        local_sources_path: Optional[Path] = None,
+        dry_run: bool = False,
+        node_id: Optional[str] = None,
+    ) -> None:
+        self.repo = repo
+        self.branch = branch
+        self.state_path = state_path
+        self.token = token
+        self.local_sources_path = local_sources_path
+        self.dry_run = dry_run
+        self.node_id = node_id or socket.gethostname()
+        self.state: Dict[str, Any] = self._load_state()
+        self._cached_sources_cfg: Optional[Dict[str, Any]] = None
+
+    def _load_state(self) -> Dict[str, Any]:
+        if self.state_path.exists():
+            try:
+                return json.loads(self.state_path.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                pass
+        return {"sources": {}, "config_etag": None, "last_dispatch_ts": 0, "last_fingerprint": None}
+
+    def _save_state(self) -> None:
+        self.state_path.parent.mkdir(parents=True, exist_ok=True)
+        self.state_path.write_text(json.dumps(self.state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+    def refresh_config(self) -> Dict[str, Any]:
+        if self.local_sources_path:
+            self._cached_sources_cfg = yaml.safe_load(self.local_sources_path.read_text(encoding="utf-8"))
+            return self._cached_sources_cfg
+
+        url = f"https://raw.githubusercontent.com/{self.repo}/{self.branch}/config/sources.yaml"
+        status, body, etag, _ = http_get_conditional(
+            url, etag=self.state.get("config_etag"), token=self.token
+        )
+        if status == 200 and body is not None:
+            self._cached_sources_cfg = yaml.safe_load(body.decode("utf-8"))
+            self.state["config_etag"] = etag
+        elif self._cached_sources_cfg is None:
+            raise RuntimeError(f"Failed to load config/sources.yaml from {url} (status={status})")
+        return self._cached_sources_cfg
+
+    def poll_once(self) -> Dict[str, Any]:
+        cfg = self.refresh_config()
+        interval, event_type, cooldown, targets = load_watch_sources(cfg)
+        src_state = self.state.setdefault("sources", {})
+        changed: Dict[str, str] = {}
+        first_run = len(src_state) == 0
+
+        for src in targets:
+            sid = src["id"]
+            prev = src_state.get(sid) or {}
+            try:
+                status, body, etag, last_mod = http_get_conditional(
+                    src["url"],
+                    etag=prev.get("etag"),
+                    last_modified=prev.get("last_modified"),
+                    token=self.token if "api.github.com" in src["url"] else None,
+                )
+            except Exception as exc:  # noqa: BLE001
+                print(f"[{self.node_id}] WARN poll failed for {sid}: {exc}", file=sys.stderr)
+                continue
+
+            if status == 304 or body is None:
+                continue
+
+            sig = extract_source_signature(src["kind"], body)
+            old_sig = prev.get("signature")
+            src_state[sid] = {"etag": etag, "last_modified": last_mod, "signature": sig}
+            if not first_run and old_sig is not None and sig != old_sig:
+                changed[sid] = sig
+
+        result: Dict[str, Any] = {
+            "node": self.node_id,
+            "interval_seconds": interval,
+            "checked": len(targets),
+            "first_run_primed": first_run,
+            "changed": changed,
+            "dispatched": False,
+        }
+
+        if changed:
+            fp = compute_change_fingerprint(changed)
+            now = time.time()
+            within_cooldown = (now - float(self.state.get("last_dispatch_ts") or 0)) < cooldown
+            if fp != self.state.get("last_fingerprint") and not within_cooldown:
+                payload = {
+                    "change_fingerprint": fp,
+                    "trigger_reason": ",".join(sorted(changed.keys())),
+                    "changed_sources": changed,
+                    "detected_by": self.node_id,
+                }
+                if self.dry_run:
+                    print(f"[{self.node_id}] DRY-RUN dispatch {event_type}: {json.dumps(payload)}")
+                else:
+                    if not self.token:
+                        raise RuntimeError("GITHUB_TOKEN is required to send repository_dispatch")
+                    send_repository_dispatch(self.repo, event_type, payload, self.token)
+                    print(f"[{self.node_id}] Dispatched {event_type} (fp={fp}, changed={list(changed.keys())})")
+                self.state["last_dispatch_ts"] = now
+                self.state["last_fingerprint"] = fp
+                result["dispatched"] = True
+                result["fingerprint"] = fp
+
+        self._save_state()
+        return result
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    p = argparse.ArgumentParser(description="Closura Lineup 2-node HA watcher")
+    p.add_argument("--repo", default=os.environ.get("LINEUP_REPO", "Closura/lineup"))
+    p.add_argument("--branch", default=os.environ.get("LINEUP_BRANCH", "master"))
+    p.add_argument("--state", default=os.environ.get("LINEUP_WATCHER_STATE", str(Path.home() / ".local/state/closura-lineup-watcher/state.json")))
+    p.add_argument("--local-sources", default=None, help="Optional local config/sources.yaml path (for testing)")
+    p.add_argument("--jitter-offset", type=int, default=int(os.environ.get("LINEUP_JITTER_OFFSET", "0")), help="Startup offset in seconds (e.g. 0 on r720, 45 on asus)")
+    p.add_argument("--once", action="store_true", help="Run one poll cycle and exit")
+    p.add_argument("--dry-run", action="store_true", help="Log dispatch instead of calling GitHub API")
+    args = p.parse_args(argv)
+
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("LINEUP_GITHUB_TOKEN")
+    watcher = LineupWatcher(
+        repo=args.repo,
+        branch=args.branch,
+        state_path=Path(args.state),
+        token=token,
+        local_sources_path=Path(args.local_sources) if args.local_sources else None,
+        dry_run=args.dry_run,
+    )
+
+    if args.jitter_offset > 0 and not args.once:
+        time.sleep(args.jitter_offset)
+
+    while True:
+        res = watcher.poll_once()
+        if args.once:
+            print(json.dumps(res, indent=2))
+            return 0
+        time.sleep(max(30, int(res["interval_seconds"])))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

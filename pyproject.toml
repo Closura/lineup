@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "closura-lineup"
+version = "0.1.0"
+description = "Auto-updated, backtested multi-provider AI model profiles by role."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6.0.1",
+    "jsonschema>=4.21.0",
+]
+
+[project.scripts]
+lineup = "lineup.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Closura/lineup/schemas/lineup.schema.json",
+  "title": "Closura Lineup compiled multi-provider model profiles",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "channel",
+    "generated_at",
+    "snapshot_date",
+    "synthesis_mode",
+    "blacklist_patterns",
+    "models",
+    "lenses",
+    "staging_candidates"
+  ],
+  "properties": {
+    "schema": { "type": "string", "const": "schemas/lineup.schema.json" },
+    "version": { "type": "integer", "const": 1 },
+    "channel": { "type": "string", "enum": ["auto-recommended", "accepted"] },
+    "generated_at": { "type": "string", "minLength": 10 },
+    "snapshot_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "snapshot_source": { "type": "string" },
+    "synthesis_mode": { "type": "string", "enum": ["3A", "3B", "3C"] },
+    "blacklist_patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pattern", "reason"],
+        "properties": {
+          "pattern": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "models": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["family", "context", "providers"],
+        "properties": {
+          "family": { "type": "string", "minLength": 1 },
+          "free_tier_available": { "type": "boolean" },
+          "banned_efforts": { "type": "array", "items": { "type": "string" } },
+          "context": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["max_context", "cliff_tokens", "auto_compact_at", "hard_ceiling"],
+            "properties": {
+              "max_context": { "type": "integer", "minimum": 1000 },
+              "cliff_tokens": { "type": ["integer", "null"], "minimum": 1000 },
+              "auto_compact_at": { "type": "integer", "minimum": 1000 },
+              "hard_ceiling": { "type": "integer", "minimum": 1000 },
+              "cliff_note": { "type": "string" }
+            }
+          },
+          "providers": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["model", "effort_key"],
+              "properties": {
+                "model": { "type": "string", "minLength": 1 },
+                "effort_key": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "lenses": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "mode", "roles"],
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "mode": { "type": "string", "enum": ["api_raw", "free_only", "subscription_multipliers"] },
+          "roles": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["layer", "summary", "candidates", "hysteresis_hold"],
+              "properties": {
+                "layer": { "type": "string", "enum": ["A", "B"] },
+                "summary": { "type": "string" },
+                "cross_family": { "type": "boolean" },
+                "hysteresis_hold": { "type": "boolean" },
+                "rejected_count": { "type": "integer", "minimum": 0 },
+                "candidates": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["model_id", "family", "effort", "role_score", "coverage_pct", "providers"],
+                    "properties": {
+                      "model_id": { "type": "string", "minLength": 1 },
+                      "family": { "type": "string", "minLength": 1 },
+                      "effort": { "type": "string", "minLength": 1 },
+                      "role_score": { "type": "number" },
+                      "qual_adjustment": { "type": "number" },
+                      "coverage_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+                      "effective_cents_per_turn": { "type": ["number", "null"] },
+                      "api_usd_per_turn": { "type": ["number", "null"] },
+                      "minutes_per_turn": { "type": ["number", "null"] },
+                      "tool_error_pct": { "type": ["number", "null"] },
+                      "caution_flags": { "type": "array", "items": { "type": "string" } },
+                      "providers": { "type": "object" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "staging_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["model_id", "name", "lab", "release_date", "status"],
+        "properties": {
+          "model_id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "lab": { "type": "string" },
+          "release_date": { "type": "string" },
+          "open_weights": { "type": "boolean" },
+          "aa_score": { "type": ["number", "null"] },
+          "coverage_pct": { "type": "number" },
+          "tool_error_pct": { "type": ["number", "null"] },
+          "status": { "type": "string", "enum": ["quarantined", "ready_for_sort"] },
+          "quarantine_reasons": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+name: Auto-Update Lineup (master) & Promotion PR (accepted)
+
+on:
+  repository_dispatch:
+    types: [lineup_source_changed]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Optional synthesis mode override (3A, 3B, 3C)"
+        required: false
+        default: ""
+  schedule:
+    # Fallback safety net if both external HA watcher nodes are unreachable.
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: lineup-update-${{ github.event.client_payload.change_fingerprint || 'scheduled' }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Compile fresh lineup -> master and sync master -> accepted PR
+    if: github.repository == 'Closura/lineup'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Compile fresh lineup
+        env:
+          INPUT_MODE: ${{ github.event.inputs.mode || '' }}
+        run: |
+          ARGS=("compile")
+          if [ -n "$INPUT_MODE" ]; then
+            ARGS+=("--mode" "$INPUT_MODE")
+          fi
+          PYTHONPATH=src python -m lineup.cli "${ARGS[@]}"
+
+      - name: Validate compiled artifacts and run test suite before committing
+        run: |
+          PYTHONPATH=src python -m lineup.cli check
+          PYTHONPATH=src python -m unittest discover -s tests -v
+
+      - name: Verify only allowed generated paths changed and commit to master
+        id: commit
+        run: |
+          # Safety boundary: automated bot commits may touch ONLY generated profile/README paths.
+          UNEXPECTED=$(git status --porcelain | awk '{print $2}' | grep -vE '^(profiles/|dossiers/|README\.md$)' || true)
+          if [ -n "$UNEXPECTED" ]; then
+            echo "ERROR: unexpected modified paths: $UNEXPECTED" >&2
+            exit 1
+          fi
+          if git diff --quiet -- profiles/ dossiers/ README.md && [ -z "$(git ls-files --others --exclude-standard profiles/ dossiers/)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No profile changes detected."
+            exit 0
+          fi
+          git config user.name "closura-lineup-bot"
+          git config user.email "bot@closura.ai"
+          git add profiles/ dossiers/ README.md
+          SNAP_DATE=$(python -c 'import json; print(json.load(open("profiles/lineup.json"))["snapshot_date"])')
+          TRIGGER="${{ github.event.client_payload.trigger_reason || github.event_name }}"
+          git commit -m "chore(lineup): auto-update recommendations (${SNAP_DATE}) [${TRIGGER}]"
+          git push origin HEAD:master
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "snap_date=${SNAP_DATE}" >> "$GITHUB_OUTPUT"
+
+      - name: Ensure rolling promotion PR (master -> accepted) is open and up to date
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch origin accepted:refs/remotes/origin/accepted || exit 0
+          AHEAD=$(git rev-list --count origin/accepted..origin/master)
+          if [ "$AHEAD" -eq 0 ]; then
+            echo "accepted is already up to date with master."
+            exit 0
+          fi
+          SNAP_DATE=$(python -c 'import json; print(json.load(open("profiles/lineup.json"))["snapshot_date"])')
+          EXISTING=$(gh pr list --base accepted --head master --state open --json number --jq '.[0].number // ""')
+          BODY=$(cat <<EOF
+          Automated promotion PR from **`master`** (Auto-Recommended Live) -> **`accepted`** (Verified Production Picks).
+
+          - **Snapshot date:** \`${SNAP_DATE}\`
+          - **Commits ahead of \`accepted\`:** ${AHEAD}
+          - **Trigger:** \`${{ github.event.client_payload.trigger_reason || github.event_name }}\`
+
+          Review the diff in \`profiles/\` and \`README.md\` and merge when you want these picks live on \`accepted\`.
+          EOF
+          )
+          if [ -n "$EXISTING" ]; then
+            gh pr edit "$EXISTING" --title "Promote lineup recommendations to accepted (${SNAP_DATE})" --body "$BODY"
+          else
+            gh pr create --base accepted --head master \
+              --title "Promote lineup recommendations to accepted (${SNAP_DATE})" \
+              --body "$BODY"
+          fi

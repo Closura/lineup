@@ -1,0 +1,364 @@
+version: 1
+description: >-
+  Canonical multi-provider model registry. Maps each Priors canonical model ID to
+  its family, context-cliff compaction thresholds, allowed/banned effort levels,
+  and concrete provider model IDs + effort option keys across public providers.
+  Not a proxy router — downstream tools read these mappings directly.
+
+models:
+  claude-opus-5.6:
+    family: claude
+    context:
+      max_context: 1000000
+      cliff_tokens: 200000
+      auto_compact_at: 160000
+      hard_ceiling: 185000
+      cliff_note: "20% buffer below 200k Claude long-context pricing/compaction cliff."
+    allowed_efforts: [medium, high, xhigh, max]
+    providers:
+      anthropic: { model: claude-opus-5-6, effort_key: effort }
+      openrouter: { model: anthropic/claude-opus-5.6, effort_key: reasoning.effort }
+      bedrock: { model: anthropic.claude-opus-5-6-v1:0, effort_key: effort }
+      vertex: { model: claude-opus-5-6, effort_key: effort }
+
+  claude-sonnet-5.6:
+    family: claude
+    context:
+      max_context: 1000000
+      cliff_tokens: 200000
+      auto_compact_at: 160000
+      hard_ceiling: 185000
+      cliff_note: "20% buffer below 200k Claude long-context pricing/compaction cliff."
+    allowed_efforts: [medium, high, xhigh, max]
+    providers:
+      anthropic: { model: claude-sonnet-5-6, effort_key: effort }
+      openrouter: { model: anthropic/claude-sonnet-5.6, effort_key: reasoning.effort }
+      bedrock: { model: anthropic.claude-sonnet-5-6-v1:0, effort_key: effort }
+      vertex: { model: claude-sonnet-5-6, effort_key: effort }
+
+  claude-fable-5.2:
+    family: claude
+    context:
+      max_context: 1000000
+      cliff_tokens: 200000
+      auto_compact_at: 150000
+      hard_ceiling: 180000
+      cliff_note: "Protects dedicated Fable quota window and stays below 200k cliff."
+    allowed_efforts: [high, xhigh, max]
+    providers:
+      anthropic: { model: claude-fable-5-2, effort_key: effort }
+      openrouter: { model: anthropic/claude-fable-5.2, effort_key: reasoning.effort }
+
+  claude-opus-5.5:
+    family: claude
+    context:
+      max_context: 1000000
+      cliff_tokens: 200000
+      auto_compact_at: 160000
+      hard_ceiling: 185000
+      cliff_note: "20% buffer below 200k Claude compaction/pricing cliff."
+    allowed_efforts: [medium, high, xhigh]
+    providers:
+      anthropic: { model: claude-opus-5-5, effort_key: effort }
+      openrouter: { model: anthropic/claude-opus-5.5, effort_key: reasoning.effort }
+      bedrock: { model: anthropic.claude-opus-5-5-v1:0, effort_key: effort }
+      vertex: { model: claude-opus-5-5, effort_key: effort }
+
+  claude-sonnet-5.5:
+    family: claude
+    context:
+      max_context: 1000000
+      cliff_tokens: 200000
+      auto_compact_at: 160000
+      hard_ceiling: 185000
+      cliff_note: "20% buffer below 200k Claude compaction/pricing cliff."
+    allowed_efforts: [xhigh, max]
+    providers:
+      anthropic: { model: claude-sonnet-5-5, effort_key: effort }
+      openrouter: { model: anthropic/claude-sonnet-5.5, effort_key: reasoning.effort }
+      bedrock: { model: anthropic.claude-sonnet-5-5-v1:0, effort_key: effort }
+      vertex: { model: claude-sonnet-5-5, effort_key: effort }
+
+  claude-haiku-5.5:
+    family: claude
+    context:
+      max_context: 1000000
+      cliff_tokens: 100000
+      auto_compact_at: 80000
+      hard_ceiling: 95000
+      cliff_note: "Strictly below Haiku 5.5 100k 5x pricing jump."
+    allowed_efforts: [low, medium, high, xhigh, max]
+    providers:
+      anthropic: { model: claude-haiku-5-5, effort_key: effort }
+      openrouter: { model: anthropic/claude-haiku-5.5, effort_key: reasoning.effort }
+      bedrock: { model: anthropic.claude-haiku-5-5-v1:0, effort_key: effort }
+
+  gpt-6.3-astra:
+    family: openai
+    context:
+      max_context: 1050000
+      cliff_tokens: 128000
+      auto_compact_at: 120000
+      hard_ceiling: 180000
+      cliff_note: "Controls uncached >128k rebuild blast radius; hard 2x cliff at 272k."
+    allowed_efforts: [medium, high, xhigh]
+    providers:
+      openai: { model: gpt-6.3-astra, effort_key: reasoning.effort }
+      codex: { model: codex/gpt-6.3-astra, effort_key: reasoningEffort }
+      openrouter: { model: openai/gpt-6.3-astra, effort_key: reasoning.effort }
+
+  gpt-6.2-astra:
+    family: openai
+    context:
+      max_context: 1050000
+      cliff_tokens: 128000
+      auto_compact_at: 120000
+      hard_ceiling: 180000
+      cliff_note: "Controls uncached >128k rebuild blast radius; hard 2x cliff at 272k."
+    allowed_efforts: [medium, high, xhigh]
+    providers:
+      openai: { model: gpt-6.2-astra, effort_key: reasoning.effort }
+      codex: { model: codex/gpt-6.2-astra, effort_key: reasoningEffort }
+      openrouter: { model: openai/gpt-6.2-astra, effort_key: reasoning.effort }
+
+  gpt-6-astra:
+    family: openai
+    context:
+      max_context: 1050000
+      cliff_tokens: 128000
+      auto_compact_at: 120000
+      hard_ceiling: 180000
+      cliff_note: "Controls uncached >128k rebuild blast radius; hard 2x cliff at 272k."
+    allowed_efforts: [medium, high, xhigh]
+    providers:
+      openai: { model: gpt-6-astra, effort_key: reasoning.effort }
+      codex: { model: codex/gpt-6-astra, effort_key: reasoningEffort }
+      openrouter: { model: openai/gpt-6-astra, effort_key: reasoning.effort }
+
+  gpt-6.2-sol:
+    family: openai
+    context:
+      max_context: 1050000
+      cliff_tokens: 272000
+      auto_compact_at: 180000
+      hard_ceiling: 240000
+      cliff_note: "Well below 272k 2x input / 1.5x output long-context cliff."
+    allowed_efforts: [low, medium, high, xhigh]
+    providers:
+      openai: { model: gpt-6.2-sol, effort_key: reasoning.effort }
+      codex: { model: codex/gpt-6.2-sol, effort_key: reasoningEffort }
+      openrouter: { model: openai/gpt-6.2-sol, effort_key: reasoning.effort }
+
+  gpt-6.1-sol:
+    family: openai
+    context:
+      max_context: 1050000
+      cliff_tokens: 272000
+      auto_compact_at: 180000
+      hard_ceiling: 240000
+      cliff_note: "Well below 272k long-context pricing cliff."
+    allowed_efforts: [medium, high]
+    providers:
+      openai: { model: gpt-6.1-sol, effort_key: reasoning.effort }
+      codex: { model: codex/gpt-6.1-sol, effort_key: reasoningEffort }
+      openrouter: { model: openai/gpt-6.1-sol, effort_key: reasoning.effort }
+
+  gpt-6.1-terra:
+    family: openai
+    context:
+      max_context: 1050000
+      cliff_tokens: 272000
+      auto_compact_at: 160000
+      hard_ceiling: 220000
+      cliff_note: "Lean subagent worker; stays well below 272k cliff."
+    allowed_efforts: [medium, high, xhigh]
+    providers:
+      openai: { model: gpt-6.1-terra, effort_key: reasoning.effort }
+      codex: { model: codex/gpt-6.1-terra, effort_key: reasoningEffort }
+      openrouter: { model: openai/gpt-6.1-terra, effort_key: reasoning.effort }
+
+  gpt-6-luna:
+    family: openai
+    context:
+      max_context: 1050000
+      cliff_tokens: 272000
+      auto_compact_at: 160000
+      hard_ceiling: 220000
+      cliff_note: "Below 272k long-context pricing cliff."
+    allowed_efforts: [low, medium, high]
+    providers:
+      openai: { model: gpt-6-luna, effort_key: reasoning.effort }
+      codex: { model: codex/gpt-6-luna, effort_key: reasoningEffort }
+      openrouter: { model: openai/gpt-6-luna, effort_key: reasoning.effort }
+
+  gemini-4-neon:
+    family: gemini
+    context:
+      max_context: 1000000
+      cliff_tokens: 200000
+      auto_compact_at: 160000
+      hard_ceiling: 190000
+      cliff_note: "Keeps prompts under 200k Gemini long-context cliff."
+    allowed_efforts: [low, high, xhigh]
+    banned_efforts: [medium]
+    banned_effort_reason: "Empirical effort-regression dead zone on Gemini 4 Neon (medium underperforms low/high on cost-adjusted quality)."
+    providers:
+      google: { model: gemini-4-neon, effort_key: thinkingLevel }
+      antigravity: { model: gemini-4-neon, effort_key: thought_level }
+      vertex: { model: gemini-4-neon, effort_key: thinkingLevel }
+      openrouter: { model: google/gemini-4-neon, effort_key: reasoning.effort }
+
+  gemini-4-carbon:
+    family: gemini
+    context:
+      max_context: 1000000
+      cliff_tokens: 200000
+      auto_compact_at: 160000
+      hard_ceiling: 190000
+      cliff_note: "Under 200k long-context pricing cliff."
+    allowed_efforts: [low, high]
+    providers:
+      google: { model: gemini-4-carbon, effort_key: thinkingLevel }
+      antigravity: { model: gemini-4-carbon, effort_key: thought_level }
+      vertex: { model: gemini-4-carbon, effort_key: thinkingLevel }
+      openrouter: { model: google/gemini-4-carbon, effort_key: reasoning.effort }
+
+  gemini-4-helium:
+    family: gemini
+    free_tier_available: true
+    context:
+      max_context: 1000000
+      cliff_tokens: null
+      auto_compact_at: 180000
+      hard_ceiling: 250000
+      cliff_note: "Flat 1M pricing; compact at 180k to prevent context degradation."
+    allowed_efforts: [low, medium, high, xhigh]
+    providers:
+      google: { model: gemini-4-helium, effort_key: thinkingLevel }
+      antigravity: { model: gemini-4-helium, effort_key: thought_level }
+      openrouter: { model: google/gemini-4-helium, effort_key: reasoning.effort }
+
+  gemini-4-hydrogen:
+    family: gemini
+    free_tier_available: true
+    context:
+      max_context: 1000000
+      cliff_tokens: null
+      auto_compact_at: 180000
+      hard_ceiling: 250000
+      cliff_note: "Flat 1M pricing; compact at 180k to prevent attention decay."
+    allowed_efforts: [low, high, xhigh]
+    providers:
+      google: { model: gemini-4-hydrogen, effort_key: thinkingLevel }
+      antigravity: { model: gemini-4-hydrogen, effort_key: thought_level }
+      openrouter: { model: google/gemini-4-hydrogen, effort_key: reasoning.effort }
+
+  grok-4.7:
+    family: grok
+    context:
+      max_context: 256000
+      cliff_tokens: 128000
+      auto_compact_at: 110000
+      hard_ceiling: 125000
+      cliff_note: "Stays below Grok extended-window multiplier cliff."
+    allowed_efforts: [low, medium, high]
+    providers:
+      xai: { model: grok-4.7, effort_key: reasoning_effort }
+      openrouter: { model: x-ai/grok-4.7, effort_key: reasoning.effort }
+
+  deepseek-v4.1-flash-1214:
+    family: deepseek
+    context:
+      max_context: 128000
+      cliff_tokens: null
+      auto_compact_at: 96000
+      hard_ceiling: 120000
+      cliff_note: "128k native window; compact at 96k."
+    allowed_efforts: [low, high, max]
+    free_tier_available: true
+    providers:
+      deepseek: { model: deepseek-v4.1-flash, effort_key: reasoning_effort }
+      opencode: { model: opencode/deepseek-v4.1-flash-free, effort_key: variant }
+      openrouter: { model: deepseek/deepseek-v4.1-flash:free, effort_key: reasoning.effort }
+
+  deepseek-v4.1-flash-1017:
+    family: deepseek
+    context:
+      max_context: 128000
+      cliff_tokens: null
+      auto_compact_at: 96000
+      hard_ceiling: 120000
+      cliff_note: "128k native window; compact at 96k."
+    allowed_efforts: [low, high, max]
+    free_tier_available: true
+    providers:
+      deepseek: { model: deepseek-v4.1-flash-1017, effort_key: reasoning_effort }
+      opencode: { model: opencode/deepseek-v4.1-flash-free, effort_key: variant }
+      openrouter: { model: deepseek/deepseek-v4.1-flash:free, effort_key: reasoning.effort }
+
+  glm-5.3:
+    family: glm
+    context:
+      max_context: 128000
+      cliff_tokens: null
+      auto_compact_at: 96000
+      hard_ceiling: 120000
+      cliff_note: "128k window."
+    allowed_efforts: [low, medium, high, xhigh]
+    providers:
+      openrouter: { model: z-ai/glm-5.3, effort_key: reasoning.effort }
+      opencode: { model: opencode/glm-5.3, effort_key: variant }
+
+  glm-5.3-flash:
+    family: glm
+    context:
+      max_context: 128000
+      cliff_tokens: null
+      auto_compact_at: 96000
+      hard_ceiling: 120000
+      cliff_note: "128k window."
+    allowed_efforts: [low, high, max]
+    free_tier_available: true
+    providers:
+      openrouter: { model: z-ai/glm-5.3-flash:free, effort_key: reasoning.effort }
+      opencode: { model: opencode/glm-5.3-flash-free, effort_key: variant }
+
+  kimi-k3.1:
+    family: kimi
+    context:
+      max_context: 256000
+      cliff_tokens: null
+      auto_compact_at: 160000
+      hard_ceiling: 220000
+      cliff_note: "256k native window."
+    allowed_efforts: [low, medium, high, xhigh]
+    providers:
+      moonshot: { model: kimi-k3.1, effort_key: reasoning_effort }
+      openrouter: { model: moonshotai/kimi-k3.1, effort_key: reasoning.effort }
+
+  kimi-k3.2-flash:
+    family: kimi
+    context:
+      max_context: 256000
+      cliff_tokens: null
+      auto_compact_at: 160000
+      hard_ceiling: 220000
+      cliff_note: "256k native window."
+    allowed_efforts: [high, max]
+    free_tier_available: true
+    providers:
+      moonshot: { model: kimi-k3.2-flash, effort_key: reasoning_effort }
+      openrouter: { model: moonshotai/kimi-k3.2-flash:free, effort_key: reasoning.effort }
+
+  mistral-large-4:
+    family: mistral
+    context:
+      max_context: 256000
+      cliff_tokens: null
+      auto_compact_at: 160000
+      hard_ceiling: 220000
+      cliff_note: "256k window."
+    allowed_efforts: [default, high]
+    providers:
+      mistral: { model: mistral-large-4, effort_key: reasoning_effort }
+      openrouter: { model: mistralai/mistral-large-4, effort_key: reasoning.effort }

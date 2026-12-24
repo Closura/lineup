@@ -1,0 +1,118 @@
+version: 1
+description: >-
+  Three-tier quantitative and qualitative source registry plus live watch targets.
+  Read directly by the external 2-node HA watcher (watcher/lineup_watcher.py) so
+  updating this file on master automatically updates what the watcher polls.
+
+watcher:
+  poll_interval_seconds: 90
+  dispatch_event_type: lineup_source_changed
+  cooldown_seconds: 180
+
+tiers:
+  accepted:
+    description: "High-trust primary sources. Full weight in compilation/synthesis and allowed to trigger immediate pipeline runs."
+    quantitative:
+      - id: priors
+        name: "MyPriors (Adam Holter)"
+        kind: github_branch_head
+        url: "https://api.github.com/repos/adamholter/priors/commits/data-live"
+        snapshot_url: "https://raw.githubusercontent.com/adamholter/priors/data-live/data/snapshots/latest.json.gz"
+        fallback_url: "https://mypriors.com/api/snapshot"
+        weight: 1.0
+        triggers_dispatch: true
+      - id: openrouter-models
+        name: "OpenRouter Model Catalog"
+        kind: json_model_ids
+        url: "https://openrouter.ai/api/v1/models"
+        weight: 1.0
+        triggers_dispatch: true
+      - id: artificial-analysis
+        name: "Artificial Analysis"
+        kind: benchmark_provider
+        url: "https://artificialanalysis.ai/evaluations"
+        ingested_via: priors
+        weight: 1.0
+        triggers_dispatch: false
+      - id: slopalytics
+        name: "Slopalytics (T3 Code real-world telemetry)"
+        kind: benchmark_provider
+        url: "https://slopalytics.com"
+        ingested_via: priors
+        weight: 1.0
+        triggers_dispatch: false
+    qualitative:
+      - id: adam-holter
+        name: "Adam Holter (MyPriors)"
+        kind: web_or_social
+        url: "https://mypriors.com"
+        weight: 1.0
+        triggers_dispatch: false
+      - id: theo-t3gg
+        name: "Theo - t3.gg (YouTube)"
+        kind: youtube_rss
+        channel_id: "UCbRP3c757lWg9M-U7TyEkXA"
+        url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCbRP3c757lWg9M-U7TyEkXA"
+        weight: 1.0
+        triggers_dispatch: true
+
+  provisional:
+    description: "Promising or mixed-signal sources (the in-between tier). Cited in dossiers and shadow-scored in historical replay; promoted to accepted once backtesting confirms predictive lift."
+    quantitative:
+      - id: swe-bench-live
+        name: "SWE-bench / FrontierSWE Leaderboards"
+        kind: benchmark_provider
+        url: "https://www.swebench.com/"
+        ingested_via: priors
+        weight: 0.5
+        triggers_dispatch: false
+      - id: lmarena-webdev
+        name: "LMArena / WebDev Arena"
+        kind: benchmark_provider
+        url: "https://lmarena.ai/"
+        ingested_via: priors
+        weight: 0.5
+        triggers_dispatch: false
+    qualitative:
+      - id: simon-willison
+        name: "Simon Willison's Weblog"
+        kind: atom_rss
+        url: "https://simonwillison.net/atom/everything/"
+        weight: 0.5
+        triggers_dispatch: false
+      - id: matt-pocock
+        name: "Matt Pocock (AI Hero)"
+        kind: web_or_social
+        url: "https://www.aihero.dev/"
+        weight: 0.5
+        triggers_dispatch: false
+      - id: hacker-news
+        name: "Hacker News Model Launch Consensus"
+        kind: hn_algolia
+        url: "https://hn.algolia.com/api/v1/search"
+        min_points: 100
+        weight: 0.4
+        triggers_dispatch: false
+
+  candidate:
+    description: "Potential / newly discovered sources. Passively logged and backtest-scored; zero influence on master until promoted."
+    quantitative: []
+    qualitative:
+      - id: reddit-localllama
+        name: "r/LocalLLaMA Model Threads"
+        kind: reddit_json
+        url: "https://www.reddit.com/r/LocalLLaMA/top/.json?t=week"
+        weight: 0.0
+        triggers_dispatch: false
+      - id: reddit-claudeai
+        name: "r/ClaudeAI Model Threads"
+        kind: reddit_json
+        url: "https://www.reddit.com/r/ClaudeAI/top/.json?t=week"
+        weight: 0.0
+        triggers_dispatch: false
+      - id: reddit-codex
+        name: "r/codex / OpenAI Dev Threads"
+        kind: reddit_json
+        url: "https://www.reddit.com/r/codex/top/.json?t=week"
+        weight: 0.0
+        triggers_dispatch: false

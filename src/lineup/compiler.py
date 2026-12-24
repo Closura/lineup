@@ -1,0 +1,525 @@
+"""Deterministic multi-lens model profile compiler.
+
+Compiles role rankings, Pareto frontiers, effort-regression bans, hysteresis holds,
+multi-provider model ID + option-key maps, and quarantined new-model staging queues
+from Priors snapshots + public cost lenses. Supports optional `as_of_date` slicing
+so the exact same engine powers both live updates and point-in-time historical replay.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import fnmatch
+import math
+import re
+from collections import defaultdict
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+
+EFFORT_RANK = {
+    "none": 0,
+    "minimal": 1,
+    "low": 2,
+    "medium": 3,
+    "high": 4,
+    "xhigh": 5,
+    "max": 6,
+}
+
+
+def index_snapshot(snapshot: Dict[str, Any], as_of_date: Optional[str] = None) -> Dict[str, Any]:
+    """Index snapshot structures, optionally slicing strictly to models released <= as_of_date."""
+    raw_models = snapshot.get("models") or []
+    if as_of_date:
+        models = {
+            m["id"]: m
+            for m in raw_models
+            if not m.get("releaseDate") or str(m["releaseDate"]) <= as_of_date
+        }
+    else:
+        models = {m["id"]: m for m in raw_models}
+
+    labs = {l["id"]: l["name"] for l in snapshot.get("labs") or []}
+    benchmarks = {b["id"]: b for b in snapshot.get("benchmarks") or []}
+
+    var_model: Dict[str, str] = {}
+    var_effort: Dict[str, str] = {}
+    model_efforts: Dict[str, set[str]] = defaultdict(set)
+    for v in snapshot.get("variants") or []:
+        mid = v["modelId"]
+        if mid not in models:
+            continue
+        var_model[v["id"]] = mid
+        eff = v.get("effort", "default")
+        var_effort[v["id"]] = eff
+        model_efforts[mid].add(eff)
+
+    obs_by_b: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    for o in snapshot.get("observations") or []:
+        vid = o["variantId"]
+        mid = var_model.get(vid, vid.split("@")[0])
+        if mid not in models:
+            continue
+        obs_by_b[o["benchmarkId"]].append(o)
+
+    return {
+        "date": as_of_date or snapshot.get("date") or dt.date.today().isoformat(),
+        "models": models,
+        "labs": labs,
+        "benchmarks": benchmarks,
+        "var_model": var_model,
+        "var_effort": var_effort,
+        "model_efforts": model_efforts,
+        "obs_by_b": obs_by_b,
+    }
+
+
+def latest_aa_index_ids(idx: Dict[str, Any]) -> List[str]:
+    """Return aa-intelligence-index-* IDs sorted newest-version first."""
+    candidates = [bid for bid in idx["benchmarks"] if bid.startswith("aa-intelligence-index-")]
+
+    def _ver_key(bid: str) -> Tuple[int, ...]:
+        nums = [int(x) for x in re.findall(r"\d+", bid)]
+        return tuple(nums) if nums else (0,)
+
+    return sorted(candidates, key=_ver_key, reverse=True)
+
+
+def benchmark_percentiles(
+    idx: Dict[str, Any],
+    bid: str,
+) -> Tuple[Dict[Tuple[str, str], float], Dict[str, Tuple[float, str]]]:
+    bmeta = idx["benchmarks"].get(bid) or {}
+    hi = bool(bmeta.get("higherIsBetter", True))
+    by_ve: Dict[Tuple[str, str], float] = {}
+    by_m: Dict[str, Tuple[float, str]] = {}
+    for o in idx["obs_by_b"].get(bid, []):
+        val = o.get("value")
+        if not isinstance(val, (int, float)) or not math.isfinite(val):
+            continue
+        vid = o["variantId"]
+        mid = idx["var_model"].get(vid, vid.split("@")[0])
+        eff = idx["var_effort"].get(vid, vid.split("@")[1] if "@" in vid else "default")
+        if (mid, eff) not in by_ve:
+            by_ve[(mid, eff)] = float(val)
+        if mid not in by_m or (hi and val > by_m[mid][0]) or (not hi and val < by_m[mid][0]):
+            by_m[mid] = (float(val), eff)
+
+    ranked = sorted(by_ve.items(), key=lambda item: item[1], reverse=hi)
+    n = len(ranked)
+    pcts: Dict[Tuple[str, str], float] = {}
+    for pos, (key, _) in enumerate(ranked):
+        pcts[key] = 100.0 * (1.0 - pos / max(n - 1, 1)) if n > 1 else 100.0
+    return pcts, by_m
+
+
+def detect_effort_regressions(
+    idx: Dict[str, Any],
+    benchmark_ids: Iterable[str],
+    drop_threshold: float = 2.0,
+    elo_threshold: float = 20.0,
+) -> set[Tuple[str, str]]:
+    """Flag higher-effort variants that score meaningfully worse than a lower effort on the same model."""
+    regressed: set[Tuple[str, str]] = set()
+    for bid in benchmark_ids:
+        bmeta = idx["benchmarks"].get(bid) or {}
+        hi = bool(bmeta.get("higherIsBetter", True))
+        unit = bmeta.get("unit", "")
+        thresh = elo_threshold if unit == "elo" else drop_threshold
+        per_model: Dict[str, Dict[str, float]] = defaultdict(dict)
+        for o in idx["obs_by_b"].get(bid, []):
+            val = o.get("value")
+            if not isinstance(val, (int, float)) or not math.isfinite(val):
+                continue
+            vid = o["variantId"]
+            mid = idx["var_model"].get(vid, vid.split("@")[0])
+            eff = idx["var_effort"].get(vid, "default")
+            if eff in EFFORT_RANK and eff not in per_model[mid]:
+                per_model[mid][eff] = float(val)
+        for mid, emap in per_model.items():
+            ordered = sorted(emap.items(), key=lambda x: EFFORT_RANK[x[0]])
+            if not ordered:
+                continue
+            best_so_far = ordered[0][1]
+            for e_cur, v_cur in ordered[1:]:
+                drop = (best_so_far - v_cur) if hi else (v_cur - best_so_far)
+                if drop >= thresh:
+                    regressed.add((mid, e_cur))
+                if (hi and v_cur > best_so_far) or (not hi and v_cur < best_so_far):
+                    best_so_far = v_cur
+    return regressed
+
+
+def effective_cents_for_lens(
+    model_id: str,
+    model_spec: Dict[str, Any],
+    api_usd: Optional[float],
+    lens_spec: Dict[str, Any],
+) -> Tuple[bool, Optional[float]]:
+    """Return (eligible_for_lens, effective_cents_per_turn)."""
+    mode = lens_spec.get("mode", "api_raw")
+    mults = lens_spec.get("multipliers") or {}
+    sub_spec = mults.get(model_id) or {}
+    is_free = bool(model_spec.get("free_tier_available") or sub_spec.get("free") or sub_spec.get("free_tier_available"))
+
+    if mode == "free_only":
+        return (True, 0.0) if is_free else (False, None)
+    if mode == "api_raw":
+        if api_usd is None:
+            return (True, 0.0 if is_free else None)
+        return (True, round(api_usd * 100.0, 4))
+    if mode == "subscription_multipliers":
+        if sub_spec.get("free"):
+            return (True, 0.0)
+        if api_usd is None:
+            return (True, 0.0 if is_free else None)
+        mult = float(sub_spec.get("subsidy_multiple") or 0.0)
+        if mult > 0:
+            return (True, round((api_usd / mult) * 100.0, 4))
+        return (True, round(api_usd * 100.0, 4))
+    return (True, round(api_usd * 100.0, 4) if api_usd is not None else None)
+
+
+def filter_pareto_dominated(
+    candidates: Sequence[Dict[str, Any]],
+    cost_tolerance_pct: float = 2.0,
+) -> List[Dict[str, Any]]:
+    tol = 1.0 + (cost_tolerance_pct / 100.0)
+    kept: List[Dict[str, Any]] = []
+    for cand in candidates:
+        c_cost = cand.get("effective_cents_per_turn")
+        c_score = cand["role_score"]
+        dominated = False
+        if c_cost is not None:
+            for other in candidates:
+                if other is cand:
+                    continue
+                o_cost = other.get("effective_cents_per_turn")
+                if o_cost is None:
+                    continue
+                if other["role_score"] > c_score and o_cost <= c_cost * tol:
+                    dominated = True
+                    break
+        if not dominated:
+            kept.append(dict(cand))
+    return kept
+
+
+def should_displace_incumbent(
+    incumbent: Dict[str, Any],
+    challenger: Dict[str, Any],
+    min_score_gain: float,
+    min_cost_reduction_pct: float,
+) -> bool:
+    if (challenger["role_score"] - incumbent["role_score"]) >= min_score_gain:
+        return True
+    i_cost = incumbent.get("effective_cents_per_turn")
+    c_cost = challenger.get("effective_cents_per_turn")
+    if i_cost and c_cost is not None and challenger["role_score"] >= incumbent["role_score"]:
+        reduction_pct = ((i_cost - c_cost) / i_cost) * 100.0
+        if reduction_pct >= min_cost_reduction_pct:
+            return True
+    return False
+
+
+def _is_blacklisted(model_id: str, patterns: Sequence[Dict[str, str]]) -> bool:
+    for p in patterns:
+        if fnmatch.fnmatch(model_id, p["pattern"]):
+            return True
+    return False
+
+
+def compile_lineup(
+    snapshot: Dict[str, Any],
+    roles_cfg: Dict[str, Any],
+    models_cfg: Dict[str, Any],
+    lenses_cfg: Dict[str, Any],
+    overrides_cfg: Dict[str, Any],
+    *,
+    previous_lineup: Optional[Dict[str, Any]] = None,
+    as_of_date: Optional[str] = None,
+    channel: str = "auto-recommended",
+    snapshot_source: str = "https://raw.githubusercontent.com/adamholter/priors/data-live/data/snapshots/latest.json.gz",
+    top_k: int = 5,
+) -> Dict[str, Any]:
+    idx = index_snapshot(snapshot, as_of_date=as_of_date)
+    gates = roles_cfg.get("global_gates") or {}
+    min_cov = float(gates.get("min_measured_coverage", 0.50))
+    pareto_tol = float(gates.get("pareto_tolerance_pct", 2.0))
+    ban_reg = bool(gates.get("ban_effort_regressions", True))
+    drop_th = float(gates.get("effort_regression_drop_threshold", 2.0))
+    elo_th = float(gates.get("effort_regression_elo_threshold", 20.0))
+    hyst = gates.get("hysteresis") or {}
+    min_gain = float(hyst.get("min_score_gain_to_swap", 2.0))
+    min_cut = float(hyst.get("min_cost_reduction_pct_to_swap", 20.0))
+    blacklist = overrides_cfg.get("blacklist_patterns") or []
+
+    # Extract real-world T3/Slopalytics turn cost & duration telemetry.
+    t3_api_cost: Dict[Tuple[str, str], float] = {}
+    t3_minutes: Dict[Tuple[str, str], float] = {}
+    for o in idx["obs_by_b"].get("t3-turn-time", []):
+        vid = o["variantId"]
+        mid = idx["var_model"].get(vid, vid.split("@")[0])
+        eff = idx["var_effort"].get(vid, "default")
+        if o.get("costUsd") is not None:
+            t3_api_cost[(mid, eff)] = float(o["costUsd"])
+        dur = o.get("durationSec")
+        if isinstance(dur, (int, float)) and dur > 0:
+            t3_minutes[(mid, eff)] = round(float(dur) / 60.0, 2)
+    for o in idx["obs_by_b"].get("t3-cost-per-turn", []):
+        vid = o["variantId"]
+        mid = idx["var_model"].get(vid, vid.split("@")[0])
+        eff = idx["var_effort"].get(vid, "default")
+        if (mid, eff) not in t3_api_cost and isinstance(o.get("value"), (int, float)):
+            t3_api_cost[(mid, eff)] = float(o["value"])
+    for o in idx["obs_by_b"].get("t3-minutes-per-turn", []):
+        vid = o["variantId"]
+        mid = idx["var_model"].get(vid, vid.split("@")[0])
+        eff = idx["var_effort"].get(vid, "default")
+        if (mid, eff) not in t3_minutes and isinstance(o.get("value"), (int, float)):
+            t3_minutes[(mid, eff)] = round(float(o["value"]), 2)
+
+    _, tool_err_by_m = benchmark_percentiles(idx, "openrouter-tool-errors")
+    aa_maps = [benchmark_percentiles(idx, bid)[1] for bid in latest_aa_index_ids(idx)]
+
+    bench_cache: Dict[str, Tuple[Dict[Tuple[str, str], float], Dict[str, Tuple[float, str]]]] = {}
+
+    def get_bench(bid: str):
+        if bid not in bench_cache:
+            bench_cache[bid] = benchmark_percentiles(idx, bid)
+        return bench_cache[bid]
+
+    model_map = models_cfg.get("models") or {}
+    compiled_lenses: Dict[str, Any] = {}
+
+    for lens_name, lens_spec in (lenses_cfg.get("lenses") or {}).items():
+        compiled_roles: Dict[str, Any] = {}
+        prev_roles = (((previous_lineup or {}).get("lenses") or {}).get(lens_name) or {}).get("roles") or {}
+
+        for role_name, rspec in (roles_cfg.get("roles") or {}).items():
+            weights: Dict[str, float] = {k: float(v) for k, v in (rspec.get("weights") or {}).items()}
+            tot_w = sum(weights.values())
+            regressed = detect_effort_regressions(idx, weights.keys(), drop_th, elo_th) if ban_reg else set()
+            max_cents = (rspec.get("max_effective_cents_per_turn") or {}).get(lens_name)
+            max_min = rspec.get("max_minutes_per_turn")
+            max_te = rspec.get("max_tool_error_pct")
+
+            scored: List[Dict[str, Any]] = []
+            rejected_count = 0
+
+            for mid, mspec in model_map.items():
+                if mid not in idx["models"] or _is_blacklisted(mid, blacklist):
+                    continue
+                banned_effs = set(mspec.get("banned_efforts") or [])
+                te_val = tool_err_by_m[mid][0] if mid in tool_err_by_m else None
+                known_effs = idx["model_efforts"].get(mid, set())
+
+                for eff in mspec.get("allowed_efforts") or []:
+                    if eff in banned_effs:
+                        rejected_count += 1
+                        continue
+                    if not known_effs or (eff not in known_effs and "default" not in known_effs):
+                        rejected_count += 1
+                        continue
+                    if (mid, eff) in regressed:
+                        rejected_count += 1
+                        continue
+                    if max_te is not None and te_val is not None and te_val > float(max_te):
+                        rejected_count += 1
+                        continue
+
+                    api_c = t3_api_cost.get((mid, eff))
+                    eligible, eff_cents = effective_cents_for_lens(mid, mspec, api_c, lens_spec)
+                    if not eligible:
+                        rejected_count += 1
+                        continue
+                    if max_cents is not None and eff_cents is not None and eff_cents > float(max_cents):
+                        rejected_count += 1
+                        continue
+
+                    mins = t3_minutes.get((mid, eff))
+                    if max_min is not None and mins is not None and mins > float(max_min):
+                        rejected_count += 1
+                        continue
+
+                    w_sum = 0.0
+                    s_sum = 0.0
+                    for bid, w in weights.items():
+                        ve_pcts, m_best = get_bench(bid)
+                        if (mid, eff) in ve_pcts:
+                            s_sum += ve_pcts[(mid, eff)] * w
+                            w_sum += w
+                        elif mid in m_best:
+                            best_eff = m_best[mid][1]
+                            if (mid, best_eff) in ve_pcts:
+                                s_sum += ve_pcts[(mid, best_eff)] * w * 0.85
+                                w_sum += w * 0.85
+
+                    cov = w_sum / tot_w if tot_w > 0 else 0.0
+                    if cov < min_cov:
+                        rejected_count += 1
+                        continue
+
+                    role_score = round(s_sum / w_sum, 2)
+                    scored.append(
+                        {
+                            "model_id": mid,
+                            "family": mspec["family"],
+                            "effort": eff,
+                            "role_score": role_score,
+                            "qual_adjustment": 0.0,
+                            "coverage_pct": round(cov * 100.0, 1),
+                            "effective_cents_per_turn": eff_cents,
+                            "api_usd_per_turn": round(api_c, 4) if api_c is not None else None,
+                            "minutes_per_turn": mins,
+                            "tool_error_pct": round(te_val, 3) if te_val is not None else None,
+                            "caution_flags": [],
+                            "providers": mspec["providers"],
+                        }
+                    )
+
+            frontier = filter_pareto_dominated(scored, pareto_tol)
+            frontier.sort(
+                key=lambda r: (
+                    r["role_score"],
+                    -(r["effective_cents_per_turn"] if r["effective_cents_per_turn"] is not None else 9999.0),
+                ),
+                reverse=True,
+            )
+
+            # Enforce hysteresis against previous incumbent if present.
+            prev_cands = (prev_roles.get(role_name) or {}).get("candidates") or []
+            incumbent_top = prev_cands[0] if prev_cands else None
+            hysteresis_hold = False
+            if incumbent_top and frontier:
+                inc_match = next(
+                    (
+                        x
+                        for x in scored
+                        if x["model_id"] == incumbent_top["model_id"]
+                        and x["effort"] == incumbent_top["effort"]
+                    ),
+                    None,
+                )
+                if inc_match and (
+                    frontier[0]["model_id"] != inc_match["model_id"]
+                    or frontier[0]["effort"] != inc_match["effort"]
+                ):
+                    if not should_displace_incumbent(inc_match, frontier[0], min_gain, min_cut):
+                        hysteresis_hold = True
+                        frontier = [inc_match] + [
+                            x
+                            for x in frontier
+                            if not (x["model_id"] == inc_match["model_id"] and x["effort"] == inc_match["effort"])
+                        ]
+
+            role_entry: Dict[str, Any] = {
+                "layer": rspec["layer"],
+                "summary": rspec.get("summary", ""),
+                "hysteresis_hold": hysteresis_hold,
+                "rejected_count": rejected_count,
+                "candidates": frontier[:top_k],
+            }
+            if rspec.get("cross_family"):
+                role_entry["cross_family"] = True
+            compiled_roles[role_name] = role_entry
+
+        compiled_lenses[lens_name] = {
+            "label": lens_spec["label"],
+            "mode": lens_spec["mode"],
+            "roles": compiled_roles,
+        }
+
+    # Auto-stage newly released frontier models not yet curated in config/models.yaml.
+    stg_cfg = gates.get("new_model_staging") or {}
+    days_ago = int(stg_cfg.get("min_release_date_days_ago", 90))
+    min_paid = float(stg_cfg.get("min_aa_score_paid", 42.0))
+    min_free = float(stg_cfg.get("min_aa_score_free_or_open", 24.0))
+    ready_cov = float(stg_cfg.get("ready_for_sort_coverage_pct", 60.0))
+    ready_max_te = float(stg_cfg.get("ready_for_sort_max_tool_error_pct", 1.5))
+
+    try:
+        snap_dt = dt.date.fromisoformat(idx["date"])
+    except ValueError:
+        snap_dt = dt.date.today()
+    cutoff_date = (snap_dt - dt.timedelta(days=days_ago)).isoformat()
+
+    core_benchmarks = sorted(
+        {bid for rspec in (roles_cfg.get("roles") or {}).values() for bid in (rspec.get("weights") or {})}
+    )
+
+    staging: List[Dict[str, Any]] = []
+    for mid, m in idx["models"].items():
+        if mid in model_map or _is_blacklisted(mid, blacklist):
+            continue
+        rdate = m.get("releaseDate") or ""
+        if not rdate or rdate < cutoff_date:
+            continue
+        aa_val: Optional[float] = None
+        for amap in aa_maps:
+            if mid in amap:
+                aa_val = round(amap[mid][0], 2)
+                break
+        open_w = bool(m.get("openWeights"))
+        threshold = min_free if open_w else min_paid
+        if aa_val is None or aa_val < threshold:
+            continue
+
+        covered = 0
+        for bid in core_benchmarks:
+            _, m_best = get_bench(bid)
+            if mid in m_best:
+                covered += 1
+        cov_pct = round(100.0 * covered / max(len(core_benchmarks), 1), 1)
+        te_val = round(tool_err_by_m[mid][0], 3) if mid in tool_err_by_m else None
+
+        reasons: List[str] = []
+        if cov_pct < ready_cov:
+            reasons.append(f"coverage {cov_pct:.1f}% < {ready_cov:.0f}%")
+        if te_val is None:
+            reasons.append("tool_error unmeasured")
+        elif te_val > ready_max_te:
+            reasons.append(f"tool_error {te_val:.2f}% > {ready_max_te}%")
+
+        staging.append(
+            {
+                "model_id": mid,
+                "name": m.get("name") or mid,
+                "lab": idx["labs"].get(m.get("labId", ""), m.get("labId", "")),
+                "release_date": rdate,
+                "open_weights": open_w,
+                "aa_score": aa_val,
+                "coverage_pct": cov_pct,
+                "tool_error_pct": te_val,
+                "status": "ready_for_sort" if not reasons else "quarantined",
+                "quarantine_reasons": reasons,
+            }
+        )
+
+    staging.sort(key=lambda s: (s["status"] == "ready_for_sort", s["aa_score"] or 0.0, s["release_date"]), reverse=True)
+
+    # Emit clean public model catalog summary.
+    public_models: Dict[str, Any] = {}
+    for mid, mspec in model_map.items():
+        entry: Dict[str, Any] = {
+            "family": mspec["family"],
+            "context": mspec["context"],
+            "providers": mspec["providers"],
+        }
+        if mspec.get("free_tier_available"):
+            entry["free_tier_available"] = True
+        if mspec.get("banned_efforts"):
+            entry["banned_efforts"] = list(mspec["banned_efforts"])
+        public_models[mid] = entry
+
+    return {
+        "schema": "schemas/lineup.schema.json",
+        "version": 1,
+        "channel": channel,
+        "generated_at": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "snapshot_date": idx["date"],
+        "snapshot_source": snapshot_source,
+        "synthesis_mode": (overrides_cfg.get("synthesis_mode") or {}).get("active", "3A"),
+        "blacklist_patterns": blacklist,
+        "models": public_models,
+        "lenses": compiled_lenses,
+        "staging_candidates": staging[:25],
+    }

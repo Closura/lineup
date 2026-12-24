@@ -1,0 +1,45 @@
+version: 1
+description: >-
+  Public cost lenses so every user can consume rankings matched to how they pay:
+  api-payg (raw API $/turn), free-tier ($0 models only), and subs-standard
+  (common flat-rate developer subscriptions such as Claude Max, ChatGPT Pro,
+  Google AI Ultra, SuperGrok, and OpenCode Free).
+
+lenses:
+  api-payg:
+    label: "API Pay-As-You-Go"
+    mode: api_raw
+    description: "Unadjusted raw API cost per turn; best for direct API/OpenRouter/Bedrock/Vertex billing."
+
+  free-tier:
+    label: "Free Tier ($0)"
+    mode: free_only
+    description: "Zero-cost models available on free tiers (OpenCode Zen Free, OpenRouter :free, Gemini Free Tier)."
+
+  subs-standard:
+    label: "Standard Developer Subscriptions"
+    mode: subscription_multipliers
+    description: "Effective cents/turn adjusted by widely published flat-rate developer plan subsidy multiples."
+    multipliers:
+      claude-opus-5.6: { plan: "Claude Max 5x ($100)", subsidy_multiple: 76.8 }
+      claude-sonnet-5.6: { plan: "Claude Max 5x ($100)", subsidy_multiple: 76.8 }
+      claude-fable-5.2: { plan: "Claude Ultra ($200)", subsidy_multiple: 27.2 }
+      claude-opus-5.5: { plan: "Claude Max 5x ($100)", subsidy_multiple: 76.8 }
+      claude-sonnet-5.5: { plan: "Claude Max 5x ($100)", subsidy_multiple: 76.8 }
+      claude-haiku-5.5: { plan: "Claude Max 5x ($100)", subsidy_multiple: 54.9 }
+      gemini-4-neon: { plan: "Google AI Ultra ($250)", subsidy_multiple: 48.0 }
+      gemini-4-carbon: { plan: "Google AI Ultra ($250)", subsidy_multiple: 34.5 }
+      gemini-4-helium: { plan: "Google AI / Free Tier", subsidy_multiple: 48.0, free_tier_available: true }
+      gemini-4-hydrogen: { plan: "Google AI / Free Tier", subsidy_multiple: 48.0, free_tier_available: true }
+      gpt-6.3-astra: { plan: "ChatGPT Pro ($200)", subsidy_multiple: 15.3 }
+      gpt-6.2-astra: { plan: "ChatGPT Pro ($200)", subsidy_multiple: 15.3 }
+      gpt-6-astra: { plan: "ChatGPT Pro ($200)", subsidy_multiple: 28.0 }
+      gpt-6.2-sol: { plan: "ChatGPT Pro ($200)", subsidy_multiple: 19.4 }
+      gpt-6.1-sol: { plan: "ChatGPT Pro ($200)", subsidy_multiple: 29.9 }
+      gpt-6.1-terra: { plan: "ChatGPT Pro ($200)", subsidy_multiple: 19.4 }
+      gpt-6-luna: { plan: "ChatGPT Pro ($200)", subsidy_multiple: 13.5 }
+      grok-4.7: { plan: "SuperGrok Plus", subsidy_multiple: 12.9 }
+      deepseek-v4.1-flash-1214: { plan: "Free Tier ($0)", subsidy_multiple: 0.0, free: true }
+      deepseek-v4.1-flash-1017: { plan: "Free Tier ($0)", subsidy_multiple: 0.0, free: true }
+      glm-5.3-flash: { plan: "Free Tier ($0)", subsidy_multiple: 0.0, free: true }
+      kimi-k3.2-flash: { plan: "Free Tier ($0)", subsidy_multiple: 0.0, free: true }
