@@ -2,7 +2,7 @@
 schema: schemas/lineup.schema.json
 version: 1
 channel: auto-recommended
-generated_at: '2026-12-24T09:08:21Z'
+generated_at: '2026-12-24T09:33:17Z'
 snapshot_date: '2026-12-24'
 snapshot_source: https://raw.githubusercontent.com/adamholter/priors/data-live/data/snapshots/latest.json.gz
 synthesis_mode: 3A
@@ -2671,7 +2671,7 @@ lenses:
         summary: 3D scene generation, Three.js/WebGL, CAD, and spatial reasoning.
         hysteresis_hold: false
         incumbent_present: true
-        rejected_count: 63
+        rejected_count: 61
         candidates:
         - model_id: gpt-6.3-astra
           family: openai
@@ -2705,7 +2705,7 @@ lenses:
         - model_id: gpt-6.2-astra
           family: openai
           effort: medium
-          role_score: 94.26
+          role_score: 94.46
           qual_adjustment: 0.0
           coverage_pct: 85.0
           effective_cents_per_turn: 75.4181
@@ -2732,7 +2732,7 @@ lenses:
         - model_id: gpt-6.2-sol
           family: openai
           effort: low
-          role_score: 87.09
+          role_score: 87.73
           qual_adjustment: 0.0
           coverage_pct: 55.0
           effective_cents_per_turn: 18.488
@@ -2743,22 +2743,44 @@ lenses:
           - 'theo-t3gg: over_engineering'
           - 'theo-t3gg: complexity_bloat'
           providers: *id006
-        - model_id: claude-fable-5.2
+        - model_id: claude-opus-5.6
           family: claude
-          effort: xhigh
-          role_score: 84.1
+          effort: medium
+          role_score: 84.17
           qual_adjustment: 0.0
-          coverage_pct: 85.0
-          effective_cents_per_turn: 293.2301
-          api_usd_per_turn: 2.9323
-          minutes_per_turn: 7.69
-          tool_error_pct: 0.242
+          coverage_pct: 55.0
+          effective_cents_per_turn: 90.127
+          api_usd_per_turn: 0.9013
+          minutes_per_turn: 4.75
+          tool_error_pct: 0.438
           caution_flags:
-          - 'hacker-news: benchmark_hype_gap'
-          - 'hacker-news: writing_style_terrible'
+          - 'hacker-news: nerfed_version'
+          - 'hacker-news: bad_press'
+          - 'hacker-news: catastrophic_potential'
+          - 'hacker-news: without_safeguards'
           - 'simon-willison: benchmark_hype_gap'
-          providers: *id016
+          - 'simon-willison: usage_restrictions'
+          - 'simon-willison: lead_balloon'
+          - 'simon-willison: mitigation_policy'
+          - 'hacker-news: false_positives'
+          - 'hacker-news: refusals'
+          - 'hacker-news: unusable'
+          - 'hacker-news: blocked_research'
+          - 'hacker-news: long_running_tasks'
+          - 'simon-willison: code_execution'
+          - 'simon-willison: malicious_filename'
+          providers: *id001
           failure_triage:
+          - id: false_positive_refusals
+            title: False-Positive Safety Refusals
+            classification: intrinsic
+            verdict: switch_model
+            worth_mitigating: 'no'
+            matched_by:
+            - caution_flag:refusal
+            - caution_flag:false_positive
+            - caution_flag:usage_restrictions
+            - caution_flag:blocked_research
           - id: benchmark_hype_gap
             title: Day-1 Launch Hype vs Real-World Reliability Gap
             classification: harness_mitigable
@@ -2766,33 +2788,12 @@ lenses:
             worth_mitigating: 'yes'
             matched_by:
             - caution_flag:benchmark_hype_gap
-        - model_id: claude-fable-5.2
-          family: claude
-          effort: high
-          role_score: 83.11
-          qual_adjustment: 0.0
-          coverage_pct: 85.0
-          effective_cents_per_turn: 175.389
-          api_usd_per_turn: 1.7539
-          minutes_per_turn: 5.2
-          tool_error_pct: 0.242
-          caution_flags:
-          - 'hacker-news: benchmark_hype_gap'
-          - 'hacker-news: writing_style_terrible'
-          - 'simon-willison: benchmark_hype_gap'
-          providers: *id016
-          failure_triage:
-          - id: benchmark_hype_gap
-            title: Day-1 Launch Hype vs Real-World Reliability Gap
-            classification: harness_mitigable
-            verdict: monitor
-            worth_mitigating: 'yes'
-            matched_by:
-            - caution_flag:benchmark_hype_gap
+            - caution_flag:nerfed_version
+            - caution_flag:bad_press
         - model_id: claude-opus-5.5
           family: claude
           effort: medium
-          role_score: 73.28
+          role_score: 70.01
           qual_adjustment: 0.0
           coverage_pct: 70.0
           effective_cents_per_turn: 75.2998
@@ -2822,7 +2823,7 @@ lenses:
         - model_id: kimi-k3.1
           family: kimi
           effort: high
-          role_score: 64.86
+          role_score: 61.01
           qual_adjustment: 0.0
           coverage_pct: 55.0
           effective_cents_per_turn: 73.8889
@@ -2849,7 +2850,7 @@ lenses:
         - model_id: gpt-6-luna
           family: openai
           effort: low
-          role_score: 38.46
+          role_score: 36.7
           qual_adjustment: 0.0
           coverage_pct: 70.0
           effective_cents_per_turn: 0.7813
@@ -4108,7 +4109,7 @@ lenses:
         layer: B
         summary: Visual QA, screenshot inspection, dense PDFs, charts, schematics, and multimodal verification.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 52
         candidates:
         - model_id: gpt-6.3-astra
@@ -5066,7 +5067,7 @@ lenses:
         layer: B
         summary: Visual QA, screenshot inspection, dense PDFs, charts, schematics, and multimodal verification.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 76
         candidates:
         - model_id: gemini-4-helium
@@ -5138,7 +5139,7 @@ lenses:
         layer: A
         summary: Frontier reasoning, architecture, hard debugging, and high-stakes decisions.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 15
         candidates:
         - model_id: claude-opus-5.6
@@ -5581,7 +5582,7 @@ lenses:
         layer: A
         summary: Complex multi-file implementation, refactors, and long-horizon autonomous engineering loops.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 16
         candidates:
         - model_id: claude-opus-5.6
@@ -6024,7 +6025,7 @@ lenses:
         layer: A
         summary: Multi-agent delegation, cross-family worker briefing, handoff memory, and BS/failure detection.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 30
         candidates:
         - model_id: gpt-6.3-astra
@@ -6541,7 +6542,7 @@ lenses:
         layer: A
         summary: Fast, reliable everyday coding, Q&A, and interactive tool use.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 67
         candidates:
         - model_id: gemini-4-helium
@@ -6759,7 +6760,7 @@ lenses:
         layer: A
         summary: High-volume mechanical tasks, triage, classification, and fast subagents.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 59
         candidates:
         - model_id: gemini-4-helium
@@ -7044,7 +7045,7 @@ lenses:
         layer: B
         summary: Frontend UI, layout craft, anti-slop visual hierarchy, and image-to-code.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 39
         candidates:
         - model_id: gpt-6.3-astra
@@ -7348,8 +7349,8 @@ lenses:
         layer: B
         summary: 3D scene generation, Three.js/WebGL, CAD, and spatial reasoning.
         hysteresis_hold: false
-        incumbent_present: false
-        rejected_count: 53
+        incumbent_present: true
+        rejected_count: 49
         candidates:
         - model_id: gpt-6.3-astra
           family: openai
@@ -7383,7 +7384,7 @@ lenses:
         - model_id: gpt-6.2-astra
           family: openai
           effort: max
-          role_score: 96.82
+          role_score: 97.03
           qual_adjustment: 0.0
           coverage_pct: 85.0
           effective_cents_per_turn: 452.0034
@@ -7410,7 +7411,7 @@ lenses:
         - model_id: gpt-6.2-sol
           family: openai
           effort: low
-          role_score: 87.09
+          role_score: 87.73
           qual_adjustment: 0.0
           coverage_pct: 55.0
           effective_cents_per_turn: 18.488
@@ -7421,10 +7422,57 @@ lenses:
           - 'theo-t3gg: over_engineering'
           - 'theo-t3gg: complexity_bloat'
           providers: *id006
+        - model_id: claude-opus-5.6
+          family: claude
+          effort: max
+          role_score: 86.78
+          qual_adjustment: 0.0
+          coverage_pct: 55.0
+          effective_cents_per_turn: 574.4312
+          api_usd_per_turn: 5.7443
+          minutes_per_turn: 24.58
+          tool_error_pct: 0.438
+          caution_flags:
+          - 'hacker-news: nerfed_version'
+          - 'hacker-news: bad_press'
+          - 'hacker-news: catastrophic_potential'
+          - 'hacker-news: without_safeguards'
+          - 'simon-willison: benchmark_hype_gap'
+          - 'simon-willison: usage_restrictions'
+          - 'simon-willison: lead_balloon'
+          - 'simon-willison: mitigation_policy'
+          - 'hacker-news: false_positives'
+          - 'hacker-news: refusals'
+          - 'hacker-news: unusable'
+          - 'hacker-news: blocked_research'
+          - 'hacker-news: long_running_tasks'
+          - 'simon-willison: code_execution'
+          - 'simon-willison: malicious_filename'
+          providers: *id001
+          failure_triage:
+          - id: false_positive_refusals
+            title: False-Positive Safety Refusals
+            classification: intrinsic
+            verdict: switch_model
+            worth_mitigating: 'no'
+            matched_by:
+            - caution_flag:refusal
+            - caution_flag:false_positive
+            - caution_flag:usage_restrictions
+            - caution_flag:blocked_research
+          - id: benchmark_hype_gap
+            title: Day-1 Launch Hype vs Real-World Reliability Gap
+            classification: harness_mitigable
+            verdict: monitor
+            worth_mitigating: 'yes'
+            matched_by:
+            - caution_flag:benchmark_hype_gap
+            - caution_flag:nerfed_version
+            - caution_flag:bad_press
         - model_id: claude-fable-5.2
           family: claude
           effort: max
-          role_score: 85.35
+          role_score: 81.93
           qual_adjustment: 0.0
           coverage_pct: 85.0
           effective_cents_per_turn: 714.2359
@@ -7447,7 +7495,7 @@ lenses:
         - model_id: claude-opus-5.5
           family: claude
           effort: medium
-          role_score: 73.28
+          role_score: 70.01
           qual_adjustment: 0.0
           coverage_pct: 70.0
           effective_cents_per_turn: 75.2998
@@ -7477,7 +7525,7 @@ lenses:
         - model_id: kimi-k3.1
           family: kimi
           effort: high
-          role_score: 64.86
+          role_score: 61.01
           qual_adjustment: 0.0
           coverage_pct: 55.0
           effective_cents_per_turn: 73.8889
@@ -7504,7 +7552,7 @@ lenses:
         - model_id: gpt-6-luna
           family: openai
           effort: low
-          role_score: 38.46
+          role_score: 36.7
           qual_adjustment: 0.0
           coverage_pct: 70.0
           effective_cents_per_turn: 0.7813
@@ -7524,7 +7572,7 @@ lenses:
         - model_id: grok-4.7
           family: grok
           effort: low
-          role_score: 24.83
+          role_score: 23.55
           qual_adjustment: 0.0
           coverage_pct: 55.0
           effective_cents_per_turn: null
@@ -7549,7 +7597,7 @@ lenses:
         layer: B
         summary: Long-form prose, editorial clarity, and low-slop communication.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 25
         candidates:
         - model_id: gpt-6.3-astra
@@ -7839,7 +7887,7 @@ lenses:
         layer: B
         summary: Adversarial code review, sycophancy resistance, security audit, and BS detection.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 41
         candidates:
         - model_id: claude-fable-5.2
@@ -8162,7 +8210,7 @@ lenses:
         layer: B
         summary: Financial analysis, spreadsheet/briefcase workflows, and low-hallucination reasoning.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 16
         candidates:
         - model_id: gemini-4-neon
@@ -8546,7 +8594,7 @@ lenses:
         layer: B
         summary: Incident response, security hardening, terminal ops, and strict tool reliability.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 43
         candidates:
         - model_id: gpt-6.3-astra
@@ -8824,7 +8872,7 @@ lenses:
         layer: B
         summary: Visual QA, screenshot inspection, dense PDFs, charts, schematics, and multimodal verification.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 26
         candidates:
         - model_id: gpt-6.3-astra
@@ -11195,7 +11243,7 @@ lenses:
         summary: 3D scene generation, Three.js/WebGL, CAD, and spatial reasoning.
         hysteresis_hold: false
         incumbent_present: true
-        rejected_count: 64
+        rejected_count: 62
         candidates:
         - model_id: gpt-6.3-astra
           family: openai
@@ -11229,7 +11277,7 @@ lenses:
         - model_id: gpt-6.2-sol
           family: openai
           effort: low
-          role_score: 87.09
+          role_score: 87.73
           qual_adjustment: 0.0
           coverage_pct: 55.0
           effective_cents_per_turn: 0.8254
@@ -11240,22 +11288,44 @@ lenses:
           - 'theo-t3gg: over_engineering'
           - 'theo-t3gg: complexity_bloat'
           providers: *id006
-        - model_id: claude-fable-5.2
+        - model_id: claude-opus-5.6
           family: claude
-          effort: xhigh
-          role_score: 84.1
+          effort: medium
+          role_score: 84.17
           qual_adjustment: 0.0
-          coverage_pct: 85.0
-          effective_cents_per_turn: 11.9199
-          api_usd_per_turn: 2.9323
-          minutes_per_turn: 7.69
-          tool_error_pct: 0.242
+          coverage_pct: 55.0
+          effective_cents_per_turn: 1.5729
+          api_usd_per_turn: 0.9013
+          minutes_per_turn: 4.75
+          tool_error_pct: 0.438
           caution_flags:
-          - 'hacker-news: benchmark_hype_gap'
-          - 'hacker-news: writing_style_terrible'
+          - 'hacker-news: nerfed_version'
+          - 'hacker-news: bad_press'
+          - 'hacker-news: catastrophic_potential'
+          - 'hacker-news: without_safeguards'
           - 'simon-willison: benchmark_hype_gap'
-          providers: *id016
+          - 'simon-willison: usage_restrictions'
+          - 'simon-willison: lead_balloon'
+          - 'simon-willison: mitigation_policy'
+          - 'hacker-news: false_positives'
+          - 'hacker-news: refusals'
+          - 'hacker-news: unusable'
+          - 'hacker-news: blocked_research'
+          - 'hacker-news: long_running_tasks'
+          - 'simon-willison: code_execution'
+          - 'simon-willison: malicious_filename'
+          providers: *id001
           failure_triage:
+          - id: false_positive_refusals
+            title: False-Positive Safety Refusals
+            classification: intrinsic
+            verdict: switch_model
+            worth_mitigating: 'no'
+            matched_by:
+            - caution_flag:refusal
+            - caution_flag:false_positive
+            - caution_flag:usage_restrictions
+            - caution_flag:blocked_research
           - id: benchmark_hype_gap
             title: Day-1 Launch Hype vs Real-World Reliability Gap
             classification: harness_mitigable
@@ -11263,33 +11333,12 @@ lenses:
             worth_mitigating: 'yes'
             matched_by:
             - caution_flag:benchmark_hype_gap
-        - model_id: claude-fable-5.2
-          family: claude
-          effort: high
-          role_score: 83.11
-          qual_adjustment: 0.0
-          coverage_pct: 85.0
-          effective_cents_per_turn: 7.1296
-          api_usd_per_turn: 1.7539
-          minutes_per_turn: 5.2
-          tool_error_pct: 0.242
-          caution_flags:
-          - 'hacker-news: benchmark_hype_gap'
-          - 'hacker-news: writing_style_terrible'
-          - 'simon-willison: benchmark_hype_gap'
-          providers: *id016
-          failure_triage:
-          - id: benchmark_hype_gap
-            title: Day-1 Launch Hype vs Real-World Reliability Gap
-            classification: harness_mitigable
-            verdict: monitor
-            worth_mitigating: 'yes'
-            matched_by:
-            - caution_flag:benchmark_hype_gap
+            - caution_flag:nerfed_version
+            - caution_flag:bad_press
         - model_id: claude-opus-5.5
           family: claude
           effort: medium
-          role_score: 73.28
+          role_score: 70.01
           qual_adjustment: 0.0
           coverage_pct: 70.0
           effective_cents_per_turn: 1.3141
@@ -11319,7 +11368,7 @@ lenses:
         - model_id: gpt-6-luna
           family: openai
           effort: low
-          role_score: 38.46
+          role_score: 36.7
           qual_adjustment: 0.0
           coverage_pct: 70.0
           effective_cents_per_turn: 0.0577
@@ -12473,7 +12522,7 @@ lenses:
         layer: B
         summary: Visual QA, screenshot inspection, dense PDFs, charts, schematics, and multimodal verification.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 56
         candidates:
         - model_id: gpt-6.3-astra

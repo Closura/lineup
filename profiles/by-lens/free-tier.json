@@ -1100,7 +1100,7 @@
       "layer": "B",
       "summary": "Visual QA, screenshot inspection, dense PDFs, charts, schematics, and multimodal verification.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 76,
       "candidates": [
         {
