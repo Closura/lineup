@@ -56,7 +56,7 @@
   <text x="242" y="224.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#9a6024">GLM 5.3</text>
   <rect x="306.1" y="211.5" width="36.0" height="17" rx="3" fill="#f1efe7"/>
   <text x="324.1" y="223" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#57554d">low</text>
-  <text x="480" y="218" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#161615">37.5</text>
+  <text x="480" y="218" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#161615">30.1</text>
   <text x="606" y="218" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#b45309">tie</text>
   <rect x="480" y="226" width="126" height="4" rx="2" fill="#e8e6de"/>
   <rect x="480" y="226" width="7.6" height="4" rx="2" fill="#9a6024"/>
@@ -64,7 +64,7 @@
   <text x="720" y="231.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#75736b">4.1m / turn</text>
   <g transform="translate(744.0,207.0) scale(0.812)"><path fill="none" stroke="#9a6024" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M3.0 3.3h10.0L3.0 12.7h10.0"/></g>
   <text x="762" y="217.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#3f3f3a">GLM 5.3</text>
-  <text x="762" y="231.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#75736b">medium · 37.5</text>
+  <text x="762" y="231.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#75736b">medium · 30.1</text>
   <line x1="16" y1="244" x2="880" y2="244" stroke="#eeece4"/>
   <text x="20" y="265" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#161615">@daily</text>
   <text x="20" y="280" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#75736b">Everyday coding &amp; Q&amp;A</text>
