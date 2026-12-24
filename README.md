@@ -118,12 +118,12 @@
 <details>
 <summary><strong>Analyst Notes</strong> (why #1 won, practical catches, and when to switch)</summary>
 
-- **`@advisor`:** Run Claude Opus 5.6 for top-end advisor work. It leads on role score at 98.1 and is far cheaper at 3.10c, but you will hit occasional false safety refusals and an 8.37-minute turn is still long.
-- **`@heavy`:** Run Claude Opus 5.6 for heavy coding loops. It wins on raw implementation quality, but you will pay with safety refusals and you must keep context below the 160k compaction line.
-- **`@orchestrator`:** Run Gemini 4 Neon for orchestration if you need full coverage and top role score. It wins by a hair, but you are buying longer turns, higher cost, and long-context cliff management.
-- **`@daily`:** Run Gemini 4 Helium if you want the best daily driver and can tolerate slower 3.16-minute turns. It wins by a mile on reliability-style evals, but Sonnet 5.6 feels snappier and cheaper.
-- **`@design`:** Run GPT-6.3 Astra for design work if you want the best visual judgment and image-to-code output. You pay more than the others and only get 75% coverage, but the quality gap is not subtle.
-- **`@vision`:** Run GPT-6.3 Astra for vision when you need the best screenshot, PDF, chart, and schematic reads. It wins hard on core visual benchmarks, but you pay more and its non-hallucination gap is real.
+- **`@advisor`:** Run Claude Opus 5.6 for top-end advisor work. It leads on role score at 98.1 and is much cheaper than GPT-6.2 Astra, but you will hit occasional false safety refusals.
+- **`@heavy`:** Run Claude Opus 5.6 for heavy engineering loops. It wins on raw coding task completion, but you will trade some reliability on refusals and long-context behavior for that edge.
+- **`@orchestrator`:** Run Gemini 4 Neon if you need the best orchestrator score with full coverage and very fast output. It wins by a hair, but you pay more and need guardrails around long context and tool routing.
+- **`@daily`:** Run Gemini 4 Helium for daily dev work if you want the strongest all-around output quality. You pay with slower 3.16-minute turns and a higher 0.76c effective cost than the low-effort options.
+- **`@design`:** Run GPT-6.3 Astra if design quality is the job. It is far ahead on design benchmarks, but you pay more and live with launch-hype reliability watchpoints.
+- **`@vision`:** Run GPT-6.3 Astra for vision when accuracy matters most. It wins the hard visual work by a lot, but you pay with slower turns, higher cost, and weaker non-hallucination than Opus.
 
 </details>
 
