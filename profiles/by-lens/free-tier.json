@@ -444,7 +444,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "low",
-          "role_score": 30.08,
+          "role_score": 29.96,
           "qual_adjustment": 0.0,
           "coverage_pct": 70.0,
           "effective_cents_per_turn": 0.0,
@@ -491,7 +491,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "medium",
-          "role_score": 30.08,
+          "role_score": 29.96,
           "qual_adjustment": 0.0,
           "coverage_pct": 70.0,
           "effective_cents_per_turn": 0.0,
@@ -538,7 +538,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 30.08,
+          "role_score": 29.96,
           "qual_adjustment": 0.0,
           "coverage_pct": 70.0,
           "effective_cents_per_turn": 0.0,
@@ -583,12 +583,12 @@
         }
       ],
       "interpretation": {
-        "summary": "Run glm-5.3 if you need a free orchestrator. It wins on BS detection and steering, but you will need prompt guardrails for delegation and harness guardrails for long runs.",
-        "why_won": "At $0, it posts 87.0 on BSBench v2, 30.9 on Agent Steerability, and 25.9 on FrontierMemory, which is the right mix for orchestration.",
-        "catch": "You will feel the 4.14-minute turn cap and prompt-hoarding behavior first, and long-context coherence starts to rot as you push toward its 128k window.",
-        "when_to_switch": "Switch when your orchestrator needs cleaner cross-family delegation or sustained long-context handoffs past the 96k auto-compact point.",
+        "summary": "Run glm-5.3 if you need a free orchestrator now. It gives you strong BS detection and decent steering, but you will need prompt and harness guardrails for delegation and long-context drift.",
+        "why_won": "It wins the free tier on BSBench v2 at 86.5%, with Agent Steerability at 30.9% and FrontierMemory at 25.9% backing the orchestration fit.",
+        "catch": "You will feel the 4.14-minute turn cap and the need to manage cross-family delegation, prompt hoarding, and coherence rot as context grows toward 96k.",
+        "when_to_switch": "Switch when your runs need cleaner cross-family worker handoffs or more reliable long-context behavior than prompt and harness fixes can keep stable.",
         "evidence_points": [
-          "BSBench v2: glm-5.3@low 87.0 pct",
+          "BSBench v2: glm-5.3@low 86.5 pct",
           "Agent Steerability: glm-5.3@low 30.9 pct",
           "FrontierMemory: glm-5.3@low 25.9 pct",
           "Failure triage: Cross-Family Delegation & Prompt Hoarding [prompt_mitigable -> mitigate in prompt]"
@@ -1000,7 +1000,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 54.03,
+          "role_score": 53.6,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
           "effective_cents_per_turn": 0.0,
@@ -1024,14 +1024,14 @@
       ],
       "cross_family": true,
       "interpretation": {
-        "summary": "Run GLM-5.3 if you need free review that actually pushes back. It wins on BS detection and security review, with fast enough turns that it will not feel like a toy.",
-        "why_won": "It earns #1 by posting 87.0 on BSBench v2, plus 43.6 on FrontierCode 2.0 and 42.5 on DeepSecBench, which is exactly the review stack you care about.",
-        "catch": "You only get 80% role coverage, so expect gaps outside core review work even though the free price and 2.08-minute turns are easy to live with.",
-        "when_to_switch": "Switch when you need the missing 20% of review coverage or a different family for edge cases, because this packet has no free runner-up with a clear benchmark case.",
+        "summary": "Run GLM-5.3 if you need free review that actually pushes back. It wins on BS detection, code review, and security checks, with fast 2.08-minute turns and a 128k window.",
+        "why_won": "It earns #1 by posting 86.5 on BSBench v2, plus 43.6 on FrontierCode 2.0 and 41.5 on DeepSecBench, while staying free.",
+        "catch": "Coverage is only 80%, so this free path will leave gaps and you will feel them on review cases outside its tested lane.",
+        "when_to_switch": "Switch when you need broader than 80% role coverage or a stronger non-GLM fallback, because this packet has no free runner-up to hedge with.",
         "evidence_points": [
-          "BSBench v2: glm-5.3@high 87.0 pct",
+          "BSBench v2: glm-5.3@high 86.5 pct",
           "FrontierCode 2.0: glm-5.3@high 43.6 pct",
-          "DeepSecBench: glm-5.3@high 42.5 pct"
+          "DeepSecBench: glm-5.3@high 41.5 pct"
         ],
         "author": "llm:gpt-5.4"
       }
@@ -1174,7 +1174,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "low",
-          "role_score": 51.41,
+          "role_score": 51.16,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 0.0,
@@ -1197,14 +1197,14 @@
         }
       ],
       "interpretation": {
-        "summary": "Run glm-5.3 if you need a free SRE agent that can actually work a terminal. It wins the ops-heavy checks and still gives you a 128k window, but turns can run past 4 minutes.",
-        "why_won": "It earned #1 by posting 57.9% on Vals SREBench and 69.0% on Terminal-Bench 4.1, which is the part you feel most in incident and terminal work.",
-        "catch": "The real operational drag is pace: 4.14 minutes per turn is slow when you are iterating under incident pressure.",
-        "when_to_switch": "Switch only if you need faster back-and-forth than 4.14-minute turns or a non-free option with better terminal responsiveness.",
+        "summary": "Run glm-5.3 if you need a free SRE model that can actually work a terminal. It pairs full role coverage with fast 99.7 tok/s output and a short 4.14-minute turn budget.",
+        "why_won": "It won on the only numbers that matter here: 57.9% on Vals SREBench, 69.0% on Terminal-Bench 4.1, and 41.5% on DeepSecBench at $0.",
+        "catch": "You only get one free-tier option here, so there is no fallback if its 4.14-minute turns or 128k window do not fit your incident workflow.",
+        "when_to_switch": "Switch as soon as you need a non-free fallback, longer than its 128k window, or a different model family for redundancy during real incidents.",
         "evidence_points": [
           "Vals SREBench: glm-5.3@low 57.9 pct",
           "Terminal-Bench 4.1: glm-5.3@low 69.0 pct",
-          "DeepSecBench: glm-5.3@low 42.5 pct"
+          "DeepSecBench: glm-5.3@low 41.5 pct"
         ],
         "author": "llm:gpt-5.4"
       }

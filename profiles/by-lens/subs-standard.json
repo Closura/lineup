@@ -1734,9 +1734,9 @@
           "model_id": "claude-opus-5.6",
           "family": "claude",
           "effort": "high",
-          "role_score": 87.95,
+          "role_score": 87.56,
           "qual_adjustment": 0.0,
-          "coverage_pct": 65.0,
+          "coverage_pct": 80.0,
           "effective_cents_per_turn": 2.0715,
           "api_usd_per_turn": 1.187,
           "minutes_per_turn": 5.95,
@@ -1831,9 +1831,9 @@
           "model_id": "claude-opus-5.6",
           "family": "claude",
           "effort": "medium",
-          "role_score": 86.12,
+          "role_score": 86.08,
           "qual_adjustment": 0.0,
-          "coverage_pct": 65.0,
+          "coverage_pct": 80.0,
           "effective_cents_per_turn": 1.5729,
           "api_usd_per_turn": 0.9013,
           "minutes_per_turn": 4.75,
@@ -1928,9 +1928,9 @@
           "model_id": "claude-opus-5.6",
           "family": "claude",
           "effort": "low",
-          "role_score": 85.52,
+          "role_score": 85.92,
           "qual_adjustment": 0.0,
-          "coverage_pct": 65.0,
+          "coverage_pct": 80.0,
           "effective_cents_per_turn": 1.2933,
           "api_usd_per_turn": 0.7411,
           "minutes_per_turn": 3.89,
@@ -2025,7 +2025,7 @@
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "xhigh",
-          "role_score": 85.31,
+          "role_score": 85.32,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 5.3115,
@@ -2090,7 +2090,7 @@
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "high",
-          "role_score": 83.46,
+          "role_score": 83.47,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 2.4015,
@@ -2155,7 +2155,7 @@
           "model_id": "gpt-6.3-astra",
           "family": "openai",
           "effort": "high",
-          "role_score": 82.28,
+          "role_score": 82.12,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
           "effective_cents_per_turn": 4.2844,
@@ -2226,7 +2226,7 @@
           "model_id": "gpt-6.3-astra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 80.48,
+          "role_score": 80.31,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
           "effective_cents_per_turn": 2.0642,
@@ -2294,77 +2294,12 @@
           ]
         },
         {
-          "model_id": "gemini-4-neon",
-          "family": "gemini",
-          "effort": "low",
-          "role_score": 78.58,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 100.0,
-          "effective_cents_per_turn": 0.4419,
-          "api_usd_per_turn": 0.2307,
-          "minutes_per_turn": 1.44,
-          "output_tok_s": 131.6,
-          "ttft_s": 13.94,
-          "tool_error_pct": 0.969,
-          "caution_flags": [
-            "hacker-news: confusing_naming_convention",
-            "hacker-news: access_restrictions",
-            "hacker-news: expensive",
-            "hacker-news: release_fatigue",
-            "hacker-news: benchmaxed",
-            "hacker-news: misleading_benchmark",
-            "hacker-news: hard_to_access",
-            "hacker-news: slow"
-          ],
-          "providers": {
-            "google": {
-              "model": "gemini-4-neon",
-              "effort_key": "thinkingLevel"
-            },
-            "antigravity": {
-              "model": "gemini-4-neon",
-              "effort_key": "thought_level"
-            },
-            "vertex": {
-              "model": "gemini-4-neon",
-              "effort_key": "thinkingLevel"
-            },
-            "openrouter": {
-              "model": "google/gemini-4-neon",
-              "effort_key": "reasoning.effort"
-            }
-          },
-          "failure_triage": [
-            {
-              "id": "context_rot_and_price_cliff",
-              "title": "Long-Context Coherence Rot & Billing Cliff",
-              "classification": "harness_mitigable",
-              "verdict": "mitigate_in_harness",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "aa-mlcr-aa=31.7 (lt 35)",
-                "context_cliff=200k"
-              ]
-            },
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.97% (>0.9%)"
-              ]
-            }
-          ]
-        },
-        {
           "model_id": "claude-sonnet-5.6",
           "family": "claude",
           "effort": "medium",
-          "role_score": 76.66,
+          "role_score": 78.41,
           "qual_adjustment": 0.0,
-          "coverage_pct": 50.0,
+          "coverage_pct": 65.0,
           "effective_cents_per_turn": 1.0971,
           "api_usd_per_turn": 0.4619,
           "minutes_per_turn": 4.99,
@@ -2443,12 +2378,77 @@
           ]
         },
         {
+          "model_id": "gemini-4-neon",
+          "family": "gemini",
+          "effort": "low",
+          "role_score": 78.38,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "effective_cents_per_turn": 0.4419,
+          "api_usd_per_turn": 0.2307,
+          "minutes_per_turn": 1.44,
+          "output_tok_s": 131.6,
+          "ttft_s": 13.94,
+          "tool_error_pct": 0.969,
+          "caution_flags": [
+            "hacker-news: confusing_naming_convention",
+            "hacker-news: access_restrictions",
+            "hacker-news: expensive",
+            "hacker-news: release_fatigue",
+            "hacker-news: benchmaxed",
+            "hacker-news: misleading_benchmark",
+            "hacker-news: hard_to_access",
+            "hacker-news: slow"
+          ],
+          "providers": {
+            "google": {
+              "model": "gemini-4-neon",
+              "effort_key": "thinkingLevel"
+            },
+            "antigravity": {
+              "model": "gemini-4-neon",
+              "effort_key": "thought_level"
+            },
+            "vertex": {
+              "model": "gemini-4-neon",
+              "effort_key": "thinkingLevel"
+            },
+            "openrouter": {
+              "model": "google/gemini-4-neon",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=31.7 (lt 35)",
+                "context_cliff=200k"
+              ]
+            },
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.97% (>0.9%)"
+              ]
+            }
+          ]
+        },
+        {
           "model_id": "claude-sonnet-5.6",
           "family": "claude",
           "effort": "low",
-          "role_score": 76.39,
+          "role_score": 77.52,
           "qual_adjustment": 0.0,
-          "coverage_pct": 50.0,
+          "coverage_pct": 65.0,
           "effective_cents_per_turn": 0.5365,
           "api_usd_per_turn": 0.2259,
           "minutes_per_turn": 2.02,
@@ -2530,7 +2530,7 @@
           "model_id": "gpt-6.1-sol",
           "family": "openai",
           "effort": "medium",
-          "role_score": 59.33,
+          "role_score": 59.13,
           "qual_adjustment": 0.0,
           "coverage_pct": 90.0,
           "effective_cents_per_turn": 1.5193,
@@ -2600,7 +2600,7 @@
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "low",
-          "role_score": 55.21,
+          "role_score": 55.08,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 0.8254,
@@ -2662,10 +2662,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Claude Opus 5.6 first for orchestration. It leads on role score at 88.0 and costs just 2.07c, but you will hit occasional false safety refusals and weaker cross-family delegation.",
-        "why_won": "It wins on role score at 88.0, leads FrontierMemory 100.0 to 92.6 and Agent Steerability 93.8 to 92.6, while also being the cheapest at 2.07c.",
-        "catch": "The real pain is intrinsic false-positive safety refusals, and its 65.0% coverage means some orchestration cases will still need another model.",
-        "when_to_switch": "Switch to Gemini 4 Neon if you need cleaner cross-family coverage or stronger hallucination control: 100.0% coverage and 95.6 on Omniscience vs 66.2.",
+        "summary": "Run Claude Opus 5.6 first for orchestration. It wins on role score at 87.6 and is the cheapest here at 2.07c, but you will hit safety refusals and weaker BS detection than the runner-up numbers suggest.",
+        "why_won": "It earned #1 with the best role score, a 100 vs 92.6 FrontierMemory edge, a 93.8 vs 92.6 steerability edge, and the lowest effective cost at 2.07c.",
+        "catch": "You will feel false-positive safety refusals, and its BSBench v2 87.6 trails the runner-up's 96.0 while Omniscience non-hallucination is 66.2 vs Gemini's 95.6.",
+        "when_to_switch": "Switch to Gemini 4 Neon when hallucination control, BS detection, or full 100% coverage matters more than cost, and accept 5.31c, 7.39-minute turns, and higher tool errors.",
         "evidence_points": [
           "FrontierMemory: claude-opus-5.6@high 100.0 pct vs gemini-4-neon@xhigh 92.6 pct",
           "Agent Steerability: claude-opus-5.6@high 93.8 pct vs gemini-4-neon@xhigh 92.6 pct",
@@ -4205,15 +4205,15 @@
         }
       ],
       "interpretation": {
-        "summary": "Run GPT-6.3 Astra if 3D quality is the job. It wins this role by a real margin, but you pay with slower 3.65-minute turns, higher 2.06c effective cost, and a 0.568% tool error rate.",
-        "why_won": "Astra earned #1 by opening clear 3D gaps: 100 vs 90.9 on AA 3D, 100 vs 93.8 on VoxelBench, and 94.6 vs 89.2 on BlueprintBench 2.",
-        "catch": "You will feel the slower loop and rougher reliability: 3.65 minutes per turn, 52.6 tok/s, 0.568% tool errors, plus a monitor flag on launch-hype vs reliability.",
-        "when_to_switch": "Switch to GPT-6.2 Sol when iteration speed and cost matter more than the last quality tier, or to Claude Opus 5.6 if Astra's hallucination rate hurts you.",
+        "summary": "Run GPT-6.3 Astra if 3D output quality is the job. It wins the actual 3D benches by clear margins, but you pay with slower 3.65-minute turns, higher cost, and weaker coherence.",
+        "why_won": "Astra earned #1 by crushing the 3D set: 100 vs 90.9 on AA 3D, 100 vs 93.8 on VoxelBench, and 94.6 vs 89.2 on BlueprintBench 2.",
+        "catch": "You will feel the coherence tax: BSBench v2 is 59.0 vs Claude's 87.6, non-hallucination is 44.9 vs 64.0, and turns are slower at 3.65 minutes for 2.06c.",
+        "when_to_switch": "Switch to GPT-6.2 Sol when Astra's edge is not worth 2.5x the cost and slower turns, or to Claude Opus 5.6 if you need cleaner coherence and fewer hallucinations.",
         "evidence_points": [
           "AA 3D: gpt-6.3-astra@medium 100.0 pct vs gpt-6.2-sol@low 90.9 pct",
           "VoxelBench: gpt-6.3-astra@medium 100.0 pct vs gpt-6.2-sol@low 93.8 pct",
           "BlueprintBench 2: gpt-6.3-astra@medium 94.6 pct vs gpt-6.2-sol@low 89.2 pct",
-          "Omniscience non-hallucination: gpt-6.3-astra 44.9 pct vs claude-opus-5.6@low 64.0 pct",
+          "BSBench v2: gpt-6.3-astra 59.0 pct vs claude-opus-5.6@low 87.6 pct",
           "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]"
         ],
         "author": "llm:gpt-5.4"
@@ -4743,7 +4743,7 @@
           "model_id": "gpt-6.2-astra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 84.56,
+          "role_score": 84.26,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
           "effective_cents_per_turn": 4.2609,
@@ -4802,7 +4802,7 @@
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "medium",
-          "role_score": 75.72,
+          "role_score": 75.58,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
           "effective_cents_per_turn": 1.7353,
@@ -4843,10 +4843,64 @@
           ]
         },
         {
+          "model_id": "gemini-4-neon",
+          "family": "gemini",
+          "effort": "high",
+          "role_score": 71.8,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 80.0,
+          "effective_cents_per_turn": 2.4015,
+          "api_usd_per_turn": 1.2536,
+          "minutes_per_turn": 5.16,
+          "output_tok_s": 131.6,
+          "ttft_s": 13.94,
+          "tool_error_pct": 0.969,
+          "caution_flags": [
+            "hacker-news: confusing_naming_convention",
+            "hacker-news: access_restrictions",
+            "hacker-news: expensive",
+            "hacker-news: release_fatigue",
+            "hacker-news: benchmaxed",
+            "hacker-news: misleading_benchmark",
+            "hacker-news: hard_to_access",
+            "hacker-news: slow"
+          ],
+          "providers": {
+            "google": {
+              "model": "gemini-4-neon",
+              "effort_key": "thinkingLevel"
+            },
+            "antigravity": {
+              "model": "gemini-4-neon",
+              "effort_key": "thought_level"
+            },
+            "vertex": {
+              "model": "gemini-4-neon",
+              "effort_key": "thinkingLevel"
+            },
+            "openrouter": {
+              "model": "google/gemini-4-neon",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.97% (>0.9%)"
+              ]
+            }
+          ]
+        },
+        {
           "model_id": "claude-opus-5.5",
           "family": "claude",
           "effort": "medium",
-          "role_score": 72.22,
+          "role_score": 71.72,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 1.3141,
@@ -4899,64 +4953,10 @@
           ]
         },
         {
-          "model_id": "gemini-4-neon",
-          "family": "gemini",
-          "effort": "high",
-          "role_score": 71.78,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 80.0,
-          "effective_cents_per_turn": 2.4015,
-          "api_usd_per_turn": 1.2536,
-          "minutes_per_turn": 5.16,
-          "output_tok_s": 131.6,
-          "ttft_s": 13.94,
-          "tool_error_pct": 0.969,
-          "caution_flags": [
-            "hacker-news: confusing_naming_convention",
-            "hacker-news: access_restrictions",
-            "hacker-news: expensive",
-            "hacker-news: release_fatigue",
-            "hacker-news: benchmaxed",
-            "hacker-news: misleading_benchmark",
-            "hacker-news: hard_to_access",
-            "hacker-news: slow"
-          ],
-          "providers": {
-            "google": {
-              "model": "gemini-4-neon",
-              "effort_key": "thinkingLevel"
-            },
-            "antigravity": {
-              "model": "gemini-4-neon",
-              "effort_key": "thought_level"
-            },
-            "vertex": {
-              "model": "gemini-4-neon",
-              "effort_key": "thinkingLevel"
-            },
-            "openrouter": {
-              "model": "google/gemini-4-neon",
-              "effort_key": "reasoning.effort"
-            }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.97% (>0.9%)"
-              ]
-            }
-          ]
-        },
-        {
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "low",
-          "role_score": 67.01,
+          "role_score": 66.4,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
           "effective_cents_per_turn": 0.8254,
@@ -5000,7 +5000,7 @@
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "low",
-          "role_score": 61.53,
+          "role_score": 61.12,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
           "effective_cents_per_turn": 0.4419,
@@ -5054,7 +5054,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 54.03,
+          "role_score": 53.6,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
           "effective_cents_per_turn": 0.0,
@@ -5079,7 +5079,7 @@
           "model_id": "gpt-6-luna",
           "family": "openai",
           "effort": "high",
-          "role_score": 51.04,
+          "role_score": 50.32,
           "qual_adjustment": 0.0,
           "coverage_pct": 65.0,
           "effective_cents_per_turn": 0.2479,
@@ -5120,7 +5120,7 @@
           "model_id": "gpt-6-luna",
           "family": "openai",
           "effort": "medium",
-          "role_score": 47.25,
+          "role_score": 46.53,
           "qual_adjustment": 0.0,
           "coverage_pct": 65.0,
           "effective_cents_per_turn": 0.1109,
@@ -5161,7 +5161,7 @@
           "model_id": "gpt-6-luna",
           "family": "openai",
           "effort": "low",
-          "role_score": 42.29,
+          "role_score": 41.57,
           "qual_adjustment": 0.0,
           "coverage_pct": 65.0,
           "effective_cents_per_turn": 0.0577,
@@ -5201,14 +5201,14 @@
       ],
       "cross_family": true,
       "interpretation": {
-        "summary": "Run GPT-6.2 Astra if review quality matters most. It wins this role by a real margin, but you will pay more and still need a fallback for sycophantic rubber-stamping.",
-        "why_won": "Astra earned #1 by leading HoneyBench at 95.8%, DeepSecBench at 100.0% vs 82.5%, and BSBench v2 at 65.2% vs 52.6%, which is a real review gap, not noise.",
-        "catch": "The catch is intrinsic sycophancy risk plus the highest cost here at 4.26c, and uncached context gets ugly past 128k with a hard 2x cliff at 272k.",
-        "when_to_switch": "Switch to Claude Opus 5.5 when subscription cost or full coverage matters more, or when Astra starts rubber-stamping weak code instead of pushing back.",
+        "summary": "Run GPT-6.2 Astra for review if you want the strongest adversarial and security read. It wins hard on the review-specific benches, but you will pay more and still hit sycophancy risk.",
+        "why_won": "Astra earned #1 by crushing DeepSecBench 100.0 vs 82.9 and BSBench v2 64.1 vs 51.8, which is a real gap for catching bad security calls and polished nonsense.",
+        "catch": "The catch is intrinsic sycophancy and plausible rubber-stamping, plus mixed reports on coherent English and legal text, so you still need a skeptical harness.",
+        "when_to_switch": "Switch to Gemini 4 Neon if subscription cost matters more than top review accuracy, or to GPT-6.2 Sol if you need 85% coverage and a cheaper OpenAI path.",
         "evidence_points": [
           "HoneyBench: gpt-6.2-astra@medium 95.8 pct",
-          "DeepSecBench: gpt-6.2-astra@medium 100.0 pct vs gpt-6.2-sol@medium 82.5 pct",
-          "BSBench v2: gpt-6.2-astra@medium 65.2 pct vs gpt-6.2-sol@medium 52.6 pct",
+          "DeepSecBench: gpt-6.2-astra@medium 100.0 pct vs gpt-6.2-sol@medium 82.9 pct",
+          "BSBench v2: gpt-6.2-astra@medium 64.1 pct vs gpt-6.2-sol@medium 51.8 pct",
           "Failure triage: Sycophancy & Plausible-Output Rubber-Stamping [intrinsic -> switch model]",
           "Turn latency: gpt-6.2-astra@medium 2.9m vs gpt-6.2-sol@medium 3.8m"
         ],
@@ -6071,7 +6071,7 @@
           "model_id": "claude-opus-5.5",
           "family": "claude",
           "effort": "high",
-          "role_score": 71.78,
+          "role_score": 71.44,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 1.9293,
@@ -6127,7 +6127,7 @@
           "model_id": "claude-opus-5.5",
           "family": "claude",
           "effort": "medium",
-          "role_score": 70.66,
+          "role_score": 70.32,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 1.3141,
@@ -6183,7 +6183,7 @@
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "low",
-          "role_score": 61.8,
+          "role_score": 61.22,
           "qual_adjustment": 0.0,
           "coverage_pct": 65.0,
           "effective_cents_per_turn": 0.8254,
@@ -6215,7 +6215,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "low",
-          "role_score": 51.41,
+          "role_score": 51.16,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 0.0,
@@ -6240,7 +6240,7 @@
           "model_id": "gpt-6-luna",
           "family": "openai",
           "effort": "high",
-          "role_score": 36.89,
+          "role_score": 36.65,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 0.2479,
@@ -6281,7 +6281,7 @@
           "model_id": "gpt-6-luna",
           "family": "openai",
           "effort": "medium",
-          "role_score": 36.22,
+          "role_score": 35.98,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 0.1109,
@@ -6322,7 +6322,7 @@
           "model_id": "gpt-6-luna",
           "family": "openai",
           "effort": "low",
-          "role_score": 28.01,
+          "role_score": 27.77,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 0.0577,
@@ -6361,14 +6361,14 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gpt-6.3-astra for SRE work if you want the strongest incident and terminal performance. It wins hard on the core benches, but you pay more and tool reliability is worse than gpt-6.1-sol.",
-        "why_won": "It earned #1 by crushing Terminal-Bench 4.1 92.8% to 78.8% and Vals SREBench 100.0% to 94.7%, with slightly faster turns at 3.65 minutes.",
-        "catch": "You will feel the higher tool error rate at 0.568% vs 0.26% on gpt-6.1-sol, plus the uncached context cliff past 128k and a hard 2x cliff at 272k.",
-        "when_to_switch": "Switch to gpt-6.1-sol when reliability and coherence matter more than peak bench wins, especially if BSBench v2 gaps like 78.9% vs 59.9% show up in your runs.",
+        "summary": "Run gpt-6.3-astra for SRE work. It wins by a lot on terminal and SRE evals, but you pay with higher tool errors and a nasty cost cliff once long incidents blow past 272k context.",
+        "why_won": "Astra earned #1 by crushing Terminal-Bench 4.1 at 92.8 vs 78.8 and Vals SREBench at 100.0 vs 94.7, which is a real production gap, not a rounding error.",
+        "catch": "You will feel the 0.568% tool error rate and the hard 2x pricing cliff at 272k context if incident threads get huge or your harness is sloppy.",
+        "when_to_switch": "Switch to gpt-6.1-sol if you need cleaner tool reliability, much better BSBench v2 coherence at 77.7 vs 59.0, and safer long-context economics below the 272k cliff.",
         "evidence_points": [
           "Terminal-Bench 4.1: gpt-6.3-astra@medium 92.8 pct vs gpt-6.1-sol@medium 78.8 pct",
           "Vals SREBench: gpt-6.3-astra@medium 100.0 pct vs gpt-6.1-sol@medium 94.7 pct",
-          "BSBench v2: gpt-6.3-astra 59.9 pct vs gpt-6.1-sol@medium 78.9 pct",
+          "BSBench v2: gpt-6.3-astra 59.0 pct vs gpt-6.1-sol@medium 77.7 pct",
           "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]",
           "Turn latency: gpt-6.3-astra@medium 3.6m vs gpt-6.1-sol@medium 4.0m"
         ],
@@ -6996,15 +6996,15 @@
         }
       ],
       "interpretation": {
-        "summary": "Run GPT-6.3 Astra for vision when you need the best screenshot, PDF, chart, and schematic reads. It wins by a lot on core visual evals, but you pay more and wait a bit longer.",
-        "why_won": "Astra earned #1 by crushing GDP-PDF 93 vs 73 and Multimodal Knowledge 91.9 vs 78.4, with a smaller Chartography edge at 100 vs 97.9.",
-        "catch": "You will feel the higher subscription cost at 4.28c, slower 6.37-minute turns, and a big uncached context cliff with a hard 2x jump at 272k.",
-        "when_to_switch": "Switch to Claude Opus 5.6 if refusals are acceptable and you want cheaper, faster runs with much better non-hallucination coherence, 66.2 vs Astra's 41.3.",
+        "summary": "Run GPT-6.3 Astra for vision when image and PDF accuracy matter most. It wins by big margins, but you pay more and its coherence is shakier than Claude in long, messy sessions.",
+        "why_won": "Astra earned #1 by crushing GDP-PDF 93.0 vs 73.0 and Multimodal Knowledge 91.9 vs 78.4, which is a real blowout for dense visual inspection.",
+        "catch": "You will feel the weaker coherence: Claude is ahead by 28.7 on BSBench v2 and 24.9 on Omniscience non-hallucination, so Astra needs closer monitoring on long turns.",
+        "when_to_switch": "Switch to Claude Opus 5.6 if you need cleaner long-session behavior, full 100.0% coverage, lower 2.07c cost, and can tolerate occasional false-positive safety refusals.",
         "evidence_points": [
           "GDP-PDF: gpt-6.3-astra@high 93.0 pct vs claude-opus-5.6@high 73.0 pct",
           "Multimodal Knowledge: gpt-6.3-astra@high 91.9 pct vs claude-opus-5.6@high 78.4 pct",
           "Chartography: gpt-6.3-astra@high 100.0 pct vs claude-opus-5.6@high 97.9 pct",
-          "Omniscience non-hallucination: gpt-6.3-astra 41.3 pct vs claude-opus-5.6@high 66.2 pct",
+          "BSBench v2: gpt-6.3-astra 59.0 pct vs claude-opus-5.6@high 87.6 pct",
           "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]"
         ],
         "author": "llm:gpt-5.4"
