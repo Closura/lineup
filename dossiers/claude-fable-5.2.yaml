@@ -9,8 +9,8 @@ evidence:
   points: 1000
   num_comments: 8
   sentiment: 0.0
-  summary: The provided Hacker News excerpt contains only post metadata and a note that comments were moved to another thread.
-    It does not include any developer reception of Fable 5.2 or any substantive evaluation text.
+  summary: 'Claude Fable 5.2 and Mythos 5.2: HN Points: 1000, Comments: 8 Top developer comments: Comments moved to https://news.ycombinator.com/item?id=50429068
+    , which was posted earlier.'
   caution_flags: []
 - source_id: hacker-news
   tier: provisional
@@ -19,13 +19,11 @@ evidence:
   title: Claude Fable 5.2 and Mythos 5.2
   points: 926
   num_comments: 1054
-  sentiment: 0.4
-  summary: Commenters describe Fable 5.2 as a step above Opus 5.5 in most evaluated capabilities and note that it is available
-    immediately in Claude Code. Some also praise its lower pricing, though one commenter says its writing style feels off
-    compared with other models.
-  caution_flags:
-  - benchmark_hype_gap
-  - writing_style_terrible
+  sentiment: 0.33
+  summary: 'Claude Fable 5.2 and Mythos 5.2: HN Points: 926, Comments: 1054 Top developer comments: >> Fable 5.2 and Mythos
+    5.2 are a step above Opus 5.5 in almost all the capabilities we evaluated. Was this before you lobotomized Opus 5.5 or
+    after? https://news.ycombinator.com/item?i'
+  caution_flags: []
 - source_id: theo-t3gg
   tier: accepted
   published_at: '2026-11-10'
@@ -40,8 +38,9 @@ evidence:
   published_at: '2026-12-21'
   url: https://simonwillison.net/2026/Dec/21/artificial-analysis/
   title: Quoting Artificial Analysis
-  sentiment: 0.2
-  summary: 'The text says Claude Opus 5.6 took the #1 spot on the Artificial Analysis Intelligence Index, scoring 65 and outperforming
-    Fable 5.2 by 3 points. It also says Opus 5.6 has less than half the Cost per Task versus Fable 5.2.'
+  sentiment: 0.33
+  summary: 'Quoting Artificial Analysis: Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking
+    the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task versus Fable 5.2 Claude
+    Opus 5.6 (max) scores 65 on the Intelli'
   caution_flags:
-  - benchmark_hype_gap
+  - expensive

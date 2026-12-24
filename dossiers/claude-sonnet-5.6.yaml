@@ -8,15 +8,11 @@ evidence:
   title: Opus 5.6 and Sonnet 5.6
   points: 1290
   num_comments: 1394
-  sentiment: -0.2
-  summary: The Hacker News discussion is mixed but leans skeptical, with some commenters noting strong benchmark results and
-    the model appearing earlier than expected. Several comments also express concern about safety, perceived nerfing, and
-    possible bad press or detached messaging from Anthropic.
-  caution_flags:
-  - nerfed_version
-  - safety_concerns
-  - bad_press
-  - detached_from_reality
+  sentiment: -0.33
+  summary: 'Opus 5.6 and Sonnet 5.6: HN Points: 1290, Comments: 1394 Top developer comments: Just opened Claude and was surprised
+    to see 5.6 as an option! No splashy announcement page yet though. --- One day before betting markets expected it. Nice.
+    Just in time for the holida'
+  caution_flags: []
 - source_id: hacker-news
   tier: provisional
   published_at: '2026-12-21'
@@ -25,29 +21,27 @@ evidence:
   points: 177
   num_comments: 1
   sentiment: 0.0
-  summary: The provided Hacker News excerpt only shows 177 points and no substantive developer comments in the text. It does
-    not contain factual sentiment about Sonnet 5.6 beyond the post metadata.
+  summary: 'Claude Opus 5.6 and Claude Sonnet 5.6 System Card [pdf]: HN Points: 177, Comments: 1 Top developer comments: Comments
+    moved to https://news.ycombinator.com/item?id=50995718 .'
   caution_flags: []
 - source_id: simon-willison
   tier: provisional
   published_at: '2026-12-21'
   url: https://simonwillison.net/2026/Dec/21/artificial-analysis/
   title: Quoting Artificial Analysis
-  sentiment: 0.7
-  summary: 'The text presents Claude Sonnet 5.6 alongside Opus 5.6, and quotes Artificial Analysis saying Opus 5.6 is the
-    new #1 on the Intelligence Index. It also says Opus 5.6 scores higher than the previous top scorer and is strong at every
-    effort level.'
-  caution_flags: []
+  sentiment: 0.33
+  summary: 'Quoting Artificial Analysis: Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking
+    the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task versus Fable 5.2 Claude
+    Opus 5.6 (max) scores 65 on the Intelli'
+  caution_flags:
+  - expensive
 - source_id: simon-willison
   tier: provisional
   published_at: '2026-12-21'
   url: https://simonwillison.net/2026/Dec/21/claude-5-6/
   title: Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you
-  sentiment: -0.2
-  summary: "The text says Claude Sonnet 5.6 appears to be a major upgrade in capabilities and is priced the same as its predecessor,\
-    \ with a 2x usage limit and free reset for subscribers during the holiday period. However, the release is overshadowed\
-    \ by Anthropic\u2019s new usage restrictions, which the author says have gone down like a lead balloon."
-  caution_flags:
-  - usage_restrictions
-  - lead_balloon
-  - mitnc_1_0
+  sentiment: 0.5
+  summary: 'Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you: Anthropic released two new models today
+    , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their
+    predecessors but appear to be major upgrades in terms of capabilities. They''re acc'
+  caution_flags: []

@@ -8,15 +8,11 @@ evidence:
   title: Gemini 4 Neon
   points: 1072
   num_comments: 781
-  sentiment: 0.15
-  summary: "The comments are mixed but lean mildly positive, with some users calling it a good model and placing it on the\
-    \ Pareto frontier between Astra and Fable. Several comments also express frustration about Google\u2019s frequent releases\
-    \ and confusing naming, plus access and pricing concerns."
-  caution_flags:
-  - confusing_naming_convention
-  - access_restrictions
-  - expensive
-  - release_fatigue
+  sentiment: 0.33
+  summary: 'Gemini 4 Neon: HN Points: 1072, Comments: 781 Top developer comments: Google is on a roll, what is this the 4th
+    release this month? --- At this point you just use roulette on which Gemini model you''ll use for a task --- Ok this is
+    a good model by the look'
+  caution_flags: []
 - source_id: hacker-news
   tier: provisional
   published_at: '2026-11-19'
@@ -24,16 +20,11 @@ evidence:
   title: 'Gemini 4 Neon is the new #1 on the Models Engineering Index'
   points: 378
   num_comments: 249
-  sentiment: 0.15
-  summary: 'The comments are mixed: several developers praise Gemini 4 Neon as fast, cheaper, and comparable to Opus 5.5 for
-    coding and documentation tasks. Others criticize the index as misleading or unclear, and say Google models are hard to
-    access and may be benchmaxed.'
-  caution_flags:
-  - benchmaxed
-  - misleading_benchmark
-  - hard_to_access
-  - expensive
-  - slow
+  sentiment: 0.6
+  summary: 'Gemini 4 Neon is the new #1 on the Models Engineering Index: HN Points: 378, Comments: 249 Top developer comments:
+    When and why should I trust this index over others? --- Is it just me or all Google models are terribly bad? They all
+    seems benchmaxed to hell and producing total crap compared to Claude'
+  caution_flags: []
 - source_id: theo-t3gg
   tier: accepted
   published_at: '2026-11-20'

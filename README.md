@@ -18,7 +18,7 @@
 ## Current Lineup
 
 <!-- LINEUP:AUTOGEN:START -->
-_Snapshot: `2026-12-23` · Channel: `auto-recommended` · Synthesis mode: `3A` · Updated: `2026-12-24T04:39:24Z`_
+_Snapshot: `2026-12-23` · Channel: `auto-recommended` · Synthesis mode: `3A` · Updated: `2026-12-24T04:43:29Z`_
 
 ### Lens: `subs-standard` — Standard Developer Subscriptions
 
@@ -69,13 +69,13 @@ _Snapshot: `2026-12-23` · Channel: `auto-recommended` · Synthesis mode: `3A` �
 
 | Model | Lab | Released | AA Score | Coverage | Status | Quarantine Reasons |
 | --- | --- | --- | ---: | ---: | --- | --- |
-| `gemini-4` | Google | 2026-09-30 | 50.5 | 81% | `quarantined` | tool_error 2.72% > 1.5% |
+| `gemini-4` | Google | 2026-09-30 | 50.5 | 81% | `quarantined` | tool_error 2.64% > 1.5% |
 | `aa-muse-wonder-full` | Meta | 2026-10-12 | 46.5 | 34% | `quarantined` | coverage 34.4% < 60%; tool_error unmeasured |
 | `minimax-m4` | MiniMax | 2026-12-03 | 43.4 | 44% | `quarantined` | coverage 43.8% < 60% |
 | `glm-5.4` | Zhipu | 2026-12-02 | 37.2 | 44% | `quarantined` | coverage 43.8% < 60% |
 | `mistral-5-flash` | Mistral | 2026-12-17 | 36.7 | 41% | `quarantined` | coverage 40.6% < 60% |
 | `aa-amazon-ergo` | Amazon | 2026-12-01 | 35.1 | 38% | `quarantined` | coverage 37.5% < 60%; tool_error unmeasured |
-| `mistral-5-nano` | Mistral | 2026-12-17 | 33.5 | 38% | `quarantined` | coverage 37.5% < 60%; tool_error 1.59% > 1.5% |
+| `mistral-5-nano` | Mistral | 2026-12-17 | 33.5 | 38% | `quarantined` | coverage 37.5% < 60%; tool_error 1.52% > 1.5% |
 | `aa-muse-glimmer-1-5` | Meta | 2026-12-18 | 31.0 | 31% | `quarantined` | coverage 31.2% < 60% |
 | `ling-3.1-flash` | Ant Group | 2026-10-22 | 29.6 | 22% | `quarantined` | coverage 21.9% < 60%; tool_error unmeasured |
 | `ling-3.2-flash` | Ant Group | 2026-12-05 | 29.5 | 25% | `quarantined` | coverage 25.0% < 60%; tool_error unmeasured |

@@ -8,7 +8,8 @@ evidence:
   title: Sonnet 5.5
   points: 884
   num_comments: 613
-  sentiment: 0.0
-  summary: The provided source text only shows the Hacker News post metadata for "Sonnet 5.5" with 884 points and 613 comments.
-    No developer sentiment or caution details are included in the excerpt.
+  sentiment: 0.33
+  summary: 'Sonnet 5.5: HN Points: 884, Comments: 613 Top developer comments: In terms of benchmarks for agentic coding, it
+    basically stacks up nearly 1:1 with Opus 5.5. Terminal-Bench: 70.6 (Sonnet 5.5) vs. 66.4% (Opus 5.5) FrontierCode: 52.1%
+    (Sonnet 5.5 xHigh) '
   caution_flags: []

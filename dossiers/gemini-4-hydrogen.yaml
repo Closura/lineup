@@ -8,15 +8,11 @@ evidence:
   title: Gemini 4 Hydrogen
   points: 576
   num_comments: 356
-  sentiment: 0.2
-  summary: "Commenters describe Gemini 4 Hydrogen as an important workhorse model and note that it was announced at the same\
-    \ time it became available. However, several comments criticize Google\u2019s confusing naming and access paths, and one\
-    \ user says Gemini still fails to get the current date/time correct, undermining trust."
-  caution_flags:
-  - naming_scheme_confusion
-  - access_path_confusion
-  - date_time_inaccuracy
-  - trustworthiness_concerns
+  sentiment: 0.0
+  summary: 'Gemini 4 Hydrogen: HN Points: 576, Comments: 356 Top developer comments: With all the names for their AI offerings,
+    I need to come up for Oxygen. --- This is the most important class of models to keep watch. These are the ones that are
+    going be to workhorses '
+  caution_flags: []
 - source_id: hacker-news
   tier: provisional
   published_at: '2026-11-12'
@@ -24,11 +20,8 @@ evidence:
   title: Gemini 4 Hydrogen and Orchestrator
   points: 509
   num_comments: 164
-  sentiment: 0.62
-  summary: The discussion is mostly positive, with one commenter calling it an "Excellent mode" and saying it reduces the
-    need to switch between models. Some comments are curious or skeptical about delegation and the naming scheme, but the
-    excerpt does not show major technical complaints about the model itself.
-  caution_flags:
-  - optimistic_about_capabilities
-  - delegation_authority_concerns
-  - name_scheme_confusion
+  sentiment: 0.0
+  summary: 'Gemini 4 Hydrogen and Orchestrator: HN Points: 509, Comments: 164 Top developer comments: Discussion (191 points,
+    121 comments) https://news.ycombinator.com/item?id=50471431 --- > Orchestrator takes a dynamic, bidirectional approach
+    between Carbon and Gemini 4 Hydrogen within'
+  caution_flags: []

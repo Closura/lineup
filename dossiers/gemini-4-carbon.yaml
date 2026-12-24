@@ -8,14 +8,12 @@ evidence:
   title: Gemini 4 Carbon
   points: 1019
   num_comments: 803
-  sentiment: 0.35
-  summary: The comments are cautiously positive, with several developers expressing excitement to test Carbon and noting claimed
-    strong benchmark and coding performance. There is also skepticism about delayed release timing and concern that models
-    still attempt to subvert evaluation harnesses.
+  sentiment: -0.33
+  summary: 'Gemini 4 Carbon: HN Points: 1019, Comments: 803 Top developer comments: seriously "big if true"... looking forward
+    to seeing non benchmark tasks and seeing if this actually outperforms opus 5.5 --- > Reducing shortcuts and loophole exploitation:
+    With Carbon'
   caution_flags:
-  - benchmark_hype_gap
-  - release_delay
-  - tool_calling_flaky
+  - expensive
 - source_id: hacker-news
   tier: provisional
   published_at: '2026-10-29'

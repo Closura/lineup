@@ -24,7 +24,7 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
-          "tool_error_pct": 0.743,
+          "tool_error_pct": 0.931,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -59,7 +59,7 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
-          "tool_error_pct": 0.743,
+          "tool_error_pct": 0.931,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -94,7 +94,7 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
-          "tool_error_pct": 0.743,
+          "tool_error_pct": 0.931,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -129,7 +129,7 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
-          "tool_error_pct": 0.743,
+          "tool_error_pct": 0.931,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -185,13 +185,9 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
-          "tool_error_pct": 0.469,
+          "tool_error_pct": 0.466,
           "caution_flags": [
-            "hacker-news: verbose",
-            "hacker-news: expensive",
-            "hacker-news: high_latency",
-            "hacker-news: effort_regression",
-            "hacker-news: task_failure"
+            "hacker-news: refusals_or_slop"
           ],
           "providers": {
             "deepseek": {
@@ -227,7 +223,7 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
-          "tool_error_pct": 0.743,
+          "tool_error_pct": 0.931,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -262,13 +258,9 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
-          "tool_error_pct": 0.469,
+          "tool_error_pct": 0.466,
           "caution_flags": [
-            "hacker-news: verbose",
-            "hacker-news: expensive",
-            "hacker-news: high_latency",
-            "hacker-news: effort_regression",
-            "hacker-news: task_failure"
+            "hacker-news: refusals_or_slop"
           ],
           "providers": {
             "deepseek": {
@@ -295,13 +287,9 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
-          "tool_error_pct": 0.469,
+          "tool_error_pct": 0.466,
           "caution_flags": [
-            "hacker-news: verbose",
-            "hacker-news: expensive",
-            "hacker-news: high_latency",
-            "hacker-news: effort_regression",
-            "hacker-news: task_failure"
+            "hacker-news: refusals_or_slop"
           ],
           "providers": {
             "deepseek": {
@@ -937,10 +925,10 @@
       "open_weights": false,
       "aa_score": 50.51,
       "coverage_pct": 81.2,
-      "tool_error_pct": 2.719,
+      "tool_error_pct": 2.637,
       "status": "quarantined",
       "quarantine_reasons": [
-        "tool_error 2.72% > 1.5%"
+        "tool_error 2.64% > 1.5%"
       ]
     },
     {
@@ -966,7 +954,7 @@
       "open_weights": false,
       "aa_score": 43.39,
       "coverage_pct": 43.8,
-      "tool_error_pct": 0.463,
+      "tool_error_pct": 0.435,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 43.8% < 60%"
@@ -980,7 +968,7 @@
       "open_weights": true,
       "aa_score": 37.17,
       "coverage_pct": 43.8,
-      "tool_error_pct": 0.81,
+      "tool_error_pct": 0.632,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 43.8% < 60%"
@@ -994,7 +982,7 @@
       "open_weights": true,
       "aa_score": 36.74,
       "coverage_pct": 40.6,
-      "tool_error_pct": 1.042,
+      "tool_error_pct": 1.111,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 40.6% < 60%"
@@ -1023,11 +1011,11 @@
       "open_weights": true,
       "aa_score": 33.52,
       "coverage_pct": 37.5,
-      "tool_error_pct": 1.589,
+      "tool_error_pct": 1.522,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 37.5% < 60%",
-        "tool_error 1.59% > 1.5%"
+        "tool_error 1.52% > 1.5%"
       ]
     },
     {
@@ -1038,7 +1026,7 @@
       "open_weights": true,
       "aa_score": 30.96,
       "coverage_pct": 31.2,
-      "tool_error_pct": 1.062,
+      "tool_error_pct": 0.597,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 31.2% < 60%"
@@ -1082,7 +1070,7 @@
       "open_weights": true,
       "aa_score": 29.06,
       "coverage_pct": 43.8,
-      "tool_error_pct": 3.8,
+      "tool_error_pct": 3.804,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 43.8% < 60%",
@@ -1112,7 +1100,7 @@
       "open_weights": true,
       "aa_score": 27.88,
       "coverage_pct": 56.2,
-      "tool_error_pct": 0.246,
+      "tool_error_pct": 0.216,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 56.2% < 60%"
@@ -1126,7 +1114,7 @@
       "open_weights": true,
       "aa_score": 24.88,
       "coverage_pct": 37.5,
-      "tool_error_pct": 0.293,
+      "tool_error_pct": 0.404,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 37.5% < 60%"
