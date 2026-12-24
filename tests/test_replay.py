@@ -57,8 +57,8 @@ class ReplayAndSynthesisTests(unittest.TestCase):
         blob = json.dumps(anon).lower()
         for forbidden in ("claude", "anthropic", "opus", "gemini", "neon", "google"):
             self.assertNotIn(forbidden, blob)
-        self.assertEqual(mapping["candidate_01"], "claude-opus-5.5")
-        self.assertEqual(mapping["candidate_02"], "gemini-4-neon")
+        self.assertEqual(mapping["candidate_01"], ("claude-opus-5.5", "high"))
+        self.assertEqual(mapping["candidate_02"], ("gemini-4-neon", "high"))
 
     def test_candidate_tier_sources_receive_zero_weight(self):
         dossier = {

@@ -97,6 +97,7 @@
                 "summary": { "type": "string" },
                 "cross_family": { "type": "boolean" },
                 "hysteresis_hold": { "type": "boolean" },
+                "incumbent_present": { "type": "boolean" },
                 "rejected_count": { "type": "integer", "minimum": 0 },
                 "candidates": {
                   "type": "array",

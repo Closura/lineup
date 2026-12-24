@@ -9,13 +9,13 @@ It is **not** a proxy router or gateway. Downstream harnesses, editors, and priv
 ## Branch Contract
 
 - **`master` (default branch — Auto-Recommended Live):** Updated automatically by the trusted `update-lineup.yml` workflow whenever the external HA watcher detects a new model release or material benchmark/source update. Automated bot commits may touch only `profiles/`, `dossiers/`, `data/snapshots/`, and generated blocks in `README.md`.
-- **`accepted` (Verified Production Picks):** Updated **only** via PR from `master` -> `accepted` merged by Kameron. Never commit divergent manual edits directly to `accepted` — keep `accepted` a clean fast-forward promotion branch so promotion PRs never conflict. Any public pins/bans belong in `config/overrides.yaml` on `master`.
+- **`accepted` (Verified Production Picks):** Updated **only** via PR from `master` -> `accepted` reviewed and merged by repository maintainers. Never commit divergent manual edits directly to `accepted` — keep `accepted` a clean fast-forward promotion branch so promotion PRs never conflict. Any public pins/bans belong in `config/overrides.yaml` on `master`.
 
 ## Security & Public-Repo Boundaries
 
-- Never commit internal infrastructure URLs, private account emails, internal subscription seat counts, API keys, or private customer evals here. Private fleet overlays live in `closura-agent-config`.
+- Never commit internal infrastructure URLs, private account emails, internal subscription seat counts, API keys, or private customer evals here. Private downstream overlays belong in separate private repositories.
 - Public PR checks (`ci.yml`) MUST run on GitHub-hosted `ubuntu-latest`, never on self-hosted runners.
-- Only trusted events (`repository_dispatch`, `workflow_dispatch`, protected-branch push) may write to `master` or open promotion PRs.
+- Only trusted events (`workflow_dispatch`, `repository_dispatch`, `schedule`, protected-branch push) may write to `master` or open promotion PRs.
 
 ## Verification Commands
 

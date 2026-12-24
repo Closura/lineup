@@ -49,6 +49,11 @@ def resolve_github_token() -> Optional[str]:
     return None
 
 
+def _is_github_https_url(url: str) -> bool:
+    parsed = urllib.parse.urlparse(url)
+    return parsed.scheme == "https" and parsed.hostname in {"api.github.com", "raw.githubusercontent.com"}
+
+
 def http_get_conditional(
     url: str,
     *,
@@ -62,7 +67,7 @@ def http_get_conditional(
         headers["If-None-Match"] = etag
     if last_modified:
         headers["If-Modified-Since"] = last_modified
-    if token and "api.github.com" in url or (token and "raw.githubusercontent.com" in url):
+    if token and _is_github_https_url(url):
         headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(url, headers=headers)
     try:
@@ -123,6 +128,9 @@ def load_watch_sources(
 
     targets: List[Dict[str, Any]] = []
     for tier_name, tier_data in (sources_cfg.get("tiers") or {}).items():
+        # Candidate-tier sources may never trigger pipeline dispatches.
+        if tier_name == "candidate":
+            continue
         for bucket in ("quantitative", "qualitative"):
             for src in tier_data.get(bucket) or []:
                 if src.get("triggers_dispatch"):
@@ -224,8 +232,10 @@ class LineupWatcher:
             return self._cached_sources_cfg
 
         url = f"https://raw.githubusercontent.com/{self.repo}/{self.branch}/config/sources.yaml"
+        # Only send If-None-Match when an in-memory config copy is actually cached.
+        etag_to_send = self.state.get("config_etag") if self._cached_sources_cfg is not None else None
         status, body, etag, _ = http_get_conditional(
-            url, etag=self.state.get("config_etag"), token=self.token
+            url, etag=etag_to_send, token=self.token
         )
         if status == 200 and body is not None:
             self._cached_sources_cfg = yaml.safe_load(body.decode("utf-8"))
@@ -238,6 +248,7 @@ class LineupWatcher:
         cfg = self.refresh_config()
         interval, event_type, cooldown, targets = load_watch_sources(cfg)
         src_state = self.state.setdefault("sources", {})
+        pending_updates: Dict[str, Dict[str, Any]] = {}
         changed: Dict[str, str] = {}
         first_run = len(src_state) == 0
 
@@ -249,7 +260,7 @@ class LineupWatcher:
                     src["url"],
                     etag=prev.get("etag"),
                     last_modified=prev.get("last_modified"),
-                    token=self.token if "api.github.com" in src["url"] else None,
+                    token=self.token if _is_github_https_url(src["url"]) else None,
                 )
             except Exception as exc:  # noqa: BLE001
                 # Fallback for YouTube Atom RSS 5xx: scrape channel videos HTML.
@@ -278,11 +289,19 @@ class LineupWatcher:
             if status == 304 or body is None:
                 continue
 
-            sig = extract_source_signature(src["kind"], body)
+            try:
+                sig = extract_source_signature(src["kind"], body)
+            except Exception as exc:  # noqa: BLE001
+                print(f"[{self.node_id}] WARN signature parse failed for {sid}: {exc}", file=sys.stderr)
+                continue
+
             old_sig = prev.get("signature")
-            src_state[sid] = {"etag": etag, "last_modified": last_mod, "signature": sig}
+            new_entry = {"etag": etag, "last_modified": last_mod, "signature": sig}
             if not first_run and old_sig is not None and sig != old_sig:
                 changed[sid] = sig
+                pending_updates[sid] = new_entry
+            else:
+                src_state[sid] = new_entry
 
         result: Dict[str, Any] = {
             "node": self.node_id,
@@ -297,24 +316,29 @@ class LineupWatcher:
             fp = compute_change_fingerprint(changed)
             now = time.time()
             within_cooldown = (now - float(self.state.get("last_dispatch_ts") or 0)) < cooldown
-            if fp != self.state.get("last_fingerprint") and not within_cooldown:
-                payload = {
-                    "change_fingerprint": fp,
-                    "trigger_reason": ",".join(sorted(changed.keys())),
-                    "changed_sources": changed,
-                    "detected_by": self.node_id,
-                }
-                if self.dry_run:
-                    print(f"[{self.node_id}] DRY-RUN dispatch {event_type}: {json.dumps(payload)}")
-                else:
-                    if not self.token:
-                        raise RuntimeError("GITHUB_TOKEN is required to dispatch workflow")
-                    send_workflow_dispatch(self.repo, self.branch, payload, self.token)
-                    print(f"[{self.node_id}] Dispatched update-lineup.yml on {self.branch} (fp={fp}, changed={list(changed.keys())})")
-                self.state["last_dispatch_ts"] = now
-                self.state["last_fingerprint"] = fp
-                result["dispatched"] = True
-                result["fingerprint"] = fp
+            if within_cooldown:
+                # Defer advancing src_state for changed sources so the event fires once cooldown ends.
+                result["deferred_by_cooldown"] = True
+            else:
+                src_state.update(pending_updates)
+                if fp != self.state.get("last_fingerprint"):
+                    payload = {
+                        "change_fingerprint": fp,
+                        "trigger_reason": ",".join(sorted(changed.keys())),
+                        "changed_sources": changed,
+                        "detected_by": self.node_id,
+                    }
+                    if self.dry_run:
+                        print(f"[{self.node_id}] DRY-RUN dispatch {event_type}: {json.dumps(payload)}")
+                    else:
+                        if not self.token:
+                            raise RuntimeError("GITHUB_TOKEN is required to dispatch workflow")
+                        send_workflow_dispatch(self.repo, self.branch, payload, self.token)
+                        print(f"[{self.node_id}] Dispatched update-lineup.yml on {self.branch} (fp={fp}, changed={list(changed.keys())})")
+                    self.state["last_dispatch_ts"] = now
+                    self.state["last_fingerprint"] = fp
+                    result["dispatched"] = True
+                    result["fingerprint"] = fp
 
         self._save_state()
         return result
@@ -345,7 +369,14 @@ def main(argv: Optional[List[str]] = None) -> int:
         time.sleep(args.jitter_offset)
 
     while True:
-        res = watcher.poll_once()
+        try:
+            res = watcher.poll_once()
+        except Exception as exc:  # noqa: BLE001
+            print(f"[{watcher.node_id}] ERROR poll cycle failed: {exc}", file=sys.stderr)
+            if args.once:
+                return 1
+            time.sleep(30)
+            continue
         if args.once:
             print(json.dumps(res, indent=2))
             return 0

@@ -42,7 +42,7 @@ def _source_weights(sources_cfg: Dict[str, Any]) -> Dict[str, float]:
     for tier_name, tier_data in (sources_cfg.get("tiers") or {}).items():
         for bucket in ("quantitative", "qualitative"):
             for src in tier_data.get(bucket) or []:
-                weights[src["id"]] = float(src.get("weight", 0.0))
+                weights[src["id"]] = 0.0 if tier_name == "candidate" else float(src.get("weight", 0.0))
     return weights
 
 

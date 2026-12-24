@@ -70,19 +70,23 @@ def anonymize_candidates(
     candidates: List[Dict[str, Any]],
     dossiers: Dict[str, Dict[str, Any]],
     *,
+    source_weights: Optional[Dict[str, float]] = None,
     hysteresis_hold: bool = False,
-) -> Tuple[List[Dict[str, Any]], Dict[str, str]]:
+) -> Tuple[List[Dict[str, Any]], Dict[str, Tuple[str, str]]]:
     """Strip brand/model/lab strings so 3C LLM backtests cannot leak pretraining memory."""
-    alias_to_real: Dict[str, str] = {}
-    real_to_alias: Dict[str, str] = {}
+    alias_to_real: Dict[str, Tuple[str, str]] = {}
+    real_to_alias: Dict[Tuple[str, str], str] = {}
     brand_tokens: set[str] = set()
+    weights = source_weights or {}
 
     for idx, cand in enumerate(candidates, start=1):
         mid = cand["model_id"]
-        if mid not in real_to_alias:
+        eff = cand["effort"]
+        key = (mid, eff)
+        if key not in real_to_alias:
             alias = f"candidate_{idx:02d}"
-            real_to_alias[mid] = alias
-            alias_to_real[alias] = mid
+            real_to_alias[key] = alias
+            alias_to_real[alias] = key
         for tok in re.split(r"[^a-zA-Z0-9]+", mid):
             if len(tok) >= 3 and not tok.isdigit():
                 brand_tokens.add(tok.lower())
@@ -151,15 +155,21 @@ def anonymize_candidates(
     anon_rows: List[Dict[str, Any]] = []
     for idx, cand in enumerate(candidates):
         mid = cand["model_id"]
-        alias = real_to_alias[mid]
+        eff = cand["effort"]
+        alias = real_to_alias[(mid, eff)]
         d = dossiers.get(mid) or {}
         anon_ev = []
         for ev in d.get("evidence") or []:
-            if ev.get("tier") == "candidate":
+            tier = ev.get("tier") or "candidate"
+            src_id = ev.get("source_id", "")
+            if tier == "candidate":
+                continue
+            w = float(weights.get(src_id, 0.5 if tier == "provisional" else 1.0))
+            if w <= 0:
                 continue
             anon_ev.append(
                 {
-                    "tier": ev.get("tier"),
+                    "tier": tier,
                     "sentiment": ev.get("sentiment"),
                     "summary": scrub(str(ev.get("summary") or "")),
                     "caution_flags": [scrub(str(f)) for f in (ev.get("caution_flags") or [])],
@@ -169,7 +179,7 @@ def anonymize_candidates(
             {
                 "alias": alias,
                 "is_current_incumbent": idx == 0 and hysteresis_hold,
-                "effort": cand["effort"],
+                "effort": eff,
                 "role_score": cand["role_score"],
                 "coverage_pct": cand["coverage_pct"],
                 "effective_cents_per_turn": cand.get("effective_cents_per_turn"),
@@ -226,9 +236,9 @@ def default_openai_compat_llm(prompt: str, *, model: Optional[str] = None, timeo
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
                 body = json.loads(resp.read().decode("utf-8"))
-            content = body["choices"][0]["message"]["content"]
-            m = re.search(r"\{.*\}", content, re.S)
-            return m.group(0) if m else content
+            content = ((body.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+            m = re.search(r"\{.*\}", str(content), re.S)
+            return m.group(0) if m else str(content)
         except urllib.error.HTTPError as exc:
             last_exc = exc
             if exc.code in {429, 500, 502, 503, 504} and attempt + 1 < max_attempts:
@@ -282,7 +292,8 @@ def apply_synthesis_mode(
             if only_roles_containing and not any(c["model_id"] == only_roles_containing for c in cands):
                 continue
 
-            hysteresis_hold = bool(rdata.get("hysteresis_hold"))
+            # Protect returning incumbent whenever it was held OR already led quantitatively.
+            incumbent_protected = bool(rdata.get("hysteresis_hold") or rdata.get("incumbent_present"))
             incumbent_ref = cands[0]
 
             # Step 1: compute qualitative signal & attach caution flags (all modes).
@@ -313,21 +324,24 @@ def apply_synthesis_mode(
                     reverse=True,
                 )
                 # Respect hysteresis after bounded nudge unless top challenger clears swap threshold.
-                if hysteresis_hold and cands[0] is not incumbent_ref:
+                if incumbent_protected and cands[0] is not incumbent_ref:
                     if not should_displace_incumbent(incumbent_ref, cands[0], min_score_gain, min_cost_reduction_pct):
                         cands = [incumbent_ref] + [c for c in cands if c is not incumbent_ref]
                         rdata["candidates"] = cands
             elif mode == "3C" and len(cands) > 1:
                 caller = llm_caller or default_openai_compat_llm
                 anon_rows, alias_to_real = anonymize_candidates(
-                    cands, dossiers, hysteresis_hold=hysteresis_hold
+                    cands,
+                    dossiers,
+                    source_weights=source_weights,
+                    hysteresis_hold=incumbent_protected,
                 )
                 prompt = json.dumps(
                     {
                         "role": role_name,
                         "role_summary": rdata.get("summary", ""),
                         "lens": lens_name,
-                        "hysteresis_hold": hysteresis_hold,
+                        "hysteresis_hold": incumbent_protected,
                         "min_score_gain_to_swap": min_score_gain,
                         "instructions": (
                             'Return strict JSON: {"ordered_aliases": ["candidate_01", ...], "rationale": "..."}. '
@@ -339,17 +353,25 @@ def apply_synthesis_mode(
                     indent=2,
                 )
                 raw = caller(prompt)
-                parsed = json.loads(raw)
-                ordered_aliases = parsed.get("ordered_aliases") or []
+                try:
+                    parsed = json.loads(raw)
+                except (TypeError, json.JSONDecodeError):
+                    parsed = {}
+                raw_aliases = parsed.get("ordered_aliases") if isinstance(parsed, dict) else []
+                ordered_aliases = [a for a in raw_aliases if isinstance(a, str)] if isinstance(raw_aliases, list) else []
                 by_key = {(c["model_id"], c["effort"]): c for c in cands}
 
                 reordered: List[Dict[str, Any]] = []
                 seen: set[Tuple[str, str]] = set()
                 for alias in ordered_aliases:
-                    real_mid = alias_to_real.get(alias, alias)
+                    mapped = alias_to_real.get(alias)
+                    if mapped is not None and mapped in by_key and mapped not in seen:
+                        reordered.append(by_key[mapped])
+                        seen.add(mapped)
+                        continue
                     for c in cands:
                         k = (c["model_id"], c["effort"])
-                        if c["model_id"] == real_mid and k not in seen:
+                        if c["model_id"] == alias and k not in seen:
                             reordered.append(by_key[k])
                             seen.add(k)
                             break
@@ -359,8 +381,8 @@ def apply_synthesis_mode(
                         reordered.append(c)
                         seen.add(k)
 
-                # Deterministic 3C Hysteresis Guard: prevent ungrounded swaps during hysteresis_hold.
-                if hysteresis_hold and reordered and reordered[0] is not incumbent_ref:
+                # Deterministic 3C Hysteresis Guard: prevent ungrounded swaps when an incumbent is present.
+                if incumbent_protected and reordered and reordered[0] is not incumbent_ref:
                     proposed = reordered[0]
                     inc_key = (incumbent_ref["model_id"], incumbent_ref["effort"])
                     prop_key = (proposed["model_id"], proposed["effort"])

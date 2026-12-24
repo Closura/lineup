@@ -100,13 +100,13 @@ def _filter_dossiers_as_of(
     dossiers: Dict[str, Dict[str, Any]],
     cutoff_iso: str,
 ) -> Dict[str, Dict[str, Any]]:
-    """Keep only qualitative evidence items published strictly <= cutoff_iso."""
+    """Keep only dated qualitative evidence items published strictly <= cutoff_iso."""
     out: Dict[str, Dict[str, Any]] = {}
     for mid, d in dossiers.items():
         evs = [
             ev
             for ev in (d.get("evidence") or [])
-            if not ev.get("published_at") or str(ev["published_at"])[:10] <= cutoff_iso
+            if ev.get("published_at") and str(ev["published_at"])[:10] <= cutoff_iso
         ]
         if evs:
             out[mid] = {"evidence": evs}

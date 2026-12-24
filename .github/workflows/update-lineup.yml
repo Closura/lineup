@@ -30,7 +30,8 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: lineup-update-${{ github.event.inputs.change_fingerprint || github.event.client_payload.change_fingerprint || 'scheduled' }}
+  # Single serialized group prevents push races on master across overlapping triggers.
+  group: lineup-update-master
   cancel-in-progress: false
 
 jobs:
@@ -74,9 +75,11 @@ jobs:
 
       - name: Verify only allowed generated paths changed and commit to master
         id: commit
+        env:
+          TRIGGER_REASON: ${{ github.event.inputs.trigger_reason || github.event.client_payload.trigger_reason || github.event_name }}
         run: |
-          # Safety boundary: automated bot commits may touch ONLY generated profile/README paths.
-          UNEXPECTED=$(git status --porcelain | awk '{print $2}' | grep -vE '^(profiles/|dossiers/|README\.md$)' || true)
+          # Safety boundary: automated bot commits may touch ONLY generated profile/dossier/README paths.
+          UNEXPECTED=$(git status --porcelain -uall | cut -c4- | grep -vE '^(profiles/|dossiers/|README\.md$)' || true)
           if [ -n "$UNEXPECTED" ]; then
             echo "ERROR: unexpected modified paths: $UNEXPECTED" >&2
             exit 1
@@ -90,8 +93,8 @@ jobs:
           git config user.email "bot@closura.ai"
           git add profiles/ dossiers/ README.md
           SNAP_DATE=$(python -c 'import json; print(json.load(open("profiles/lineup.json"))["snapshot_date"])')
-          TRIGGER="${{ github.event.inputs.trigger_reason || github.event.client_payload.trigger_reason || github.event_name }}"
-          git commit -m "chore(lineup): auto-update recommendations (${SNAP_DATE}) [${TRIGGER}]"
+          SAFE_TRIGGER=$(printf '%s' "$TRIGGER_REASON" | tr -cd 'A-Za-z0-9._:,/-' | cut -c1-80)
+          git commit -m "chore(lineup): auto-update recommendations (${SNAP_DATE}) [${SAFE_TRIGGER:-auto}]"
           git push origin HEAD:master
           echo "changed=true" >> "$GITHUB_OUTPUT"
           echo "snap_date=${SNAP_DATE}" >> "$GITHUB_OUTPUT"
@@ -99,6 +102,7 @@ jobs:
       - name: Ensure rolling promotion PR (master -> accepted) is open and up to date
         env:
           GH_TOKEN: ${{ github.token }}
+          TRIGGER_REASON: ${{ github.event.inputs.trigger_reason || github.event.client_payload.trigger_reason || github.event_name }}
         run: |
           git fetch origin accepted:refs/remotes/origin/accepted || exit 0
           AHEAD=$(git rev-list --count origin/accepted..origin/master)
@@ -107,21 +111,23 @@ jobs:
             exit 0
           fi
           SNAP_DATE=$(python -c 'import json; print(json.load(open("profiles/lineup.json"))["snapshot_date"])')
+          SAFE_TRIGGER=$(printf '%s' "$TRIGGER_REASON" | tr -cd 'A-Za-z0-9._:,/-' | cut -c1-80)
           EXISTING=$(gh pr list --base accepted --head master --state open --json number --jq '.[0].number // ""')
-          BODY=$(cat <<EOF
-          Automated promotion PR from **`master`** (Auto-Recommended Live) -> **`accepted`** (Verified Production Picks).
-
-          - **Snapshot date:** \`${SNAP_DATE}\`
-          - **Commits ahead of \`accepted\`:** ${AHEAD}
-          - **Trigger:** \`${{ github.event.client_payload.trigger_reason || github.event_name }}\`
-
-          Review the diff in \`profiles/\` and \`README.md\` and merge when you want these picks live on \`accepted\`.
-          EOF
-          )
+          BODY_FILE=$(mktemp)
+          printf '%s\n' \
+            'Automated promotion PR from **`master`** (Auto-Recommended Live) -> **`accepted`** (Verified Production Picks).' \
+            '' \
+            "- **Snapshot date:** \`${SNAP_DATE}\`" \
+            "- **Commits ahead of \`accepted\`:** ${AHEAD}" \
+            "- **Trigger:** \`${SAFE_TRIGGER:-auto}\`" \
+            '' \
+            'Review the diff in `profiles/` and `README.md` and merge when you want these picks live on `accepted`.' \
+            > "$BODY_FILE"
           if [ -n "$EXISTING" ]; then
-            gh pr edit "$EXISTING" --title "Promote lineup recommendations to accepted (${SNAP_DATE})" --body "$BODY"
+            gh pr edit "$EXISTING" --title "Promote lineup recommendations to accepted (${SNAP_DATE})" --body-file "$BODY_FILE"
           else
             gh pr create --base accepted --head master \
               --title "Promote lineup recommendations to accepted (${SNAP_DATE})" \
-              --body "$BODY"
+              --body-file "$BODY_FILE"
           fi
+          rm -f "$BODY_FILE"

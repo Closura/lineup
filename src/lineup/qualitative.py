@@ -92,20 +92,39 @@ def _model_search_terms(model_id: str, display_name: str) -> List[str]:
     return terms
 
 
+SAFE_MODEL_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+
+
+def _published_on_or_after_release(published_at: str, release_date: str) -> bool:
+    """Reject articles/videos published before a model's launch window (release_date - 1d)."""
+    if not release_date or len(release_date) < 10:
+        return True
+    if not published_at or len(published_at) < 10:
+        return False
+    try:
+        pub_d = dt.date.fromisoformat(published_at[:10])
+        rel_d = dt.date.fromisoformat(release_date[:10])
+    except ValueError:
+        return False
+    return pub_d >= (rel_d - dt.timedelta(days=1))
+
+
 def _matches_model_text(text: str, model_id: str, display_name: str) -> bool:
     hay = text.lower()
     for term in _model_search_terms(model_id, display_name):
         t = term.lower()
         if len(t) < 5:
             continue
-        # Require word-boundary match for shorter names to prevent false hits.
-        if re.search(r"\b" + re.escape(t) + r"\b", hay):
+        # Require exact token boundary (also avoiding matching e.g. "5.5" inside "5.51").
+        if re.search(r"(?<![a-z0-9.])" + re.escape(t) + r"(?![a-z0-9.])", hay):
             return True
-    # Also match specific iconic codenames like "gemini 4 neon" -> "neon" ONLY when paired with AI context
+    # Strict version-aware codename patterns (never match versionless "opus" or "astra" across versions).
     codename_hits = {
         "gemini-4-neon": (r"\bneon\b", r"\b(gemini|antigravity|google|t3 code|model|coding)\b"),
-        "claude-opus-5.5": (r"\bopus\b", r"\b(claude|anthropic|5\.5|top|coding|model)\b"),
-        "gpt-6.3-astra": (r"\bastra\b", r"\b(gpt|openai|codex|6\.3|model|coding)\b"),
+        "claude-opus-5.5": (r"\bopus\s*5\.5\b", r"\b(claude|anthropic|opus)\b"),
+        "claude-opus-5.6": (r"\bopus\s*5\.6\b", r"\b(claude|anthropic|opus)\b"),
+        "gpt-6.3-astra": (r"\b(gpt[-\s]*6\.3|astra\s*6\.3|6\.3\s*astra)\b", r"\b(gpt|openai|codex|astra)\b"),
+        "gpt-6.2-astra": (r"\b(gpt[-\s]*6\.2|astra\s*6\.2|6\.2\s*astra)\b", r"\b(gpt|openai|codex|astra)\b"),
         "grok-4.7": (r"\bgrok\s*4\.?7\b", r"\b(xai|model|coding|grok)\b"),
     }
     if model_id in codename_hits:
@@ -336,6 +355,8 @@ def ingest_qualitative_dossiers(
                         det = {"published_at": v.get("published_at", ""), "description": "", "title": v.get("title", ""), "url": v.get("url", "")}
                     desc_clean = re.split(r"thank you .{0,40}sponsor", det.get("description") or "", flags=re.I)[0].strip()
                 pub = (det.get("published_at") or v.get("published_at") or "")[:10]
+                if not _published_on_or_after_release(pub, rdate):
+                    continue
                 ext = extract(mname, "Theo (t3.gg)", pub, det.get("title") or v["title"], desc_clean)
                 items.append(
                     {
@@ -352,8 +373,10 @@ def ingest_qualitative_dossiers(
                 )
                 stats["theo_hits"] += 1
 
-        # Match Simon Willison entries.
+        # Match Simon Willison entries (only on/after model release date).
         for e in simon_entries:
+            if not _published_on_or_after_release(e.get("published_at", ""), rdate):
+                continue
             if _matches_model_text(f"{e['title']} {e['text'][:400]}", mid, mname):
                 ext = extract(mname, "Simon Willison", e["published_at"], e["title"], e["text"])
                 items.append(
@@ -429,7 +452,14 @@ def ingest_qualitative_dossiers(
                 stats["hn_hits"] += 1
 
         if items:
-            added, total = _merge_dossier_file(ddir / f"{mid}.yaml", mid, items)
+            if not SAFE_MODEL_ID_RE.match(mid):
+                print(f"WARN skipping unsafe model_id for dossier path: {mid!r}", file=sys.stderr)
+                continue
+            out_path = (ddir / f"{mid}.yaml").resolve()
+            if not out_path.is_relative_to(ddir.resolve()):
+                print(f"WARN blocked dossier path traversal: {mid!r}", file=sys.stderr)
+                continue
+            added, total = _merge_dossier_file(out_path, mid, items)
             stats["dossiers_written"] += 1
             stats["evidence_added"] += added
             stats["models_with_evidence"].append({"model_id": mid, "items": total})

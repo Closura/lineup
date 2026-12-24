@@ -1,19 +1,6 @@
 # Auto-ingested cited qualitative dossier (manual entries with `manual: true` are preserved).
 model_id: gpt-6.3-astra
 evidence:
-- source_id: theo-t3gg
-  tier: accepted
-  published_at: '2026-12-08'
-  url: https://www.youtube.com/watch?v=z2m8RI1upl4
-  title: GPT-6.2 Is Destroying Your Codebase
-  sentiment: -0.8
-  summary: "The source says GPT-6.2 Sol and Astra are over-engineering tasks so severely that the speaker says they need to\
-    \ \u201Ccrash out\u201D about it. The title also frames the model as \u201Cdestroying your codebase,\u201D indicating\
-    \ strongly negative developer reception."
-  caution_flags:
-  - over_engineering
-  - destroying_your_codebase
-  extractor: llm
 - source_id: hacker-news
   tier: provisional
   published_at: '2026-12-11'

@@ -12,13 +12,14 @@
       "layer": "A",
       "summary": "Frontier reasoning, architecture, hard debugging, and high-stakes decisions.",
       "hysteresis_hold": false,
+      "incumbent_present": false,
       "rejected_count": 64,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
           "family": "gemini",
           "effort": "xhigh",
-          "role_score": 88.02,
+          "role_score": 87.37,
           "qual_adjustment": 0.0,
           "coverage_pct": 87.8,
           "effective_cents_per_turn": 0.0,
@@ -47,6 +48,7 @@
       "layer": "A",
       "summary": "Complex multi-file implementation, refactors, and autonomous engineering loops.",
       "hysteresis_hold": false,
+      "incumbent_present": false,
       "rejected_count": 68,
       "candidates": [
         {
@@ -82,6 +84,7 @@
       "layer": "A",
       "summary": "Fast, reliable everyday coding, Q&A, and interactive tool use.",
       "hysteresis_hold": false,
+      "incumbent_present": false,
       "rejected_count": 69,
       "candidates": [
         {
@@ -117,6 +120,7 @@
       "layer": "A",
       "summary": "High-volume mechanical tasks, triage, classification, and fast subagents.",
       "hysteresis_hold": false,
+      "incumbent_present": false,
       "rejected_count": 68,
       "candidates": [
         {
@@ -152,6 +156,7 @@
       "layer": "B",
       "summary": "Frontend UI, layout craft, anti-slop visual hierarchy, and image-to-code.",
       "hysteresis_hold": false,
+      "incumbent_present": false,
       "rejected_count": 78,
       "candidates": []
     },
@@ -159,6 +164,7 @@
       "layer": "B",
       "summary": "3D scene generation, Three.js/WebGL, CAD, and spatial reasoning.",
       "hysteresis_hold": false,
+      "incumbent_present": false,
       "rejected_count": 78,
       "candidates": []
     },
@@ -166,6 +172,7 @@
       "layer": "B",
       "summary": "Long-form prose, editorial clarity, and low-slop communication.",
       "hysteresis_hold": false,
+      "incumbent_present": false,
       "rejected_count": 78,
       "candidates": []
     },
@@ -173,6 +180,7 @@
       "layer": "B",
       "summary": "Adversarial code review, sycophancy resistance, security audit, and BS detection.",
       "hysteresis_hold": false,
+      "incumbent_present": false,
       "rejected_count": 77,
       "candidates": [
         {
@@ -215,6 +223,7 @@
       "layer": "B",
       "summary": "Financial analysis, spreadsheet/briefcase workflows, and low-hallucination reasoning.",
       "hysteresis_hold": false,
+      "incumbent_present": false,
       "rejected_count": 70,
       "candidates": [
         {
@@ -250,41 +259,9 @@
       "layer": "B",
       "summary": "Incident response, security hardening, terminal ops, and strict tool reliability.",
       "hysteresis_hold": false,
+      "incumbent_present": false,
       "rejected_count": 75,
       "candidates": [
-        {
-          "model_id": "deepseek-v4.1-flash-1017",
-          "family": "deepseek",
-          "effort": "low",
-          "role_score": 63.82,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 55.2,
-          "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": null,
-          "minutes_per_turn": null,
-          "tool_error_pct": 0.466,
-          "caution_flags": [
-            "hacker-news: verbose",
-            "hacker-news: expensive",
-            "hacker-news: high_latency",
-            "hacker-news: effort_regression",
-            "hacker-news: task_failure"
-          ],
-          "providers": {
-            "deepseek": {
-              "model": "deepseek-v4.1-flash-1017",
-              "effort_key": "reasoning_effort"
-            },
-            "opencode": {
-              "model": "opencode/deepseek-v4.1-flash-free",
-              "effort_key": "variant"
-            },
-            "openrouter": {
-              "model": "deepseek/deepseek-v4.1-flash:free",
-              "effort_key": "reasoning.effort"
-            }
-          }
-        },
         {
           "model_id": "deepseek-v4.1-flash-1017",
           "family": "deepseek",

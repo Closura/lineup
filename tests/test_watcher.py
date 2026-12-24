@@ -76,6 +76,51 @@ class WatcherTests(unittest.TestCase):
             self.assertTrue(r2["dispatched"])
             self.assertEqual(r2["changed"], {"priors": "222"})
 
+    def test_restart_with_persisted_config_etag_does_not_crash_on_304(self):
+        with tempfile.TemporaryDirectory() as td:
+            state_path = Path(td) / "state.json"
+            state_path.write_text(
+                json.dumps({"config_etag": '"old-etag"', "sources": {}, "last_dispatch_ts": 0, "last_fingerprint": None}),
+                encoding="utf-8",
+            )
+            w = lw.LineupWatcher(
+                repo="Closura/lineup",
+                branch="master",
+                state_path=state_path,
+                token="fake-token",
+                dry_run=True,
+                node_id="node-a",
+            )
+            seen_etags = []
+
+            def fake_get(url, *, etag=None, **kwargs):
+                seen_etags.append(etag)
+                if etag is not None:
+                    return 304, None, etag, None
+                raw = (REPO_ROOT / "config/sources.yaml").read_bytes()
+                return 200, raw, '"new-etag"', None
+
+            with mock.patch.object(lw, "http_get_conditional", side_effect=fake_get):
+                cfg = w.refresh_config()
+            self.assertIn("tiers", cfg)
+            # First call after restart must NOT send If-None-Match when in-memory cache is empty.
+            self.assertEqual(seen_etags[0], None)
+
+    def test_candidate_tier_never_triggers_dispatch(self):
+        cfg = {
+            "watcher": {"poll_interval_seconds": 90, "dispatch_event_type": "x", "cooldown_seconds": 180},
+            "tiers": {
+                "accepted": {"quantitative": [], "qualitative": []},
+                "provisional": {"quantitative": [], "qualitative": []},
+                "candidate": {
+                    "quantitative": [],
+                    "qualitative": [{"id": "reddit", "url": "https://example.com", "kind": "reddit_json", "triggers_dispatch": True}],
+                },
+            },
+        }
+        _, _, _, targets = lw.load_watch_sources(cfg)
+        self.assertEqual(targets, [])
+
 
 if __name__ == "__main__":
     unittest.main()

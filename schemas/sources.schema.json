@@ -25,7 +25,7 @@
       "properties": {
         "accepted": { "$ref": "#/$defs/tier" },
         "provisional": { "$ref": "#/$defs/tier" },
-        "candidate": { "$ref": "#/$defs/tier" }
+        "candidate": { "$ref": "#/$defs/candidate_tier" }
       }
     }
   },
@@ -39,6 +39,27 @@
         "quantitative": { "type": "array", "items": { "$ref": "#/$defs/source" } },
         "qualitative": { "type": "array", "items": { "$ref": "#/$defs/source" } }
       }
+    },
+    "candidate_tier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "quantitative", "qualitative"],
+      "properties": {
+        "description": { "type": "string" },
+        "quantitative": { "type": "array", "items": { "$ref": "#/$defs/candidate_source" } },
+        "qualitative": { "type": "array", "items": { "$ref": "#/$defs/candidate_source" } }
+      }
+    },
+    "candidate_source": {
+      "allOf": [
+        { "$ref": "#/$defs/source" },
+        {
+          "properties": {
+            "weight": { "const": 0.0 },
+            "triggers_dispatch": { "const": false }
+          }
+        }
+      ]
     },
     "source": {
       "type": "object",

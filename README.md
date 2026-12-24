@@ -11,14 +11,14 @@
 | Branch | Purpose | How It Updates | Who Should Pin To It |
 | --- | --- | --- | --- |
 | **`master`** *(default)* | **Auto-Recommended (Live)** | Updated automatically by GitHub Actions whenever a new model or benchmark/source wave lands (passing deterministic coverage, effort-regression, and schema gates). | Anyone wanting the freshest recommendations immediately without waiting on a human merge. |
-| **`accepted`** | **Verified Production Picks** | Updated **only** via pull request from `master -> accepted` reviewed and merged by Kameron. | Production agent fleets, standing bots, and users who want zero unreviewed churn or prompt-cache thrash. |
+| **`accepted`** | **Verified Production Picks** | Updated **only** via pull request from `master -> accepted` reviewed and merged by repository maintainers. | Production agent fleets, standing bots, and users who want zero unreviewed churn or prompt-cache thrash. |
 
 ---
 
 ## Current Lineup
 
 <!-- LINEUP:AUTOGEN:START -->
-_Snapshot: `2026-12-23` · Channel: `auto-recommended` · Synthesis mode: `3A` · Updated: `2026-12-24T04:47:45Z`_
+_Snapshot: `2026-12-23` · Channel: `auto-recommended` · Synthesis mode: `3A` · Updated: `2026-12-24T05:04:17Z`_
 
 ### Lens: `subs-standard` — Standard Developer Subscriptions
 
@@ -26,13 +26,13 @@ _Snapshot: `2026-12-23` · Channel: `auto-recommended` · Synthesis mode: `3A` �
 | --- | --- | --- | ---: | ---: | --- | --- |
 | `@advisor` | `claude-opus-5.6` | `xhigh` | 98.0 | 2.42¢ | `claude-sonnet-5.6` (high) | anthropic, bedrock, openrouter, vertex |
 | `@heavy` | `claude-opus-5.6` | `high` | 93.9 | 1.58¢ | `gemini-4-helium` (high) | anthropic, bedrock, openrouter, vertex |
-| `@daily` | `gemini-4-helium` | `high` | 89.7 | $0 | `kimi-k3.1` (low) | antigravity, google, openrouter |
-| `@small` | `gemini-4-helium` | `high` | 87.9 | $0 | `kimi-k3.1` (low) | antigravity, google, openrouter |
-| `@design` | `gpt-6.2-astra` | `medium` | 81.4 | 5.31¢ | `gpt-6.2-sol` (low) | codex, openai, openrouter |
-| `@3d` | `gpt-6.2-astra` | `medium` | 97.2 | 5.31¢ | `claude-opus-5.5` (medium) | codex, openai, openrouter |
-| `@writing` | `glm-5.3` | `low` | 85.3 | n/a | `gpt-6.2-astra` (medium) | opencode, openrouter |
-| `@review` | `gpt-6.2-sol` | `medium` | 77.1 | 2.02¢ | `claude-opus-5.5` (medium) | codex, openai, openrouter |
-| `@finance` | `gemini-4-helium` | `high` | 89.2 | $0 | `grok-4.7` (high) | antigravity, google, openrouter |
+| `@daily` | `gemini-4-helium` | `high` | 89.7 | $0 | — | antigravity, google, openrouter |
+| `@small` | `gemini-4-helium` | `high` | 87.9 | $0 | — | antigravity, google, openrouter |
+| `@design` | `gpt-6.2-astra` | `medium` | 77.2 | 5.31¢ | `gpt-6.2-sol` (low) | codex, openai, openrouter |
+| `@3d` | `gpt-6.2-astra` | `medium` | 91.3 | 5.31¢ | `claude-opus-5.5` (medium) | codex, openai, openrouter |
+| `@writing` | `claude-opus-5.5` | `high` | 77.9 | 1.44¢ | `claude-haiku-5.5` (high) | anthropic, bedrock, openrouter, vertex |
+| `@review` | `gpt-6.2-sol` | `medium` | 76.8 | 2.02¢ | `claude-opus-5.5` (medium) | codex, openai, openrouter |
+| `@finance` | `gemini-4-helium` | `high` | 89.2 | $0 | — | antigravity, google, openrouter |
 | `@sre` | `gpt-6.2-astra` | `medium` | 91.6 | 5.31¢ | `gpt-6.1-sol` (medium) | codex, openai, openrouter |
 
 ### Lens: `api-payg` — API Pay-As-You-Go
@@ -40,21 +40,21 @@ _Snapshot: `2026-12-23` · Channel: `auto-recommended` · Synthesis mode: `3A` �
 | Role | #1 Pick | Effort | Score | Est. Cost/Turn | Runner-Up | Providers |
 | --- | --- | --- | ---: | ---: | --- | --- |
 | `@advisor` | `claude-opus-5.6` | `xhigh` | 98.0 | 185.93¢ | `claude-sonnet-5.6` (high) | anthropic, bedrock, openrouter, vertex |
-| `@heavy` | `claude-opus-5.6` | `high` | 93.9 | 121.00¢ | `gemini-4-helium` (high) | anthropic, bedrock, openrouter, vertex |
-| `@daily` | `gemini-4-helium` | `high` | 89.7 | $0 | `kimi-k3.1` (low) | antigravity, google, openrouter |
-| `@small` | `gemini-4-helium` | `high` | 87.9 | $0 | `kimi-k3.1` (low) | antigravity, google, openrouter |
-| `@design` | `claude-fable-5.2` | `high` | 90.0 | 172.97¢ | `gpt-6.2-astra` (medium) | anthropic, openrouter |
-| `@3d` | `gpt-6.2-astra` | `xhigh` | 97.3 | 184.36¢ | `claude-opus-5.5` (medium) | codex, openai, openrouter |
-| `@writing` | `glm-5.3` | `high` | 85.3 | 27.72¢ | `kimi-k3.1` (low) | opencode, openrouter |
-| `@review` | `gpt-6.2-astra` | `medium` | 85.3 | 81.29¢ | `gpt-6.2-sol` (medium) | codex, openai, openrouter |
-| `@finance` | `gemini-4-helium` | `high` | 89.2 | $0 | `grok-4.7` (high) | antigravity, google, openrouter |
-| `@sre` | `gpt-6.3-astra` | `medium` | 96.7 | 109.58¢ | `gpt-6.2-astra` (medium) | codex, openai, openrouter |
+| `@heavy` | `claude-opus-5.6` | `high` | 93.9 | 121.00¢ | `claude-sonnet-5.6` (medium) | anthropic, bedrock, openrouter, vertex |
+| `@daily` | `gemini-4-neon` | `low` | 67.9 | 26.06¢ | `gpt-6.1-terra` (high) | antigravity, google, openrouter, vertex |
+| `@small` | `gpt-6.1-terra` | `medium` | 61.1 | 10.22¢ | `glm-5.3-flash` (low) | codex, openai, openrouter |
+| `@design` | `claude-fable-5.2` | `high` | 85.0 | 172.97¢ | `gpt-6.2-astra` (medium) | anthropic, openrouter |
+| `@3d` | `gpt-6.2-astra` | `xhigh` | 93.8 | 184.36¢ | `claude-opus-5.5` (medium) | codex, openai, openrouter |
+| `@writing` | `glm-5.3` | `high` | 80.2 | 27.72¢ | `claude-haiku-5.5` (high) | opencode, openrouter |
+| `@review` | `gpt-6.2-astra` | `medium` | 83.9 | 81.29¢ | `gpt-6.2-sol` (medium) | codex, openai, openrouter |
+| `@finance` | `claude-opus-5.6` | `medium` | 80.0 | 92.91¢ | `claude-opus-5.5` (medium) | anthropic, bedrock, openrouter, vertex |
+| `@sre` | `gpt-6.3-astra` | `medium` | 93.5 | 109.58¢ | `gpt-6.2-astra` (medium) | codex, openai, openrouter |
 
 ### Lens: `free-tier` — Free Tier ($0)
 
 | Role | #1 Pick | Effort | Score | Est. Cost/Turn | Runner-Up | Providers |
 | --- | --- | --- | ---: | ---: | --- | --- |
-| `@advisor` | `gemini-4-helium` | `xhigh` | 88.0 | $0 | — | antigravity, google, openrouter |
+| `@advisor` | `gemini-4-helium` | `xhigh` | 87.4 | $0 | — | antigravity, google, openrouter |
 | `@heavy` | `gemini-4-helium` | `high` | 88.1 | $0 | — | antigravity, google, openrouter |
 | `@daily` | `gemini-4-helium` | `high` | 89.7 | $0 | — | antigravity, google, openrouter |
 | `@small` | `gemini-4-helium` | `high` | 87.9 | $0 | — | antigravity, google, openrouter |
@@ -63,7 +63,7 @@ _Snapshot: `2026-12-23` · Channel: `auto-recommended` · Synthesis mode: `3A` �
 | `@writing` | _(none eligible)_ | — | — | — | — | — |
 | `@review` | `deepseek-v4.1-flash-1017` | `max` | 51.0 | $0 | — | deepseek, opencode, openrouter |
 | `@finance` | `gemini-4-helium` | `high` | 89.2 | $0 | — | antigravity, google, openrouter |
-| `@sre` | `deepseek-v4.1-flash-1017` | `low` | 63.8 | $0 | `deepseek-v4.1-flash-1017` (max) | deepseek, opencode, openrouter |
+| `@sre` | `deepseek-v4.1-flash-1017` | `max` | 63.8 | $0 | — | deepseek, opencode, openrouter |
 
 ### Staging Queue (Recently Released Models)
 
@@ -89,7 +89,7 @@ _Snapshot: `2026-12-23` · Channel: `auto-recommended` · Synthesis mode: `3A` �
 ## How It Works
 
 1. **Sub-2-Minute 2-Node HA Watcher ([watcher/lineup_watcher.py](watcher/lineup_watcher.py)):**
-   Runs active-active across two independent machines, reading its watch targets directly from [`config/sources.yaml`](config/sources.yaml) on `master`. Polls OpenRouter, MyPriors (`adamholter/priors`), Artificial Analysis, Slopalytics, and curated YouTube RSS feeds every ~90s using `ETag` / `If-Modified-Since`, firing a deduplicated `repository_dispatch` into GitHub Actions the moment a real launch or benchmark update appears.
+   Runs active-active across two independent machines, reading its watch targets directly from [`config/sources.yaml`](config/sources.yaml) on `master`. Polls OpenRouter, MyPriors (`adamholter/priors`), Artificial Analysis, Slopalytics, and curated YouTube feeds every ~90s using `ETag` / `If-Modified-Since`, firing a deduplicated `workflow_dispatch` into GitHub Actions the moment a real launch or benchmark update appears.
 2. **Deterministic Multi-Lens Compiler ([src/lineup/compiler.py](src/lineup/compiler.py)):**
    Compiles three public cost lenses (`subs-standard`, `api-payg`, `free-tier`), enforces minimum benchmark coverage, automatically detects and bans overthinking effort-regression traps (e.g., `gemini-4-neon` at `medium`), applies Pareto filtering + hysteresis, and quarantines Day-0 low-coverage models in `staging_candidates` until real telemetry lands.
 3. **3-Tier Source Registry ([config/sources.yaml](config/sources.yaml)):**

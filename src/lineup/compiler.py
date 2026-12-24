@@ -164,7 +164,7 @@ def effective_cents_for_lens(
         return (True, 0.0) if is_free else (False, None)
     if mode == "api_raw":
         if api_usd is None:
-            return (True, 0.0 if is_free else None)
+            return (True, None)
         return (True, round(api_usd * 100.0, 4))
     if mode == "subscription_multipliers":
         if sub_spec.get("free"):
@@ -331,9 +331,15 @@ def compile_lineup(
                     if not eligible:
                         rejected_count += 1
                         continue
-                    if max_cents is not None and eff_cents is not None and eff_cents > float(max_cents):
-                        rejected_count += 1
-                        continue
+                    # Enforce cost cap strictly when a cap is configured; unmeasured cost cannot bypass paid caps.
+                    if max_cents is not None:
+                        if eff_cents is None:
+                            if lens_spec.get("mode") != "free_only":
+                                rejected_count += 1
+                                continue
+                        elif eff_cents > float(max_cents):
+                            rejected_count += 1
+                            continue
 
                     mins = t3_minutes.get((mid, eff))
                     if max_min is not None and mins is not None and mins > float(max_min):
@@ -350,7 +356,11 @@ def compile_lineup(
                         elif mid in m_best:
                             best_eff = m_best[mid][1]
                             if (mid, best_eff) in ve_pcts:
-                                s_sum += ve_pcts[(mid, best_eff)] * w * 0.85
+                                # Discount inherited score when borrowing from another effort level.
+                                eff_rank_cur = EFFORT_RANK.get(eff, 3)
+                                eff_rank_best = EFFORT_RANK.get(best_eff, 3)
+                                score_factor = 0.94 if eff_rank_cur < eff_rank_best else 0.98
+                                s_sum += (ve_pcts[(mid, best_eff)] * score_factor) * w * 0.85
                                 w_sum += w * 0.85
 
                     cov = w_sum / tot_w if tot_w > 0 else 0.0
@@ -389,6 +399,7 @@ def compile_lineup(
             prev_cands = (prev_roles.get(role_name) or {}).get("candidates") or []
             incumbent_top = prev_cands[0] if prev_cands else None
             hysteresis_hold = False
+            incumbent_present = False
             if incumbent_top and frontier:
                 inc_match = next(
                     (
@@ -399,12 +410,15 @@ def compile_lineup(
                     ),
                     None,
                 )
-                if inc_match and (
-                    frontier[0]["model_id"] != inc_match["model_id"]
-                    or frontier[0]["effort"] != inc_match["effort"]
-                ):
-                    if not should_displace_incumbent(inc_match, frontier[0], min_gain, min_cut):
+                if inc_match:
+                    if (
+                        frontier[0]["model_id"] == inc_match["model_id"]
+                        and frontier[0]["effort"] == inc_match["effort"]
+                    ):
+                        incumbent_present = True
+                    elif not should_displace_incumbent(inc_match, frontier[0], min_gain, min_cut):
                         hysteresis_hold = True
+                        incumbent_present = True
                         frontier = [inc_match] + [
                             x
                             for x in frontier
@@ -415,6 +429,7 @@ def compile_lineup(
                 "layer": rspec["layer"],
                 "summary": rspec.get("summary", ""),
                 "hysteresis_hold": hysteresis_hold,
+                "incumbent_present": incumbent_present,
                 "rejected_count": rejected_count,
                 "candidates": frontier[:top_k],
             }
