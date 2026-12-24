@@ -84,7 +84,7 @@
         "required": ["label", "mode", "roles"],
         "properties": {
           "label": { "type": "string", "minLength": 1 },
-          "mode": { "type": "string", "enum": ["api_raw", "free_only", "subscription_multipliers", "cost_blind"] },
+          "mode": { "type": "string", "enum": ["api_raw", "free_only", "subscription_multipliers", "cost_blind", "speed_first"] },
           "roles": {
             "type": "object",
             "minProperties": 1,
@@ -99,6 +99,18 @@
                 "hysteresis_hold": { "type": "boolean" },
                 "incumbent_present": { "type": "boolean" },
                 "rejected_count": { "type": "integer", "minimum": 0 },
+                "interpretation": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["summary", "why_won", "catch", "when_to_switch", "evidence_points"],
+                  "properties": {
+                    "summary": { "type": "string", "minLength": 1 },
+                    "why_won": { "type": "string" },
+                    "catch": { "type": "string" },
+                    "when_to_switch": { "type": "string" },
+                    "evidence_points": { "type": "array", "items": { "type": "string" } }
+                  }
+                },
                 "candidates": {
                   "type": "array",
                   "items": {
@@ -115,6 +127,8 @@
                       "effective_cents_per_turn": { "type": ["number", "null"] },
                       "api_usd_per_turn": { "type": ["number", "null"] },
                       "minutes_per_turn": { "type": ["number", "null"] },
+                      "output_tok_s": { "type": ["number", "null"] },
+                      "ttft_s": { "type": ["number", "null"] },
                       "tool_error_pct": { "type": ["number", "null"] },
                       "caution_flags": { "type": "array", "items": { "type": "string" } },
                       "failure_triage": {

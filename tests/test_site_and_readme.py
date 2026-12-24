@@ -4,9 +4,15 @@ from __future__ import annotations
 import copy
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from lineup.readme_gen import render_tables_markdown, render_wordmark_svg
+from lineup.readme_gen import (
+    render_lens_table_svg,
+    render_staging_table_svg,
+    render_tables_markdown,
+    render_wordmark_svg,
+)
 from lineup.schema import load_json
 from lineup.site_gen import compute_channel_diffs, write_site_bundle
 
@@ -14,23 +20,45 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 class SiteAndReadmeTests(unittest.TestCase):
-    def test_readme_markdown_uses_disclosures_compact_columns_and_zero_em_dashes(self):
+    def test_readme_markdown_uses_rendered_svg_tables_disclosures_and_zero_em_dashes(self):
         lineup = load_json(REPO_ROOT / "profiles/lineup.json")
         md = render_tables_markdown(lineup, repo_root=REPO_ROOT)
         self.assertIn("### Standard Developer Subscriptions (`subs-standard`)", md)
-        self.assertIn("| Role | #1 Pick | Effort | Score | Cost / Time | Runner-Up |", md)
+        self.assertIn("assets/table-subs-standard-dark.svg", md)
+        self.assertIn("assets/table-subs-standard-light.svg", md)
+        self.assertIn("assets/table-unlimited-dark.svg", md)
+        self.assertIn("assets/table-fast-dark.svg", md)
+        self.assertIn("assets/table-staging-dark.svg", md)
         self.assertIn("<details>", md)
-        self.assertIn("Unlimited (Cost-Blind)", md)
+        self.assertIn("Unlimited (Cost & Time Blind)", md)
+        self.assertIn("Fast (Low Latency)", md)
         self.assertIn("API Pay-As-You-Go", md)
         self.assertIn("Free Tier ($0)", md)
         self.assertIn("Staging Queue", md)
+        self.assertIn("Grounded Role Interpretations", md)
+        self.assertIn("Plaintext Markdown Tables", md)
         self.assertIn("`@vision`", md)
         self.assertIn("Historical Replay Scorecard", md)
         self.assertNotIn("—", md)
-        # Staging queue must display human-readable model names rather than raw cryptic Priors slugs.
-        for s in lineup.get("staging_candidates", [])[:12]:
-            if s.get("name"):
-                self.assertIn(f"**{s['name']}**", md)
+
+    def test_rendered_svg_tables_are_valid_xml_with_lab_logos_and_readable_staging_names(self):
+        lineup = load_json(REPO_ROOT / "profiles/lineup.json")
+        for lname in ("subs-standard", "unlimited", "fast", "api-payg", "free-tier"):
+            for theme in ("light", "dark"):
+                svg = render_lens_table_svg(lineup, lname, theme)
+                root = ET.fromstring(svg)
+                self.assertTrue(root.tag.endswith("svg"))
+                self.assertIn("@advisor", svg)
+                self.assertIn("@vision", svg)
+                self.assertNotIn("—", svg)
+        for theme in ("light", "dark"):
+            stg_svg = render_staging_table_svg(lineup, theme)
+            root = ET.fromstring(stg_svg)
+            self.assertTrue(root.tag.endswith("svg"))
+            self.assertNotIn("—", stg_svg)
+            for s in lineup.get("staging_candidates", [])[:6]:
+                if s.get("name"):
+                    self.assertIn(s["name"][:24], stg_svg)
 
     def test_wordmark_svgs_render_transparent_for_light_and_dark_themes(self):
         light = render_wordmark_svg("light")

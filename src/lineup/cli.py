@@ -11,6 +11,7 @@ from typing import Any, Dict, List
 import yaml
 
 from lineup.compiler import compile_lineup, merge_local_eval_overlays
+from lineup.interpret import attach_interpretations
 from lineup.orch_eval import (
     estimate_token_budget,
     make_mock_callers,
@@ -117,6 +118,7 @@ def cmd_compile(args: argparse.Namespace) -> int:
         min_cost_reduction_pct=min_cut,
     )
     lineup = attach_failure_triage(lineup, snapshot, failure_modes_cfg)
+    lineup = attach_interpretations(lineup, snapshot, roles_cfg)
 
     errs = validate_json_schema(lineup, root / "schemas/lineup.schema.json")
     if errs:

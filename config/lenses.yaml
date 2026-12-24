@@ -1,10 +1,9 @@
 version: 1
 description: >-
-  Public cost lenses so every user can consume rankings matched to how they pay:
-  api-payg (raw API $/turn), free-tier ($0 models only), subs-standard
-  (common flat-rate developer subscriptions such as Claude Max, ChatGPT Pro,
-  Google AI Ultra, SuperGrok, and OpenCode Free), and unlimited (cost-blind
-  best quality per role assuming money and usage limits do not matter).
+  Public lenses so every user can consume rankings matched to how they pay and wait:
+  subs-standard (common flat-rate developer subscriptions), unlimited (cost- and
+  time-blind pure peak quality), fast (wall-clock time-per-turn low-latency lens),
+  api-payg (raw API $/turn), and free-tier ($0 models only).
 
 lenses:
   api-payg:
@@ -18,9 +17,14 @@ lenses:
     description: "Zero-cost models available on free tiers (OpenCode Zen Free, OpenRouter :free, Gemini Free Tier)."
 
   unlimited:
-    label: "Unlimited (Cost-Blind)"
+    label: "Unlimited (Cost & Time Blind)"
     mode: cost_blind
-    description: "Pure best-quality pick per role assuming unlimited budget and usage (no cost caps; interactive latency gates apply only to speed-sensitive roles)."
+    description: "Pure peak quality per role assuming budget, usage limits, and turn latency do not matter."
+
+  fast:
+    label: "Fast (Low Latency)"
+    mode: speed_first
+    description: "Strict wall-clock time-per-turn caps (t3-turn-time) with time-Pareto pruning for rapid interactive loops."
 
   subs-standard:
     label: "Standard Developer Subscriptions"

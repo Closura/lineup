@@ -1,8 +1,8 @@
 version: 1
 description: >-
   Declarative role benchmark mixes, reliability/cost gates, overthinking guards,
-  hysteresis rules, and new-model staging rules compiled across public cost lenses
-  (api-payg, free-tier, subs-standard, unlimited).
+  hysteresis rules, and new-model staging rules compiled across public lenses
+  (subs-standard, unlimited, fast, api-payg, free-tier).
 
 global_gates:
   min_measured_coverage: 0.50
@@ -29,7 +29,9 @@ roles:
       api-payg: 450.0
       free-tier: 0.0
       unlimited: null
+      fast: null
     max_minutes_per_turn: 11.0
+    fast_max_minutes_per_turn: 4.0
     max_tool_error_pct: 1.5
     weights:
       aa-frontiercode-2-0: 20
@@ -49,7 +51,9 @@ roles:
       api-payg: 230.0
       free-tier: 0.0
       unlimited: null
+      fast: null
     max_minutes_per_turn: 6.5
+    fast_max_minutes_per_turn: 4.0
     max_tool_error_pct: 1.5
     weights:
       aa-frontiercode-2-0: 25
@@ -68,7 +72,9 @@ roles:
       api-payg: 260.0
       free-tier: 0.0
       unlimited: null
+      fast: null
     max_minutes_per_turn: 8.0
+    fast_max_minutes_per_turn: 4.0
     max_tool_error_pct: 1.5
     weights:
       colleague-bench: 25
@@ -80,14 +86,15 @@ roles:
 
   daily:
     layer: A
-    speed_sensitive: true
     summary: "Fast, reliable everyday coding, Q&A, and interactive tool use."
     max_effective_cents_per_turn:
       subs-standard: 1.5
       api-payg: 60.0
       free-tier: 0.0
       unlimited: null
+      fast: null
     max_minutes_per_turn: 3.5
+    fast_max_minutes_per_turn: 2.5
     max_tool_error_pct: 2.0
     weights:
       aa-frontiercode-2-0: 20
@@ -98,7 +105,6 @@ roles:
 
   small:
     layer: A
-    speed_sensitive: true
     summary: "High-volume mechanical tasks, triage, classification, and fast subagents."
     prefer_free_or_sub_cent: true
     max_effective_cents_per_turn:
@@ -106,7 +112,9 @@ roles:
       api-payg: 12.0
       free-tier: 0.0
       unlimited: null
+      fast: null
     max_minutes_per_turn: 4.0
+    fast_max_minutes_per_turn: 2.5
     max_tool_error_pct: 2.5
     weights:
       aa-frontiercode-2-0: 30
@@ -122,7 +130,9 @@ roles:
       api-payg: 200.0
       free-tier: 0.0
       unlimited: null
+      fast: null
     max_minutes_per_turn: 6.5
+    fast_max_minutes_per_turn: 4.0
     max_tool_error_pct: 1.5
     weights:
       arena-webdev: 25
@@ -140,7 +150,9 @@ roles:
       api-payg: 300.0
       free-tier: 0.0
       unlimited: null
+      fast: null
     max_minutes_per_turn: 8.0
+    fast_max_minutes_per_turn: 4.0
     max_tool_error_pct: 1.5
     weights:
       aa-3d: 40
@@ -156,7 +168,9 @@ roles:
       api-payg: 200.0
       free-tier: 0.0
       unlimited: null
+      fast: null
     max_minutes_per_turn: 6.0
+    fast_max_minutes_per_turn: 4.0
     max_tool_error_pct: 2.0
     weights:
       arena-text-creative-writing: 40
@@ -173,7 +187,9 @@ roles:
       api-payg: 150.0
       free-tier: 0.0
       unlimited: null
+      fast: null
     max_minutes_per_turn: 6.0
+    fast_max_minutes_per_turn: 4.0
     max_tool_error_pct: 1.5
     weights:
       bsbench-v2: 25
@@ -190,7 +206,9 @@ roles:
       api-payg: 150.0
       free-tier: 0.0
       unlimited: null
+      fast: null
     max_minutes_per_turn: 6.0
+    fast_max_minutes_per_turn: 4.0
     max_tool_error_pct: 1.5
     weights:
       vals-finance-index: 25
@@ -207,7 +225,9 @@ roles:
       api-payg: 200.0
       free-tier: 0.0
       unlimited: null
+      fast: null
     max_minutes_per_turn: 6.0
+    fast_max_minutes_per_turn: 4.0
     max_tool_error_pct: 1.0
     weights:
       vals-srebench: 35
@@ -223,7 +243,9 @@ roles:
       api-payg: 200.0
       free-tier: 0.0
       unlimited: null
+      fast: null
     max_minutes_per_turn: 7.0
+    fast_max_minutes_per_turn: 4.0
     max_tool_error_pct: 1.5
     weights:
       aa-mka: 25

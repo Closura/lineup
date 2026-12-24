@@ -276,32 +276,39 @@ class CompilerTests(unittest.TestCase):
         self.assertGreater(helium["effective_cents_per_turn"], 0.0)
         self.assertIsNotNone(helium["minutes_per_turn"])
 
-    def test_cost_blind_unlimited_lens_lifts_cost_and_deep_latency_but_guards_speed_roles(self):
+    def test_unlimited_lens_is_cost_and_time_blind_while_fast_lens_enforces_latency_caps(self):
         snap = _mini_snapshot()
-        snap["models"].append(
-            {"id": "claude-opus-5.6", "name": "Claude Opus 5.6", "labId": "anthropic", "releaseDate": "2026-12-21", "openWeights": False}
+        snap["models"].extend(
+            [
+                {"id": "claude-opus-5.6", "name": "Claude Opus 5.6", "labId": "anthropic", "releaseDate": "2026-12-21", "openWeights": False},
+                {"id": "claude-sonnet-5.6", "name": "Claude Sonnet 5.6", "labId": "anthropic", "releaseDate": "2026-12-21", "openWeights": False},
+                {"id": "kimi-k3.2-flash", "name": "Kimi K3.2 Flash", "labId": "moonshot", "releaseDate": "2026-12-10", "openWeights": True},
+            ]
         )
         snap["variants"].extend(
             [
                 {"id": "claude-opus-5.6@high", "modelId": "claude-opus-5.6", "effort": "high"},
                 {"id": "claude-opus-5.6@max", "modelId": "claude-opus-5.6", "effort": "max"},
+                {"id": "claude-sonnet-5.6@low", "modelId": "claude-sonnet-5.6", "effort": "low"},
                 {"id": "kimi-k3.2-flash@max", "modelId": "kimi-k3.2-flash", "effort": "max"},
             ]
-        )
-        snap["models"].append(
-            {"id": "kimi-k3.2-flash", "name": "Kimi K3.2 Flash", "labId": "moonshot", "releaseDate": "2026-12-10", "openWeights": True}
         )
         for bid in ("aa-frontiercode-2-0", "aa-terminalbench-v4-1", "frontierswe-v2", "aa-automationbench-aa", "aa-briefcase", "aa-omniscience-v1-1-non-hallucination"):
             snap["observations"].append({"benchmarkId": bid, "variantId": "claude-opus-5.6@high", "value": 88.0})
             snap["observations"].append({"benchmarkId": bid, "variantId": "claude-opus-5.6@max", "value": 96.0})
+            snap["observations"].append({"benchmarkId": bid, "variantId": "claude-sonnet-5.6@low", "value": 78.0})
             snap["observations"].append({"benchmarkId": bid, "variantId": "kimi-k3.2-flash@max", "value": 82.0})
         snap["observations"].extend(
             [
                 {"benchmarkId": "openrouter-tool-errors", "variantId": "claude-opus-5.6@max", "value": 0.4},
+                {"benchmarkId": "openrouter-tool-errors", "variantId": "claude-sonnet-5.6@low", "value": 0.4},
                 {"benchmarkId": "openrouter-tool-errors", "variantId": "kimi-k3.2-flash@max", "value": 0.4},
+                {"benchmarkId": "aa-output-speed", "variantId": "claude-sonnet-5.6@low", "value": 170.0},
                 {"benchmarkId": "t3-turn-time", "variantId": "claude-opus-5.6@high", "costUsd": 1.2, "durationSec": 350},
-                # Exceeds api-payg ($4.50) and advisor time (11m) caps, but should win unlimited!
+                # Exceeds api-payg ($4.50) and time caps, but should win unlimited on BOTH @advisor and @daily!
                 {"benchmarkId": "t3-turn-time", "variantId": "claude-opus-5.6@max", "costUsd": 9.5, "durationSec": 1500},
+                # Fast turn time (1.25m <= 2.5m fast cap on @daily, strictly faster than mini-snapshot incumbents).
+                {"benchmarkId": "t3-turn-time", "variantId": "claude-sonnet-5.6@low", "costUsd": 0.22, "durationSec": 75},
             ]
         )
         roles = load_yaml(REPO_ROOT / "config/roles.yaml")
@@ -310,16 +317,40 @@ class CompilerTests(unittest.TestCase):
         overrides = load_yaml(REPO_ROOT / "config/overrides.yaml")
         lineup = compile_lineup(snap, roles, models, lenses, overrides)
 
-        # Unlimited unlocks @max on non-speed-sensitive @advisor and keeps only 1 best effort per model.
+        # Unlimited is truly cost- and time-blind: @max wins both @advisor AND @daily, 1 effort per model.
         unlim_adv = lineup["lenses"]["unlimited"]["roles"]["advisor"]["candidates"]
         opus_entries = [c for c in unlim_adv if c["model_id"] == "claude-opus-5.6"]
         self.assertEqual(len(opus_entries), 1)
         self.assertEqual(opus_entries[0]["effort"], "max")
-
-        # Speed-sensitive @daily still rejects slow @max and unmeasured-latency kimi-k3.2-flash.
         unlim_daily = lineup["lenses"]["unlimited"]["roles"]["daily"]["candidates"]
-        self.assertFalse(any(c["model_id"] == "claude-opus-5.6" for c in unlim_daily))
-        self.assertFalse(any(c["model_id"] == "kimi-k3.2-flash" for c in unlim_daily))
+        self.assertEqual(unlim_daily[0]["model_id"], "claude-opus-5.6")
+        self.assertEqual(unlim_daily[0]["effort"], "max")
+
+        # Fast lens strictly enforces fast_max_minutes_per_turn (2.5m on @daily) and requires measured latency.
+        fast_daily = lineup["lenses"]["fast"]["roles"]["daily"]["candidates"]
+        self.assertTrue(any(c["model_id"] == "claude-sonnet-5.6" and c["effort"] == "low" for c in fast_daily))
+        self.assertFalse(any(c["model_id"] == "claude-opus-5.6" for c in fast_daily))
+        self.assertFalse(any(c["model_id"] == "kimi-k3.2-flash" for c in fast_daily))
+        sonnet_fast = next(c for c in fast_daily if c["model_id"] == "claude-sonnet-5.6")
+        self.assertEqual(sonnet_fast["output_tok_s"], 170.0)
+
+    def test_interpretations_attach_grounded_evidence_for_every_role(self):
+        from lineup.interpret import attach_interpretations
+
+        snap = _mini_snapshot()
+        roles = load_yaml(REPO_ROOT / "config/roles.yaml")
+        models = load_yaml(REPO_ROOT / "config/models.yaml")
+        lenses = load_yaml(REPO_ROOT / "config/lenses.yaml")
+        overrides = load_yaml(REPO_ROOT / "config/overrides.yaml")
+        lineup = compile_lineup(snap, roles, models, lenses, overrides)
+        lineup = attach_interpretations(lineup, snap, roles)
+        for lname, ldata in lineup["lenses"].items():
+            for rname, rdata in ldata["roles"].items():
+                interp = rdata.get("interpretation")
+                self.assertIsInstance(interp, dict, f"Missing interpretation for {lname}/{rname}")
+                for key in ("summary", "why_won", "catch", "when_to_switch"):
+                    self.assertTrue(interp.get(key), f"Empty {key} for {lname}/{rname}")
+                    self.assertNotIn("—", interp[key])
 
     def test_staging_excludes_anonymous_and_pre_rl_checkpoints(self):
         snap = _mini_snapshot()

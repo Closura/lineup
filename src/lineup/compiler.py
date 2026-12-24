@@ -292,7 +292,7 @@ def effective_cents_for_lens(
 
     if mode == "free_only":
         return (True, 0.0) if is_free_tier else (False, None)
-    if mode in ("api_raw", "cost_blind"):
+    if mode in ("api_raw", "cost_blind", "speed_first"):
         if api_usd is None:
             return (True, None)
         return (True, round(api_usd * 100.0, 4))
@@ -342,6 +342,46 @@ def filter_pareto_dominated(
                         continue
                     if (other["role_score"] > c_score and o_cost <= c_cost * tol) or (
                         other["role_score"] == c_score and o_cost < c_cost
+                    ):
+                        dominated = True
+                        break
+            if not dominated:
+                kept.append(dict(cand))
+    return kept
+
+
+def filter_time_pareto_dominated(
+    candidates: Sequence[Dict[str, Any]],
+    time_tolerance_pct: float = 2.0,
+    *,
+    by_family: bool = True,
+) -> List[Dict[str, Any]]:
+    """Drop candidates that are both slower and lower-scoring than another candidate."""
+    tol = 1.0 + (time_tolerance_pct / 100.0)
+    groups: List[Sequence[Dict[str, Any]]]
+    if by_family:
+        by_fam: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+        for cand in candidates:
+            by_fam[str(cand.get("family") or cand.get("model_id") or "")].append(cand)
+        groups = list(by_fam.values())
+    else:
+        groups = [candidates]
+
+    kept: List[Dict[str, Any]] = []
+    for group in groups:
+        for cand in group:
+            c_time = cand.get("minutes_per_turn")
+            c_score = cand["role_score"]
+            dominated = False
+            if c_time is not None:
+                for other in group:
+                    if other is cand:
+                        continue
+                    o_time = other.get("minutes_per_turn")
+                    if o_time is None:
+                        continue
+                    if (other["role_score"] > c_score and o_time <= c_time * tol) or (
+                        other["role_score"] == c_score and o_time < c_time
                     ):
                         dominated = True
                         break
@@ -425,6 +465,8 @@ def compile_lineup(
             t3_minutes[(mid, eff)] = round(float(o["value"]), 2)
 
     _, tool_err_by_m = benchmark_percentiles(idx, "openrouter-tool-errors")
+    _, tok_speed_by_m = benchmark_percentiles(idx, "aa-output-speed")
+    _, ttft_by_m = benchmark_percentiles(idx, "aa-ttft")
     priors_sub_mults = extract_priors_subscription_multipliers(idx)
     aa_maps = [benchmark_percentiles(idx, bid)[1] for bid in latest_aa_index_ids(idx)]
 
@@ -452,9 +494,18 @@ def compile_lineup(
             weights: Dict[str, float] = {k: float(v) for k, v in (rspec.get("weights") or {}).items()}
             tot_w = sum(weights.values())
             is_cost_blind = lens_spec.get("mode") == "cost_blind"
-            speed_sensitive = bool(rspec.get("speed_sensitive"))
-            max_cents = None if is_cost_blind else (rspec.get("max_effective_cents_per_turn") or {}).get(lens_name)
-            max_min = rspec.get("max_minutes_per_turn") if (not is_cost_blind or speed_sensitive) else None
+            is_speed_first = lens_spec.get("mode") == "speed_first"
+            max_cents = (
+                None
+                if (is_cost_blind or is_speed_first)
+                else (rspec.get("max_effective_cents_per_turn") or {}).get(lens_name)
+            )
+            if is_cost_blind:
+                max_min = None
+            elif is_speed_first:
+                max_min = rspec.get("fast_max_minutes_per_turn", min(float(rspec.get("max_minutes_per_turn") or 4.0), 4.0))
+            else:
+                max_min = rspec.get("max_minutes_per_turn")
             max_te = rspec.get("max_tool_error_pct")
 
             scored: List[Dict[str, Any]] = []
@@ -509,7 +560,7 @@ def compile_lineup(
                         )
                     if max_min is not None:
                         if mins is None:
-                            if is_cost_blind and speed_sensitive:
+                            if is_speed_first:
                                 rejected_count += 1
                                 continue
                         elif mins > float(max_min):
@@ -547,6 +598,8 @@ def compile_lineup(
                         continue
 
                     role_score = round(s_sum / w_sum, 2)
+                    tok_s_val = tok_speed_by_m[mid][0] if mid in tok_speed_by_m else None
+                    ttft_val = ttft_by_m[mid][0] if mid in ttft_by_m else None
                     model_scored.append(
                         {
                             "model_id": mid,
@@ -558,6 +611,8 @@ def compile_lineup(
                             "effective_cents_per_turn": eff_cents,
                             "api_usd_per_turn": round(api_c, 4) if api_c is not None else None,
                             "minutes_per_turn": mins,
+                            "output_tok_s": round(tok_s_val, 1) if tok_s_val is not None else None,
+                            "ttft_s": round(ttft_val, 2) if ttft_val is not None else None,
                             "tool_error_pct": round(te_val, 3) if te_val is not None else None,
                             "caution_flags": [],
                             "providers": mspec["providers"],
@@ -599,6 +654,16 @@ def compile_lineup(
                         r["role_score"],
                         -(r["minutes_per_turn"] if r["minutes_per_turn"] is not None else 9999.0),
                         -(r["effective_cents_per_turn"] if r["effective_cents_per_turn"] is not None else 9999.0),
+                    ),
+                    reverse=True,
+                )
+            elif is_speed_first:
+                frontier = filter_time_pareto_dominated(scored, pareto_tol, by_family=True)
+                frontier.sort(
+                    key=lambda r: (
+                        r["role_score"],
+                        -(r["minutes_per_turn"] if r["minutes_per_turn"] is not None else 9999.0),
+                        r["output_tok_s"] if r.get("output_tok_s") is not None else 0.0,
                     ),
                     reverse=True,
                 )

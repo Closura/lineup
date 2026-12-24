@@ -17,6 +17,9 @@
     grok: "var(--lab-grok)",
     xai: "var(--lab-grok)",
     minimax: "var(--lab-minimax)",
+    amazon: "var(--lab-amazon)",
+    ant: "var(--lab-ant)",
+    baidu: "var(--lab-baidu)",
   };
 
   const LAB_LABELS = {
@@ -35,6 +38,9 @@
     grok: "xAI",
     xai: "xAI",
     minimax: "MiniMax",
+    amazon: "Amazon",
+    ant: "Ant Group",
+    baidu: "Baidu",
   };
 
   const ROLE_ORDER = [
@@ -105,22 +111,55 @@
   }
 
   function labSvg(family) {
-    const key = String(family || "").toLowerCase();
+    const raw = String(family || "").toLowerCase();
+    let key = raw;
+    if (raw.includes("claude") || raw.includes("anthropic")) key = "claude";
+    else if (raw.includes("openai") || raw.includes("gpt")) key = "openai";
+    else if (raw.includes("gemini") || raw.includes("google")) key = "gemini";
+    else if (raw.includes("deepseek")) key = "deepseek";
+    else if (raw.includes("mistral")) key = "mistral";
+    else if (raw.includes("meta") || raw.includes("muse") || raw.includes("llama")) key = "meta";
+    else if (raw.includes("grok") || raw.includes("xai")) key = "grok";
+    else if (raw.includes("glm") || raw.includes("zhipu")) key = "glm";
+    else if (raw.includes("kimi") || raw.includes("moonshot")) key = "kimi";
+    else if (raw.includes("minimax")) key = "minimax";
+    else if (raw.includes("amazon")) key = "amazon";
+    else if (raw.includes("ant")) key = "ant";
+    else if (raw.includes("baidu")) key = "baidu";
+
     const color = labColor(key);
-    if (key === "claude" || key === "anthropic") {
-      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M5.2 2.5h1.9l3.7 11H8.9l-.8-2.6H4.2l-.8 2.6H1.6l3.6-11Zm2.3 6.8L6.15 4.9 4.8 9.3h2.7ZM10.4 2.5h1.8l2.5 11h-1.8l-2.5-11Z"/></svg></span>`;
+    if (key === "claude") {
+      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M5.1 2.2h2.0l3.7 11.6H8.8l-.8-2.7H4.2l-.8 2.7H1.5L5.1 2.2ZM7.4 9.2L6.1 4.8 4.8 9.2h2.6ZM10.4 2.2h2.0l2.6 11.6h-2.0L10.4 2.2Z"/></svg></span>`;
     }
     if (key === "openai") {
-      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35"><circle cx="8" cy="8" r="5.6"/><path d="M8 2.4v11.2M3.15 5.2l9.7 5.6M12.85 5.2l-9.7 5.6"/></svg></span>`;
+      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v5.5M12.76 5.25L8 8M12.76 10.75L8 8M8 13.5V8M3.24 10.75L8 8M3.24 5.25L8 8"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none"/></svg></span>`;
     }
-    if (key === "gemini" || key === "google") {
-      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.4c.55 3.65 2.95 6.05 6.6 6.6-3.65.55-6.05 2.95-6.6 6.6-.55-3.65-2.95-6.05-6.6-6.6 3.65-.55 6.05-2.95 6.6-6.6Z"/></svg></span>`;
+    if (key === "gemini") {
+      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.1c.6 3.85 3.05 6.3 6.9 6.9-3.85.6-6.3 3.05-6.9 6.9-.6-3.85-3.05-6.3-6.9-6.9 3.85-.6 6.3-3.05 6.9-6.9Z"/></svg></span>`;
     }
     if (key === "deepseek") {
-      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.2 10.2c1.8-4.8 6.4-6.4 10.2-3.2 1.2 1 1.6 2.5.8 3.6-.9 1.2-3.1 1.4-5.4.8-2.1-.5-3.7.1-5.6-1.2Z"/></svg></span>`;
+      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><path d="M2.0 10.4c1.6-4.8 6.4-6.4 10.3-3.3 1.2 1.0 1.6 2.5.8 3.6-.9 1.2-3.0 1.5-5.3.9-2.2-.5-3.8.2-5.8-1.2Z"/><circle cx="10.4" cy="8.1" r="1.0" fill="currentColor" stroke="none"/></svg></span>`;
+    }
+    if (key === "mistral") {
+      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="1.8" y="2.8" width="2.4" height="2.4"/><rect x="11.8" y="2.8" width="2.4" height="2.4"/><rect x="1.8" y="5.6" width="4.8" height="2.4"/><rect x="9.4" y="5.6" width="4.8" height="2.4"/><rect x="1.8" y="8.4" width="12.4" height="2.2"/><rect x="1.8" y="11.0" width="2.4" height="2.4"/><rect x="6.8" y="11.0" width="2.4" height="2.4"/><rect x="11.8" y="11.0" width="2.4" height="2.4"/></svg></span>`;
     }
     if (key === "meta") {
-      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.2 9.2c0-2.6 1.5-4.4 3.1-4.4 1.5 0 2.7 1.8 2.7 3.2s1.2 3.2 2.7 3.2c1.6 0 3.1-1.8 3.1-4.4 0-2.6-1.5-4.4-3.1-4.4-1.5 0-2.7 1.8-2.7 3.2S6.8 8.8 5.3 8.8c-1.6 0-3.1-1.8-3.1-4.4Z" transform="translate(0 1.4)"/></svg></span>`;
+      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.0 9.6c0-2.6 1.5-4.4 3.1-4.4 1.4 0 2.6 1.8 2.9 3.2.3 1.4 1.5 3.2 2.9 3.2 1.6 0 3.1-1.8 3.1-4.4 0-2.6-1.5-4.4-3.1-4.4-1.4 0-2.6 1.8-2.9 3.2-.3 1.4-1.5 3.2-2.9 3.2-1.6 0-3.1-1.8-3.1-4.4Z" transform="translate(0 1.2)"/></svg></span>`;
+    }
+    if (key === "grok") {
+      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><circle cx="8" cy="8" r="5.3" stroke-width="1.5"/><path stroke-width="1.8" stroke-linecap="round" d="M4.2 12.6L12.4 2.8"/></svg></span>`;
+    }
+    if (key === "glm") {
+      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.0 3.5h10.0L3.0 12.5h10.0"/></svg></span>`;
+    }
+    if (key === "kimi") {
+      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M9.8 2.4a5.8 5.8 0 1 0 3.8 10.1 4.6 4.6 0 1 1-3.8-10.1Z"/><circle cx="12.2" cy="4.4" r="1.2"/></svg></span>`;
+    }
+    if (key === "minimax") {
+      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="2.2" y="5.5" width="2.2" height="5.5" rx="1"/><rect x="5.4" y="3.0" width="2.2" height="10.0" rx="1"/><rect x="8.6" y="4.5" width="2.2" height="7.5" rx="1"/><rect x="11.8" y="6.2" width="2.2" height="4.2" rx="1"/></svg></span>`;
+    }
+    if (key === "amazon") {
+      return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 9.8c3.3 2.5 7.7 2.5 11.0 0"/><path d="M11.0 8.5l2.6 1.2-1.2 2.4"/><circle cx="8" cy="5.4" r="2.2" fill="currentColor" stroke="none"/></svg></span>`;
     }
     const mono = (key || "?").slice(0, 2).toUpperCase();
     return `<span class="lab-mark" style="color:${color}" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="8" y="11" text-anchor="middle" font-size="7.5" font-family="IBM Plex Mono, monospace" fill="currentColor">${esc(mono)}</text></svg></span>`;
@@ -566,9 +605,13 @@
           ? `<span class="caution-badge ${flags.length >= 10 ? "warn" : "note"}" title="Cited qualitative watchouts from community dossiers">${flags.length} note${flags.length === 1 ? "" : "s"}</span>`
           : `<span class="caution-badge clean">clean</span>`;
         const fillW = Math.max(4, Math.min(100, Math.round(top.role_score || 0)));
+        const isSpeedLens = ldata && ldata.mode === "speed_first";
+        const metricText = isSpeedLens
+          ? fmtTime(top.minutes_per_turn) + (top.output_tok_s != null ? " · " + Math.round(top.output_tok_s) + " t/s" : "")
+          : fmtCost(top.effective_cents_per_turn) + (top.minutes_per_turn != null ? " · " + fmtTime(top.minutes_per_turn) : "");
         return `
-          <tr class="${isSel ? "selected" : ""}" data-role="${esc(r)}">
-            <td>
+          <tr class="${isSel ? "selected" : ""}" data-role="${esc(r)}" style="--row-lab:${labColor(top.family)}">
+            <td class="row-lab-cell">
               <div class="role-cell">
                 <span class="role-handle">@${esc(r)}${hasDiff ? '<span class="diff-dot" title="Differs from accepted"></span>' : ""}</span>
                 <span class="role-layer">${layerLabel}</span>
@@ -582,9 +625,9 @@
             </td>
             <td class="c col-effort-sm"><span class="effort-chip">${esc(top.effort)}</span></td>
             <td class="r"><span class="score-num num">${top.role_score.toFixed(1)}</span></td>
-            <td class="r mono-muted num">${esc(fmtCost(top.effective_cents_per_turn))}</td>
+            <td class="r mono-muted num cost-time-cell">${esc(metricText)}</td>
             <td class="c col-hide-sm">${cautionHtml}</td>
-            <td class="runner-cell col-hide-sm">${alt ? esc(prettyModelName(alt.model_id) + " · " + alt.effort) : "-"}</td>
+            <td class="runner-cell col-hide-sm">${alt ? `<span class="runner-line" title="${esc(prettyModelName(alt.model_id) + " · " + alt.effort)}">${labSvg(alt.family)}<span class="runner-name">${esc(prettyModelName(alt.model_id) + " · " + alt.effort)}</span></span>` : "-"}</td>
             <td class="r col-arrow-sm"><span class="row-arrow">&rarr;</span></td>
           </tr>`;
       })
@@ -731,7 +774,7 @@
                   <th>#1 Pick</th>
                   <th class="c col-effort-sm">Effort</th>
                   <th class="r">Score</th>
-                  <th class="r">Cost</th>
+                  <th class="r">${ldata && ldata.mode === "speed_first" ? "Time / Speed" : "Cost / Time"}</th>
                   <th class="c col-hide-sm">Watchouts</th>
                   <th class="col-hide-sm">Runner-Up</th>
                   <th class="col-arrow-sm"></th>
@@ -756,9 +799,30 @@
     const cands = roleData.candidates || [];
     const ldata = activeLensData() || {};
     const isCostBlind = ldata.mode === "cost_blind";
-    const cap = isCostBlind ? null : (roleMeta.max_effective_cents_per_turn || {})[state.lens];
-    const maxTime = !isCostBlind || roleMeta.speed_sensitive ? roleMeta.max_minutes_per_turn : null;
+    const isSpeedFirst = ldata.mode === "speed_first";
+    const cap = isCostBlind || isSpeedFirst ? null : (roleMeta.max_effective_cents_per_turn || {})[state.lens];
+    const maxTime = isCostBlind
+      ? null
+      : isSpeedFirst
+      ? (roleMeta.fast_max_minutes_per_turn != null ? roleMeta.fast_max_minutes_per_turn : Math.min(Number(roleMeta.max_minutes_per_turn || 4.0), 4.0))
+      : roleMeta.max_minutes_per_turn;
     const maxErr = roleMeta.max_tool_error_pct;
+
+    const interp = roleData.interpretation || null;
+    const interpHtml = interp
+      ? `<div class="interp-card">
+          <div class="interp-head">
+            <span class="sec-label">Grounded Interpretation</span>
+            <span class="sec-note">live snapshot evidence</span>
+          </div>
+          <p class="interp-summary">${esc(interp.summary || "")}</p>
+          <div class="interp-rows">
+            ${interp.why_won ? `<div class="interp-row"><span class="interp-k">Why #1</span><span class="interp-v">${esc(interp.why_won)}</span></div>` : ""}
+            ${interp.catch ? `<div class="interp-row"><span class="interp-k">Catch</span><span class="interp-v">${esc(interp.catch)}</span></div>` : ""}
+            ${interp.when_to_switch ? `<div class="interp-row"><span class="interp-k">Switch</span><span class="interp-v">${esc(interp.when_to_switch)}</span></div>` : ""}
+          </div>
+        </div>`
+      : "";
 
     const diff = (state.bundle.channel_diffs || []).find((d) => d.lens === state.lens && d.role === roleName);
     const diffHtml = diff
@@ -963,10 +1027,12 @@
           <span class="constraint-v num">${esc(maxTime != null ? maxTime + "m" : "none")}</span>
         </div>
         <div class="constraint-box">
-          <span class="constraint-k">Tool Error</span>
-          <span class="constraint-v num">${esc(maxErr != null ? "<=" + maxErr + "%" : "none")}</span>
+          <span class="constraint-k">Speed</span>
+          <span class="constraint-v num">${esc(activeCand && activeCand.output_tok_s != null ? Math.round(activeCand.output_tok_s) + " t/s" : (maxErr != null ? "<=" + maxErr + "% err" : "none"))}</span>
         </div>
       </div>
+
+      ${interpHtml}
 
       <div>
         <div class="sec-head">
