@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Closura Lineup: Which AI model, at what effort setting, on which provider, for each job. Auto-updated within minutes of every launch and empirically backtested."
+    />
+    <title>Lineup · AI model profiles by role, effort, and cost</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = window.localStorage && localStorage.getItem("closura-lineup-theme");
+          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="brand-cluster">
+          <a href="#lineup" class="wordmark" id="brand-home" aria-label="Closura Lineup home">
+            l<i>i</i>neup
+          </a>
+          <span class="brand-sub">Closura</span>
+        </div>
+
+        <nav class="primary-tabs" aria-label="Primary sections">
+          <button type="button" class="nav-tab active" data-view="lineup">Lineup</button>
+          <button type="button" class="nav-tab" data-view="frontier">Frontier</button>
+          <button type="button" class="nav-tab" data-view="dossiers">Dossiers</button>
+          <button type="button" class="nav-tab" data-view="replay">Replay</button>
+          <button type="button" class="nav-tab" data-view="staging">Staging</button>
+        </nav>
+
+        <div class="header-controls">
+          <div class="seg-group" id="channel-control" role="group" aria-label="Branch channel">
+            <button type="button" class="seg-btn active" data-channel="master" title="Auto-recommended live branch">
+              <span class="status-dot live"></span>master
+            </button>
+            <button type="button" class="seg-btn" data-channel="accepted" title="Verified production picks branch">
+              accepted
+            </button>
+          </div>
+
+          <div class="seg-group" id="lens-control" role="group" aria-label="Cost lens">
+            <button type="button" class="seg-btn active" data-lens="subs-standard">Subs</button>
+            <button type="button" class="seg-btn" data-lens="api-payg">API</button>
+            <button type="button" class="seg-btn" data-lens="free-tier">Free</button>
+          </div>
+
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <a
+            class="repo-link"
+            href="https://github.com/Closura/lineup"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Closura/lineup repository"
+            aria-label="Closura/lineup on GitHub"
+          >
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+            </svg>
+            <span class="repo-link-text">GitHub</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell" id="app-root">
+      <div class="loading-state">Loading lineup telemetry...</div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <details class="method-details">
+          <summary>Methodology, two-branch contract, and raw endpoints</summary>
+          <div class="method-grid">
+            <div class="method-col">
+              <h4>Two-Branch Model</h4>
+              <p>
+                <strong>master</strong> is the live auto-recommended branch updated by GitHub Actions within minutes of a launch via a 2-node HA external watcher.
+                <strong>accepted</strong> is the verified production branch updated only through reviewed <code>master -&gt; accepted</code> promotion PRs.
+              </p>
+            </div>
+            <div class="method-col">
+              <h4>Deterministic Gates &amp; Anti-Overthinking</h4>
+              <p>
+                Every model must pass minimum benchmark coverage (50%+), tool-error ceilings, lens cost caps, and Pareto filtering. Effort levels that regress below lower effort levels are banned automatically. Thin Day-0 releases stay quarantined in Staging until real benchmarks land.
+              </p>
+            </div>
+            <div class="method-col">
+              <h4>Direct Consumption (Not a Proxy)</h4>
+              <p>
+                Consume versioned manifests directly from git:
+                <code>profiles/lineup.json</code>, <code>profiles/lineup.yaml</code>, or per-lens JSON under <code>profiles/by-lens/</code>.
+                Quantitative inputs come from MyPriors, Artificial Analysis, Slopalytics, and OpenRouter.
+              </p>
+            </div>
+          </div>
+        </details>
+        <div class="footer-meta">
+          <span id="footer-meta-left">Closura Lineup · Intent-to-model profile registry</span>
+          <span id="footer-meta-right">Data via MyPriors · Artificial Analysis · Slopalytics · OpenRouter</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+
+    <script src="data/bundle.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

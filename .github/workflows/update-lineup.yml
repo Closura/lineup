@@ -58,6 +58,9 @@ jobs:
         run: |
           PYTHONPATH=src python -m lineup.cli fetch-qual --curated-only || echo "WARN: qualitative fetch had partial errors; continuing with existing dossiers."
 
+      - name: Fetch accepted branch for dual-channel site bundle
+        run: git fetch origin accepted:refs/remotes/origin/accepted || true
+
       - name: Compile fresh lineup
         env:
           INPUT_MODE: ${{ github.event.inputs.mode || '' }}
@@ -78,20 +81,20 @@ jobs:
         env:
           TRIGGER_REASON: ${{ github.event.inputs.trigger_reason || github.event.client_payload.trigger_reason || github.event_name }}
         run: |
-          # Safety boundary: automated bot commits may touch ONLY generated profile/dossier/README paths.
-          UNEXPECTED=$(git status --porcelain -uall | cut -c4- | grep -vE '^(profiles/|dossiers/|README\.md$)' || true)
+          # Safety boundary: automated bot commits may touch ONLY generated profile/dossier/README/site-data/banner paths.
+          UNEXPECTED=$(git status --porcelain -uall | cut -c4- | grep -vE '^(profiles/|dossiers/|site/data/|assets/header-(light|dark)\.svg$|README\.md$)' || true)
           if [ -n "$UNEXPECTED" ]; then
             echo "ERROR: unexpected modified paths: $UNEXPECTED" >&2
             exit 1
           fi
-          if git diff --quiet -- profiles/ dossiers/ README.md && [ -z "$(git ls-files --others --exclude-standard profiles/ dossiers/)" ]; then
+          if git diff --quiet -- profiles/ dossiers/ site/data/ assets/ README.md && [ -z "$(git ls-files --others --exclude-standard profiles/ dossiers/ site/data/)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No profile changes detected."
             exit 0
           fi
           git config user.name "closura-lineup-bot"
           git config user.email "bot@closura.ai"
-          git add profiles/ dossiers/ README.md
+          git add profiles/ dossiers/ site/data/ assets/ README.md
           SNAP_DATE=$(python -c 'import json; print(json.load(open("profiles/lineup.json"))["snapshot_date"])')
           SAFE_TRIGGER=$(printf '%s' "$TRIGGER_REASON" | tr -cd 'A-Za-z0-9._:,/-' | cut -c1-80)
           git commit -m "chore(lineup): auto-update recommendations (${SNAP_DATE}) [${SAFE_TRIGGER:-auto}]"

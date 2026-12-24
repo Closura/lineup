@@ -15,6 +15,7 @@ from lineup.qualitative import ingest_qualitative_dossiers
 from lineup.readme_gen import update_readme
 from lineup.replay import run_historical_replay
 from lineup.schema import load_json, load_yaml, validate_json_schema, validate_repo_configs
+from lineup.site_gen import write_site_bundle
 from lineup.sources import load_priors_snapshot
 from lineup.synthesis import apply_synthesis_mode
 
@@ -160,6 +161,10 @@ def cmd_compile(args: argparse.Namespace) -> int:
         if readme_path.exists():
             update_readme(readme_path, lineup)
 
+    if not getattr(args, "skip_site", False):
+        if (root / "site").exists():
+            write_site_bundle(root, master_lineup=lineup)
+
     print(
         f"Compiled Closura Lineup ({lineup['snapshot_date']}, mode={lineup['synthesis_mode']}, "
         f"lenses={len(lineup['lenses'])}, staging={len(lineup['staging_candidates'])})."
@@ -246,6 +251,19 @@ def cmd_fetch_qual(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_build_site(args: argparse.Namespace) -> int:
+    root = _repo_root(args.root)
+    bundle = write_site_bundle(root, include_git_accepted=not args.no_git_accepted)
+    diff_n = len(bundle.get("channel_diffs") or [])
+    print(
+        f"Built site bundle ({bundle.get('snapshot_date')}, "
+        f"dossiers={len(bundle.get('dossiers') or {})}, "
+        f"accepted={'yes' if (bundle.get('channels') or {}).get('accepted') else 'no'}, "
+        f"channel_diffs={diff_n})."
+    )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="lineup", description="Closura Lineup CLI")
     p.add_argument("--root", default=None, help="Repository root (defaults to cwd)")
@@ -261,8 +279,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_cmp.add_argument("--dry-run", action="store_true")
     p_cmp.add_argument("--no-hysteresis", action="store_true")
     p_cmp.add_argument("--skip-readme", action="store_true")
+    p_cmp.add_argument("--skip-site", action="store_true")
     p_cmp.add_argument("--archive-snapshot", action="store_true")
     p_cmp.set_defaults(func=cmd_compile)
+
+    p_site = sub.add_parser("build-site", help="Build static data bundle for the web explorer in site/data/")
+    p_site.add_argument("--no-git-accepted", action="store_true", help="Skip reading accepted branch from git")
+    p_site.set_defaults(func=cmd_build_site)
 
     p_rep = sub.add_parser("replay", help="Run point-in-time historical replay backtest across 3A/3B/3C")
     p_rep.add_argument("--snapshot", default=None, help="Path or URL to Priors snapshot")
