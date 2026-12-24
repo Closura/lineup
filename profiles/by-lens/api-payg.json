@@ -25,7 +25,23 @@
           "api_usd_per_turn": 1.8593,
           "minutes_per_turn": 8.74,
           "tool_error_pct": 0.508,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: nerfed_version",
+            "hacker-news: bad_press",
+            "hacker-news: catastrophic_potential",
+            "hacker-news: without_safeguards",
+            "simon-willison: benchmark_hype_gap",
+            "simon-willison: usage_restrictions",
+            "simon-willison: lead_balloon",
+            "simon-willison: mitigation_policy",
+            "hacker-news: false_positives",
+            "hacker-news: refusals",
+            "hacker-news: unusable",
+            "hacker-news: blocked_research",
+            "hacker-news: long_running_tasks",
+            "simon-willison: code_execution",
+            "simon-willison: malicious_filename"
+          ],
           "providers": {
             "anthropic": {
               "model": "claude-opus-5-6",
@@ -56,7 +72,23 @@
           "api_usd_per_turn": 1.21,
           "minutes_per_turn": 6.04,
           "tool_error_pct": 0.508,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: nerfed_version",
+            "hacker-news: bad_press",
+            "hacker-news: catastrophic_potential",
+            "hacker-news: without_safeguards",
+            "simon-willison: benchmark_hype_gap",
+            "simon-willison: usage_restrictions",
+            "simon-willison: lead_balloon",
+            "simon-willison: mitigation_policy",
+            "hacker-news: false_positives",
+            "hacker-news: refusals",
+            "hacker-news: unusable",
+            "hacker-news: blocked_research",
+            "hacker-news: long_running_tasks",
+            "simon-willison: code_execution",
+            "simon-willison: malicious_filename"
+          ],
           "providers": {
             "anthropic": {
               "model": "claude-opus-5-6",
@@ -87,7 +119,15 @@
           "api_usd_per_turn": 0.8798,
           "minutes_per_turn": 8.11,
           "tool_error_pct": 0.675,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: nerfed_version",
+            "hacker-news: safety_concerns",
+            "hacker-news: bad_press",
+            "hacker-news: detached_from_reality",
+            "simon-willison: usage_restrictions",
+            "simon-willison: lead_balloon",
+            "simon-willison: mitnc_1_0"
+          ],
           "providers": {
             "anthropic": {
               "model": "claude-sonnet-5-6",
@@ -145,7 +185,15 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.059,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
           "providers": {
             "moonshot": {
               "model": "kimi-k3.1",
@@ -153,6 +201,198 @@
             },
             "openrouter": {
               "model": "moonshotai/kimi-k3.1",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "kimi-k3.1",
+          "family": "kimi",
+          "effort": "medium",
+          "role_score": 72.57,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 72.2,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.059,
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
+          "providers": {
+            "moonshot": {
+              "model": "kimi-k3.1",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "moonshotai/kimi-k3.1",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "kimi-k3.1",
+          "family": "kimi",
+          "effort": "xhigh",
+          "role_score": 72.57,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 72.2,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.059,
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
+          "providers": {
+            "moonshot": {
+              "model": "kimi-k3.1",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "moonshotai/kimi-k3.1",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "grok-4.7",
+          "family": "grok",
+          "effort": "medium",
+          "role_score": 54.62,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 85.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.014,
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
+          "providers": {
+            "xai": {
+              "model": "grok-4.7",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "x-ai/grok-4.7",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "grok-4.7",
+          "family": "grok",
+          "effort": "high",
+          "role_score": 54.34,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 96.2,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.014,
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
+          "providers": {
+            "xai": {
+              "model": "grok-4.7",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "x-ai/grok-4.7",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "medium",
+          "role_score": 51.8,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 85.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.57,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "xhigh",
+          "role_score": 51.8,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 85.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.57,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        },
+        {
+          "model_id": "grok-4.7",
+          "family": "grok",
+          "effort": "low",
+          "role_score": 44.77,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 96.2,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.014,
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
+          "providers": {
+            "xai": {
+              "model": "grok-4.7",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "x-ai/grok-4.7",
               "effort_key": "reasoning.effort"
             }
           }
@@ -176,7 +416,23 @@
           "api_usd_per_turn": 1.21,
           "minutes_per_turn": 6.04,
           "tool_error_pct": 0.508,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: nerfed_version",
+            "hacker-news: bad_press",
+            "hacker-news: catastrophic_potential",
+            "hacker-news: without_safeguards",
+            "simon-willison: benchmark_hype_gap",
+            "simon-willison: usage_restrictions",
+            "simon-willison: lead_balloon",
+            "simon-willison: mitigation_policy",
+            "hacker-news: false_positives",
+            "hacker-news: refusals",
+            "hacker-news: unusable",
+            "hacker-news: blocked_research",
+            "hacker-news: long_running_tasks",
+            "simon-willison: code_execution",
+            "simon-willison: malicious_filename"
+          ],
           "providers": {
             "anthropic": {
               "model": "claude-opus-5-6",
@@ -207,7 +463,23 @@
           "api_usd_per_turn": 0.9291,
           "minutes_per_turn": 4.85,
           "tool_error_pct": 0.508,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: nerfed_version",
+            "hacker-news: bad_press",
+            "hacker-news: catastrophic_potential",
+            "hacker-news: without_safeguards",
+            "simon-willison: benchmark_hype_gap",
+            "simon-willison: usage_restrictions",
+            "simon-willison: lead_balloon",
+            "simon-willison: mitigation_policy",
+            "hacker-news: false_positives",
+            "hacker-news: refusals",
+            "hacker-news: unusable",
+            "hacker-news: blocked_research",
+            "hacker-news: long_running_tasks",
+            "simon-willison: code_execution",
+            "simon-willison: malicious_filename"
+          ],
           "providers": {
             "anthropic": {
               "model": "claude-opus-5-6",
@@ -265,7 +537,15 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.059,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
           "providers": {
             "moonshot": {
               "model": "kimi-k3.1",
@@ -288,7 +568,15 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.059,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
           "providers": {
             "moonshot": {
               "model": "kimi-k3.1",
@@ -297,6 +585,190 @@
             "openrouter": {
               "model": "moonshotai/kimi-k3.1",
               "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "kimi-k3.1",
+          "family": "kimi",
+          "effort": "xhigh",
+          "role_score": 72.38,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 85.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.059,
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
+          "providers": {
+            "moonshot": {
+              "model": "kimi-k3.1",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "moonshotai/kimi-k3.1",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "grok-4.7",
+          "family": "grok",
+          "effort": "medium",
+          "role_score": 69.55,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 85.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.014,
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
+          "providers": {
+            "xai": {
+              "model": "grok-4.7",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "x-ai/grok-4.7",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "grok-4.7",
+          "family": "grok",
+          "effort": "high",
+          "role_score": 67.19,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 97.8,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.014,
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
+          "providers": {
+            "xai": {
+              "model": "grok-4.7",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "x-ai/grok-4.7",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "medium",
+          "role_score": 56.33,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 72.2,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.57,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "xhigh",
+          "role_score": 56.33,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 72.2,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.57,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        },
+        {
+          "model_id": "grok-4.7",
+          "family": "grok",
+          "effort": "low",
+          "role_score": 53.21,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 97.8,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.014,
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
+          "providers": {
+            "xai": {
+              "model": "grok-4.7",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "x-ai/grok-4.7",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "low",
+          "role_score": 42.33,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 82.8,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.57,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
             }
           }
         }
@@ -346,7 +818,15 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.059,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
           "providers": {
             "moonshot": {
               "model": "kimi-k3.1",
@@ -369,7 +849,15 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.059,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
           "providers": {
             "moonshot": {
               "model": "kimi-k3.1",
@@ -392,7 +880,15 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.059,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
           "providers": {
             "moonshot": {
               "model": "kimi-k3.1",
@@ -415,7 +911,12 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.014,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
           "providers": {
             "xai": {
               "model": "grok-4.7",
@@ -424,6 +925,131 @@
             "openrouter": {
               "model": "x-ai/grok-4.7",
               "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "grok-4.7",
+          "family": "grok",
+          "effort": "high",
+          "role_score": 71.0,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.014,
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
+          "providers": {
+            "xai": {
+              "model": "grok-4.7",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "x-ai/grok-4.7",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "medium",
+          "role_score": 62.39,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 68.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.57,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "xhigh",
+          "role_score": 62.39,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 68.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.57,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        },
+        {
+          "model_id": "grok-4.7",
+          "family": "grok",
+          "effort": "low",
+          "role_score": 54.17,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.014,
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
+          "providers": {
+            "xai": {
+              "model": "grok-4.7",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "x-ai/grok-4.7",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "low",
+          "role_score": 42.63,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 80.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.57,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
             }
           }
         }
@@ -473,7 +1099,15 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.059,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
           "providers": {
             "moonshot": {
               "model": "kimi-k3.1",
@@ -496,7 +1130,15 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.059,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
           "providers": {
             "moonshot": {
               "model": "kimi-k3.1",
@@ -519,7 +1161,15 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.059,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
           "providers": {
             "moonshot": {
               "model": "kimi-k3.1",
@@ -542,7 +1192,12 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.014,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
           "providers": {
             "xai": {
               "model": "grok-4.7",
@@ -551,6 +1206,131 @@
             "openrouter": {
               "model": "x-ai/grok-4.7",
               "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "grok-4.7",
+          "family": "grok",
+          "effort": "high",
+          "role_score": 63.85,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.014,
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
+          "providers": {
+            "xai": {
+              "model": "grok-4.7",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "x-ai/grok-4.7",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "medium",
+          "role_score": 58.78,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 63.7,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.57,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "xhigh",
+          "role_score": 58.78,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 63.7,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.57,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        },
+        {
+          "model_id": "grok-4.7",
+          "family": "grok",
+          "effort": "low",
+          "role_score": 47.8,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.014,
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
+          "providers": {
+            "xai": {
+              "model": "grok-4.7",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "x-ai/grok-4.7",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "low",
+          "role_score": 44.09,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 75.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.57,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
             }
           }
         }
@@ -573,7 +1353,11 @@
           "api_usd_per_turn": 1.7297,
           "minutes_per_turn": 5.16,
           "tool_error_pct": 0.223,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: writing_style_terrible",
+            "simon-willison: benchmark_hype_gap"
+          ],
           "providers": {
             "anthropic": {
               "model": "claude-fable-5-2",
@@ -596,7 +1380,15 @@
           "api_usd_per_turn": 0.8129,
           "minutes_per_turn": 2.87,
           "tool_error_pct": 0.149,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: bad_experience",
+            "hacker-news: coherent_english_problems",
+            "hacker-news: legal_text_issues",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: top_ai_image_is_cursed",
+            "hacker-news: inferior_to_anthropic",
+            "hacker-news: diminishing_returns"
+          ],
           "providers": {
             "openai": {
               "model": "gpt-6.2-astra",
@@ -623,7 +1415,10 @@
           "api_usd_per_turn": 0.1861,
           "minutes_per_turn": 2.05,
           "tool_error_pct": 0.278,
-          "caution_flags": [],
+          "caution_flags": [
+            "theo-t3gg: over_engineering",
+            "theo-t3gg: complexity_bloat"
+          ],
           "providers": {
             "openai": {
               "model": "gpt-6.2-sol",
@@ -650,7 +1445,15 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.059,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
           "providers": {
             "moonshot": {
               "model": "kimi-k3.1",
@@ -673,7 +1476,15 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.059,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
           "providers": {
             "moonshot": {
               "model": "kimi-k3.1",
@@ -681,6 +1492,162 @@
             },
             "openrouter": {
               "model": "moonshotai/kimi-k3.1",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "kimi-k3.1",
+          "family": "kimi",
+          "effort": "xhigh",
+          "role_score": 68.24,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 76.5,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.059,
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
+          "providers": {
+            "moonshot": {
+              "model": "kimi-k3.1",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "moonshotai/kimi-k3.1",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "low",
+          "role_score": 53.71,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 68.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.57,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "medium",
+          "role_score": 53.71,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 68.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.57,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "xhigh",
+          "role_score": 53.71,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 68.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.57,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        },
+        {
+          "model_id": "grok-4.7",
+          "family": "grok",
+          "effort": "high",
+          "role_score": 53.07,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 86.5,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.014,
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
+          "providers": {
+            "xai": {
+              "model": "grok-4.7",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "x-ai/grok-4.7",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "grok-4.7",
+          "family": "grok",
+          "effort": "low",
+          "role_score": 50.5,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 86.5,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.014,
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
+          "providers": {
+            "xai": {
+              "model": "grok-4.7",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "x-ai/grok-4.7",
               "effort_key": "reasoning.effort"
             }
           }
@@ -704,7 +1671,15 @@
           "api_usd_per_turn": 1.8436,
           "minutes_per_turn": 7.91,
           "tool_error_pct": 0.149,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: bad_experience",
+            "hacker-news: coherent_english_problems",
+            "hacker-news: legal_text_issues",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: top_ai_image_is_cursed",
+            "hacker-news: inferior_to_anthropic",
+            "hacker-news: diminishing_returns"
+          ],
           "providers": {
             "openai": {
               "model": "gpt-6.2-astra",
@@ -731,7 +1706,15 @@
           "api_usd_per_turn": 0.8129,
           "minutes_per_turn": 2.87,
           "tool_error_pct": 0.149,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: bad_experience",
+            "hacker-news: coherent_english_problems",
+            "hacker-news: legal_text_issues",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: top_ai_image_is_cursed",
+            "hacker-news: inferior_to_anthropic",
+            "hacker-news: diminishing_returns"
+          ],
           "providers": {
             "openai": {
               "model": "gpt-6.2-astra",
@@ -758,7 +1741,15 @@
           "api_usd_per_turn": 1.3112,
           "minutes_per_turn": 5.32,
           "tool_error_pct": 0.149,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: bad_experience",
+            "hacker-news: coherent_english_problems",
+            "hacker-news: legal_text_issues",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: top_ai_image_is_cursed",
+            "hacker-news: inferior_to_anthropic",
+            "hacker-news: diminishing_returns"
+          ],
           "providers": {
             "openai": {
               "model": "gpt-6.2-astra",
@@ -785,7 +1776,20 @@
           "api_usd_per_turn": 0.7469,
           "minutes_per_turn": 3.61,
           "tool_error_pct": 0.609,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: outage",
+            "hacker-news: terrible_writing_style",
+            "hacker-news: ui_scrolling_horrific",
+            "hacker-news: uncertainty_about_fit",
+            "hacker-news: nerfed",
+            "hacker-news: overloaded_servers",
+            "hacker-news: dishonesty",
+            "hacker-news: shadiness",
+            "hacker-news: permission_requests",
+            "simon-willison: cost_per_task",
+            "simon-willison: code_execution_risk",
+            "simon-willison: malicious_filename"
+          ],
           "providers": {
             "anthropic": {
               "model": "claude-opus-5-5",
@@ -815,6 +1819,60 @@
           "effective_cents_per_turn": 0.8507,
           "api_usd_per_turn": 0.0085,
           "minutes_per_turn": 1.73,
+          "tool_error_pct": 0.872,
+          "caution_flags": [],
+          "providers": {
+            "openai": {
+              "model": "gpt-6-luna",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6-luna",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6-luna",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "gpt-6-luna",
+          "family": "openai",
+          "effort": "medium",
+          "role_score": 39.65,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 59.5,
+          "effective_cents_per_turn": 1.6117,
+          "api_usd_per_turn": 0.0161,
+          "minutes_per_turn": 3.64,
+          "tool_error_pct": 0.872,
+          "caution_flags": [],
+          "providers": {
+            "openai": {
+              "model": "gpt-6-luna",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6-luna",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6-luna",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "gpt-6-luna",
+          "family": "openai",
+          "effort": "high",
+          "role_score": 39.65,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 59.5,
+          "effective_cents_per_turn": 3.4008,
+          "api_usd_per_turn": 0.034,
+          "minutes_per_turn": 5.86,
           "tool_error_pct": 0.872,
           "caution_flags": [],
           "providers": {
@@ -943,7 +2001,15 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.059,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
           "providers": {
             "moonshot": {
               "model": "kimi-k3.1",
@@ -952,6 +2018,183 @@
             "openrouter": {
               "model": "moonshotai/kimi-k3.1",
               "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "kimi-k3.1",
+          "family": "kimi",
+          "effort": "medium",
+          "role_score": 78.28,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 85.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.059,
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
+          "providers": {
+            "moonshot": {
+              "model": "kimi-k3.1",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "moonshotai/kimi-k3.1",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "kimi-k3.1",
+          "family": "kimi",
+          "effort": "xhigh",
+          "role_score": 78.28,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 85.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.059,
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
+          "providers": {
+            "moonshot": {
+              "model": "kimi-k3.1",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "moonshotai/kimi-k3.1",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "grok-4.7",
+          "family": "grok",
+          "effort": "low",
+          "role_score": 69.39,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 85.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.014,
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
+          "providers": {
+            "xai": {
+              "model": "grok-4.7",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "x-ai/grok-4.7",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "grok-4.7",
+          "family": "grok",
+          "effort": "medium",
+          "role_score": 69.39,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 85.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.014,
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
+          "providers": {
+            "xai": {
+              "model": "grok-4.7",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "x-ai/grok-4.7",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "grok-4.7",
+          "family": "grok",
+          "effort": "high",
+          "role_score": 68.75,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 88.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.014,
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
+          "providers": {
+            "xai": {
+              "model": "grok-4.7",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "x-ai/grok-4.7",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "claude-haiku-5.5",
+          "family": "claude",
+          "effort": "high",
+          "role_score": 46.78,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 52.0,
+          "effective_cents_per_turn": 4.4566,
+          "api_usd_per_turn": 0.0446,
+          "minutes_per_turn": 3.68,
+          "tool_error_pct": 1.674,
+          "caution_flags": [
+            "hacker-news: pricing_is_weird",
+            "hacker-news: low_token_cutoff",
+            "hacker-news: expensive"
+          ],
+          "providers": {
+            "anthropic": {
+              "model": "claude-haiku-5-5",
+              "effort_key": "effort"
+            },
+            "openrouter": {
+              "model": "anthropic/claude-haiku-5.5",
+              "effort_key": "reasoning.effort"
+            },
+            "bedrock": {
+              "model": "anthropic.claude-haiku-5-5-v1:0",
+              "effort_key": "effort"
             }
           }
         }
@@ -974,7 +2217,15 @@
           "api_usd_per_turn": 0.8129,
           "minutes_per_turn": 2.87,
           "tool_error_pct": 0.149,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: bad_experience",
+            "hacker-news: coherent_english_problems",
+            "hacker-news: legal_text_issues",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: top_ai_image_is_cursed",
+            "hacker-news: inferior_to_anthropic",
+            "hacker-news: diminishing_returns"
+          ],
           "providers": {
             "openai": {
               "model": "gpt-6.2-astra",
@@ -1001,7 +2252,10 @@
           "api_usd_per_turn": 0.3914,
           "minutes_per_turn": 3.84,
           "tool_error_pct": 0.278,
-          "caution_flags": [],
+          "caution_flags": [
+            "theo-t3gg: over_engineering",
+            "theo-t3gg: complexity_bloat"
+          ],
           "providers": {
             "openai": {
               "model": "gpt-6.2-sol",
@@ -1028,7 +2282,10 @@
           "api_usd_per_turn": 0.1861,
           "minutes_per_turn": 2.05,
           "tool_error_pct": 0.278,
-          "caution_flags": [],
+          "caution_flags": [
+            "theo-t3gg: over_engineering",
+            "theo-t3gg: complexity_bloat"
+          ],
           "providers": {
             "openai": {
               "model": "gpt-6.2-sol",
@@ -1055,7 +2312,15 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.059,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
           "providers": {
             "moonshot": {
               "model": "kimi-k3.1",
@@ -1078,7 +2343,15 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.059,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
           "providers": {
             "moonshot": {
               "model": "kimi-k3.1",
@@ -1086,6 +2359,194 @@
             },
             "openrouter": {
               "model": "moonshotai/kimi-k3.1",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "kimi-k3.1",
+          "family": "kimi",
+          "effort": "xhigh",
+          "role_score": 62.21,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 68.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.059,
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
+          "providers": {
+            "moonshot": {
+              "model": "kimi-k3.1",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "moonshotai/kimi-k3.1",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "grok-4.7",
+          "family": "grok",
+          "effort": "medium",
+          "role_score": 60.21,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 68.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.014,
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
+          "providers": {
+            "xai": {
+              "model": "grok-4.7",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "x-ai/grok-4.7",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "grok-4.7",
+          "family": "grok",
+          "effort": "high",
+          "role_score": 59.08,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 71.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.014,
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
+          "providers": {
+            "xai": {
+              "model": "grok-4.7",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "x-ai/grok-4.7",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "grok-4.7",
+          "family": "grok",
+          "effort": "low",
+          "role_score": 56.44,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 74.8,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.014,
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
+          "providers": {
+            "xai": {
+              "model": "grok-4.7",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "x-ai/grok-4.7",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "medium",
+          "role_score": 55.87,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 68.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.57,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "xhigh",
+          "role_score": 55.87,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 68.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.57,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        },
+        {
+          "model_id": "gpt-6-luna",
+          "family": "openai",
+          "effort": "high",
+          "role_score": 51.35,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 58.2,
+          "effective_cents_per_turn": 3.4008,
+          "api_usd_per_turn": 0.034,
+          "minutes_per_turn": 5.86,
+          "tool_error_pct": 0.872,
+          "caution_flags": [],
+          "providers": {
+            "openai": {
+              "model": "gpt-6-luna",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6-luna",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6-luna",
               "effort_key": "reasoning.effort"
             }
           }
@@ -1137,7 +2598,12 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.014,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
           "providers": {
             "xai": {
               "model": "grok-4.7",
@@ -1160,7 +2626,12 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.014,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
           "providers": {
             "xai": {
               "model": "grok-4.7",
@@ -1217,6 +2688,150 @@
               "effort_key": "variant"
             }
           }
+        },
+        {
+          "model_id": "grok-4.7",
+          "family": "grok",
+          "effort": "low",
+          "role_score": 68.12,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 74.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.014,
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
+          "providers": {
+            "xai": {
+              "model": "grok-4.7",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "x-ai/grok-4.7",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "kimi-k3.1",
+          "family": "kimi",
+          "effort": "low",
+          "role_score": 59.95,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 55.2,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.059,
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
+          "providers": {
+            "moonshot": {
+              "model": "kimi-k3.1",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "moonshotai/kimi-k3.1",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "kimi-k3.1",
+          "family": "kimi",
+          "effort": "medium",
+          "role_score": 59.95,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 55.2,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.059,
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
+          "providers": {
+            "moonshot": {
+              "model": "kimi-k3.1",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "moonshotai/kimi-k3.1",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "kimi-k3.1",
+          "family": "kimi",
+          "effort": "xhigh",
+          "role_score": 59.95,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 55.2,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.059,
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
+          "providers": {
+            "moonshot": {
+              "model": "kimi-k3.1",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "moonshotai/kimi-k3.1",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "low",
+          "role_score": 53.85,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 74.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.57,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
         }
       ]
     },
@@ -1237,7 +2852,19 @@
           "api_usd_per_turn": 1.0958,
           "minutes_per_turn": 3.67,
           "tool_error_pct": 0.514,
-          "caution_flags": [],
+          "caution_flags": [
+            "theo-t3gg: over_engineering",
+            "theo-t3gg: destroying_your_codebase",
+            "hacker-news: voice_quality",
+            "hacker-news: non_technical_writing",
+            "hacker-news: cost_to_capability",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: effort_regression",
+            "hacker-news: slow_down",
+            "hacker-news: errors",
+            "hacker-news: hype_gap",
+            "simon-willison: whole_lot_of_prompting"
+          ],
           "providers": {
             "openai": {
               "model": "gpt-6.3-astra",
@@ -1264,7 +2891,15 @@
           "api_usd_per_turn": 0.8129,
           "minutes_per_turn": 2.87,
           "tool_error_pct": 0.149,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: bad_experience",
+            "hacker-news: coherent_english_problems",
+            "hacker-news: legal_text_issues",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: top_ai_image_is_cursed",
+            "hacker-news: inferior_to_anthropic",
+            "hacker-news: diminishing_returns"
+          ],
           "providers": {
             "openai": {
               "model": "gpt-6.2-astra",
@@ -1291,7 +2926,16 @@
           "api_usd_per_turn": 0.3137,
           "minutes_per_turn": 3.99,
           "tool_error_pct": 0.218,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: safety_concerns",
+            "hacker-news: rapid_release_cadence",
+            "hacker-news: price_becoming_main_battleground",
+            "hacker-news: usage_ending_sooner",
+            "hacker-news: panic_move",
+            "hacker-news: bad_press",
+            "hacker-news: billing_changes",
+            "hacker-news: critical_bug"
+          ],
           "providers": {
             "openai": {
               "model": "gpt-6.1-sol",
@@ -1318,7 +2962,15 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.059,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
           "providers": {
             "moonshot": {
               "model": "kimi-k3.1",
@@ -1341,7 +2993,15 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.059,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
           "providers": {
             "moonshot": {
               "model": "kimi-k3.1",
@@ -1350,6 +3010,210 @@
             "openrouter": {
               "model": "moonshotai/kimi-k3.1",
               "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "kimi-k3.1",
+          "family": "kimi",
+          "effort": "xhigh",
+          "role_score": 76.01,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 85.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.059,
+          "caution_flags": [
+            "hacker-news: nerfed_in_cybersecurity",
+            "hacker-news: offensive_cyber_capability_below_frontier",
+            "hacker-news: removed_cyber_related_data",
+            "hacker-news: high_latency",
+            "hacker-news: expensive",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: hard_to_run_locally"
+          ],
+          "providers": {
+            "moonshot": {
+              "model": "kimi-k3.1",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "moonshotai/kimi-k3.1",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1017",
+          "family": "deepseek",
+          "effort": "low",
+          "role_score": 63.82,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 55.2,
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.469,
+          "caution_flags": [
+            "hacker-news: verbose",
+            "hacker-news: expensive",
+            "hacker-news: high_latency",
+            "hacker-news: effort_regression",
+            "hacker-news: task_failure"
+          ],
+          "providers": {
+            "deepseek": {
+              "model": "deepseek-v4.1-flash-1017",
+              "effort_key": "reasoning_effort"
+            },
+            "opencode": {
+              "model": "opencode/deepseek-v4.1-flash-free",
+              "effort_key": "variant"
+            },
+            "openrouter": {
+              "model": "deepseek/deepseek-v4.1-flash:free",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1017",
+          "family": "deepseek",
+          "effort": "max",
+          "role_score": 63.82,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 65.0,
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.469,
+          "caution_flags": [
+            "hacker-news: verbose",
+            "hacker-news: expensive",
+            "hacker-news: high_latency",
+            "hacker-news: effort_regression",
+            "hacker-news: task_failure"
+          ],
+          "providers": {
+            "deepseek": {
+              "model": "deepseek-v4.1-flash-1017",
+              "effort_key": "reasoning_effort"
+            },
+            "opencode": {
+              "model": "opencode/deepseek-v4.1-flash-free",
+              "effort_key": "variant"
+            },
+            "openrouter": {
+              "model": "deepseek/deepseek-v4.1-flash:free",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "grok-4.7",
+          "family": "grok",
+          "effort": "high",
+          "role_score": 59.79,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 88.8,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.014,
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
+          "providers": {
+            "xai": {
+              "model": "grok-4.7",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "x-ai/grok-4.7",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "grok-4.7",
+          "family": "grok",
+          "effort": "medium",
+          "role_score": 59.75,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 85.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.014,
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
+          "providers": {
+            "xai": {
+              "model": "grok-4.7",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "x-ai/grok-4.7",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "grok-4.7",
+          "family": "grok",
+          "effort": "low",
+          "role_score": 57.77,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 88.8,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.014,
+          "caution_flags": [
+            "hacker-news: low_trust",
+            "hacker-news: high_price",
+            "hacker-news: release_delay",
+            "hacker-news: benchmark_hype_gap"
+          ],
+          "providers": {
+            "xai": {
+              "model": "grok-4.7",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "x-ai/grok-4.7",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "medium",
+          "role_score": 53.51,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 85.0,
+          "effective_cents_per_turn": null,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "tool_error_pct": 0.57,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
             }
           }
         }

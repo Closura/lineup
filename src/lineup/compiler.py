@@ -238,7 +238,7 @@ def compile_lineup(
     as_of_date: Optional[str] = None,
     channel: str = "auto-recommended",
     snapshot_source: str = "https://raw.githubusercontent.com/adamholter/priors/data-live/data/snapshots/latest.json.gz",
-    top_k: int = 5,
+    top_k: int = 12,
 ) -> Dict[str, Any]:
     idx = index_snapshot(snapshot, as_of_date=as_of_date)
     gates = roles_cfg.get("global_gates") or {}

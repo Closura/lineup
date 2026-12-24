@@ -41,6 +41,10 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --disable-pip-version-check -r requirements.txt
 
+      - name: Refresh qualitative dossiers (best-effort)
+        run: |
+          PYTHONPATH=src python -m lineup.cli fetch-qual --curated-only || echo "WARN: qualitative fetch had partial errors; continuing with existing dossiers."
+
       - name: Compile fresh lineup
         env:
           INPUT_MODE: ${{ github.event.inputs.mode || '' }}

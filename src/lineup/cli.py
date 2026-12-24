@@ -11,6 +11,7 @@ from typing import Any, Dict, List
 import yaml
 
 from lineup.compiler import compile_lineup
+from lineup.qualitative import ingest_qualitative_dossiers
 from lineup.readme_gen import update_readme
 from lineup.replay import run_historical_replay
 from lineup.schema import load_json, load_yaml, validate_json_schema, validate_repo_configs
@@ -90,6 +91,9 @@ def cmd_compile(args: argparse.Namespace) -> int:
 
     mode = args.mode or (overrides_cfg.get("synthesis_mode") or {}).get("active", "3A")
     max_nudge = float((overrides_cfg.get("synthesis_mode") or {}).get("bounded_nudge_max_pts", 3.0))
+    hyst = ((roles_cfg.get("global_gates") or {}).get("hysteresis") or {})
+    min_gain = float(hyst.get("min_score_gain_to_swap", 2.0))
+    min_cut = float(hyst.get("min_cost_reduction_pct_to_swap", 20.0))
     dossiers = _load_dossiers(root)
     lineup = apply_synthesis_mode(
         lineup,
@@ -97,6 +101,8 @@ def cmd_compile(args: argparse.Namespace) -> int:
         _source_weights(sources_cfg),
         mode=mode,
         max_nudge_pts=max_nudge,
+        min_score_gain=min_gain,
+        min_cost_reduction_pct=min_cut,
     )
 
     errs = validate_json_schema(lineup, root / "schemas/lineup.schema.json")
@@ -183,7 +189,11 @@ def cmd_replay(args: argparse.Namespace) -> int:
     if args.json_out:
         Path(args.json_out).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
-    print(f"# Historical Replay Report ({report['releases_tested']} releases, lens={report['lens']}, data={report['data_mode']})")
+    print(
+        f"# Historical Replay Report ({report['releases_tested']} releases, "
+        f"with_pit_dossiers={report.get('releases_with_pit_dossiers', 0)}, "
+        f"lens={report['lens']}, data={report['data_mode']})"
+    )
     for mode, stats in report["summary"].items():
         print(
             f"  Mode {mode}: F1={stats['f1']:.3f}  P={stats['precision']:.3f}  R={stats['recall']:.3f}  "
@@ -196,10 +206,36 @@ def cmd_replay(args: argparse.Namespace) -> int:
                 f"{m}:{'ACCEPT' if rec['decisions'][m]['accepted'] else 'SKIP'}({','.join(rec['decisions'][m]['top1_roles']) or '-'})"
                 for m in modes
             )
+            d_tag = f"qual={rec.get('pit_evidence_count', 0)}"
             print(
-                f"  {rec['release_date']} {rec['model_id']:28s} "
+                f"  {rec['release_date']} {rec['model_id']:28s} {d_tag:6s} "
                 f"keeper={str(rec['hindsight_keeper']):5s} [{verdicts}]"
             )
+    return 0
+
+
+def cmd_fetch_qual(args: argparse.Namespace) -> int:
+    root = _repo_root(args.root)
+    models_cfg = load_yaml(root / "config/models.yaml")
+    sources_cfg = load_yaml(root / "config/sources.yaml")
+    snap_src = args.snapshot or _priors_url(sources_cfg)
+    snapshot = load_priors_snapshot(snap_src)
+
+    stats = ingest_qualitative_dossiers(
+        root,
+        snapshot,
+        models_cfg,
+        sources_cfg,
+        limit=args.limit,
+        curated_only=args.curated_only,
+        use_llm=args.use_llm,
+        include_theo=not args.no_theo,
+        include_simon=not args.no_simon,
+        include_hn=not args.no_hn,
+        max_hn_threads=args.max_hn_threads,
+        hn_min_points=args.hn_min_points,
+    )
+    print(json.dumps(stats, indent=2))
     return 0
 
 
@@ -230,6 +266,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_rep.add_argument("--json-out", default=None)
     p_rep.add_argument("--verbose", action="store_true")
     p_rep.set_defaults(func=cmd_replay)
+
+    p_qual = sub.add_parser("fetch-qual", help="Ingest cited point-in-time qualitative dossiers (Theo, Simon, HN)")
+    p_qual.add_argument("--snapshot", default=None, help="Path or URL to Priors snapshot")
+    p_qual.add_argument("--limit", type=int, default=25, help="Number of historical releases to scan")
+    p_qual.add_argument("--curated-only", action="store_true")
+    p_qual.add_argument("--use-llm", action="store_true", help="Use configured OpenAI-compatible LLM for extraction")
+    p_qual.add_argument("--no-theo", action="store_true")
+    p_qual.add_argument("--no-simon", action="store_true")
+    p_qual.add_argument("--no-hn", action="store_true")
+    p_qual.add_argument("--max-hn-threads", type=int, default=2)
+    p_qual.add_argument("--hn-min-points", type=int, default=40)
+    p_qual.set_defaults(func=cmd_fetch_qual)
 
     return p
 

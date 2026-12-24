@@ -2,10 +2,12 @@
 
 - 3A (Advisory): Quantitative ranking is untouched; cited qualitative flags are attached.
 - 3B (Bounded Nudge): Applies a bounded score adjustment (default +/-3.0 pts) from
-  `accepted` and `provisional` qualitative signals (0 weight for `candidate` tier).
-- 3C (LLM Synthesis): Calls a configured LLM endpoint (with optional blind anonymization
+  `accepted` and `provisional` qualitative signals (0 weight for `candidate` tier)
+  while preserving incumbent hysteresis unless the nudged score clears the swap threshold.
+- 3C (LLM Synthesis): Calls a configured LLM endpoint (with strict brand anonymization
   for honest historical replay) to synthesize final rankings from quantitative + qualitative
-  evidence, while still obeying hard schema/safety invariants.
+  evidence, while enforcing an incumbent hysteresis guard when no decisive qualitative
+  evidence justifies overriding a quantitative hold.
 """
 from __future__ import annotations
 
@@ -17,6 +19,12 @@ import time
 import urllib.error
 import urllib.request
 from typing import Any, Callable, Dict, List, Optional, Tuple
+
+from lineup.compiler import should_displace_incumbent
+
+# Minimum qualitative signal strength (in bounded-nudge points) required for 3C to override
+# a quantitative hysteresis hold without quantitative displacement.
+HYSTERESIS_OVERRIDE_QUAL_THRESHOLD = 0.75
 
 
 def compute_qualitative_signal(
@@ -61,6 +69,8 @@ def compute_qualitative_signal(
 def anonymize_candidates(
     candidates: List[Dict[str, Any]],
     dossiers: Dict[str, Dict[str, Any]],
+    *,
+    hysteresis_hold: bool = False,
 ) -> Tuple[List[Dict[str, Any]], Dict[str, str]]:
     """Strip brand/model/lab strings so 3C LLM backtests cannot leak pretraining memory."""
     alias_to_real: Dict[str, str] = {}
@@ -111,15 +121,35 @@ def anonymize_candidates(
             "mistral",
             "llama",
             "meta",
+            "amazon",
+            "ergo",
+            "nova",
+            "minimax",
+            "xiaomi",
+            "mimo",
+            "nvidia",
+            "nemotron",
+            "cohere",
+            "bytedance",
+            "doubao",
+            "seed",
+            "baidu",
+            "ernie",
+            "stepfun",
+            "mercury",
+            "inception",
         }
     )
-    pattern = re.compile(r"\b(" + "|".join(re.escape(t) for t in sorted(brand_tokens, key=len, reverse=True)) + r")\b", re.I)
+    pattern = re.compile(
+        r"\b(" + "|".join(re.escape(t) for t in sorted(brand_tokens, key=len, reverse=True)) + r")\b",
+        re.I,
+    )
 
     def scrub(text: str) -> str:
         return pattern.sub("[REDACTED_MODEL]", text)
 
     anon_rows: List[Dict[str, Any]] = []
-    for cand in candidates:
+    for idx, cand in enumerate(candidates):
         mid = cand["model_id"]
         alias = real_to_alias[mid]
         d = dossiers.get(mid) or {}
@@ -138,6 +168,7 @@ def anonymize_candidates(
         anon_rows.append(
             {
                 "alias": alias,
+                "is_current_incumbent": idx == 0 and hysteresis_hold,
                 "effort": cand["effort"],
                 "role_score": cand["role_score"],
                 "coverage_pct": cand["coverage_pct"],
@@ -167,10 +198,11 @@ def default_openai_compat_llm(prompt: str, *, model: Optional[str] = None, timeo
             {
                 "role": "system",
                 "content": (
-                    "You are an objective AI model evaluation judge. Rank the provided candidate "
-                    "models for the given engineering role using ONLY the provided quantitative "
-                    "metrics and qualitative evidence. Return strict JSON: "
-                    '{"ordered_aliases": ["candidate_01", ...], "rationale": "short explanation"}'
+                    "You are an objective AI model evaluation judge. Use ONLY the provided "
+                    "quantitative metrics and cited qualitative evidence. When hysteresis_hold "
+                    "is true, keep the current incumbent at #1 unless a challenger has strong "
+                    "positive qualitative evidence justifying an override OR the incumbent has "
+                    "serious cited caution flags. Return strict JSON."
                 ),
             },
             {"role": "user", "content": prompt},
@@ -201,8 +233,18 @@ def default_openai_compat_llm(prompt: str, *, model: Optional[str] = None, timeo
             last_exc = exc
             if exc.code in {429, 500, 502, 503, 504} and attempt + 1 < max_attempts:
                 retry_after = exc.headers.get("Retry-After") if exc.headers else None
-                wait = float(retry_after) if (retry_after and retry_after.isdigit()) else min(20.0, 2.0 * (attempt + 1))
+                wait = (
+                    float(retry_after)
+                    if (retry_after and retry_after.isdigit())
+                    else min(20.0, 2.0 * (attempt + 1))
+                )
                 time.sleep(wait)
+                continue
+            raise
+        except (TimeoutError, urllib.error.URLError, ConnectionError, OSError) as exc:
+            last_exc = exc
+            if attempt + 1 < max_attempts:
+                time.sleep(min(20.0, 2.0 * (attempt + 1)))
                 continue
             raise
     assert last_exc is not None
@@ -216,6 +258,8 @@ def apply_synthesis_mode(
     *,
     mode: str = "3A",
     max_nudge_pts: float = 3.0,
+    min_score_gain: float = 2.0,
+    min_cost_reduction_pct: float = 20.0,
     llm_caller: Optional[Callable[[str], str]] = None,
     anonymize_for_llm: bool = True,
     only_lens: Optional[str] = None,
@@ -238,11 +282,19 @@ def apply_synthesis_mode(
             if only_roles_containing and not any(c["model_id"] == only_roles_containing for c in cands):
                 continue
 
-            # Step 1: attach caution flags (all modes) and compute bounded nudge.
+            hysteresis_hold = bool(rdata.get("hysteresis_hold"))
+            incumbent_ref = cands[0]
+
+            # Step 1: compute qualitative signal & attach caution flags (all modes).
             any_nudge = False
+            nudge_by_key: Dict[Tuple[str, str], float] = {}
+            flags_by_key: Dict[Tuple[str, str], List[str]] = {}
             for c in cands:
                 d = dossiers.get(c["model_id"]) or {}
                 nudge, flags = compute_qualitative_signal(d, source_weights, max_nudge_pts=max_nudge_pts)
+                key = (c["model_id"], c["effort"])
+                nudge_by_key[key] = nudge
+                flags_by_key[key] = flags
                 c["caution_flags"] = flags
                 if mode == "3B":
                     c["qual_adjustment"] = nudge
@@ -260,14 +312,28 @@ def apply_synthesis_mode(
                     ),
                     reverse=True,
                 )
+                # Respect hysteresis after bounded nudge unless top challenger clears swap threshold.
+                if hysteresis_hold and cands[0] is not incumbent_ref:
+                    if not should_displace_incumbent(incumbent_ref, cands[0], min_score_gain, min_cost_reduction_pct):
+                        cands = [incumbent_ref] + [c for c in cands if c is not incumbent_ref]
+                        rdata["candidates"] = cands
             elif mode == "3C" and len(cands) > 1:
                 caller = llm_caller or default_openai_compat_llm
-                anon_rows, alias_to_real = anonymize_candidates(cands, dossiers)
+                anon_rows, alias_to_real = anonymize_candidates(
+                    cands, dossiers, hysteresis_hold=hysteresis_hold
+                )
                 prompt = json.dumps(
                     {
                         "role": role_name,
                         "role_summary": rdata.get("summary", ""),
                         "lens": lens_name,
+                        "hysteresis_hold": hysteresis_hold,
+                        "min_score_gain_to_swap": min_score_gain,
+                        "instructions": (
+                            'Return strict JSON: {"ordered_aliases": ["candidate_01", ...], "rationale": "..."}. '
+                            "If hysteresis_hold is true, preserve is_current_incumbent at #1 unless strong "
+                            "qualitative_evidence supports swapping or flags serious issues with the incumbent."
+                        ),
                         "candidates": anon_rows if anonymize_for_llm else cands,
                     },
                     indent=2,
@@ -276,7 +342,7 @@ def apply_synthesis_mode(
                 parsed = json.loads(raw)
                 ordered_aliases = parsed.get("ordered_aliases") or []
                 by_key = {(c["model_id"], c["effort"]): c for c in cands}
-                # Map alias order back to candidate entries preserving any unmentioned candidates at tail.
+
                 reordered: List[Dict[str, Any]] = []
                 seen: set[Tuple[str, str]] = set()
                 for alias in ordered_aliases:
@@ -292,6 +358,26 @@ def apply_synthesis_mode(
                     if k not in seen:
                         reordered.append(c)
                         seen.add(k)
+
+                # Deterministic 3C Hysteresis Guard: prevent ungrounded swaps during hysteresis_hold.
+                if hysteresis_hold and reordered and reordered[0] is not incumbent_ref:
+                    proposed = reordered[0]
+                    inc_key = (incumbent_ref["model_id"], incumbent_ref["effort"])
+                    prop_key = (proposed["model_id"], proposed["effort"])
+                    inc_nudge = nudge_by_key.get(inc_key, 0.0)
+                    prop_nudge = nudge_by_key.get(prop_key, 0.0)
+                    inc_flags = flags_by_key.get(inc_key, [])
+                    quant_cleared = should_displace_incumbent(
+                        incumbent_ref, proposed, min_score_gain, min_cost_reduction_pct
+                    )
+                    qual_justifies_swap = (
+                        prop_nudge >= HYSTERESIS_OVERRIDE_QUAL_THRESHOLD
+                        or inc_nudge <= -HYSTERESIS_OVERRIDE_QUAL_THRESHOLD
+                        or (len(inc_flags) > 0 and (prop_nudge - inc_nudge) >= 0.5)
+                    )
+                    if not quant_cleared and not qual_justifies_swap:
+                        reordered = [incumbent_ref] + [c for c in reordered if c is not incumbent_ref]
+
                 rdata["candidates"] = reordered
 
     return out

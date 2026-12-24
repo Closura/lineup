@@ -186,7 +186,13 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.469,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: verbose",
+            "hacker-news: expensive",
+            "hacker-news: high_latency",
+            "hacker-news: effort_regression",
+            "hacker-news: task_failure"
+          ],
           "providers": {
             "deepseek": {
               "model": "deepseek-v4.1-flash-1017",
@@ -257,7 +263,13 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.469,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: verbose",
+            "hacker-news: expensive",
+            "hacker-news: high_latency",
+            "hacker-news: effort_regression",
+            "hacker-news: task_failure"
+          ],
           "providers": {
             "deepseek": {
               "model": "deepseek-v4.1-flash-1017",
@@ -284,7 +296,13 @@
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
           "tool_error_pct": 0.469,
-          "caution_flags": [],
+          "caution_flags": [
+            "hacker-news: verbose",
+            "hacker-news: expensive",
+            "hacker-news: high_latency",
+            "hacker-news: effort_regression",
+            "hacker-news: task_failure"
+          ],
           "providers": {
             "deepseek": {
               "model": "deepseek-v4.1-flash-1017",

@@ -3,7 +3,8 @@
   "data_mode": "release_date_sliced",
   "data_mode_note": "Sliced by model releaseDate <= T0 and qualitative published_at <= T0+window; archived daily snapshots in data/snapshots/ enable exact day-by-day score drift going forward.",
   "lens": "subs-standard",
-  "releases_tested": 15,
+  "releases_tested": 25,
+  "releases_with_pit_dossiers": 20,
   "modes_tested": [
     "3A",
     "3B",
@@ -12,36 +13,36 @@
   "summary": {
     "3A": {
       "mode": "3A",
-      "tp": 4,
+      "tp": 6,
       "fp": 1,
-      "tn": 10,
+      "tn": 18,
       "fn": 0,
-      "precision": 0.8,
+      "precision": 0.857,
       "recall": 1.0,
-      "f1": 0.889,
-      "acceptance_rate": 0.333
+      "f1": 0.923,
+      "acceptance_rate": 0.28
     },
     "3B": {
       "mode": "3B",
-      "tp": 4,
-      "fp": 1,
-      "tn": 10,
+      "tp": 6,
+      "fp": 2,
+      "tn": 17,
       "fn": 0,
-      "precision": 0.8,
+      "precision": 0.75,
       "recall": 1.0,
-      "f1": 0.889,
-      "acceptance_rate": 0.333
+      "f1": 0.857,
+      "acceptance_rate": 0.32
     },
     "3C": {
       "mode": "3C",
-      "tp": 4,
+      "tp": 5,
       "fp": 2,
-      "tn": 9,
-      "fn": 0,
-      "precision": 0.667,
-      "recall": 1.0,
-      "f1": 0.8,
-      "acceptance_rate": 0.4
+      "tn": 17,
+      "fn": 1,
+      "precision": 0.714,
+      "recall": 0.833,
+      "f1": 0.769,
+      "acceptance_rate": 0.28
     }
   },
   "records": [
@@ -50,6 +51,8 @@
       "name": "Opus 5.6",
       "lab": "anthropic",
       "release_date": "2026-12-21",
+      "has_pit_dossier": true,
+      "pit_evidence_count": 6,
       "hindsight_keeper": true,
       "hindsight_top2_roles": [
         "advisor",
@@ -99,6 +102,8 @@
       "name": "Sonnet 5.6",
       "lab": "anthropic",
       "release_date": "2026-12-21",
+      "has_pit_dossier": true,
+      "pit_evidence_count": 4,
       "hindsight_keeper": false,
       "hindsight_top2_roles": [],
       "decisions": {
@@ -121,8 +126,10 @@
         "3C": {
           "accepted": false,
           "top1_roles": [],
-          "top3_roles": [],
-          "reason": "Did not beat Pareto/coverage/cost gates"
+          "top3_roles": [
+            "advisor"
+          ],
+          "reason": "Ranked top-3 (advisor) but did not clear hysteresis for #1"
         }
       }
     },
@@ -131,6 +138,8 @@
       "name": "Kimi K3.2 Flash",
       "lab": "moonshot",
       "release_date": "2026-12-21",
+      "has_pit_dossier": true,
+      "pit_evidence_count": 1,
       "hindsight_keeper": false,
       "hindsight_top2_roles": [],
       "decisions": {
@@ -159,6 +168,8 @@
       "name": "Gemini 4 Helium",
       "lab": "google",
       "release_date": "2026-12-18",
+      "has_pit_dossier": false,
+      "pit_evidence_count": 0,
       "hindsight_keeper": true,
       "hindsight_top2_roles": [
         "daily",
@@ -224,6 +235,8 @@
       "name": "Mistral 5 Flash",
       "lab": "mistral",
       "release_date": "2026-12-17",
+      "has_pit_dossier": true,
+      "pit_evidence_count": 2,
       "hindsight_keeper": false,
       "hindsight_top2_roles": [],
       "decisions": {
@@ -252,6 +265,8 @@
       "name": "DeepSeek V4.1 Flash 1214",
       "lab": "deepseek",
       "release_date": "2026-12-14",
+      "has_pit_dossier": true,
+      "pit_evidence_count": 1,
       "hindsight_keeper": false,
       "hindsight_top2_roles": [],
       "decisions": {
@@ -282,6 +297,8 @@
       "name": "GPT-6.3 Astra",
       "lab": "openai",
       "release_date": "2026-12-11",
+      "has_pit_dossier": true,
+      "pit_evidence_count": 5,
       "hindsight_keeper": false,
       "hindsight_top2_roles": [],
       "decisions": {
@@ -310,6 +327,8 @@
       "name": "Muse Ember 1.1",
       "lab": "meta",
       "release_date": "2026-12-08",
+      "has_pit_dossier": true,
+      "pit_evidence_count": 1,
       "hindsight_keeper": false,
       "hindsight_top2_roles": [],
       "decisions": {
@@ -338,6 +357,8 @@
       "name": "Qwen 4 35B-A3B",
       "lab": "alibaba",
       "release_date": "2026-12-04",
+      "has_pit_dossier": false,
+      "pit_evidence_count": 0,
       "hindsight_keeper": false,
       "hindsight_top2_roles": [],
       "decisions": {
@@ -366,11 +387,11 @@
       "name": "MiniMax M4",
       "lab": "minimax",
       "release_date": "2026-12-03",
+      "has_pit_dossier": true,
+      "pit_evidence_count": 1,
       "hindsight_keeper": true,
       "hindsight_top2_roles": [
-        "daily",
-        "small",
-        "design"
+        "small"
       ],
       "decisions": {
         "3A": {
@@ -381,7 +402,6 @@
           "top3_roles": [
             "heavy",
             "small",
-            "design",
             "sre"
           ],
           "reason": "Displaced #1 in small"
@@ -393,26 +413,19 @@
           ],
           "top3_roles": [
             "heavy",
-            "small",
-            "design",
-            "sre"
+            "small"
           ],
           "reason": "Displaced #1 in small"
         },
         "3C": {
-          "accepted": true,
-          "top1_roles": [
-            "small"
-          ],
+          "accepted": false,
+          "top1_roles": [],
           "top3_roles": [
             "advisor",
             "heavy",
-            "daily",
-            "small",
-            "design",
-            "finance"
+            "small"
           ],
-          "reason": "Displaced #1 in small"
+          "reason": "Ranked top-3 (advisor, heavy, small) but did not clear hysteresis for #1"
         }
       }
     },
@@ -421,39 +434,30 @@
       "name": "GLM 5.4",
       "lab": "zhipu",
       "release_date": "2026-12-02",
+      "has_pit_dossier": false,
+      "pit_evidence_count": 0,
       "hindsight_keeper": false,
       "hindsight_top2_roles": [],
       "decisions": {
         "3A": {
-          "accepted": true,
-          "top1_roles": [
-            "finance"
-          ],
-          "top3_roles": [
-            "finance"
-          ],
-          "reason": "Displaced #1 in finance"
+          "accepted": false,
+          "top1_roles": [],
+          "top3_roles": [],
+          "reason": "Did not beat Pareto/coverage/cost gates"
         },
         "3B": {
-          "accepted": true,
-          "top1_roles": [
-            "finance"
-          ],
-          "top3_roles": [
-            "finance"
-          ],
-          "reason": "Displaced #1 in finance"
+          "accepted": false,
+          "top1_roles": [],
+          "top3_roles": [],
+          "reason": "Did not beat Pareto/coverage/cost gates"
         },
         "3C": {
-          "accepted": true,
-          "top1_roles": [
-            "finance"
-          ],
+          "accepted": false,
+          "top1_roles": [],
           "top3_roles": [
-            "advisor",
-            "finance"
+            "advisor"
           ],
-          "reason": "Displaced #1 in finance"
+          "reason": "Ranked top-3 (advisor) but did not clear hysteresis for #1"
         }
       }
     },
@@ -462,6 +466,8 @@
       "name": "Amazon Ergo",
       "lab": "amazon",
       "release_date": "2026-12-01",
+      "has_pit_dossier": true,
+      "pit_evidence_count": 2,
       "hindsight_keeper": false,
       "hindsight_top2_roles": [],
       "decisions": {
@@ -469,31 +475,28 @@
           "accepted": false,
           "top1_roles": [],
           "top3_roles": [
-            "heavy",
             "daily"
           ],
-          "reason": "Ranked top-3 (heavy, daily) but did not clear hysteresis for #1"
+          "reason": "Ranked top-3 (daily) but did not clear hysteresis for #1"
         },
         "3B": {
           "accepted": false,
           "top1_roles": [],
           "top3_roles": [
-            "heavy",
             "daily"
           ],
-          "reason": "Ranked top-3 (heavy, daily) but did not clear hysteresis for #1"
+          "reason": "Ranked top-3 (daily) but did not clear hysteresis for #1"
         },
         "3C": {
           "accepted": true,
           "top1_roles": [
-            "daily"
+            "small"
           ],
           "top3_roles": [
-            "heavy",
             "daily",
             "small"
           ],
-          "reason": "Displaced #1 in daily"
+          "reason": "Displaced #1 in small"
         }
       }
     },
@@ -502,6 +505,8 @@
       "name": "Inkling 2 Mini",
       "lab": "thinking-machines",
       "release_date": "2026-11-20",
+      "has_pit_dossier": true,
+      "pit_evidence_count": 2,
       "hindsight_keeper": false,
       "hindsight_top2_roles": [],
       "decisions": {
@@ -530,6 +535,8 @@
       "name": "Gemini 4 Neon",
       "lab": "google",
       "release_date": "2026-11-18",
+      "has_pit_dossier": true,
+      "pit_evidence_count": 3,
       "hindsight_keeper": false,
       "hindsight_top2_roles": [],
       "decisions": {
@@ -558,6 +565,8 @@
       "name": "GPT-6.2 Sol",
       "lab": "openai",
       "release_date": "2026-11-17",
+      "has_pit_dossier": false,
+      "pit_evidence_count": 0,
       "hindsight_keeper": true,
       "hindsight_top2_roles": [
         "review"
@@ -569,7 +578,6 @@
             "review"
           ],
           "top3_roles": [
-            "design",
             "review"
           ],
           "reason": "Displaced #1 in review"
@@ -580,7 +588,6 @@
             "review"
           ],
           "top3_roles": [
-            "design",
             "review"
           ],
           "reason": "Displaced #1 in review"
@@ -591,10 +598,413 @@
             "review"
           ],
           "top3_roles": [
-            "design",
             "review"
           ],
           "reason": "Displaced #1 in review"
+        }
+      }
+    },
+    {
+      "model_id": "gpt-6.2-astra",
+      "name": "GPT-6.2 Astra",
+      "lab": "openai",
+      "release_date": "2026-11-17",
+      "has_pit_dossier": true,
+      "pit_evidence_count": 1,
+      "hindsight_keeper": true,
+      "hindsight_top2_roles": [
+        "3d",
+        "sre"
+      ],
+      "decisions": {
+        "3A": {
+          "accepted": true,
+          "top1_roles": [
+            "3d",
+            "sre"
+          ],
+          "top3_roles": [
+            "design",
+            "3d",
+            "sre"
+          ],
+          "reason": "Displaced #1 in 3d, sre"
+        },
+        "3B": {
+          "accepted": true,
+          "top1_roles": [
+            "design",
+            "3d",
+            "sre"
+          ],
+          "top3_roles": [
+            "design",
+            "3d",
+            "sre"
+          ],
+          "reason": "Displaced #1 in design, 3d, sre"
+        },
+        "3C": {
+          "accepted": true,
+          "top1_roles": [
+            "sre"
+          ],
+          "top3_roles": [
+            "design",
+            "3d",
+            "writing",
+            "sre"
+          ],
+          "reason": "Displaced #1 in sre"
+        }
+      }
+    },
+    {
+      "model_id": "qwen-4-max",
+      "name": "Qwen 4 Max",
+      "lab": "alibaba",
+      "release_date": "2026-11-16",
+      "has_pit_dossier": false,
+      "pit_evidence_count": 0,
+      "hindsight_keeper": true,
+      "hindsight_top2_roles": [
+        "daily",
+        "design",
+        "finance"
+      ],
+      "decisions": {
+        "3A": {
+          "accepted": true,
+          "top1_roles": [
+            "design",
+            "finance"
+          ],
+          "top3_roles": [
+            "heavy",
+            "daily",
+            "design",
+            "finance"
+          ],
+          "reason": "Displaced #1 in design, finance"
+        },
+        "3B": {
+          "accepted": true,
+          "top1_roles": [
+            "design",
+            "finance"
+          ],
+          "top3_roles": [
+            "heavy",
+            "daily",
+            "design",
+            "finance"
+          ],
+          "reason": "Displaced #1 in design, finance"
+        },
+        "3C": {
+          "accepted": true,
+          "top1_roles": [
+            "design",
+            "finance"
+          ],
+          "top3_roles": [
+            "advisor",
+            "heavy",
+            "daily",
+            "small",
+            "design",
+            "finance"
+          ],
+          "reason": "Displaced #1 in design, finance"
+        }
+      }
+    },
+    {
+      "model_id": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "lab": "google",
+      "release_date": "2026-11-12",
+      "has_pit_dossier": true,
+      "pit_evidence_count": 2,
+      "hindsight_keeper": false,
+      "hindsight_top2_roles": [],
+      "decisions": {
+        "3A": {
+          "accepted": false,
+          "top1_roles": [],
+          "top3_roles": [],
+          "reason": "Did not beat Pareto/coverage/cost gates"
+        },
+        "3B": {
+          "accepted": false,
+          "top1_roles": [],
+          "top3_roles": [],
+          "reason": "Did not beat Pareto/coverage/cost gates"
+        },
+        "3C": {
+          "accepted": false,
+          "top1_roles": [],
+          "top3_roles": [],
+          "reason": "Did not beat Pareto/coverage/cost gates"
+        }
+      }
+    },
+    {
+      "model_id": "claude-fable-5.2",
+      "name": "Fable 5.2",
+      "lab": "anthropic",
+      "release_date": "2026-11-09",
+      "has_pit_dossier": true,
+      "pit_evidence_count": 3,
+      "hindsight_keeper": false,
+      "hindsight_top2_roles": [],
+      "decisions": {
+        "3A": {
+          "accepted": true,
+          "top1_roles": [
+            "advisor",
+            "3d"
+          ],
+          "top3_roles": [
+            "advisor",
+            "3d"
+          ],
+          "reason": "Displaced #1 in advisor, 3d"
+        },
+        "3B": {
+          "accepted": true,
+          "top1_roles": [
+            "advisor",
+            "3d"
+          ],
+          "top3_roles": [
+            "advisor",
+            "3d"
+          ],
+          "reason": "Displaced #1 in advisor, 3d"
+        },
+        "3C": {
+          "accepted": true,
+          "top1_roles": [
+            "advisor",
+            "3d"
+          ],
+          "top3_roles": [
+            "advisor",
+            "3d"
+          ],
+          "reason": "Displaced #1 in advisor, 3d"
+        }
+      }
+    },
+    {
+      "model_id": "aa-muse-ember",
+      "name": "Muse Ember",
+      "lab": "meta",
+      "release_date": "2026-11-09",
+      "has_pit_dossier": true,
+      "pit_evidence_count": 1,
+      "hindsight_keeper": false,
+      "hindsight_top2_roles": [],
+      "decisions": {
+        "3A": {
+          "accepted": false,
+          "top1_roles": [],
+          "top3_roles": [],
+          "reason": "Did not beat Pareto/coverage/cost gates"
+        },
+        "3B": {
+          "accepted": false,
+          "top1_roles": [],
+          "top3_roles": [],
+          "reason": "Did not beat Pareto/coverage/cost gates"
+        },
+        "3C": {
+          "accepted": false,
+          "top1_roles": [],
+          "top3_roles": [],
+          "reason": "Did not beat Pareto/coverage/cost gates"
+        }
+      }
+    },
+    {
+      "model_id": "inkling-2-small",
+      "name": "Inkling 2 Small",
+      "lab": "thinking-machines",
+      "release_date": "2026-11-05",
+      "has_pit_dossier": true,
+      "pit_evidence_count": 1,
+      "hindsight_keeper": false,
+      "hindsight_top2_roles": [],
+      "decisions": {
+        "3A": {
+          "accepted": false,
+          "top1_roles": [],
+          "top3_roles": [
+            "finance"
+          ],
+          "reason": "Ranked top-3 (finance) but did not clear hysteresis for #1"
+        },
+        "3B": {
+          "accepted": true,
+          "top1_roles": [
+            "finance"
+          ],
+          "top3_roles": [
+            "finance"
+          ],
+          "reason": "Displaced #1 in finance"
+        },
+        "3C": {
+          "accepted": false,
+          "top1_roles": [],
+          "top3_roles": [
+            "design"
+          ],
+          "reason": "Ranked top-3 (design) but did not clear hysteresis for #1"
+        }
+      }
+    },
+    {
+      "model_id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "lab": "google",
+      "release_date": "2026-10-28",
+      "has_pit_dossier": true,
+      "pit_evidence_count": 2,
+      "hindsight_keeper": false,
+      "hindsight_top2_roles": [],
+      "decisions": {
+        "3A": {
+          "accepted": false,
+          "top1_roles": [],
+          "top3_roles": [],
+          "reason": "Did not beat Pareto/coverage/cost gates"
+        },
+        "3B": {
+          "accepted": false,
+          "top1_roles": [],
+          "top3_roles": [],
+          "reason": "Did not beat Pareto/coverage/cost gates"
+        },
+        "3C": {
+          "accepted": false,
+          "top1_roles": [],
+          "top3_roles": [],
+          "reason": "Did not beat Pareto/coverage/cost gates"
+        }
+      }
+    },
+    {
+      "model_id": "gpt-6.1-terra",
+      "name": "GPT-6.1 Terra",
+      "lab": "openai",
+      "release_date": "2026-10-26",
+      "has_pit_dossier": true,
+      "pit_evidence_count": 2,
+      "hindsight_keeper": false,
+      "hindsight_top2_roles": [],
+      "decisions": {
+        "3A": {
+          "accepted": false,
+          "top1_roles": [],
+          "top3_roles": [],
+          "reason": "Did not beat Pareto/coverage/cost gates"
+        },
+        "3B": {
+          "accepted": false,
+          "top1_roles": [],
+          "top3_roles": [],
+          "reason": "Did not beat Pareto/coverage/cost gates"
+        },
+        "3C": {
+          "accepted": false,
+          "top1_roles": [],
+          "top3_roles": [
+            "advisor"
+          ],
+          "reason": "Ranked top-3 (advisor) but did not clear hysteresis for #1"
+        }
+      }
+    },
+    {
+      "model_id": "kimi-k3.1",
+      "name": "Kimi K3.1",
+      "lab": "moonshot",
+      "release_date": "2026-10-23",
+      "has_pit_dossier": true,
+      "pit_evidence_count": 1,
+      "hindsight_keeper": false,
+      "hindsight_top2_roles": [],
+      "decisions": {
+        "3A": {
+          "accepted": false,
+          "top1_roles": [],
+          "top3_roles": [
+            "daily",
+            "small",
+            "design",
+            "review",
+            "sre"
+          ],
+          "reason": "Ranked top-3 (daily, small, design, review, sre) but did not clear hysteresis for #1"
+        },
+        "3B": {
+          "accepted": false,
+          "top1_roles": [],
+          "top3_roles": [
+            "heavy",
+            "daily",
+            "small",
+            "design",
+            "review",
+            "sre"
+          ],
+          "reason": "Ranked top-3 (heavy, daily, small, design, review, sre) but did not clear hysteresis for #1"
+        },
+        "3C": {
+          "accepted": false,
+          "top1_roles": [],
+          "top3_roles": [
+            "advisor",
+            "heavy",
+            "daily",
+            "small",
+            "design",
+            "review",
+            "sre"
+          ],
+          "reason": "Ranked top-3 (advisor, heavy, daily, small, design, review, sre) but did not clear hysteresis for #1"
+        }
+      }
+    },
+    {
+      "model_id": "minimax-m3.1",
+      "name": "MiniMax M3.1",
+      "lab": "minimax",
+      "release_date": "2026-10-19",
+      "has_pit_dossier": true,
+      "pit_evidence_count": 1,
+      "hindsight_keeper": false,
+      "hindsight_top2_roles": [],
+      "decisions": {
+        "3A": {
+          "accepted": false,
+          "top1_roles": [],
+          "top3_roles": [],
+          "reason": "Did not beat Pareto/coverage/cost gates"
+        },
+        "3B": {
+          "accepted": false,
+          "top1_roles": [],
+          "top3_roles": [],
+          "reason": "Did not beat Pareto/coverage/cost gates"
+        },
+        "3C": {
+          "accepted": false,
+          "top1_roles": [],
+          "top3_roles": [],
+          "reason": "Did not beat Pareto/coverage/cost gates"
         }
       }
     }

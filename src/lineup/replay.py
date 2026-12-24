@@ -212,6 +212,12 @@ def run_historical_replay(
         hindsight_keeper = len(hindsight_wins) > 0
 
         decisions: Dict[str, Any] = {}
+        gates = roles_cfg.get("global_gates") or {}
+        hyst = gates.get("hysteresis") or {}
+        min_gain = float(hyst.get("min_score_gain_to_swap", 2.0))
+        min_cut = float(hyst.get("min_cost_reduction_pct_to_swap", 20.0))
+        has_pit_dossier = mid in pit_dossiers and bool(pit_dossiers[mid].get("evidence"))
+
         for mode in modes:
             synth = apply_synthesis_mode(
                 at_launch,
@@ -219,6 +225,8 @@ def run_historical_replay(
                 source_weights,
                 mode=mode,
                 max_nudge_pts=max_nudge,
+                min_score_gain=min_gain,
+                min_cost_reduction_pct=min_cut,
                 llm_caller=llm_caller if mode == "3C" else None,
                 anonymize_for_llm=True,
                 only_lens=lens,
@@ -247,6 +255,8 @@ def run_historical_replay(
                 "name": m.get("name") or mid,
                 "lab": m.get("labId") or "",
                 "release_date": rdate,
+                "has_pit_dossier": has_pit_dossier,
+                "pit_evidence_count": len((pit_dossiers.get(mid) or {}).get("evidence") or []),
                 "hindsight_keeper": hindsight_keeper,
                 "hindsight_top2_roles": [w[0] for w in hindsight_wins],
                 "decisions": decisions,
@@ -263,6 +273,7 @@ def run_historical_replay(
         ),
         "lens": lens,
         "releases_tested": len(records),
+        "releases_with_pit_dossiers": sum(1 for r in records if r["has_pit_dossier"]),
         "modes_tested": list(modes),
         "summary": summary,
         "records": records,

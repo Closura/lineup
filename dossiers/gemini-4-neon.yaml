@@ -1,0 +1,54 @@
+# Auto-ingested cited qualitative dossier (manual entries with `manual: true` are preserved).
+model_id: gemini-4-neon
+evidence:
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-11-18'
+  url: https://news.ycombinator.com/item?id=50552424
+  title: Gemini 4 Neon
+  points: 1072
+  num_comments: 781
+  sentiment: 0.15
+  summary: "The comments are mixed but lean mildly positive, with some users calling it a good model and placing it on the\
+    \ Pareto frontier between Astra and Fable. Several comments also express frustration about Google\u2019s frequent releases\
+    \ and confusing naming, plus access and pricing concerns."
+  caution_flags:
+  - confusing_naming_convention
+  - access_restrictions
+  - expensive
+  - release_fatigue
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-11-19'
+  url: https://news.ycombinator.com/item?id=50568130
+  title: 'Gemini 4 Neon is the new #1 on the Models Engineering Index'
+  points: 378
+  num_comments: 249
+  sentiment: 0.15
+  summary: 'The comments are mixed: several developers praise Gemini 4 Neon as fast, cheaper, and comparable to Opus 5.5 for
+    coding and documentation tasks. Others criticize the index as misleading or unclear, and say Google models are hard to
+    access and may be benchmaxed.'
+  caution_flags:
+  - benchmaxed
+  - misleading_benchmark
+  - hard_to_access
+  - expensive
+  - slow
+- source_id: theo-t3gg
+  tier: accepted
+  published_at: '2026-11-20'
+  url: https://www.youtube.com/watch?v=HQlk9RGx2dk
+  title: Where was Google hiding this?
+  sentiment: 0.9
+  summary: Theo describes Gemini 4 Neon as "insane" and says he does not know what "black magic" Google used to make it. The
+    excerpt contains strong praise and no explicit caution flags.
+  caution_flags: []
+- source_id: theo-t3gg
+  tier: accepted
+  published_at: '2026-12-09'
+  url: https://www.youtube.com/watch?v=fpjDwg-1ATA
+  title: I think I'm addicted to Neon
+  sentiment: 0.95
+  summary: Theo says Gemini 4 Neon has been "INSANELY good" and has contributed to a bunch of T3 Code improvements. He says
+    he can't wait to talk about what it has been doing for him lately.
+  caution_flags: []

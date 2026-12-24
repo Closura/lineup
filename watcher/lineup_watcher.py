@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """External 2-node HA watcher for Closura/lineup.
 
-Runs outside GitHub Actions (active-active across primary-r720 and primary-asus with
+Runs outside GitHub Actions (active-active across two independent HA nodes with
 staggered poll offsets). Reads its watch configuration directly from `config/sources.yaml`
 on `Closura/lineup@master` using HTTP ETag caching, polls model/benchmark/YouTube feeds
 every ~90 seconds, and fires a deduplicated `repository_dispatch` event on any real change.
@@ -12,10 +12,13 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import socket
+import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -24,6 +27,26 @@ from typing import Any, Dict, List, Optional, Tuple
 import yaml
 
 USER_AGENT = "closura-lineup-watcher/0.1 (+https://github.com/Closura/lineup)"
+BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
+
+
+def resolve_github_token() -> Optional[str]:
+    tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("LINEUP_GITHUB_TOKEN")
+    if tok:
+        return tok.strip()
+    try:
+        res = subprocess.run(
+            ["gh", "auth", "token"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+        if res.returncode == 0 and res.stdout.strip():
+            return res.stdout.strip()
+    except Exception:  # noqa: BLE001
+        pass
+    return None
 
 
 def http_get_conditional(
@@ -66,10 +89,21 @@ def extract_source_signature(kind: str, body: bytes) -> str:
         ids = sorted({m["id"] for m in (data.get("data") or []) if isinstance(m, dict) and m.get("id")})
         return hashlib.sha256("\n".join(ids).encode("utf-8")).hexdigest()[:16] + f":n={len(ids)}"
     if kind == "youtube_rss":
-        root = ET.fromstring(body)
-        ns = {"atom": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
-        vids = [e.findtext("yt:videoId", default="", namespaces=ns) for e in root.findall("atom:entry", ns)[:10]]
-        return hashlib.sha256(",".join(vids).encode("utf-8")).hexdigest()[:16]
+        trimmed = body.lstrip()
+        if trimmed.startswith(b"<?xml") or b"<feed" in trimmed[:400]:
+            root = ET.fromstring(body)
+            ns = {"atom": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+            vids = [e.findtext("yt:videoId", default="", namespaces=ns) for e in root.findall("atom:entry", ns)[:10]]
+            return hashlib.sha256(",".join(vids).encode("utf-8")).hexdigest()[:16]
+        html_text = body.decode("utf-8", errors="ignore")
+        vids = []
+        for vid in re.findall(r'"(?:contentId|videoId)":"([a-zA-Z0-9_-]{11})"', html_text):
+            if vid not in vids:
+                vids.append(vid)
+            if len(vids) >= 10:
+                break
+        if vids:
+            return hashlib.sha256(",".join(vids).encode("utf-8")).hexdigest()[:16]
     return hashlib.sha256(body).hexdigest()[:16]
 
 
@@ -188,8 +222,28 @@ class LineupWatcher:
                     token=self.token if "api.github.com" in src["url"] else None,
                 )
             except Exception as exc:  # noqa: BLE001
-                print(f"[{self.node_id}] WARN poll failed for {sid}: {exc}", file=sys.stderr)
-                continue
+                # Fallback for YouTube Atom RSS 5xx: scrape channel videos HTML.
+                if src.get("kind") == "youtube_rss":
+                    cid = src.get("channel_id") or (
+                        urllib.parse.parse_qs(urllib.parse.urlparse(src["url"]).query).get("channel_id") or [None]
+                    )[0]
+                    if cid:
+                        try:
+                            req = urllib.request.Request(
+                                f"https://www.youtube.com/channel/{cid}/videos",
+                                headers={"User-Agent": BROWSER_UA, "Accept-Language": "en-US,en;q=0.9"},
+                            )
+                            with urllib.request.urlopen(req, timeout=20.0) as resp:  # noqa: S310
+                                status, body, etag, last_mod = resp.status, resp.read(), None, None
+                        except Exception as fb_exc:  # noqa: BLE001
+                            print(f"[{self.node_id}] WARN poll failed for {sid} (+fallback): {fb_exc}", file=sys.stderr)
+                            continue
+                    else:
+                        print(f"[{self.node_id}] WARN poll failed for {sid}: {exc}", file=sys.stderr)
+                        continue
+                else:
+                    print(f"[{self.node_id}] WARN poll failed for {sid}: {exc}", file=sys.stderr)
+                    continue
 
             if status == 304 or body is None:
                 continue
@@ -242,12 +296,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--branch", default=os.environ.get("LINEUP_BRANCH", "master"))
     p.add_argument("--state", default=os.environ.get("LINEUP_WATCHER_STATE", str(Path.home() / ".local/state/closura-lineup-watcher/state.json")))
     p.add_argument("--local-sources", default=None, help="Optional local config/sources.yaml path (for testing)")
-    p.add_argument("--jitter-offset", type=int, default=int(os.environ.get("LINEUP_JITTER_OFFSET", "0")), help="Startup offset in seconds (e.g. 0 on r720, 45 on asus)")
+    p.add_argument("--jitter-offset", type=int, default=int(os.environ.get("LINEUP_JITTER_OFFSET", "0")), help="Startup offset in seconds (e.g. 0 on node-a, 45 on node-b)")
     p.add_argument("--once", action="store_true", help="Run one poll cycle and exit")
     p.add_argument("--dry-run", action="store_true", help="Log dispatch instead of calling GitHub API")
     args = p.parse_args(argv)
 
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("LINEUP_GITHUB_TOKEN")
+    token = resolve_github_token()
     watcher = LineupWatcher(
         repo=args.repo,
         branch=args.branch,

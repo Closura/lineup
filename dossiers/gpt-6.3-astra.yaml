@@ -1,0 +1,67 @@
+# Auto-ingested cited qualitative dossier (manual entries with `manual: true` are preserved).
+model_id: gpt-6.3-astra
+evidence:
+- source_id: theo-t3gg
+  tier: accepted
+  published_at: '2026-12-08'
+  url: https://www.youtube.com/watch?v=z2m8RI1upl4
+  title: GPT-6.2 Is Destroying Your Codebase
+  sentiment: -0.8
+  summary: "The source says GPT-6.2 Sol and Astra are over-engineering tasks so severely that the speaker says they need to\
+    \ \u201Ccrash out\u201D about it. The title also frames the model as \u201Cdestroying your codebase,\u201D indicating\
+    \ strongly negative developer reception."
+  caution_flags:
+  - over_engineering
+  - destroying_your_codebase
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-12-11'
+  url: https://news.ycombinator.com/item?id=50857431
+  title: GPT-6.3 Astra
+  points: 1782
+  num_comments: 1010
+  sentiment: 0.1
+  summary: The comments are mixed, with some users dismissing the release as just another point increase and criticizing the
+    live mode voice and non-technical writing. Others note persistent mode as a meaningful improvement, saying it can work
+    independently for hours or more than a day and reports gains on some benchmarks.
+  caution_flags:
+  - voice_quality
+  - non_technical_writing
+  - cost_to_capability
+  - benchmark_hype_gap
+  - effort_regression
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-12-15'
+  url: https://news.ycombinator.com/item?id=50899404
+  title: GPT-6.3 Astra is a beast at video creation and 3D modeling
+  points: 953
+  num_comments: 460
+  sentiment: 0.72
+  summary: "The discussion is strongly positive overall, with multiple commenters calling GPT-6.3 Astra the strongest model\
+    \ they\u2019ve used for 3D modeling and praising its video and game-dev capabilities. Some comments note that it can underperform\
+    \ on practical 3D use cases, needs meta-structure to try harder, and can slow down or produce errors in long outputs."
+  caution_flags:
+  - slow_down
+  - errors
+  - hype_gap
+  - effort_regression
+- source_id: theo-t3gg
+  tier: accepted
+  published_at: '2026-12-16'
+  url: https://www.youtube.com/watch?v=B8VvqTBBnYE
+  title: The Last Model Tier List of 2026 (I hope)
+  sentiment: 0.7
+  summary: Theo says Astra 6.3 "shook things up a bunch" in his December model tier list, indicating a notably positive reception.
+    The excerpt frames it as a model worth considering for current use.
+  caution_flags: []
+- source_id: simon-willison
+  tier: provisional
+  published_at: '2026-12-17'
+  url: https://simonwillison.net/2026/Dec/17/fits-in-grand-canyon/
+  title: UK mountains in the Grand Canyon
+  sentiment: 0.6
+  summary: The text presents GPT-6.3 Astra positively as helping answer a geospatial question after a lot of prompting. It
+    says the model produced the result that the Brecon Beacons would fit into the Grand Canyon if flipped upside down first.
+  caution_flags:
+  - whole_lot_of_prompting

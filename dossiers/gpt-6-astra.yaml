@@ -1,0 +1,30 @@
+# Auto-ingested cited qualitative dossier (manual entries with `manual: true` are preserved).
+model_id: gpt-6-astra
+evidence:
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-09-03'
+  url: https://news.ycombinator.com/item?id=49554643
+  title: GPT-6 Astra
+  points: 2279
+  num_comments: 2081
+  sentiment: 0.7
+  summary: The comments are broadly positive, with multiple developers praising the reported benchmark gains and saying performance
+    is significantly higher than the prior model. Some commenters also note the model is faster and more efficient, but there
+    is skepticism about whether the benchmark was gamed and confusion about the launch timing.
+  caution_flags:
+  - benchmark_hype_gap
+  - benchmark_gamed_suspicion
+  - later_availability
+  - pricing_concern
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-09-09'
+  url: https://news.ycombinator.com/item?id=49627370
+  title: GPT-6 Astra, looped transformers, and hidden reasoning
+  points: 521
+  num_comments: 162
+  sentiment: 0.0
+  summary: The provided source text only includes Hacker News points and comment count, but no actual developer comments or
+    model feedback. There is not enough evidence in the excerpt to assess reception or identify caution flags.
+  caution_flags: []

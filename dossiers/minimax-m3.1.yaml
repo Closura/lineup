@@ -1,0 +1,18 @@
+# Auto-ingested cited qualitative dossier (manual entries with `manual: true` are preserved).
+model_id: minimax-m3.1
+evidence:
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-10-19'
+  url: https://news.ycombinator.com/item?id=50154540
+  title: MiniMax M3.1 Flash
+  points: 518
+  num_comments: 221
+  sentiment: 0.1
+  summary: Hacker News discussion is mixed to mildly positive, with some commenters praising MiniMax as a strong player and
+    saying it could move the Pareto frontier if inference speed improves. Others criticize it as weaker than competing flash
+    models, question the benchmark results, and report egregious errors in testing.
+  caution_flags:
+  - high_latency
+  - benchmark_hype_gap
+  - refusals_or_slop

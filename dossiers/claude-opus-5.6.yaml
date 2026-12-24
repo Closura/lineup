@@ -1,0 +1,81 @@
+# Auto-ingested cited qualitative dossier (manual entries with `manual: true` are preserved).
+model_id: claude-opus-5.6
+evidence:
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-12-21'
+  url: https://news.ycombinator.com/item?id=50995718
+  title: Opus 5.6 and Sonnet 5.6
+  points: 1290
+  num_comments: 1394
+  sentiment: 0.1
+  summary: The Hacker News thread is highly active and includes some positive reactions to the timing and benchmark results
+    for Opus 5.6. It also contains criticism and caution about nerfing, bad press, and claims about catastrophic potential
+    without safeguards.
+  caution_flags:
+  - nerfed_version
+  - bad_press
+  - catastrophic_potential
+  - without_safeguards
+- source_id: simon-willison
+  tier: provisional
+  published_at: '2026-12-21'
+  url: https://simonwillison.net/2026/Dec/21/artificial-analysis/
+  title: Quoting Artificial Analysis
+  sentiment: 0.8
+  summary: 'The text says Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index and scores 65, up
+    from the previous top model. It is described as strong at every effort level and as having less than half the Cost per
+    Task versus Fable 5.2.'
+  caution_flags:
+  - benchmark_hype_gap
+- source_id: simon-willison
+  tier: provisional
+  published_at: '2026-12-21'
+  url: https://simonwillison.net/2026/Dec/21/claude-5-6/
+  title: Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you
+  sentiment: -0.4
+  summary: "The text says Claude Opus 5.6 appears to be a major upgrade in capabilities and is priced the same as its predecessor,\
+    \ with a 2x usage limit and a free reset for subscribers during the holiday period. However, the release is overshadowed\
+    \ by Anthropic\u2019s new usage restrictions, which the author says have gone down like a lead balloon."
+  caution_flags:
+  - usage_restrictions
+  - lead_balloon
+  - mitigation_policy
+- source_id: theo-t3gg
+  tier: accepted
+  published_at: '2026-12-21'
+  url: https://www.youtube.com/watch?v=ezKv7ToxU60
+  title: Opus is back on top?
+  sentiment: 0.0
+  summary: The provided text only says Anthropic released Claude Opus 5.6 and that the author got early access to test it.
+    It does not include any factual developer reception or caution flags about the model.
+  caution_flags: []
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-12-22'
+  url: https://news.ycombinator.com/item?id=51000903
+  title: Anthropic and Opus 5.6 safeguards block researching your own family tree
+  points: 854
+  num_comments: 141
+  sentiment: -0.86
+  summary: The comments are strongly negative about Opus 5.6, with multiple users saying it is blocked by frequent false positives
+    and is unusable for their work. Several examples mention refusals on family tree research, server settings changes, invoice
+    editing, and other long-running tasks.
+  caution_flags:
+  - false_positives
+  - refusals
+  - unusable
+  - blocked_research
+  - long_running_tasks
+- source_id: simon-willison
+  tier: provisional
+  published_at: '2026-12-22'
+  url: https://simonwillison.net/2026/Dec/22/datasette-export-database/
+  title: datasette-export-database 0.3a3
+  sentiment: 0.6
+  summary: Simon Willison says Claude Opus 5.6 spotted a bug in datasette-export-database 0.3a3 while he was integrating the
+    plugin into another project. The bug involved a malicious filename that could trigger code execution and was fixed in
+    the release.
+  caution_flags:
+  - code_execution
+  - malicious_filename

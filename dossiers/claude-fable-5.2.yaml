@@ -1,0 +1,47 @@
+# Auto-ingested cited qualitative dossier (manual entries with `manual: true` are preserved).
+model_id: claude-fable-5.2
+evidence:
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-11-09'
+  url: https://news.ycombinator.com/item?id=50429906
+  title: Claude Fable 5.2 and Mythos 5.2
+  points: 1000
+  num_comments: 8
+  sentiment: 0.0
+  summary: The provided Hacker News excerpt contains only post metadata and a note that comments were moved to another thread.
+    It does not include any developer reception of Fable 5.2 or any substantive evaluation text.
+  caution_flags: []
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-11-09'
+  url: https://news.ycombinator.com/item?id=50429068
+  title: Claude Fable 5.2 and Mythos 5.2
+  points: 926
+  num_comments: 1054
+  sentiment: 0.4
+  summary: Commenters describe Fable 5.2 as a step above Opus 5.5 in most evaluated capabilities and note that it is available
+    immediately in Claude Code. Some also praise its lower pricing, though one commenter says its writing style feels off
+    compared with other models.
+  caution_flags:
+  - benchmark_hype_gap
+  - writing_style_terrible
+- source_id: theo-t3gg
+  tier: accepted
+  published_at: '2026-11-10'
+  url: https://www.youtube.com/watch?v=yh5IAUow4Hc
+  title: Nobody Is Competing With Anthropic
+  sentiment: 0.7
+  summary: Theo says Fable 5.2 is still impressing him, though he notes it may not be as big of a jump as Opus 5 to Opus 5.5.
+    The excerpt frames Anthropic as still standing out in his view.
+  caution_flags: []
+- source_id: simon-willison
+  tier: provisional
+  published_at: '2026-12-21'
+  url: https://simonwillison.net/2026/Dec/21/artificial-analysis/
+  title: Quoting Artificial Analysis
+  sentiment: 0.2
+  summary: 'The text says Claude Opus 5.6 took the #1 spot on the Artificial Analysis Intelligence Index, scoring 65 and outperforming
+    Fable 5.2 by 3 points. It also says Opus 5.6 has less than half the Cost per Task versus Fable 5.2.'
+  caution_flags:
+  - benchmark_hype_gap

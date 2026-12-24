@@ -1,0 +1,31 @@
+# Auto-ingested cited qualitative dossier (manual entries with `manual: true` are preserved).
+model_id: deepseek-v4.1-flash-1017
+evidence:
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-10-17'
+  url: https://news.ycombinator.com/item?id=50129121
+  title: 'DeepSeek: DeepSeek v4.1 Flash 1017'
+  points: 520
+  num_comments: 5
+  sentiment: 0.8
+  summary: The excerpt is strongly positive, praising the model as an example of needed diversity in the AI ecosystem. It
+    frames the model as part of a diverse long-term solution to complex problems.
+  caution_flags: []
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-10-19'
+  url: https://news.ycombinator.com/item?id=50148452
+  title: DeepSeek V4.1 Flash 1017 (Max)
+  points: 191
+  num_comments: 96
+  sentiment: 0.42
+  summary: Commenters describe the model as fast, smaller than some comparable open-source models, and close in capability
+    to Mimo v2.6 Pro on many tasks. They also note it can be very verbose, is slower and more expensive per task than a cited
+    alternative in max-effort mode, and still fails on sheet music recognition.
+  caution_flags:
+  - verbose
+  - expensive
+  - high_latency
+  - effort_regression
+  - task_failure

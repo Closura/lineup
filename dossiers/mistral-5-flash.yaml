@@ -1,0 +1,29 @@
+# Auto-ingested cited qualitative dossier (manual entries with `manual: true` are preserved).
+model_id: mistral-5-flash
+evidence:
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-12-17'
+  url: https://news.ycombinator.com/item?id=50937919
+  title: Mistral 5 Flash and Nano
+  points: 309
+  num_comments: 9
+  sentiment: 0.0
+  summary: The excerpt does not provide developer reception of Mistral 5 Flash itself; the visible comment is about clarifying
+    that huggingnews.com is a separate business entity from Hugging Face. The thread comments were moved to another HN item,
+    so no model-specific sentiment is shown here.
+  caution_flags: []
+- source_id: hacker-news
+  tier: provisional
+  published_at: '2026-12-17'
+  url: https://news.ycombinator.com/item?id=50939643
+  title: Mistral 5 Flash
+  points: 84
+  num_comments: 10
+  sentiment: 0.35
+  summary: The discussion is cautiously positive, with one commenter saying the NVIDIA compute seems to help and that, if
+    the benchmarks hold up, it could be one of the best EU models this year. A caution noted in the comments is that the model
+    is not used on OpenRouter because of data retention concerns, with a wish for a ZDR endpoint.
+  caution_flags:
+  - data_retention
+  - zdr_endpoint_missing

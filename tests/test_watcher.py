@@ -24,9 +24,9 @@ class WatcherTests(unittest.TestCase):
         )
 
         # Two independent HA nodes produce the exact same dedup fingerprint regardless of dict order.
-        fp_r720 = lw.compute_change_fingerprint({"priors": "abc", "openrouter-models": "xyz"})
-        fp_asus = lw.compute_change_fingerprint({"openrouter-models": "xyz", "priors": "abc"})
-        self.assertEqual(fp_r720, fp_asus)
+        fp_a = lw.compute_change_fingerprint({"priors": "abc", "openrouter-models": "xyz"})
+        fp_b = lw.compute_change_fingerprint({"openrouter-models": "xyz", "priors": "abc"})
+        self.assertEqual(fp_a, fp_b)
 
     def test_first_run_primes_without_dispatch_then_dispatches_on_diff(self):
         with tempfile.TemporaryDirectory() as td:
@@ -38,7 +38,7 @@ class WatcherTests(unittest.TestCase):
                 token="fake-token",
                 local_sources_path=REPO_ROOT / "config/sources.yaml",
                 dry_run=True,
-                node_id="primary-r720",
+                node_id="node-a",
             )
 
             responses_run1 = {

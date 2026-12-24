@@ -1,13 +1,13 @@
 # 2-Node High Availability Watcher Deployment
 
-The external watcher runs **active-active** across two independent machines (`primary-r720` + `primary-asus`) so a single host reboot, network hiccup, or crash never stalls model-release detection.
+The external watcher runs **active-active** across two independent machines (`node-a` + `node-b`) so a single host reboot, network hiccup, or crash never stalls model-release detection.
 
 ## How Active-Active Deduplication Works (Zero Single Point of Failure)
 
 1. **Repo-driven configuration:** Both nodes read [`config/sources.yaml`](../../config/sources.yaml) from `Closura/lineup@master` using HTTP `ETag` (`304 Not Modified` when unchanged). Updating watch feeds or poll intervals via PR on `master` propagates automatically to both nodes.
 2. **Staggered phase (`~45s` effective detection latency):**
-   - Node A (`primary-r720`): `LINEUP_JITTER_OFFSET=0`, `poll_interval_seconds=90`
-   - Node B (`primary-asus`): `LINEUP_JITTER_OFFSET=45`, `poll_interval_seconds=90`
+   - Node A (`node-a`): `LINEUP_JITTER_OFFSET=0`, `poll_interval_seconds=90`
+   - Node B (`node-b`): `LINEUP_JITTER_OFFSET=45`, `poll_interval_seconds=90`
 3. **Deterministic cross-node dedup:** Both nodes compute the exact same `change_fingerprint` (SHA-256 of sorted `{source_id: semantic_signature}`). GitHub Actions' workflow concurrency group (`lineup-update-${{ github.event.client_payload.change_fingerprint }}`) plus the workflow's no-op diff check ensures that if both nodes fire on the same launch, the second run becomes an instant no-op.
 4. **Fallback safety net:** `.github/workflows/update-lineup.yml` also keeps a 6-hour scheduled cron in case both external nodes are simultaneously offline.
 
