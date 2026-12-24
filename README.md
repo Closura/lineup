@@ -18,7 +18,7 @@
 ## Current Lineup
 
 <!-- LINEUP:AUTOGEN:START -->
-_Snapshot: `2026-12-24` · Channel: `auto-recommended` · Synthesis mode: `3A` · Updated: `2026-12-24T05:17:31Z`_
+_Snapshot: `2026-12-24` · Channel: `auto-recommended` · Synthesis mode: `3A` · Updated: `2026-12-24T05:18:54Z`_
 
 ### Lens: `subs-standard` — Standard Developer Subscriptions
 

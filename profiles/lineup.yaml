@@ -2,7 +2,7 @@
 schema: schemas/lineup.schema.json
 version: 1
 channel: auto-recommended
-generated_at: '2026-12-24T05:17:31Z'
+generated_at: '2026-12-24T05:18:54Z'
 snapshot_date: '2026-12-24'
 snapshot_source: https://raw.githubusercontent.com/adamholter/priors/data-live/data/snapshots/latest.json.gz
 synthesis_mode: 3A
@@ -1253,7 +1253,7 @@ lenses:
         layer: B
         summary: Financial analysis, spreadsheet/briefcase workflows, and low-hallucination reasoning.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 62
         candidates:
         - model_id: claude-opus-5.6
