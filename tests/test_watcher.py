@@ -161,6 +161,52 @@ class WatcherTests(unittest.TestCase):
             self.assertTrue(r3["dispatched"])
             self.assertEqual(mock_disp.call_count, 1)
 
+    def test_ensure_promotion_pr_creates_updates_and_dedups_concurrent_ha_race(self):
+        # 1. In sync -> no-op
+        with mock.patch.object(lw, "_github_api_json", return_value={"ahead_by": 0}):
+            sha, pr, act = lw.ensure_promotion_pr("Closura/lineup", "master", "accepted", "tok")
+        self.assertEqual((sha, pr, act), (None, None, "in_sync"))
+
+        # 2. Ahead -> creates PR when none open
+        calls = []
+
+        def fake_api_create(url, token, *, method="GET", payload=None, timeout=20.0):
+            calls.append((method, url))
+            if "/compare/" in url:
+                return {"ahead_by": 2, "commits": [{"sha": "aaaa1111bbbb2222"}]}
+            if method == "GET" and "/pulls?" in url:
+                return []
+            if method == "POST" and url.endswith("/pulls"):
+                return {"number": 7}
+            raise AssertionError((method, url))
+
+        with mock.patch.object(lw, "_github_api_json", side_effect=fake_api_create), mock.patch.object(
+            lw, "http_get_conditional", return_value=(200, b'{"snapshot_date":"2026-12-24"}', None, None)
+        ):
+            sha, pr, act = lw.ensure_promotion_pr("Closura/lineup", "master", "accepted", "tok")
+        self.assertEqual((sha, pr, act), ("aaaa1111bbbb2222", 7, "created"))
+
+        # 3. Same head SHA -> skips immediately
+        with mock.patch.object(lw, "_github_api_json", return_value={"ahead_by": 2, "commits": [{"sha": "aaaa1111bbbb2222"}]}):
+            sha, pr, act = lw.ensure_promotion_pr("Closura/lineup", "master", "accepted", "tok", last_pr_head_sha="aaaa1111bbbb2222")
+        self.assertEqual((sha, pr, act), ("aaaa1111bbbb2222", None, "unchanged"))
+
+        # 4. Open PR exists with new head SHA -> updates PR
+        def fake_api_update(url, token, *, method="GET", payload=None, timeout=20.0):
+            if "/compare/" in url:
+                return {"ahead_by": 3, "commits": [{"sha": "cccc3333dddd4444"}]}
+            if method == "GET" and "/pulls?" in url:
+                return [{"number": 7}]
+            if method == "PATCH" and url.endswith("/pulls/7"):
+                return {"number": 7}
+            raise AssertionError((method, url))
+
+        with mock.patch.object(lw, "_github_api_json", side_effect=fake_api_update), mock.patch.object(
+            lw, "http_get_conditional", return_value=(200, b'{"snapshot_date":"2026-12-25"}', None, None)
+        ):
+            sha, pr, act = lw.ensure_promotion_pr("Closura/lineup", "master", "accepted", "tok", last_pr_head_sha="aaaa1111bbbb2222")
+        self.assertEqual((sha, pr, act), ("cccc3333dddd4444", 7, "updated"))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -21,6 +21,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -192,6 +193,110 @@ def send_repository_dispatch(
         return resp.status
 
 
+def _github_api_json(
+    url: str,
+    token: str,
+    *,
+    method: str = "GET",
+    payload: Optional[Dict[str, Any]] = None,
+    timeout: float = 20.0,
+) -> Dict[str, Any]:
+    if not _is_github_https_url(url):
+        raise ValueError(f"Refusing to send GitHub token to non-GitHub URL: {url}")
+    data = json.dumps(payload).encode("utf-8") if payload is not None else None
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "User-Agent": USER_AGENT,
+    }
+    if data is not None:
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
+        raw = resp.read().decode("utf-8")
+        return json.loads(raw) if raw.strip() else {}
+
+
+def ensure_promotion_pr(
+    repo: str,
+    branch: str,
+    accepted_branch: str,
+    token: str,
+    *,
+    last_pr_head_sha: Optional[str] = None,
+    dry_run: bool = False,
+    timeout: float = 20.0,
+) -> Tuple[Optional[str], Optional[int], str]:
+    """Ensure a rolling `branch -> accepted_branch` PR is open whenever `branch` is ahead.
+
+    Returns `(head_sha, pr_number, action)` where `action` is one of:
+    `in_sync`, `unchanged`, `dry_run`, `created`, `updated`, `already_exists`.
+    """
+    owner = repo.split("/", 1)[0]
+    cmp_url = f"https://api.github.com/repos/{repo}/compare/{accepted_branch}...{branch}"
+    cmp_data = _github_api_json(cmp_url, token, timeout=timeout)
+    ahead = int(cmp_data.get("ahead_by") or 0)
+    if ahead <= 0:
+        return None, None, "in_sync"
+
+    commits = cmp_data.get("commits") or []
+    head_sha = str((commits[-1].get("sha") if commits else "") or cmp_data.get("base_commit", {}).get("sha") or "")
+    if head_sha and head_sha == last_pr_head_sha:
+        return head_sha, None, "unchanged"
+
+    if dry_run:
+        return head_sha, None, "dry_run"
+
+    snap_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    try:
+        raw_url = f"https://raw.githubusercontent.com/{repo}/{branch}/profiles/lineup.json"
+        status, raw_body, _, _ = http_get_conditional(raw_url, token=token, timeout=timeout)
+        if status == 200 and raw_body:
+            snap_date = str(json.loads(raw_body.decode("utf-8")).get("snapshot_date") or snap_date)
+    except Exception:  # noqa: BLE001
+        pass
+
+    title = f"Promote lineup recommendations to {accepted_branch} ({snap_date})"
+    body = (
+        f"Automated promotion PR from **`{branch}`** (Auto-Recommended Live) -> **`{accepted_branch}`** (Verified Production Picks).\n\n"
+        f"- **Snapshot date:** `{snap_date}`\n"
+        f"- **Commits ahead of `{accepted_branch}`:** {ahead}\n"
+        f"- **Head SHA:** `{head_sha[:12]}`\n\n"
+        f"Review the diff in `profiles/` and `README.md` and merge when you want these picks live on `{accepted_branch}`.\n"
+    )
+
+    pulls_url = (
+        f"https://api.github.com/repos/{repo}/pulls"
+        f"?base={urllib.parse.quote(accepted_branch)}&head={urllib.parse.quote(f'{owner}:{branch}')}&state=open"
+    )
+    open_prs = _github_api_json(pulls_url, token, timeout=timeout)
+    if isinstance(open_prs, list) and open_prs:
+        pr_num = int(open_prs[0]["number"])
+        _github_api_json(
+            f"https://api.github.com/repos/{repo}/pulls/{pr_num}",
+            token,
+            method="PATCH",
+            payload={"title": title, "body": body},
+            timeout=timeout,
+        )
+        return head_sha, pr_num, "updated"
+
+    try:
+        created = _github_api_json(
+            f"https://api.github.com/repos/{repo}/pulls",
+            token,
+            method="POST",
+            payload={"title": title, "body": body, "head": branch, "base": accepted_branch},
+            timeout=timeout,
+        )
+        return head_sha, int(created["number"]), "created"
+    except urllib.error.HTTPError as exc:
+        if exc.code == 422:
+            # Sibling HA node opened the PR concurrently; treat as idempotent.
+            return head_sha, None, "already_exists"
+        raise
+
+
 class LineupWatcher:
     def __init__(
         self,
@@ -200,12 +305,14 @@ class LineupWatcher:
         branch: str,
         state_path: Path,
         token: Optional[str],
+        accepted_branch: str = "accepted",
         local_sources_path: Optional[Path] = None,
         dry_run: bool = False,
         node_id: Optional[str] = None,
     ) -> None:
         self.repo = repo
         self.branch = branch
+        self.accepted_branch = accepted_branch
         self.state_path = state_path
         self.token = token
         self.local_sources_path = local_sources_path
@@ -340,6 +447,27 @@ class LineupWatcher:
                     result["fingerprint"] = fp
                 # Advance src_state only AFTER dispatch succeeds (or fingerprint was already dispatched).
                 src_state.update(pending_updates)
+
+        if self.token and self.accepted_branch and not self.local_sources_path:
+            try:
+                head_sha, pr_num, pr_action = ensure_promotion_pr(
+                    self.repo,
+                    self.branch,
+                    self.accepted_branch,
+                    self.token,
+                    last_pr_head_sha=self.state.get("last_pr_head_sha"),
+                    dry_run=self.dry_run,
+                )
+                result["promotion_pr_action"] = pr_action
+                if pr_num is not None:
+                    result["promotion_pr_number"] = pr_num
+                if pr_action in {"created", "updated", "already_exists"} and head_sha:
+                    self.state["last_pr_head_sha"] = head_sha
+                    print(f"[{self.node_id}] Promotion PR {pr_action} ({self.branch} -> {self.accepted_branch}, pr={pr_num}, head={head_sha[:12]})")
+                elif pr_action == "in_sync":
+                    self.state["last_pr_head_sha"] = None
+            except Exception as exc:  # noqa: BLE001
+                print(f"[{self.node_id}] WARN promotion PR sync failed: {exc}", file=sys.stderr)
 
         self._save_state()
         return result
