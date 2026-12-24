@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-label="Closura Lineup">
+  <rect width="1200" height="220" fill="#fbfbf9" rx="4"/>
+  <rect x="0.5" y="0.5" width="1199" height="219" fill="none" stroke="#dddbd4" stroke-width="1" rx="4"/>
+
+  <text x="48" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" letter-spacing="1.8" fill="#8a8a80">CLOSURA · INTENT-TO-MODEL PROFILE REGISTRY</text>
+  <text x="48" y="122" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="400" letter-spacing="-1.5" fill="#1a1a1a">l<tspan font-style="italic" fill="#2f4fb0">i</tspan>neup</text>
+  <text x="48" y="158" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" fill="#4a4a46">Which model, at what effort, on which provider, for each job.</text>
+  <text x="48" y="182" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#8a8a80">master (auto-recommended live)   /   accepted (verified production)   /   not a proxy router</text>
+
+  <line x1="726" y1="36" x2="726" y2="184" stroke="#eceae3" stroke-width="1"/>
+
+  <text x="760" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" letter-spacing="1.2" fill="#8a8a80">ROLE FRONTIER · SUBS-STANDARD · 2026-12-23</text>
+
+  <line x1="760" y1="84" x2="1152" y2="84" stroke="#eceae3" stroke-width="1" stroke-dasharray="2 4"/>
+  <line x1="760" y1="120" x2="1152" y2="120" stroke="#eceae3" stroke-width="1" stroke-dasharray="2 4"/>
+  <line x1="760" y1="156" x2="1152" y2="156" stroke="#1a1a1a" stroke-width="1"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" text-anchor="middle">
+    <rect x="768" y="73.7" width="24" height="82.3" rx="2" fill="#c46d49"/>
+    <text x="780" y="67.7" fill="#4a4a46">98</text>
+    <text x="780" y="172" fill="#8a8a80">adv</text>
+    <rect x="807" y="77.1" width="24" height="78.9" rx="2" fill="#c46d49"/>
+    <text x="819" y="71.1" fill="#4a4a46">94</text>
+    <text x="819" y="172" fill="#8a8a80">hvy</text>
+    <rect x="846" y="79.1" width="24" height="76.9" rx="2" fill="#242422"/>
+    <text x="858" y="73.1" fill="#4a4a46">92</text>
+    <text x="858" y="172" fill="#8a8a80">sre</text>
+    <rect x="885" y="79.3" width="24" height="76.7" rx="2" fill="#242422"/>
+    <text x="897" y="73.3" fill="#4a4a46">91</text>
+    <text x="897" y="172" fill="#8a8a80">3d</text>
+    <rect x="924" y="80.7" width="24" height="75.3" rx="2" fill="#3370db"/>
+    <text x="936" y="74.7" fill="#4a4a46">90</text>
+    <text x="936" y="172" fill="#8a8a80">day</text>
+    <rect x="963" y="81.0" width="24" height="75.0" rx="2" fill="#3370db"/>
+    <text x="975" y="75.0" fill="#4a4a46">89</text>
+    <text x="975" y="172" fill="#8a8a80">fin</text>
+    <rect x="1002" y="82.2" width="24" height="73.8" rx="2" fill="#3370db"/>
+    <text x="1014" y="76.2" fill="#4a4a46">88</text>
+    <text x="1014" y="172" fill="#8a8a80">sml</text>
+    <rect x="1041" y="90.5" width="24" height="65.5" rx="2" fill="#c46d49"/>
+    <text x="1053" y="84.5" fill="#4a4a46">78</text>
+    <text x="1053" y="172" fill="#8a8a80">wrt</text>
+    <rect x="1080" y="91.2" width="24" height="64.8" rx="2" fill="#242422"/>
+    <text x="1092" y="85.2" fill="#4a4a46">77</text>
+    <text x="1092" y="172" fill="#8a8a80">dsn</text>
+    <rect x="1119" y="91.5" width="24" height="64.5" rx="2" fill="#242422"/>
+    <text x="1131" y="85.5" fill="#4a4a46">77</text>
+    <text x="1131" y="172" fill="#8a8a80">rev</text>
+  </g>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#8a8a80">
+    <rect x="760" y="188" width="8" height="8" rx="1" fill="#c46d49"/>
+    <text x="773" y="196">Anthropic</text>
+    <rect x="854" y="188" width="8" height="8" rx="1" fill="#242422"/>
+    <text x="867" y="196">OpenAI</text>
+    <rect x="930" y="188" width="8" height="8" rx="1" fill="#3370db"/>
+    <text x="943" y="196">Google</text>
+  </g>
+</svg>
