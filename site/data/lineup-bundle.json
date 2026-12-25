@@ -1,6 +1,6 @@
 {
   "schema": "closura.lineup.site-bundle.v1",
-  "generated_at": "2026-12-25T16:07:58Z",
+  "generated_at": "2026-12-25T16:09:56Z",
   "snapshot_date": "2026-12-25",
   "synthesis_mode": "3A",
   "channels": {
@@ -8,7 +8,7 @@
       "schema": "schemas/lineup.schema.json",
       "version": 1,
       "channel": "auto-recommended",
-      "generated_at": "2026-12-25T16:07:58Z",
+      "generated_at": "2026-12-25T16:09:56Z",
       "snapshot_date": "2026-12-25",
       "snapshot_source": "https://raw.githubusercontent.com/adamholter/priors/data-live/data/snapshots/latest.json.gz",
       "synthesis_mode": "3A",
@@ -12506,7 +12506,7 @@
               "layer": "A",
               "summary": "High-volume mechanical tasks, triage, classification, and fast subagents.",
               "hysteresis_hold": false,
-              "incumbent_present": false,
+              "incumbent_present": true,
               "rejected_count": 11,
               "candidates": [
                 {
@@ -62315,7 +62315,7 @@
           "url": "https://www.youtube.com/watch?v=z2m8RI1upl4",
           "title": "GPT-6.2 Is Destroying Your Codebase",
           "sentiment": 0.0,
-          "summary": "GPT-6.2 Is Destroying Your Codebase",
+          "summary": "GPT-6.2 Is Destroying Your Codebase: Gpt 6.2 Sol and Astra are over engineering tasks so severely, I need to crash out about it  Thanks to WorkOS for sponsoring! Check them out here: https://soydev.link/workos  Want to sponsor a video? Learn more here: https://soydev.link/spon",
           "caution_flags": [],
           "extractor": "heuristic"
         },
