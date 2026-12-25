@@ -25,7 +25,7 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.5928,
           "minutes_per_turn": 4.25,
-          "output_tok_s": 233.2,
+          "output_tok_s": 230.3,
           "ttft_s": 2.75,
           "tool_error_pct": 0.904,
           "caution_flags": [],
@@ -249,10 +249,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Gemini 4 Helium if you want the best free advisor model, period. It clears the field by a wide margin, but you need routing guardrails for malformed tool calls and compaction past 180k.",
-        "why_won": "It wins on role score at 87.4 and posts real blowouts on FrontierCode 2.0, 82.6 vs 68.1, and HLE Diamond, 91.3 vs 71.3.",
-        "catch": "You will feel the tool-call risk on aggregator endpoints, and the 4.25-minute turns are not cheap in operator patience for back-and-forth debugging.",
-        "when_to_switch": "Switch to Kimi K3.2 Flash if you need cleaner tool behavior at $0, or to DeepSeek V4.1 Flash if you want faster output, 251.9 tok/s vs 233.2, and can live with much weaker reasoning.",
+        "summary": "Run Gemini 4 Helium if you want the strongest free advisor. It is far ahead on hard reasoning and code, with fast 4.25-minute turns, but you need routing guardrails for tool calls.",
+        "why_won": "It wins by a lot where this role hurts: 82.6% on FrontierCode 2.0 and 91.3% on HLE Diamond, plus 90% coverage at $0.",
+        "catch": "You will feel malformed tool calls on aggregator endpoints, so this is not the pick if your tool path is brittle and you cannot route around it.",
+        "when_to_switch": "Switch to Kimi K3.2 Flash when tool-call reliability matters more than raw score, or to DeepSeek if you want a faster-streaming free fallback and can manage shorter context.",
         "evidence_points": [
           "FrontierSWE v2: gemini-4-helium@xhigh 75.0 pct",
           "FrontierCode 2.0: gemini-4-helium@xhigh 82.6 pct vs kimi-k3.2-flash@max 68.1 pct",
@@ -279,7 +279,7 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.5928,
           "minutes_per_turn": 4.25,
-          "output_tok_s": 233.2,
+          "output_tok_s": 230.3,
           "ttft_s": 2.75,
           "tool_error_pct": 0.904,
           "caution_flags": [],
@@ -446,10 +446,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium if you want the best free heavy agent. It is far ahead on coding and autonomy, and it is also the fastest here at 4.25 minutes per turn with 233.2 tok/s.",
-        "why_won": "It wins by a lot where heavy agents live: 82.6 vs 68.1 on FrontierCode 2.0, 96.8 vs 80.5 on AutomationBench, and 91.6 vs 73.1 on non-hallucination.",
-        "catch": "You need routing guardrails for malformed tool calls on aggregator endpoints, and you should compact around 180k context to avoid long-run degradation.",
-        "when_to_switch": "Switch to kimi-k3.2-flash if tool-call cleanliness matters more than raw capability, or if you want a 256k native window and can tolerate weaker long-horizon performance.",
+        "summary": "Run gemini-4-helium on free tier for heavy engineering work. It is far ahead on the hard coding and autonomy tests, and it is also the fastest option here.",
+        "why_won": "It wins by blowout margins on FrontierCode 2.0 82.6 vs 68.1, Omniscience Non-Hallucination 91.6 vs 73.1, and AutomationBench 96.8 vs 80.5.",
+        "catch": "You will need routing guardrails for malformed tool calls on aggregator endpoints, and it compacts at 180k so very long runs still need context hygiene.",
+        "when_to_switch": "Switch to kimi-k3.2-flash if tool-call cleanliness matters more than raw capability, or if you specifically want its 256k native window over Gemini's 180k compact point.",
         "evidence_points": [
           "FrontierCode 2.0: gemini-4-helium@xhigh 82.6 pct vs kimi-k3.2-flash@max 68.1 pct",
           "Omniscience Non-Hallucination: gemini-4-helium@xhigh 91.6 pct vs kimi-k3.2-flash@max 73.1 pct",
@@ -639,7 +639,7 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.4093,
           "minutes_per_turn": 3.28,
-          "output_tok_s": 233.2,
+          "output_tok_s": 230.3,
           "ttft_s": 2.75,
           "tool_error_pct": 0.904,
           "caution_flags": [],
@@ -725,10 +725,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium on free tier. It is far ahead on daily work quality and still fast, but you need routing guardrails for malformed tool calls on aggregator endpoints.",
-        "why_won": "It wins by real margins, 94.7 vs 73.1 on Omniscience Non-Hallucination, 92.2 vs 80.5 on AutomationBench, and 78.9 vs 68.1 on FrontierCode 2.0.",
-        "catch": "You will feel the malformed tool-call issue if you route through aggregator endpoints, and it auto-compacts at 180k context to avoid degradation.",
-        "when_to_switch": "Pick kimi-k3.2-flash if tool-call cleanliness matters more than raw quality, or if Briefcase-style work is your bottleneck since it leads 98.0 vs 92.8.",
+        "summary": "Run gemini-4-helium on free tier. It is far ahead for daily work and still fast, with the only real tax being a 3.28-minute turn cap and routing care for tool calls.",
+        "why_won": "It wins by real margins, not noise: 94.7 vs 73.1 on Omniscience Non-Hallucination, 92.2 vs 80.5 on AutomationBench, and 78.9 vs 68.1 on FrontierCode 2.0.",
+        "catch": "You will feel the 3.28-minute max turn limit on longer interactive loops, and some aggregator routes can emit malformed tool calls unless you route around them.",
+        "when_to_switch": "Pick kimi-k3.2-flash if you need cleaner tool calling or Briefcase-style work, where it leads 98.0 to 92.8.",
         "evidence_points": [
           "Omniscience Non-Hallucination: gemini-4-helium@high 94.7 pct vs kimi-k3.2-flash@max 73.1 pct",
           "AutomationBench: gemini-4-helium@high 92.2 pct vs kimi-k3.2-flash@max 80.5 pct",
@@ -755,7 +755,7 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.4093,
           "minutes_per_turn": 3.28,
-          "output_tok_s": 233.2,
+          "output_tok_s": 230.3,
           "ttft_s": 2.75,
           "tool_error_pct": 0.904,
           "caution_flags": [],
@@ -841,10 +841,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Gemini 4 Helium if you want the best free small-agent throughput and task quality. It beats the field hard on coding, automation, and hallucination control, with a routing caveat.",
-        "why_won": "It leads by 10.8 pts on FrontierCode 2.0, 21.6 on Omniscience Non-Hallucination, and 11.7 on AutomationBench while staying free.",
-        "catch": "You will feel the 3.28-minute turn cap and occasional malformed tool calls on aggregator endpoints, so routing needs guardrails.",
-        "when_to_switch": "Pick Kimi K3.2 Flash if tool-call cleanliness matters more than benchmark lead, or if you want a 256k native window instead of compaction at 180k.",
+        "summary": "Run Gemini 4 Helium for free small-agent work. It is far ahead on task quality and still fast, but you need routing guardrails for occasional malformed tool calls.",
+        "why_won": "It wins by real margins, not noise: 78.9 vs 68.1 on FrontierCode 2.0, 94.7 vs 73.1 on non-hallucination, and 92.2 vs 80.5 on AutomationBench.",
+        "catch": "You will feel the 0.904% tool-call error rate if you hit aggregator endpoints, so route around that and compact before 180k context.",
+        "when_to_switch": "Pick Kimi K3.2 Flash if tool-call cleanliness matters more than benchmark lead, or if you want the larger 256k native window over Gemini's 180k compact point.",
         "evidence_points": [
           "FrontierCode 2.0: gemini-4-helium@high 78.9 pct vs kimi-k3.2-flash@max 68.1 pct",
           "Omniscience Non-Hallucination: gemini-4-helium@high 94.7 pct vs kimi-k3.2-flash@max 73.1 pct",
@@ -983,7 +983,7 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.5928,
           "minutes_per_turn": 4.25,
-          "output_tok_s": 233.2,
+          "output_tok_s": 230.3,
           "ttft_s": 2.75,
           "tool_error_pct": 0.904,
           "caution_flags": [],
@@ -1041,10 +1041,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Gemini 4 Helium if you want the best free writing quality by a mile. It is much stronger than GLM-5.3, but turns take about 4.25 minutes instead of 2.14 and you need routing guardrails for tool calls.",
+        "summary": "Run Gemini 4 Helium if you want the best free writing quality by a wide margin. You trade away full coverage and accept slower 4.25-minute turns for much stronger prose.",
         "why_won": "It wins on writing quality by a blowout: 61.5% vs 7.7% on Workability Writing and 97.5% vs 84.7% on Creative Writing Arena.",
-        "catch": "You will feel the slower 4.25-minute turns, and aggregator routing can produce malformed tool calls unless you mitigate it.",
-        "when_to_switch": "Switch to GLM-5.3 when turnaround matters more than prose quality, especially if cutting turn time from 4.25 minutes to 2.14 matters in production.",
+        "catch": "You will feel the slower 4.25-minute turns, and it only covers 50% here, so some requests will need a fallback path.",
+        "when_to_switch": "Switch to GLM 5.3 when you need full 100% coverage, faster 2.14-minute turns, or cleaner tool calling than Helium's 0.904% error rate.",
         "evidence_points": [
           "Workability Writing: gemini-4-helium@xhigh 61.5 pct vs glm-5.3@high 7.7 pct",
           "Creative Writing Arena: gemini-4-helium@xhigh 97.5 pct vs glm-5.3@high 84.7 pct",
@@ -1118,7 +1118,7 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.5928,
           "minutes_per_turn": 4.25,
-          "output_tok_s": 233.2,
+          "output_tok_s": 230.3,
           "ttft_s": 2.75,
           "tool_error_pct": 0.904,
           "caution_flags": [],
@@ -1228,10 +1228,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Gemini 4 Helium on free tier for finance work. It is far ahead on finance, hallucination control, and automation, with the only real tax being 4.25-minute turns and routing care.",
-        "why_won": "It wins by a lot where finance teams feel it: 82.1% on Vals Finance, 91.6% non-hallucination, and 96.8% on AutomationBench.",
-        "catch": "You will feel the 4.25-minute turns, and aggregator routing can produce malformed tool calls unless you mitigate in routing.",
-        "when_to_switch": "Switch to Kimi K3.2 Flash if you need a 256k native window and cleaner tool calling, or to GLM-5.3 if you need faster 2.14-minute turns.",
+        "summary": "Run gemini-4-helium on the free tier. It is far ahead for finance work and automation, with the only real trade-off being a 4.25-minute turn ceiling and routing cleanup on some endpoints.",
+        "why_won": "It earned #1 by posting 82.1% on Vals Finance, 91.6% on Omniscience Non-Hallucination, and 96.8% on AutomationBench.",
+        "catch": "You will feel the 4.25-minute max turn limit on heavier jobs, and some aggregator routes can emit malformed tool calls unless you route around them.",
+        "when_to_switch": "Switch to kimi-k3.2-flash if you need zero tool-call errors and can tolerate a big capability drop, or to glm-5.3 if you need faster 2.14-minute turns.",
         "evidence_points": [
           "Vals Finance: gemini-4-helium@xhigh 82.1 pct",
           "Omniscience Non-Hallucination: gemini-4-helium@xhigh 91.6 pct vs kimi-k3.2-flash@max 73.1 pct",
@@ -1304,7 +1304,7 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.2823,
           "minutes_per_turn": 2.43,
-          "output_tok_s": 233.2,
+          "output_tok_s": 230.3,
           "ttft_s": 2.75,
           "tool_error_pct": 0.904,
           "caution_flags": [],
@@ -1380,8 +1380,8 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.3916,
           "minutes_per_turn": 5.81,
-          "output_tok_s": 59.5,
-          "ttft_s": 2.11,
+          "output_tok_s": 59.9,
+          "ttft_s": 2.07,
           "tool_error_pct": 0.608,
           "caution_flags": [],
           "providers": {
@@ -1397,10 +1397,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Gemini 4 Helium on free tier for vision work. It is not close here: far better role score and much shorter turns, with the trade-off that some aggregator routes can mangle tool calls.",
-        "why_won": "It wins by a mile on vision evals: 83.0 on Chartography, 81.1 vs 21.6 on Multimodal Knowledge, and 72.4 vs 30.2 on GDP-PDF, while finishing turns in 2.43 minutes.",
-        "catch": "You will feel malformed tool calls on some aggregator endpoints, so routing matters even though the core model is fast and cheap.",
-        "when_to_switch": "Switch to DeepSeek V4.1 Flash if your route needs cleaner tool calling and you can tolerate a big quality drop plus 6.6-minute turns.",
+        "summary": "Run Gemini 4 Helium on free tier. It is not close for vision work: far higher role score and much faster turns, with the trade-off that you need routing guardrails for malformed tool calls.",
+        "why_won": "It wins by a mile on vision benchmarks: 83.0% Chartography, 81.1% Multimodal Knowledge vs 21.6%, and 72.4% GDP-PDF vs 30.2%, while finishing turns in 2.43 minutes.",
+        "catch": "You will feel the 0.904% tool error rate if you hit aggregator endpoints, so route carefully and compact before 180k context to avoid degradation.",
+        "when_to_switch": "Pick GLM 5.3 Flash if you need broader free-tier coverage at 80% and can tolerate 5.81-minute turns, or DeepSeek if lower tool error matters more than raw vision quality.",
         "evidence_points": [
           "Chartography: gemini-4-helium@medium 83.0 pct",
           "Multimodal Knowledge: gemini-4-helium@medium 81.1 pct vs deepseek-v4.1-flash-1017@low 21.6 pct",
