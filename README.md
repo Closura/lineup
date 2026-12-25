@@ -118,17 +118,17 @@
 <details>
 <summary><strong>Analyst Notes</strong> (why #1 won, practical catches, and when to switch)</summary>
 
-- **`@advisor`:** Run Claude Opus 5.6 for top-end advisor work. It leads on role score at 98.1 and is far cheaper at 3.04c, but you will hit occasional false safety refusals and need context discipline.
-- **`@heavy`:** Run Claude Opus 5.6 for heavy coding loops if you want the strongest implementation hit rate. You pay a small speed and cost tax, and you will feel its refusal quirks more than Gemini 4 Neon.
-- **`@orchestrator`:** Run Claude Opus 5.6 first. It is the cheapest leader and wins on memory and steerability, but you will hit safety refusals and weaker BS detection than Gemini.
-- **`@daily`:** Run Gemini 4 Helium if you want the best daily driver under standard subs. It wins by a wide margin on reliability-style evals, but Sonnet 5.6 is cheaper, faster, and cleaner on tool calls.
+- **`@advisor`:** Run Claude Opus 5.6 for top-end advisor work. It leads on role score and is far cheaper than Astra 6.2, but you will hit occasional false safety refusals and need context discipline.
+- **`@heavy`:** Run Claude Opus 5.6 for heavy coding loops if you want the strongest raw task completion. You pay with occasional false safety refusals and a 5.9 minute turn time that is slower than Gemini.
+- **`@orchestrator`:** Run Claude Opus 5.6 first for orchestration if you want the best overall control at the lowest subscription-adjusted cost. You trade away some BS detection and cross-family smoothness.
+- **`@daily`:** Run Gemini 4 Helium if you want the best daily driver under standard subs. It is far ahead on practical reliability, but turns are slower and you need routing guardrails for tool calls.
 - **`@design`:** Run GPT-6.3 Astra for design work when you want the best visual judgment and image-to-code output. You pay more than Sol and cover less than Opus, but the quality gap is not subtle.
-- **`@vision`:** Run GPT-6.3 Astra if vision accuracy is the job. It wins the big visual evals by 13.5 to 20 points, but you pay more and its coherence can wobble hard.
+- **`@vision`:** Run GPT-6.3 Astra for vision when screenshot, PDF, chart, and schematic accuracy matters most. You pay more and get slower output, but the benchmark lead is a real blowout, not a rounding error.
 
 </details>
 
 <details>
-<summary><strong>Staging Queue</strong> (14 recent releases held below 60% coverage or tool-error gate)</summary>
+<summary><strong>Staging Queue</strong> (15 recent releases held below 60% coverage or tool-error gate)</summary>
 
 <p>
   <picture>

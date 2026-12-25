@@ -115,7 +115,7 @@
           "model_id": "claude-fable-5.2",
           "family": "claude",
           "effort": "max",
-          "role_score": 97.79,
+          "role_score": 97.8,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 720.1576,
@@ -176,7 +176,7 @@
           "model_id": "gpt-6.3-astra",
           "family": "openai",
           "effort": "max",
-          "role_score": 96.29,
+          "role_score": 96.3,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
           "effective_cents_per_turn": 452.902,
@@ -237,7 +237,7 @@
           "model_id": "claude-sonnet-5.6",
           "family": "claude",
           "effort": "max",
-          "role_score": 95.57,
+          "role_score": 95.59,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
           "effective_cents_per_turn": 257.8459,
@@ -311,7 +311,7 @@
           "model_id": "gpt-6.2-astra",
           "family": "openai",
           "effort": "max",
-          "role_score": 94.92,
+          "role_score": 94.94,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
           "effective_cents_per_turn": 488.955,
@@ -380,7 +380,7 @@
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "xhigh",
-          "role_score": 92.36,
+          "role_score": 92.38,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 284.546,
@@ -435,7 +435,7 @@
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 87.79,
+          "role_score": 87.73,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
           "effective_cents_per_turn": 74.985,
@@ -486,10 +486,51 @@
           ]
         },
         {
+          "model_id": "gemini-4-helium",
+          "family": "gemini",
+          "effort": "xhigh",
+          "role_score": 87.44,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 90.0,
+          "effective_cents_per_turn": 59.28,
+          "api_usd_per_turn": 0.5928,
+          "minutes_per_turn": 4.25,
+          "output_tok_s": 233.2,
+          "ttft_s": 2.75,
+          "tool_error_pct": 0.904,
+          "caution_flags": [],
+          "providers": {
+            "google": {
+              "model": "gemini-4-helium",
+              "effort_key": "thinkingLevel"
+            },
+            "antigravity": {
+              "model": "gemini-4-helium",
+              "effort_key": "thought_level"
+            },
+            "openrouter": {
+              "model": "google/gemini-4-helium",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=0.90% (>0.9%)"
+              ]
+            }
+          ]
+        },
+        {
           "model_id": "claude-opus-5.5",
           "family": "claude",
           "effort": "xhigh",
-          "role_score": 87.46,
+          "role_score": 87.44,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 170.6825,
@@ -563,51 +604,10 @@
           ]
         },
         {
-          "model_id": "gemini-4-helium",
-          "family": "gemini",
-          "effort": "xhigh",
-          "role_score": 87.41,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 90.0,
-          "effective_cents_per_turn": 59.28,
-          "api_usd_per_turn": 0.5928,
-          "minutes_per_turn": 4.25,
-          "output_tok_s": 233.2,
-          "ttft_s": 2.75,
-          "tool_error_pct": 0.904,
-          "caution_flags": [],
-          "providers": {
-            "google": {
-              "model": "gemini-4-helium",
-              "effort_key": "thinkingLevel"
-            },
-            "antigravity": {
-              "model": "gemini-4-helium",
-              "effort_key": "thought_level"
-            },
-            "openrouter": {
-              "model": "google/gemini-4-helium",
-              "effort_key": "reasoning.effort"
-            }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.90% (>0.9%)"
-              ]
-            }
-          ]
-        },
-        {
           "model_id": "gpt-6-astra",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 85.92,
+          "role_score": 85.88,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 397.8025,
@@ -683,7 +683,7 @@
           "model_id": "kimi-k3.2-flash",
           "family": "kimi",
           "effort": "max",
-          "role_score": 78.02,
+          "role_score": 77.98,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
           "effective_cents_per_turn": null,
@@ -723,7 +723,7 @@
           "model_id": "deepseek-v4.1-flash-1214",
           "family": "deepseek",
           "effort": "max",
-          "role_score": 76.74,
+          "role_score": 76.68,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
           "effective_cents_per_turn": 89.91,
@@ -765,14 +765,14 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Claude Opus 5.6 when you want the strongest advisor and do not care about cost or wall-clock time. It leads the pack, but you will pay with 24.15-minute turns and occasional false safety refusals.",
-        "why_won": "It posts the top role score at 99.0 and the biggest benchmark gap here is Terminal-Bench 4.1, 100.0 vs 94.9, which is a real separation, not a rounding tie.",
-        "catch": "The pain is operational: 24.15 minutes per turn is slow, and false-positive safety refusals are marked intrinsic, so you cannot fully paper over them in the harness.",
-        "when_to_switch": "Switch to Claude Fable 5.2 if refusals are blocking real work or you need cleaner tool use at 0.159% errors; pick GPT-6.3 Astra if you want much faster 11.7-minute turns.",
+        "summary": "Run Claude Opus 5.6 when you want the strongest advisor and do not care about spend or wall-clock time. It wins on raw reasoning, but you will pay with 24.15-minute turns and occasional safety refusals.",
+        "why_won": "It leads the pack with a 99.0 role score and clean benchmark gaps: 100.0 vs 95.0 on Terminal-Bench 4.1, 97.2 vs 95.3 on FrontierCode 2.0, 99.1 vs 96.5 on TB-Science.",
+        "catch": "The pain is real: 24.15 minutes per turn is slow, and false-positive safety refusals are an intrinsic switch-model failure mode.",
+        "when_to_switch": "Pick Claude Fable 5.2 if you need full 100.0% coverage and far fewer tool errors at 0.159, or GPT-6.3 Astra if 11.7-minute turns matter more than absolute peak reasoning.",
         "evidence_points": [
-          "Terminal-Bench 4.1: claude-opus-5.6@max 100.0 pct vs claude-fable-5.2@max 94.9 pct",
+          "Terminal-Bench 4.1: claude-opus-5.6@max 100.0 pct vs claude-fable-5.2@max 95.0 pct",
           "FrontierCode 2.0: claude-opus-5.6@max 97.2 pct vs claude-fable-5.2@max 95.3 pct",
-          "TB-Science: claude-opus-5.6@max 99.1 pct vs claude-fable-5.2@max 96.4 pct",
+          "TB-Science: claude-opus-5.6@max 99.1 pct vs claude-fable-5.2@max 96.5 pct",
           "Failure triage: False-Positive Safety Refusals [intrinsic -> switch model]",
           "Turn latency: claude-opus-5.6@max 24.1m vs claude-fable-5.2@max 17.3m"
         ],
@@ -790,7 +790,7 @@
           "model_id": "claude-opus-5.6",
           "family": "claude",
           "effort": "max",
-          "role_score": 95.28,
+          "role_score": 95.24,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
           "effective_cents_per_turn": 565.2092,
@@ -886,7 +886,7 @@
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "xhigh",
-          "role_score": 94.42,
+          "role_score": 94.43,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 284.546,
@@ -941,7 +941,7 @@
           "model_id": "claude-sonnet-5.6",
           "family": "claude",
           "effort": "max",
-          "role_score": 91.9,
+          "role_score": 91.88,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
           "effective_cents_per_turn": 257.8459,
@@ -1015,7 +1015,7 @@
           "model_id": "gemini-4-helium",
           "family": "gemini",
           "effort": "xhigh",
-          "role_score": 90.88,
+          "role_score": 90.92,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
           "effective_cents_per_turn": 59.28,
@@ -1178,7 +1178,7 @@
           "model_id": "kimi-k3.2-flash",
           "family": "kimi",
           "effort": "max",
-          "role_score": 80.27,
+          "role_score": 80.14,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
           "effective_cents_per_turn": null,
@@ -1218,7 +1218,7 @@
           "model_id": "claude-opus-5.5",
           "family": "claude",
           "effort": "xhigh",
-          "role_score": 78.9,
+          "role_score": 78.82,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 170.6825,
@@ -1295,7 +1295,7 @@
           "model_id": "gpt-6.2-astra",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 78.22,
+          "role_score": 78.19,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 188.9764,
@@ -1364,7 +1364,7 @@
           "model_id": "gpt-6-astra",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 75.61,
+          "role_score": 75.52,
           "qual_adjustment": 0.0,
           "coverage_pct": 90.0,
           "effective_cents_per_turn": 397.8025,
@@ -1440,7 +1440,7 @@
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 72.44,
+          "role_score": 72.32,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 74.985,
@@ -1494,7 +1494,7 @@
           "model_id": "deepseek-v4.1-flash-1214",
           "family": "deepseek",
           "effort": "max",
-          "role_score": 70.48,
+          "role_score": 70.35,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
           "effective_cents_per_turn": 89.91,
@@ -1536,15 +1536,15 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Claude Opus 5.6 if you want the strongest heavy-agent ceiling. You are buying benchmark headroom, but you will feel the 24.15-minute turns and occasional false safety refusals.",
-        "why_won": "It wins the big coding loop tests by real margins: 97.2 vs 89.2 on FrontierCode 2.0, 100.0 vs 97.0 on Terminal-Bench 4.1, and 99.1 vs 95.9 on Briefcase.",
-        "catch": "The pain is operational: 24.15 minutes per turn is slow, and its 72.6 on Omniscience non-hallucination vs Gemini 4 Neon\u2019s 95.6 hints at more coherence misses in long runs.",
-        "when_to_switch": "Switch to Gemini 4 Neon when you need full coverage, 7.4-minute turns instead of 24.15, or when Opus false-positive safety refusals start blocking normal engineering work.",
+        "summary": "Run Claude Opus 5.6 when you want the strongest heavy-agent ceiling. It wins hard on coding and terminal work, but you pay with 24.15-minute turns and refusal risk.",
+        "why_won": "It earns #1 by crushing the coding stack: 97.2 vs 89.2 on FrontierCode 2.0, 100.0 vs 97.0 on Terminal-Bench 4.1, and 99.1 vs 96.0 on Briefcase.",
+        "catch": "You will feel the 24.15-minute turns, and false-positive safety refusals are marked intrinsic, so some blocked runs need a model switch, not prompt fiddling.",
+        "when_to_switch": "Switch to Gemini 4 Neon if you need faster loops or cleaner non-hallucination behavior: 7.4-minute turns and 95.6 vs 72.2 on Omniscience non-hallucination.",
         "evidence_points": [
           "FrontierCode 2.0: claude-opus-5.6@max 97.2 pct vs gemini-4-neon@xhigh 89.2 pct",
           "Terminal-Bench 4.1: claude-opus-5.6@max 100.0 pct vs gemini-4-neon@xhigh 97.0 pct",
-          "Briefcase: claude-opus-5.6@max 99.1 pct vs gemini-4-neon@xhigh 95.9 pct",
-          "Omniscience non-hallucination: claude-opus-5.6 72.6 pct vs gemini-4-neon@xhigh 95.6 pct",
+          "Briefcase: claude-opus-5.6@max 99.1 pct vs gemini-4-neon@xhigh 96.0 pct",
+          "Omniscience non-hallucination: claude-opus-5.6 72.2 pct vs gemini-4-neon@xhigh 95.6 pct",
           "Failure triage: False-Positive Safety Refusals [intrinsic -> switch model]"
         ],
         "author": "llm:gpt-5.4"
@@ -1774,7 +1774,7 @@
           "model_id": "gpt-6.3-astra",
           "family": "openai",
           "effort": "max",
-          "role_score": 84.92,
+          "role_score": 84.93,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
           "effective_cents_per_turn": 452.902,
@@ -1929,7 +1929,7 @@
           "model_id": "gpt-6.2-astra",
           "family": "openai",
           "effort": "max",
-          "role_score": 82.69,
+          "role_score": 82.7,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 488.955,
@@ -1998,7 +1998,7 @@
           "model_id": "claude-opus-5.5",
           "family": "claude",
           "effort": "xhigh",
-          "role_score": 79.33,
+          "role_score": 79.3,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 170.6825,
@@ -2222,7 +2222,7 @@
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 58.37,
+          "role_score": 58.33,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 74.985,
@@ -2286,7 +2286,7 @@
           "model_id": "gpt-6.1-terra",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 47.2,
+          "role_score": 47.15,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
           "effective_cents_per_turn": 21.0486,
@@ -2353,7 +2353,7 @@
           "model_id": "grok-4.7",
           "family": "grok",
           "effort": "high",
-          "role_score": 47.2,
+          "role_score": 47.15,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
           "effective_cents_per_turn": null,
@@ -2414,15 +2414,15 @@
         }
       ],
       "interpretation": {
-        "summary": "Run claude-opus-5.6 if you want the strongest orchestrator brain and can tolerate very long 24.15-minute turns. It wins on memory and steerability, but the margin over Gemini is small enough to feel debatable.",
-        "why_won": "It leads the role at 88.0 and posts real orchestration edges on FrontierMemory 100.0 vs 92.6 and Agent Steerability 93.8 vs 92.6.",
+        "summary": "Run Claude Opus 5.6 if you want the strongest orchestrator brain. It wins on memory and steerability, but you pay with 24.15-minute turns and occasional safety refusals.",
+        "why_won": "It leads the role at 88.0 and posts real orchestration edges: 100 vs 92.6 on FrontierMemory and 93.8 vs 92.6 on Agent Steerability.",
         "catch": "You will feel the 24.15-minute turns, and false-positive safety refusals are marked intrinsic with a switch_model verdict.",
-        "when_to_switch": "Pick gemini-4-neon when you need full coverage, 7.4-minute turns, or cleaner non-hallucination behavior at 95.6 vs Opus at 72.6.",
+        "when_to_switch": "Switch to Gemini 4 Neon when you need full coverage, 7.4-minute turns, or cleaner non-hallucination behavior at 95.6 vs Opus 5.6 at 72.2.",
         "evidence_points": [
           "FrontierMemory: claude-opus-5.6@max 100.0 pct vs gemini-4-neon@xhigh 92.6 pct",
           "Agent Steerability: claude-opus-5.6@max 93.8 pct vs gemini-4-neon@xhigh 92.6 pct",
-          "AutomationBench: claude-opus-5.6@max 100.0 pct vs gemini-4-neon@xhigh 99.3 pct",
-          "Omniscience non-hallucination: claude-opus-5.6 72.6 pct vs gemini-4-neon@xhigh 95.6 pct",
+          "AutomationBench: claude-opus-5.6@max 100.0 pct vs gemini-4-neon@xhigh 99.4 pct",
+          "Omniscience non-hallucination: claude-opus-5.6 72.2 pct vs gemini-4-neon@xhigh 95.6 pct",
           "Failure triage: False-Positive Safety Refusals [intrinsic -> switch model]"
         ],
         "author": "llm:gpt-5.4"
@@ -2439,7 +2439,7 @@
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "xhigh",
-          "role_score": 95.41,
+          "role_score": 95.43,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 284.546,
@@ -2481,7 +2481,7 @@
           "model_id": "claude-opus-5.6",
           "family": "claude",
           "effort": "max",
-          "role_score": 93.77,
+          "role_score": 93.71,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 565.2092,
@@ -2557,7 +2557,7 @@
           "model_id": "gemini-4-helium",
           "family": "gemini",
           "effort": "xhigh",
-          "role_score": 92.75,
+          "role_score": 92.78,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 59.28,
@@ -2598,7 +2598,7 @@
           "model_id": "claude-sonnet-5.6",
           "family": "claude",
           "effort": "max",
-          "role_score": 90.08,
+          "role_score": 90.04,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 257.8459,
@@ -2662,7 +2662,7 @@
           "model_id": "claude-fable-5.2",
           "family": "claude",
           "effort": "max",
-          "role_score": 83.31,
+          "role_score": 83.29,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 720.1576,
@@ -2703,7 +2703,7 @@
           "model_id": "gpt-6.3-astra",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 82.25,
+          "role_score": 82.24,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 358.4099,
@@ -2754,7 +2754,7 @@
           "model_id": "kimi-k3.2-flash",
           "family": "kimi",
           "effort": "max",
-          "role_score": 82.05,
+          "role_score": 81.86,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": null,
@@ -2831,7 +2831,7 @@
           "model_id": "gpt-6-astra",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 76.92,
+          "role_score": 76.75,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
           "effective_cents_per_turn": 397.8025,
@@ -2887,7 +2887,7 @@
           "model_id": "kimi-k3.1",
           "family": "kimi",
           "effort": "low",
-          "role_score": 74.15,
+          "role_score": 74.05,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": null,
@@ -2932,7 +2932,7 @@
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 71.49,
+          "role_score": 71.29,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 74.985,
@@ -2964,7 +2964,7 @@
           "model_id": "grok-4.7",
           "family": "grok",
           "effort": "high",
-          "role_score": 71.02,
+          "role_score": 70.91,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": null,
@@ -3004,13 +3004,13 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Gemini 4 Neon for everyday work if you are ignoring cost and wall-clock. It wins the role score, keeps full coverage, and avoids the long-turn drag you will feel on Opus 5.6.",
-        "why_won": "It posts the top role score at 95.4 while keeping 100% coverage and a 7.4 minute turn, versus Opus 5.6 at 93.8 and 24.15 minutes.",
-        "catch": "Tool reliability is weaker than Opus 5.6 at 0.729% vs 0.554%, and Gemini has mixed reports around access and confusing naming.",
-        "when_to_switch": "Switch to Claude Opus 5.6 if you need cleaner tool calls or stronger coherence, especially where a 14-point MLCR dense recall gap will show up.",
+        "summary": "Run Gemini 4 Neon for everyday work if you do not care about cost. It wins on role score and keeps turns to 7.4 minutes, while Opus 5.6 can trap you in 24.15-minute waits.",
+        "why_won": "It posts the top role score at 95.4, a clear 1.7-point lead over Opus 5.6, with much shorter 7.4-minute turns and 127.1 tok/s output.",
+        "catch": "You are operating near Gemini's long-context cliff, and dossier notes call out confusing access and benchmark skepticism you may feel during rollout.",
+        "when_to_switch": "Switch to Claude Opus 5.6 if you need fewer tool errors at 0.554 or stronger dense recall, where it beats Neon by 14 points on MLCR.",
         "evidence_points": [
-          "Omniscience Non-Hallucination: gemini-4-neon@xhigh 95.6 pct vs claude-opus-5.6@max 72.6 pct",
-          "AutomationBench: gemini-4-neon@xhigh 99.3 pct vs claude-opus-5.6@max 100.0 pct",
+          "Omniscience Non-Hallucination: gemini-4-neon@xhigh 95.6 pct vs claude-opus-5.6@max 72.2 pct",
+          "AutomationBench: gemini-4-neon@xhigh 99.4 pct vs claude-opus-5.6@max 100.0 pct",
           "Terminal-Bench 4.1: gemini-4-neon@xhigh 97.0 pct vs claude-opus-5.6@max 100.0 pct",
           "MLCR dense recall: gemini-4-neon 86.0 pct vs claude-opus-5.6@max 100.0 pct",
           "Turn latency: gemini-4-neon@xhigh 7.4m vs claude-opus-5.6@max 24.1m"
@@ -3022,14 +3022,56 @@
       "layer": "A",
       "summary": "High-volume mechanical tasks, triage, classification, and fast subagents.",
       "hysteresis_hold": false,
-      "incumbent_present": true,
+      "incumbent_present": false,
       "rejected_count": 11,
       "candidates": [
+        {
+          "model_id": "gemini-4-neon",
+          "family": "gemini",
+          "effort": "xhigh",
+          "role_score": 95.05,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "effective_cents_per_turn": 284.546,
+          "api_usd_per_turn": 2.8455,
+          "minutes_per_turn": 7.4,
+          "output_tok_s": 127.1,
+          "ttft_s": 13.68,
+          "tool_error_pct": 0.729,
+          "caution_flags": [
+            "hacker-news: confusing_naming_convention",
+            "hacker-news: access_restrictions",
+            "hacker-news: expensive",
+            "hacker-news: release_fatigue",
+            "hacker-news: benchmaxed",
+            "hacker-news: misleading_benchmark",
+            "hacker-news: hard_to_access",
+            "hacker-news: slow"
+          ],
+          "providers": {
+            "google": {
+              "model": "gemini-4-neon",
+              "effort_key": "thinkingLevel"
+            },
+            "antigravity": {
+              "model": "gemini-4-neon",
+              "effort_key": "thought_level"
+            },
+            "vertex": {
+              "model": "gemini-4-neon",
+              "effort_key": "thinkingLevel"
+            },
+            "openrouter": {
+              "model": "google/gemini-4-neon",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
         {
           "model_id": "claude-opus-5.6",
           "family": "claude",
           "effort": "max",
-          "role_score": 95.04,
+          "role_score": 94.99,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 565.2092,
@@ -3102,52 +3144,10 @@
           ]
         },
         {
-          "model_id": "gemini-4-neon",
-          "family": "gemini",
-          "effort": "xhigh",
-          "role_score": 95.03,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 100.0,
-          "effective_cents_per_turn": 284.546,
-          "api_usd_per_turn": 2.8455,
-          "minutes_per_turn": 7.4,
-          "output_tok_s": 127.1,
-          "ttft_s": 13.68,
-          "tool_error_pct": 0.729,
-          "caution_flags": [
-            "hacker-news: confusing_naming_convention",
-            "hacker-news: access_restrictions",
-            "hacker-news: expensive",
-            "hacker-news: release_fatigue",
-            "hacker-news: benchmaxed",
-            "hacker-news: misleading_benchmark",
-            "hacker-news: hard_to_access",
-            "hacker-news: slow"
-          ],
-          "providers": {
-            "google": {
-              "model": "gemini-4-neon",
-              "effort_key": "thinkingLevel"
-            },
-            "antigravity": {
-              "model": "gemini-4-neon",
-              "effort_key": "thought_level"
-            },
-            "vertex": {
-              "model": "gemini-4-neon",
-              "effort_key": "thinkingLevel"
-            },
-            "openrouter": {
-              "model": "google/gemini-4-neon",
-              "effort_key": "reasoning.effort"
-            }
-          }
-        },
-        {
           "model_id": "claude-sonnet-5.6",
           "family": "claude",
           "effort": "max",
-          "role_score": 91.08,
+          "role_score": 91.05,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 257.8459,
@@ -3211,7 +3211,7 @@
           "model_id": "gemini-4-helium",
           "family": "gemini",
           "effort": "xhigh",
-          "role_score": 90.9,
+          "role_score": 90.94,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 59.28,
@@ -3393,7 +3393,7 @@
           "model_id": "gpt-6-astra",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 81.35,
+          "role_score": 81.22,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
           "effective_cents_per_turn": 397.8025,
@@ -3449,7 +3449,7 @@
           "model_id": "kimi-k3.2-flash",
           "family": "kimi",
           "effort": "max",
-          "role_score": 78.62,
+          "role_score": 78.41,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": null,
@@ -3477,7 +3477,7 @@
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 73.43,
+          "role_score": 73.24,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 74.985,
@@ -3509,7 +3509,7 @@
           "model_id": "gpt-6.1-sol",
           "family": "openai",
           "effort": "high",
-          "role_score": 72.82,
+          "role_score": 72.73,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
           "effective_cents_per_turn": 52.8766,
@@ -3559,7 +3559,7 @@
           "model_id": "kimi-k3.1",
           "family": "kimi",
           "effort": "low",
-          "role_score": 71.59,
+          "role_score": 71.5,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": null,
@@ -3602,16 +3602,16 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Claude Opus 5.6 if you only care about ceiling. It wins hard on coding and agentic benchmarks, but for small fast subagents its 24.15-minute turns and refusal risk are a real tax.",
-        "why_won": "It posts the biggest benchmark lead here: 97.2 vs 89.2 on FrontierCode 2.0, plus 100.0 on Terminal-Bench 4.1 and AutomationBench.",
-        "catch": "You will feel the 24.15-minute max turns, $5.65 effective cost, and false-positive safety refusals long before you feel a tiny quality edge on mechanical work.",
-        "when_to_switch": "Switch to Gemini 4 Neon when throughput or coherence matters more, especially if 7.4-minute turns, $2.85 cost, or 95.6 vs 72.6 non-hallucination is the real bottleneck.",
+        "summary": "Run Gemini 4 Neon for small subagents when you only care about getting the strongest overall fit. It ties the top role score at 95.0 while finishing in 7.4 minutes instead of Claude's 17.03 to 24.15.",
+        "why_won": "It matched the best role score at 95.0, hit 100% coverage, and its 7.4-minute turns are 2.3x to 3.3x shorter than the Claude options.",
+        "catch": "You will feel the weaker coherence: Claude Opus is up 14.0 points on MLCR dense recall, so Neon is more likely to lose the thread on longer, denser chains.",
+        "when_to_switch": "Switch to Claude Opus 5.6 if dense recall or refusal-sensitive work matters more than speed, or to Sonnet 5.6 if you want faster Claude output at 169.2 tok/s and lower cost than Opus.",
         "evidence_points": [
-          "FrontierCode 2.0: claude-opus-5.6@max 97.2 pct vs gemini-4-neon@xhigh 89.2 pct",
-          "Terminal-Bench 4.1: claude-opus-5.6@max 100.0 pct vs gemini-4-neon@xhigh 97.0 pct",
-          "AutomationBench: claude-opus-5.6@max 100.0 pct vs gemini-4-neon@xhigh 99.3 pct",
-          "Omniscience non-hallucination: claude-opus-5.6 72.6 pct vs gemini-4-neon@xhigh 95.6 pct",
-          "Failure triage: False-Positive Safety Refusals [intrinsic -> switch model]"
+          "Omniscience Non-Hallucination: gemini-4-neon@xhigh 95.6 pct vs claude-opus-5.6@max 72.2 pct",
+          "AutomationBench: gemini-4-neon@xhigh 99.4 pct vs claude-opus-5.6@max 100.0 pct",
+          "Terminal-Bench 4.1: gemini-4-neon@xhigh 97.0 pct vs claude-opus-5.6@max 100.0 pct",
+          "MLCR dense recall: gemini-4-neon 86.0 pct vs claude-opus-5.6@max 100.0 pct",
+          "Turn latency: gemini-4-neon@xhigh 7.4m vs claude-opus-5.6@max 24.1m"
         ],
         "author": "llm:gpt-5.4"
       }
@@ -4722,15 +4722,15 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gpt-6.3-astra if you only care about best 3D output. It wins the core 3D benches and is faster and cheaper than 6.2, but you accept shakier coherence.",
-        "why_won": "It leads AA 3D 100.0 vs 95.5 and VoxelBench 100.0 vs 89.6, while also beating gpt-6.2-astra on cost $4.53 vs $4.89 and turn time 11.7 vs 15.54.",
-        "catch": "The coherence hit is real: 25.2 on Omniscience non-hallucination and 58.5 on BSBench v2, far behind Claude at 72.6 and 84.2.",
-        "when_to_switch": "Switch to claude-opus-5.6 when bad facts or shaky reasoning hurt more than raw 3D wins, or to gpt-6.2-astra if you want full 100.0% coverage and lower tool errors at 0.204%.",
+        "summary": "Run gpt-6.3-astra if you want the strongest 3D output. It wins the core 3D benches and is faster and cheaper than 6.2, but you accept shakier coherence outside the 3D lane.",
+        "why_won": "It leads AA 3D 100.0 to 95.5 and VoxelBench 100.0 to 89.6, while also beating 6.2 on cost at $4.53 vs $4.89 and turn time at 11.7 vs 15.54 minutes.",
+        "catch": "You will feel the coherence gap: 25.1 on Omniscience non-hallucination vs Claude's 72.2, plus mixed reports of slowdowns, errors, and hype outrunning reliability.",
+        "when_to_switch": "Switch to gpt-6.2-astra if you need full role coverage and lower tool error at 0.204 vs 0.603, or to Claude Opus 5.6 if refusals are tolerable but hallucination control matters more.",
         "evidence_points": [
           "AA 3D: gpt-6.3-astra@max 100.0 pct vs gpt-6.2-astra@max 95.5 pct",
           "VoxelBench: gpt-6.3-astra@max 100.0 pct vs gpt-6.2-astra@max 89.6 pct",
           "BlueprintBench 2: gpt-6.3-astra@max 94.6 pct vs gpt-6.2-astra@max 97.3 pct",
-          "Omniscience non-hallucination: gpt-6.3-astra 25.2 pct vs claude-opus-5.6@max 72.6 pct",
+          "Omniscience non-hallucination: gpt-6.3-astra 25.1 pct vs claude-opus-5.6@max 72.2 pct",
           "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]"
         ],
         "author": "llm:gpt-5.4"
@@ -5341,7 +5341,7 @@
           "model_id": "claude-fable-5.2",
           "family": "claude",
           "effort": "max",
-          "role_score": 90.36,
+          "role_score": 90.37,
           "qual_adjustment": 0.0,
           "coverage_pct": 60.0,
           "effective_cents_per_turn": 720.1576,
@@ -5382,7 +5382,7 @@
           "model_id": "gpt-6.2-astra",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 84.58,
+          "role_score": 84.59,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
           "effective_cents_per_turn": 188.9764,
@@ -5441,7 +5441,7 @@
           "model_id": "gpt-6.3-astra",
           "family": "openai",
           "effort": "max",
-          "role_score": 77.85,
+          "role_score": 77.86,
           "qual_adjustment": 0.0,
           "coverage_pct": 60.0,
           "effective_cents_per_turn": 452.902,
@@ -5502,7 +5502,7 @@
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 77.6,
+          "role_score": 77.61,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
           "effective_cents_per_turn": 74.985,
@@ -5546,7 +5546,7 @@
           "model_id": "gpt-6-astra",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 75.42,
+          "role_score": 75.44,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 397.8025,
@@ -5602,7 +5602,7 @@
           "model_id": "claude-opus-5.5",
           "family": "claude",
           "effort": "xhigh",
-          "role_score": 74.91,
+          "role_score": 74.92,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 170.6825,
@@ -5658,7 +5658,7 @@
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "xhigh",
-          "role_score": 74.44,
+          "role_score": 74.45,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
           "effective_cents_per_turn": 284.546,
@@ -5700,7 +5700,7 @@
           "model_id": "gpt-6.1-sol",
           "family": "openai",
           "effort": "high",
-          "role_score": 68.04,
+          "role_score": 68.06,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
           "effective_cents_per_turn": 52.8766,
@@ -5750,7 +5750,7 @@
           "model_id": "grok-4.7",
           "family": "grok",
           "effort": "medium",
-          "role_score": 58.85,
+          "role_score": 58.88,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
           "effective_cents_per_turn": null,
@@ -5792,7 +5792,7 @@
           "model_id": "kimi-k3.1",
           "family": "kimi",
           "effort": "low",
-          "role_score": 57.91,
+          "role_score": 57.97,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
           "effective_cents_per_turn": null,
@@ -5837,7 +5837,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 53.34,
+          "role_score": 53.3,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
           "effective_cents_per_turn": 28.3859,
@@ -5862,7 +5862,7 @@
           "model_id": "gpt-6-luna",
           "family": "openai",
           "effort": "high",
-          "role_score": 49.78,
+          "role_score": 49.72,
           "qual_adjustment": 0.0,
           "coverage_pct": 65.0,
           "effective_cents_per_turn": 3.2968,
@@ -5902,10 +5902,10 @@
       ],
       "cross_family": true,
       "interpretation": {
-        "summary": "Run Claude Fable 5.2 when review quality matters more than budget or wait time. It is much harder to BS on adversarial review, but you will pay $7.20 and sit through 17.26-minute turns.",
-        "why_won": "It wins the review role at 90.4 and posts the biggest trust gap where it counts: 80.6% vs 63.6% on BSBench v2 and 100.0% vs 95.8% on HoneyBench.",
-        "catch": "The operational tax is real: 17.26 minutes per turn, 60.0% coverage, and a monitor flag for launch-hype vs real-world reliability.",
-        "when_to_switch": "Switch to GPT-6.2 Astra if 17.26-minute turns are killing throughput or you need 80.0% coverage at $1.89, but expect sycophancy and plausible rubber-stamping risk.",
+        "summary": "Run Claude Fable 5.2 when review quality matters more than budget. It is the clear skeptic here, but you pay with 17.26-minute turns and the highest cost at $7.20.",
+        "why_won": "It wins the review job on role score 90.4 and posts the real blowout on BSBench v2, 80.6% vs 63.6%, which is exactly the gap you feel in bad-idea detection.",
+        "catch": "You will feel the wait: 17.26 minutes per turn is over 2x GPT-6.2 Astra's 7.92, and launch-week reliability still needs monitoring.",
+        "when_to_switch": "Switch to GPT-6.2 Astra if you need broader coverage at 80%, much faster 7.92-minute turns, or lower cost at $1.89 and can tolerate sycophancy risk.",
         "evidence_points": [
           "BSBench v2: claude-fable-5.2@max 80.6 pct vs gpt-6.2-astra@xhigh 63.6 pct",
           "HoneyBench: claude-fable-5.2@max 100.0 pct vs gpt-6.2-astra@xhigh 95.8 pct",
@@ -5927,7 +5927,7 @@
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "xhigh",
-          "role_score": 98.17,
+          "role_score": 98.18,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 284.546,
@@ -5982,7 +5982,7 @@
           "model_id": "gemini-4-helium",
           "family": "gemini",
           "effort": "xhigh",
-          "role_score": 91.49,
+          "role_score": 91.5,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
           "effective_cents_per_turn": 59.28,
@@ -6023,7 +6023,7 @@
           "model_id": "claude-opus-5.6",
           "family": "claude",
           "effort": "max",
-          "role_score": 89.41,
+          "role_score": 89.33,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
           "effective_cents_per_turn": 565.2092,
@@ -6109,7 +6109,7 @@
           "model_id": "kimi-k3.2-flash",
           "family": "kimi",
           "effort": "max",
-          "role_score": 84.16,
+          "role_score": 83.87,
           "qual_adjustment": 0.0,
           "coverage_pct": 60.0,
           "effective_cents_per_turn": null,
@@ -6149,7 +6149,7 @@
           "model_id": "claude-sonnet-5.6",
           "family": "claude",
           "effort": "max",
-          "role_score": 80.8,
+          "role_score": 80.74,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
           "effective_cents_per_turn": 257.8459,
@@ -6223,7 +6223,7 @@
           "model_id": "claude-fable-5.2",
           "family": "claude",
           "effort": "max",
-          "role_score": 78.6,
+          "role_score": 78.58,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 720.1576,
@@ -6274,7 +6274,7 @@
           "model_id": "gpt-6.3-astra",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 75.24,
+          "role_score": 75.22,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
           "effective_cents_per_turn": 358.4099,
@@ -6335,7 +6335,7 @@
           "model_id": "grok-4.7",
           "family": "grok",
           "effort": "high",
-          "role_score": 72.24,
+          "role_score": 72.13,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": null,
@@ -6388,7 +6388,7 @@
           "model_id": "deepseek-v4.1-flash-1017",
           "family": "deepseek",
           "effort": "low",
-          "role_score": 71.76,
+          "role_score": 71.52,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
           "effective_cents_per_turn": 10.22,
@@ -6435,7 +6435,7 @@
           "model_id": "claude-opus-5.5",
           "family": "claude",
           "effort": "xhigh",
-          "role_score": 68.54,
+          "role_score": 68.46,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 170.6825,
@@ -6502,7 +6502,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 66.88,
+          "role_score": 66.77,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
           "effective_cents_per_turn": 28.3859,
@@ -6539,7 +6539,7 @@
           "model_id": "deepseek-v4.1-flash-1214",
           "family": "deepseek",
           "effort": "max",
-          "role_score": 66.78,
+          "role_score": 66.57,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
           "effective_cents_per_turn": 89.91,
@@ -6581,10 +6581,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Gemini 4 Neon if you only care about best finance output. It clears the field on finance and hallucination control, but you pay with $2.85 turns and 7.4 minute waits.",
-        "why_won": "It posted a 98.2 role score and swept Vals Finance 100.0% to 82.1%, plus 95.6% on Omniscience Non-Hallucination.",
-        "catch": "You will feel the 7.4 minute turns, and its long-context behavior needs compaction under 160k to avoid coherence rot and the context cliff.",
-        "when_to_switch": "Switch to Gemini 4 Helium when Neon latency is too slow for the workflow, or to Claude Opus 5.6 if dense recall matters more than finance scoring.",
+        "summary": "Run Gemini 4 Neon if you want the strongest finance pick, full coverage, and top non-hallucination behavior. You pay more than Helium, but this lens ignores cost and Neon wins by a real margin.",
+        "why_won": "Neon earned #1 with a 98.2 role score, 100% coverage, 100% on Vals Finance, and 95.6% on Omniscience Non-Hallucination.",
+        "catch": "You will need context discipline: it compacts at 160k and carries a long-context coherence and billing cliff if prompts sprawl.",
+        "when_to_switch": "Switch to Claude Opus 5.6 when dense recall matters more than speed, since Claude is 14 points higher on MLCR dense recall, or to Helium if you want much faster 4.25-minute turns.",
         "evidence_points": [
           "VendingBench 2: gemini-4-neon@xhigh 100.0 pct",
           "Vals Finance: gemini-4-neon@xhigh 100.0 pct vs gemini-4-helium@xhigh 82.1 pct",
@@ -6706,7 +6706,7 @@
           "model_id": "gpt-6.1-sol",
           "family": "openai",
           "effort": "high",
-          "role_score": 87.46,
+          "role_score": 87.36,
           "qual_adjustment": 0.0,
           "coverage_pct": 60.0,
           "effective_cents_per_turn": 52.8766,
@@ -6756,7 +6756,7 @@
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 83.63,
+          "role_score": 83.53,
           "qual_adjustment": 0.0,
           "coverage_pct": 65.0,
           "effective_cents_per_turn": 74.985,
@@ -6788,7 +6788,7 @@
           "model_id": "gpt-6-astra",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 82.27,
+          "role_score": 82.2,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 397.8025,
@@ -6889,7 +6889,7 @@
           "model_id": "claude-opus-5.5",
           "family": "claude",
           "effort": "xhigh",
-          "role_score": 72.75,
+          "role_score": 72.68,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 170.6825,
@@ -6945,7 +6945,7 @@
           "model_id": "deepseek-v4.1-flash-1017",
           "family": "deepseek",
           "effort": "max",
-          "role_score": 62.97,
+          "role_score": 62.89,
           "qual_adjustment": 0.0,
           "coverage_pct": 65.0,
           "effective_cents_per_turn": 47.17,
@@ -6980,7 +6980,7 @@
           "model_id": "grok-4.7",
           "family": "grok",
           "effort": "high",
-          "role_score": 58.3,
+          "role_score": 58.26,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": null,
@@ -7022,7 +7022,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "low",
-          "role_score": 50.76,
+          "role_score": 50.71,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 53.75,
@@ -7047,7 +7047,7 @@
           "model_id": "glm-5.3-flash",
           "family": "glm",
           "effort": "max",
-          "role_score": 36.76,
+          "role_score": 36.71,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 39.16,
@@ -7072,7 +7072,7 @@
           "model_id": "gpt-6-luna",
           "family": "openai",
           "effort": "high",
-          "role_score": 36.27,
+          "role_score": 36.24,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 3.2968,
@@ -7111,14 +7111,14 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gpt-6.3-astra if you want the strongest SRE model and can tolerate slower, pricier turns. It wins hard on SREBench, but 6.2-astra is much cleaner on tools and hallucination.",
-        "why_won": "It took Vals SREBench at 100.0% and still edged Terminal-Bench 4.1 at 98.2% vs 97.6%, so the capability lead is real, not a rounding error.",
-        "catch": "You will feel the 11.7-minute turns, $4.53 effective cost, and 0.603% tool error rate, plus a 12.4-point non-hallucination loss to gpt-6.2-astra.",
-        "when_to_switch": "Switch to gpt-6.2-astra when incidents need faster 7.92-minute turns, lower tool risk at 0.204%, or cleaner factual discipline at 37.6% vs 25.2%.",
+        "summary": "Run gpt-6.3-astra if you only care about best-case SRE output. It wins hard on SREBench, but you pay with 11.7-minute turns, a 0.603% tool error rate, and weaker non-hallucination than 6.2.",
+        "why_won": "It takes Vals SREBench at 100.0% and edges Terminal-Bench 4.1 at 98.2% vs 97.6%, so raw incident and terminal performance is basically maxed out.",
+        "catch": "You will feel the slower 11.7-minute turns and higher 0.603% tool errors, and its 25.1% non-hallucination score trails gpt-6.2-astra by 12.3 points.",
+        "when_to_switch": "Pick gpt-6.2-astra when cleaner tool runs and fewer made-up details matter more than the last 2.3 role-score points, especially for repetitive terminal workflows.",
         "evidence_points": [
           "Vals SREBench: gpt-6.3-astra@max 100.0 pct",
           "Terminal-Bench 4.1: gpt-6.3-astra@max 98.2 pct vs gpt-6.2-astra@xhigh 97.6 pct",
-          "Omniscience non-hallucination: gpt-6.3-astra 25.2 pct vs gpt-6.2-astra@xhigh 37.6 pct",
+          "Omniscience non-hallucination: gpt-6.3-astra 25.1 pct vs gpt-6.2-astra@xhigh 37.4 pct",
           "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]",
           "Turn latency: gpt-6.3-astra@max 11.7m vs gpt-6.2-astra@xhigh 7.9m"
         ],
@@ -7187,7 +7187,7 @@
           "model_id": "claude-opus-5.6",
           "family": "claude",
           "effort": "max",
-          "role_score": 92.87,
+          "role_score": 92.92,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 565.2092,
@@ -7263,7 +7263,7 @@
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 89.46,
+          "role_score": 89.48,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
           "effective_cents_per_turn": 74.985,
@@ -7295,7 +7295,7 @@
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "max",
-          "role_score": 89.4,
+          "role_score": 89.43,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 711.9703,
@@ -7337,7 +7337,7 @@
           "model_id": "claude-fable-5.2",
           "family": "claude",
           "effort": "max",
-          "role_score": 87.85,
+          "role_score": 87.88,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 720.1576,
@@ -7427,7 +7427,7 @@
           "model_id": "gemini-4-helium",
           "family": "gemini",
           "effort": "medium",
-          "role_score": 76.8,
+          "role_score": 76.86,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
           "effective_cents_per_turn": 28.23,
@@ -7468,7 +7468,7 @@
           "model_id": "claude-opus-5.5",
           "family": "claude",
           "effort": "xhigh",
-          "role_score": 76.18,
+          "role_score": 76.24,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 170.6825,
@@ -7516,6 +7516,70 @@
               "worth_mitigating": "no",
               "matched_by": [
                 "aa-cwe-bench-refusal-rate=9.2 (gt 5)"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "claude-sonnet-5.6",
+          "family": "claude",
+          "effort": "max",
+          "role_score": 71.58,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 65.0,
+          "effective_cents_per_turn": 257.8459,
+          "api_usd_per_turn": 2.5785,
+          "minutes_per_turn": 17.03,
+          "output_tok_s": 169.2,
+          "ttft_s": 6.69,
+          "tool_error_pct": 0.581,
+          "caution_flags": [
+            "hacker-news: nerfed_version",
+            "hacker-news: safety_concerns",
+            "hacker-news: bad_press",
+            "hacker-news: detached_from_reality",
+            "simon-willison: usage_restrictions",
+            "simon-willison: lead_balloon",
+            "simon-willison: mitnc_1_0"
+          ],
+          "providers": {
+            "anthropic": {
+              "model": "claude-sonnet-5-6",
+              "effort_key": "effort"
+            },
+            "openrouter": {
+              "model": "anthropic/claude-sonnet-5.6",
+              "effort_key": "reasoning.effort"
+            },
+            "bedrock": {
+              "model": "anthropic.claude-sonnet-5-6-v1:0",
+              "effort_key": "effort"
+            },
+            "vertex": {
+              "model": "claude-sonnet-5-6",
+              "effort_key": "effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "caution_flag:usage_restrictions"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:nerfed_version",
+                "caution_flag:bad_press"
               ]
             }
           ]
@@ -7572,70 +7636,6 @@
               "worth_mitigating": "yes",
               "matched_by": [
                 "caution_flag:benchmark_hype_gap"
-              ]
-            }
-          ]
-        },
-        {
-          "model_id": "claude-sonnet-5.6",
-          "family": "claude",
-          "effort": "max",
-          "role_score": 71.44,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 65.0,
-          "effective_cents_per_turn": 257.8459,
-          "api_usd_per_turn": 2.5785,
-          "minutes_per_turn": 17.03,
-          "output_tok_s": 169.2,
-          "ttft_s": 6.69,
-          "tool_error_pct": 0.581,
-          "caution_flags": [
-            "hacker-news: nerfed_version",
-            "hacker-news: safety_concerns",
-            "hacker-news: bad_press",
-            "hacker-news: detached_from_reality",
-            "simon-willison: usage_restrictions",
-            "simon-willison: lead_balloon",
-            "simon-willison: mitnc_1_0"
-          ],
-          "providers": {
-            "anthropic": {
-              "model": "claude-sonnet-5-6",
-              "effort_key": "effort"
-            },
-            "openrouter": {
-              "model": "anthropic/claude-sonnet-5.6",
-              "effort_key": "reasoning.effort"
-            },
-            "bedrock": {
-              "model": "anthropic.claude-sonnet-5-6-v1:0",
-              "effort_key": "effort"
-            },
-            "vertex": {
-              "model": "claude-sonnet-5-6",
-              "effort_key": "effort"
-            }
-          },
-          "failure_triage": [
-            {
-              "id": "false_positive_refusals",
-              "title": "False-Positive Safety Refusals",
-              "classification": "intrinsic",
-              "verdict": "switch_model",
-              "worth_mitigating": "no",
-              "matched_by": [
-                "caution_flag:usage_restrictions"
-              ]
-            },
-            {
-              "id": "benchmark_hype_gap",
-              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
-              "classification": "harness_mitigable",
-              "verdict": "monitor",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "caution_flag:nerfed_version",
-                "caution_flag:bad_press"
               ]
             }
           ]
@@ -7737,15 +7737,15 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gpt-6.3-astra if you want the highest vision score and brutal PDF wins. You buy that edge with weaker non-hallucination behavior and slower turns than gpt-6.2-sol.",
-        "why_won": "It earned #1 on role score at 95.3 and crushed GDP-PDF 95.7 vs 70.4, which is a real gap on dense document and screenshot inspection work.",
-        "catch": "You will feel the coherence risk: Claude beats it by 47.3 points on Omniscience non-hallucination and 25.7 on BSBench v2, so bad visual reads can sound too confident.",
-        "when_to_switch": "Switch to claude-opus-5.6 when refusals are acceptable but you need cleaner truthfulness or full 100% coverage, or to gpt-6.2-sol when 11.7 minute turns and $4.53 per turn are too painful.",
+        "summary": "Run GPT-6.3 Astra if you want the strongest vision score and brutal PDF/chart gains. You are buying benchmark upside, but you will feel slower turns and weaker non-hallucination than Opus 5.6.",
+        "why_won": "Astra leads role score at 95.3 and posts a 95.7 vs 70.7 blowout on GDP-PDF, which is the kind of gap you actually notice on dense document vision work.",
+        "catch": "Its weak spot is coherence: Opus beats it by 47.1 points on Omniscience non-hallucination and 25.7 on BSBench v2, so expect more verification cleanup.",
+        "when_to_switch": "Switch to Claude Opus 5.6 when hallucination control or full coverage matters more than speed, or to GPT-6.2 Sol when 11.7-minute turns and $4.53 effective cost are too painful.",
         "evidence_points": [
-          "GDP-PDF: gpt-6.3-astra@max 95.7 pct vs claude-opus-5.6@max 70.4 pct",
+          "GDP-PDF: gpt-6.3-astra@max 95.7 pct vs claude-opus-5.6@max 70.7 pct",
           "Chartography: gpt-6.3-astra@max 100.0 pct vs claude-opus-5.6@max 97.9 pct",
           "Furniture Assembly: gpt-6.3-astra@max 94.4 pct vs claude-opus-5.6@max 100.0 pct",
-          "Omniscience non-hallucination: gpt-6.3-astra 25.2 pct vs claude-opus-5.6@max 72.6 pct",
+          "Omniscience non-hallucination: gpt-6.3-astra 25.1 pct vs claude-opus-5.6@max 72.2 pct",
           "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]"
         ],
         "author": "llm:gpt-5.4"
@@ -8401,6 +8401,21 @@
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 40.5% < 60%"
+      ]
+    },
+    {
+      "model_id": "ling-3.3-flash",
+      "name": "Ling 3.3 Flash",
+      "lab": "Ant Group",
+      "release_date": "2026-12-25",
+      "open_weights": true,
+      "aa_score": 41.1,
+      "coverage_pct": 19.0,
+      "tool_error_pct": null,
+      "status": "quarantined",
+      "quarantine_reasons": [
+        "coverage 19.0% < 60%",
+        "tool_error unmeasured"
       ]
     },
     {
