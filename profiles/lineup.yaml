@@ -2,7 +2,7 @@
 schema: schemas/lineup.schema.json
 version: 1
 channel: auto-recommended
-generated_at: '2026-12-25T05:06:45Z'
+generated_at: '2026-12-25T05:08:32Z'
 snapshot_date: '2026-12-25'
 snapshot_source: https://raw.githubusercontent.com/adamholter/priors/data-live/data/snapshots/latest.json.gz
 synthesis_mode: 3A
@@ -3193,7 +3193,7 @@ lenses:
         layer: B
         summary: Long-form prose, editorial clarity, and low-slop communication.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 47
         candidates:
         - model_id: claude-opus-5.6
@@ -8794,7 +8794,7 @@ lenses:
         layer: B
         summary: Long-form prose, editorial clarity, and low-slop communication.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 17
         candidates:
         - model_id: claude-opus-5.6
@@ -12714,7 +12714,7 @@ lenses:
         layer: B
         summary: Long-form prose, editorial clarity, and low-slop communication.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 59
         candidates:
         - model_id: claude-opus-5.6
@@ -16666,7 +16666,7 @@ lenses:
         layer: B
         summary: Long-form prose, editorial clarity, and low-slop communication.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 53
         candidates:
         - model_id: claude-opus-5.6
