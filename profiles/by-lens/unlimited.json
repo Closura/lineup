@@ -2,7 +2,7 @@
   "schema": "schemas/lineup.schema.json",
   "version": 1,
   "channel": "auto-recommended",
-  "snapshot_date": "2026-12-24",
+  "snapshot_date": "2026-12-25",
   "synthesis_mode": "3A",
   "lens": "unlimited",
   "label": "Unlimited (Cost & Time Blind)",
@@ -3719,7 +3719,7 @@
           "model_id": "claude-opus-5.5",
           "family": "claude",
           "effort": "xhigh",
-          "role_score": 83.55,
+          "role_score": 83.56,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 170.6825,
@@ -3775,7 +3775,7 @@
           "model_id": "gpt-6.2-astra",
           "family": "openai",
           "effort": "max",
-          "role_score": 81.96,
+          "role_score": 81.73,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 488.955,
@@ -3824,7 +3824,7 @@
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 75.22,
+          "role_score": 75.24,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 74.985,
@@ -3856,7 +3856,7 @@
           "model_id": "gpt-6-astra",
           "family": "openai",
           "effort": "xhigh",
-          "role_score": 74.37,
+          "role_score": 74.65,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 397.8025,
@@ -3912,7 +3912,7 @@
           "model_id": "gpt-6.1-sol",
           "family": "openai",
           "effort": "medium",
-          "role_score": 67.81,
+          "role_score": 67.9,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 32.0145,
@@ -3962,7 +3962,7 @@
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "xhigh",
-          "role_score": 67.08,
+          "role_score": 67.34,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 284.546,
@@ -4004,7 +4004,7 @@
           "model_id": "gpt-6.1-terra",
           "family": "openai",
           "effort": "high",
-          "role_score": 65.79,
+          "role_score": 66.08,
           "qual_adjustment": 0.0,
           "coverage_pct": 50.0,
           "effective_cents_per_turn": 15.591,
@@ -4050,7 +4050,7 @@
           "model_id": "kimi-k3.1",
           "family": "kimi",
           "effort": "low",
-          "role_score": 65.76,
+          "role_score": 65.82,
           "qual_adjustment": 0.0,
           "coverage_pct": 90.0,
           "effective_cents_per_turn": null,
@@ -4095,7 +4095,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 52.84,
+          "role_score": 53.25,
           "qual_adjustment": 0.0,
           "coverage_pct": 90.0,
           "effective_cents_per_turn": 28.3859,
@@ -4120,7 +4120,7 @@
           "model_id": "grok-4.7",
           "family": "grok",
           "effort": "high",
-          "role_score": 52.57,
+          "role_score": 52.65,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": null,
@@ -4160,10 +4160,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gpt-6.3-astra when you want the strongest design output and can ignore spend and wait time. It wins the role hard, but you will pay with 11.7-minute turns and some reliability watchfulness.",
-        "why_won": "It posts the top role score at 98.7 and leads key design evals, including 100.0 vs 93.5 on Frontier Design and 90.4 vs 75.3 on ClutterBench.",
-        "catch": "You will feel the 11.7-minute turns, 49.2 tok/s output, and a monitor-worthy real-world reliability gap despite the top score.",
-        "when_to_switch": "Switch to claude-fable-5.2 if coherence matters more than raw design edge, especially with its 80.6 vs 58.5 BSBench v2 gap and lower 0.176 tool error rate.",
+        "summary": "Run gpt-6.3-astra if you want the best design output, period. It wins the role by 8.3 points, but you pay with 11.7-minute turns, $4.53 effective cost, and some real-world reliability watchfulness.",
+        "why_won": "It earned #1 by posting the top design benchmark edges, including 100.0 vs 93.5 on Frontier Design and 90.4 vs 75.3 on ClutterBench.",
+        "catch": "You will feel the slower 11.7-minute turns, 0.611% tool errors, and a 22.1-point BSBench v2 coherence gap behind Claude Fable 5.2.",
+        "when_to_switch": "Switch to Claude Fable 5.2 when cleaner coherence and lower tool-error risk matter more than absolute design peak, or to Opus 5.5 when turnaround speed matters.",
         "evidence_points": [
           "Frontier Design: gpt-6.3-astra@max 100.0 pct vs claude-fable-5.2@max 93.5 pct",
           "ClutterBench: gpt-6.3-astra@max 90.4 pct vs claude-fable-5.2@max 75.3 pct",
@@ -4641,7 +4641,7 @@
           "model_id": "gpt-6-luna",
           "family": "openai",
           "effort": "low",
-          "role_score": 29.14,
+          "role_score": 29.57,
           "qual_adjustment": 0.0,
           "coverage_pct": 70.0,
           "effective_cents_per_turn": 0.767,
@@ -4740,9 +4740,149 @@
       "layer": "B",
       "summary": "Long-form prose, editorial clarity, and low-slop communication.",
       "hysteresis_hold": false,
-      "incumbent_present": true,
-      "rejected_count": 27,
+      "incumbent_present": false,
+      "rejected_count": 17,
       "candidates": [
+        {
+          "model_id": "claude-opus-5.6",
+          "family": "claude",
+          "effort": "high",
+          "role_score": 97.61,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 80.0,
+          "effective_cents_per_turn": 117.8707,
+          "api_usd_per_turn": 1.1787,
+          "minutes_per_turn": 5.9,
+          "output_tok_s": 125.5,
+          "ttft_s": 8.97,
+          "tool_error_pct": 0.491,
+          "caution_flags": [
+            "hacker-news: nerfed_version",
+            "hacker-news: bad_press",
+            "hacker-news: catastrophic_potential",
+            "hacker-news: without_safeguards",
+            "simon-willison: benchmark_hype_gap",
+            "simon-willison: usage_restrictions",
+            "simon-willison: lead_balloon",
+            "simon-willison: mitigation_policy",
+            "hacker-news: false_positives",
+            "hacker-news: refusals",
+            "hacker-news: unusable",
+            "hacker-news: blocked_research",
+            "hacker-news: long_running_tasks",
+            "simon-willison: code_execution",
+            "simon-willison: malicious_filename"
+          ],
+          "providers": {
+            "anthropic": {
+              "model": "claude-opus-5-6",
+              "effort_key": "effort"
+            },
+            "openrouter": {
+              "model": "anthropic/claude-opus-5.6",
+              "effort_key": "reasoning.effort"
+            },
+            "bedrock": {
+              "model": "anthropic.claude-opus-5-6-v1:0",
+              "effort_key": "effort"
+            },
+            "vertex": {
+              "model": "claude-opus-5-6",
+              "effort_key": "effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "caution_flag:refusal",
+                "caution_flag:false_positive",
+                "caution_flag:usage_restrictions",
+                "caution_flag:blocked_research"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap",
+                "caution_flag:nerfed_version",
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "claude-sonnet-5.6",
+          "family": "claude",
+          "effort": "high",
+          "role_score": 96.94,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 80.0,
+          "effective_cents_per_turn": 85.9314,
+          "api_usd_per_turn": 0.8593,
+          "minutes_per_turn": 8.01,
+          "output_tok_s": 169.2,
+          "ttft_s": 6.69,
+          "tool_error_pct": 0.584,
+          "caution_flags": [
+            "hacker-news: nerfed_version",
+            "hacker-news: safety_concerns",
+            "hacker-news: bad_press",
+            "hacker-news: detached_from_reality",
+            "simon-willison: usage_restrictions",
+            "simon-willison: lead_balloon",
+            "simon-willison: mitnc_1_0"
+          ],
+          "providers": {
+            "anthropic": {
+              "model": "claude-sonnet-5-6",
+              "effort_key": "effort"
+            },
+            "openrouter": {
+              "model": "anthropic/claude-sonnet-5.6",
+              "effort_key": "reasoning.effort"
+            },
+            "bedrock": {
+              "model": "anthropic.claude-sonnet-5-6-v1:0",
+              "effort_key": "effort"
+            },
+            "vertex": {
+              "model": "claude-sonnet-5-6",
+              "effort_key": "effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "caution_flag:usage_restrictions"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:nerfed_version",
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
+        },
         {
           "model_id": "gpt-6.3-astra",
           "family": "openai",
@@ -4798,7 +4938,7 @@
           "model_id": "gemini-4-helium",
           "family": "gemini",
           "effort": "xhigh",
-          "role_score": 90.46,
+          "role_score": 90.19,
           "qual_adjustment": 0.0,
           "coverage_pct": 50.0,
           "effective_cents_per_turn": 59.28,
@@ -4839,7 +4979,7 @@
           "model_id": "claude-fable-5.2",
           "family": "claude",
           "effort": "max",
-          "role_score": 82.24,
+          "role_score": 82.1,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 720.1576,
@@ -4880,7 +5020,7 @@
           "model_id": "gpt-6.2-astra",
           "family": "openai",
           "effort": "max",
-          "role_score": 76.73,
+          "role_score": 76.63,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 488.955,
@@ -4929,7 +5069,7 @@
           "model_id": "kimi-k3.1",
           "family": "kimi",
           "effort": "high",
-          "role_score": 76.29,
+          "role_score": 76.05,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": null,
@@ -4974,7 +5114,7 @@
           "model_id": "claude-opus-5.5",
           "family": "claude",
           "effort": "high",
-          "role_score": 74.63,
+          "role_score": 74.64,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 111.1448,
@@ -5029,13 +5169,13 @@
         {
           "model_id": "glm-5.3",
           "family": "glm",
-          "effort": "high",
-          "role_score": 73.26,
+          "effort": "medium",
+          "role_score": 72.89,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 28.3859,
-          "api_usd_per_turn": 0.2839,
-          "minutes_per_turn": 2.14,
+          "effective_cents_per_turn": 82.69,
+          "api_usd_per_turn": 0.8269,
+          "minutes_per_turn": 6.29,
           "output_tok_s": 100.0,
           "ttft_s": 1.33,
           "tool_error_pct": 0.421,
@@ -5055,7 +5195,7 @@
           "model_id": "gpt-6-astra",
           "family": "openai",
           "effort": "high",
-          "role_score": 71.49,
+          "role_score": 71.53,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 282.6083,
@@ -5153,7 +5293,7 @@
           "model_id": "glm-5.3-flash",
           "family": "glm",
           "effort": "max",
-          "role_score": 62.12,
+          "role_score": 60.83,
           "qual_adjustment": 0.0,
           "coverage_pct": 50.0,
           "effective_cents_per_turn": 39.16,
@@ -5173,106 +5313,19 @@
               "effort_key": "variant"
             }
           }
-        },
-        {
-          "model_id": "gpt-6.1-terra",
-          "family": "openai",
-          "effort": "high",
-          "role_score": 61.12,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 70.0,
-          "effective_cents_per_turn": 15.591,
-          "api_usd_per_turn": 0.1559,
-          "minutes_per_turn": 3.15,
-          "output_tok_s": 62.2,
-          "ttft_s": 3.52,
-          "tool_error_pct": 0.466,
-          "caution_flags": [
-            "hacker-news: benchmark_hype_gap",
-            "hacker-news: confusing_positioning",
-            "hacker-news: cost_per_task_confusion",
-            "hacker-news: many_versions_of_same_base_model"
-          ],
-          "providers": {
-            "openai": {
-              "model": "gpt-6.1-terra",
-              "effort_key": "reasoning.effort"
-            },
-            "codex": {
-              "model": "codex/gpt-6.1-terra",
-              "effort_key": "reasoningEffort"
-            },
-            "openrouter": {
-              "model": "openai/gpt-6.1-terra",
-              "effort_key": "reasoning.effort"
-            }
-          },
-          "failure_triage": [
-            {
-              "id": "benchmark_hype_gap",
-              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
-              "classification": "harness_mitigable",
-              "verdict": "monitor",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "caution_flag:benchmark_hype_gap"
-              ]
-            }
-          ]
-        },
-        {
-          "model_id": "gpt-6-luna",
-          "family": "openai",
-          "effort": "high",
-          "role_score": 58.66,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 70.0,
-          "effective_cents_per_turn": 3.2968,
-          "api_usd_per_turn": 0.033,
-          "minutes_per_turn": 5.78,
-          "output_tok_s": 136.3,
-          "ttft_s": 1.1,
-          "tool_error_pct": 0.91,
-          "caution_flags": [],
-          "providers": {
-            "openai": {
-              "model": "gpt-6-luna",
-              "effort_key": "reasoning.effort"
-            },
-            "codex": {
-              "model": "codex/gpt-6-luna",
-              "effort_key": "reasoningEffort"
-            },
-            "openrouter": {
-              "model": "openai/gpt-6-luna",
-              "effort_key": "reasoning.effort"
-            }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.91% (>0.9%)"
-              ]
-            }
-          ]
         }
       ],
       "interpretation": {
-        "summary": "Run gpt-6.3-astra if you want the highest writing ceiling. It wins by 0.9 role points over Gemini, but you pay with 11.7-minute turns and mixed real-world writing sentiment.",
-        "why_won": "It posts the top role score at 91.4 and leads Creative Writing Arena 100.0 to 97.8, so the edge is real but close, not a blowout.",
-        "catch": "You will feel the speed: 11.7 minutes per turn versus Gemini's 4.25, plus mixed notes on non-technical writing and a monitor flag on launch reliability.",
-        "when_to_switch": "Switch to gemini-4-helium when turnaround matters or you need cleaner factual coherence, especially given its 91.6 vs 25.2 Omniscience non-hallucination gap.",
+        "summary": "Run Claude Opus 5.6 if you want the best writing quality and can tolerate some safety weirdness. It only beats Sonnet 5.6 by 0.7 role points, so this is a close call, not a rout.",
+        "why_won": "It posts the top writing role score at 97.6 and wins Mazur Writing 100.0 to 96.0, which is a real edge for long-form polish.",
+        "catch": "You will feel false-positive safety refusals, and the dossier explicitly says to monitor the gap between launch buzz and real-world reliability.",
+        "when_to_switch": "Switch to Claude Sonnet 5.6 if Opus trips refusals or you want nearly the same writing score at 96.9 with faster output at 169.2 tok/s vs 125.5.",
         "evidence_points": [
-          "Mazur Writing: gpt-6.3-astra@max 98.7 pct",
-          "Creative Writing Arena: gpt-6.3-astra@max 100.0 pct vs gemini-4-helium@xhigh 97.8 pct",
-          "Workability Writing: gpt-6.3-astra@max 38.5 pct vs gemini-4-helium@xhigh 61.5 pct",
-          "Omniscience non-hallucination: gpt-6.3-astra 25.2 pct vs gemini-4-helium@xhigh 91.6 pct",
-          "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]"
+          "Mazur Writing: claude-opus-5.6@high 100.0 pct vs claude-sonnet-5.6@high 96.0 pct",
+          "Creative Writing Arena: claude-opus-5.6@high 97.2 pct vs claude-sonnet-5.6@high 97.9 pct",
+          "Workability Writing: claude-opus-5.6@high 96.2 pct vs claude-sonnet-5.6@high 100.0 pct",
+          "Failure triage: False-Positive Safety Refusals [intrinsic -> switch model]",
+          "Turn latency: claude-opus-5.6@high 5.9m vs claude-sonnet-5.6@high 8.0m"
         ],
         "author": "llm:gpt-5.4"
       }

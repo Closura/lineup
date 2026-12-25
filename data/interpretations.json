@@ -90,12 +90,12 @@
       "when_to_switch": "Switch to claude-opus-5.6 if screenshot or PDF answers must stay cleaner under long turns, or if you need full 100% coverage and fewer tool errors at 0.491."
     },
     "api-payg:writing": {
-      "input_hash": "1522290c22aa4e229a5d6230",
+      "input_hash": "618d3de3486e6dd7f231aa22",
       "author": "llm:gpt-5.4",
-      "summary": "Run Gemini 4 Helium for writing API paygo. It leads on role score at far lower cost than GPT-6.3 Astra or Claude Fable 5.2, with fast 233.2 tok/s output and manageable routing quirks.",
-      "why_won": "It posts the top role score at 90.5 while costing 59.28c versus $1.08 and $1.79, and it streams far faster at 233.2 tok/s.",
-      "catch": "Coverage is only 50%, and you need routing guardrails for malformed tool calls on aggregator endpoints plus compaction at 180k.",
-      "when_to_switch": "Switch to GPT-6.3 Astra if you need 80% coverage and slightly shorter 3.65-minute turns, or Claude Fable 5.2 if 100% coverage matters more than cost."
+      "summary": "Run Claude Opus 5.6 if you want the best writing quality and can pay for it. It only beats Sonnet 5.6 by 1.6 role points, so this is a polish buy, not a blowout.",
+      "why_won": "It leads the writing role at 97.6 and takes a clean Mazur Writing win, 100.0 vs 96.0 for the runner-up.",
+      "catch": "You will feel the $1.18 cost and 5.9-minute turns, and false-positive safety refusals are serious enough here to justify switching models.",
+      "when_to_switch": "Switch to Claude Sonnet 5.6 when Opus quality is not worth paying over 2x more, or to Gemini 4 Helium if non-hallucination matters more than top prose."
     },
     "fast:3d": {
       "input_hash": "21e5e94eca92035c0bbea5e6",
@@ -122,12 +122,12 @@
       "when_to_switch": "Switch to Gemini 4 Helium if refusals or hallucination risk hurt workflow, or to Gemini 4 Neon if 1.41-minute turns and 21.17c cost matter more than the 3.9-point score drop."
     },
     "fast:design": {
-      "input_hash": "bbabfd064030b77293f763d0",
+      "input_hash": "5527f4c62b3dfe16482f7569",
       "author": "llm:gpt-5.4",
-      "summary": "Run gpt-6.3-astra if design quality is the job. It is pricier and a bit slower than the next two, but the score gap here is a real blowout, not a rounding error.",
-      "why_won": "It wins on role score at 96.3 and the benchmark gaps are huge: 91.8 vs 24.7 on ClutterBench, 100.0 vs 90.3 on Frontier Design.",
-      "catch": "You pay $1.08 per run, turns take 3.65 minutes, and uncached context past 128k raises rebuild risk before the hard 2x cliff at 272k.",
-      "when_to_switch": "Switch to gpt-6.2-astra when latency and tool reliability matter more than top-end polish, or to claude-opus-5.5 if you need 100% coverage at lower cost."
+      "summary": "Run gpt-6.3-astra if design quality is the job. It is slower and pricier than the next two, but the benchmark gap is big enough that you will see cleaner UI hierarchy and image-to-code output.",
+      "why_won": "It wins by a lot where this role lives: 91.8 vs 24.7 on ClutterBench, 100.0 vs 90.3 on Frontier Design, and 100.0 vs 96.7 on DesignArena HII.",
+      "catch": "You pay for it at $1.08 and 3.65 min/turn, and uncached context past 128k raises rebuild blast radius with a hard 2x cliff at 272k.",
+      "when_to_switch": "Switch to gpt-6.2-astra when latency and tool reliability matter more than top-end polish, or to claude-opus-5.5 if you need full 100% coverage at lower cost and can tolerate refusal risk."
     },
     "fast:finance": {
       "input_hash": "535827400b17960a8a6bfd3d",
@@ -186,12 +186,12 @@
       "when_to_switch": "Switch to claude-opus-5.6 if refusals are acceptable and you need cleaner text judgment, full 100% coverage, lower cost at 74.94c, or a 160k compaction buffer."
     },
     "fast:writing": {
-      "input_hash": "1521d476ff45868afb4b4800",
+      "input_hash": "ae4e1bae1dc35477f8dbbcfc",
       "author": "llm:gpt-5.4",
-      "summary": "Run gpt-6.3-astra if you want the best writing quality without paying a latency tax. It wins on role score, but the margin over Gemini is tiny and Gemini is far cheaper and much faster at streaming.",
-      "why_won": "It posts the top writing score at 89.0 and leads Creative Writing Arena 100.0 to 97.8, so you get the best prose with basically no speed penalty versus Gemini.",
-      "catch": "You will feel the coherence risk: it trails Gemini by 50.0 points on Omniscience non-hallucination, costs $1.08, and has a hard 2x cliff at 272k context.",
-      "when_to_switch": "Switch to gemini-4-helium when speed and cost matter more than a 0.8 role-score edge, or when you need cleaner long-context behavior up to 180k with 233.2 tok/s output."
+      "summary": "Run Claude Sonnet 5.6 for fast writing. It is only 0.7 role-score behind Opus 5.6, but it is faster at 2.2 minutes, cheaper at 24.32c, and streams much quicker at 169.2 tok/s.",
+      "why_won": "The gap to Opus 5.6 is basically a dead heat at 94.5 vs 95.2, while Sonnet cuts turn time from 3.95 to 2.2 minutes and cost from 74.94c to 24.32c.",
+      "catch": "You will still feel Claude-style false-positive safety refusals, and the 160k auto-compact point is a real ceiling before the 200k pricing and compaction cliff.",
+      "when_to_switch": "Switch to Claude Opus 5.6 if that last 0.7 role-score matters more than latency or spend, or to GPT-6.3 Astra if you specifically want the openai family despite 3.65-minute turns and $1.08 cost."
     },
     "free-tier:advisor": {
       "input_hash": "465fa99a9cf0d1279e06a6b1",
@@ -210,12 +210,12 @@
       "when_to_switch": "Switch to kimi-k3.2-flash if you need a bigger native window at 256k or Briefcase-style work where the runner-up leads 98.0 to 92.8."
     },
     "free-tier:design": {
-      "input_hash": "8f0f1813150898e614fc0d6e",
+      "input_hash": "a6149e2d817e0c7725f45029",
       "author": "llm:gpt-5.4",
-      "summary": "Run GLM-5.3 if you need free design help that still has real frontend taste. It wins the visual-hierarchy and web UI tests hard, with fast 100 tok/s output and a 128k window.",
-      "why_won": "It earned #1 by posting 73.0% on WebDev Arena and 90.5% on Design Anti-Slop, which is exactly the stuff you feel in cleaner UI drafts.",
-      "catch": "You only get 4.09 minutes per turn, so long design-debug loops can get cut off even though the 128k context is roomy.",
-      "when_to_switch": "Switch when your design sessions regularly run past 4.09 minutes per turn or you need a stronger paid option once the free-tier ceiling starts pinching."
+      "summary": "Run GLM-5.3 if you need free design help that actually ships UI work fast. It wins the design-facing evals hard and still gives you a 128k window with 4.09-minute turns.",
+      "why_won": "It earned #1 by posting 73.0% on WebDev Arena and 90.5% on Design Anti-Slop, which is the kind of gap you feel in cleaner layouts and less visual junk.",
+      "catch": "You are still living inside a free-tier ceiling, and 4.09 minutes per turn is fast for free but not instant if you iterate heavily on visuals.",
+      "when_to_switch": "Switch only if you need a paid lane for tighter iteration or another family that fits a different role, since this packet gives no free runner-up close enough to justify moving."
     },
     "free-tier:finance": {
       "input_hash": "a3ac831842f73b585918d048",
@@ -274,12 +274,12 @@
       "when_to_switch": "Switch to DeepSeek V4.1 Flash if tool-call reliability matters more than vision quality, or if 251.9 tok/s output helps despite the much weaker 27.9 score and 6.6-minute turns."
     },
     "free-tier:writing": {
-      "input_hash": "449f87ac5c6e77dadc036615",
+      "input_hash": "302712956357432e906d9a56",
       "author": "llm:gpt-5.4",
-      "summary": "Run Gemini 4 Helium if you want the best free writing quality by a mile. It is much stronger than GLM-5.3, but turns run about twice as long and coverage is only 50%.",
-      "why_won": "It wins on writing quality by a blowout: 61.5% vs 7.7% on Workability Writing and 97.8% vs 85.7% on Creative Writing Arena.",
-      "catch": "You will feel the slower 4.25-minute turns, and only 50% coverage means this free path is less consistently available than GLM-5.3.",
-      "when_to_switch": "Switch to GLM-5.3 when you need full 100% free-tier coverage, faster 2.14-minute turns, or fewer tool-call issues than Helium's 0.91%."
+      "summary": "Run Gemini 4 Helium if you want the best free writing model by a wide margin. You trade some speed and a routing quirk for much stronger prose quality than GLM-5.3.",
+      "why_won": "It wins on writing quality by a lot: 61.5% vs 7.7% on Workability Writing and 97.5% vs 84.7% on Creative Writing Arena.",
+      "catch": "It is slower at 4.25 minutes per turn vs 2.14, and aggregator routing can trigger malformed tool calls unless you mitigate in routing.",
+      "when_to_switch": "Switch to GLM-5.3 when turnaround matters more than polish, or you need full 100% coverage instead of Gemini 4 Helium's 50%."
     },
     "subs-standard:3d": {
       "input_hash": "b25ccb5eafe2d95649e8abc0",
@@ -306,12 +306,12 @@
       "when_to_switch": "Switch to Sonnet 5.6 when latency and cost matter more than top-end reliability, or when FrontierCode 2.0 style coding matters since it leads Helium 89.6 to 78.8."
     },
     "subs-standard:design": {
-      "input_hash": "d649c6b13d15a480988c3c84",
+      "input_hash": "ade89ed84d63595ab707527d",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.3 Astra if design quality is the job. It wins this role by a mile, but you pay more and need to watch reliability and long-context cost cliffs.",
-      "why_won": "Astra posts the top role score at 96.3 and the benchmark gaps are not close: 91.8 vs 24.7 on ClutterBench, plus 100 vs 90.3 and 96.7 on design evals.",
-      "catch": "Coverage is only 75%, effective cost is 2.06c, and uncached context gets expensive fast with a hard 2x cliff at 272k.",
-      "when_to_switch": "Pick Claude Opus 5.5 when you need full 100% coverage and cheaper runs at 1.32c, or GPT-6.2 Sol when speed and cost matter more than top-end visual judgment."
+      "summary": "Run GPT-6.3 Astra if design quality is the job. It wins this role by a mile, but you pay more and coverage is only 75%, so edge cases still need a fallback.",
+      "why_won": "Astra earned #1 on brutal design gaps: 91.8 vs 24.7 on ClutterBench, 100 vs 90.3 on Frontier Design, and 100 vs 96.7 on DesignArena HII.",
+      "catch": "You will feel the 2.06c cost, only 75% coverage, and the 272k hard 2x cost cliff if prompts or rebuild context start ballooning.",
+      "when_to_switch": "Switch to Claude Opus 5.5 when you need full 100% coverage, cheaper 1.32c runs, and much faster 121.7 tok/s output, or to Sol for cheaper quick-turn drafts."
     },
     "subs-standard:finance": {
       "input_hash": "9c968115d8456736305fb176",
@@ -370,12 +370,12 @@
       "when_to_switch": "Switch to Claude Opus 5.6 if you need cheaper 2.06c runs, full 100% coverage, faster 5.9-minute turns, or cleaner coherence and fewer hallucinations."
     },
     "subs-standard:writing": {
-      "input_hash": "415edd3fe099151b44cab590",
+      "input_hash": "d3c33f879f8a9246008e87de",
       "author": "llm:gpt-5.4",
-      "summary": "Run Gemini 4 Helium for writing if you want the best prose score at the lowest subscription-adjusted cost. You give up some coverage, but the 1.5-point lead over Astra is basically a dead heat, not a rout.",
-      "why_won": "It posts the top role score at 90.5 while also being the cheapest at 1.14c, which is the rare case where #1 is also the budget pick.",
-      "catch": "Coverage is only 50%, so you will hit more unsupported paths, and aggregator routing can throw malformed tool calls unless you fence it off.",
-      "when_to_switch": "Switch to GPT-6.3 Astra when you need broader 80% coverage and slightly faster turns at 3.65 minutes, or to Opus 5.5 if full 100% coverage matters more than score."
+      "summary": "Run Claude Opus 5.6 if writing quality is the job. It leads this role, but Sonnet 5.6 is only 1.6 points back at about half the effective cost and faster output.",
+      "why_won": "It posts the top role score at 97.6 and crushes Mazur Writing 100.0 to 96.0, which is a real gap, not benchmark noise.",
+      "catch": "You will feel false-positive safety refusals, and turns are slower at 5.9 minutes with 125.5 tok/s than Sonnet 5.6 or Gemini 4 Helium.",
+      "when_to_switch": "Switch to Claude Sonnet 5.6 when cost or throughput matters more than the last 1.6 points, or to Gemini 4 Helium if non-hallucination matters most."
     },
     "unlimited:3d": {
       "input_hash": "919e22402403c0fc4fcca879",
@@ -402,12 +402,12 @@
       "when_to_switch": "Pick Claude Opus 5.6 if false recalls or long-thread consistency hurt you, or Helium if 4.25-minute turns and 233.2 tok/s matter more than Neon\u2019s small 2.6-point lead."
     },
     "unlimited:design": {
-      "input_hash": "65d539295c3924e7d094d744",
+      "input_hash": "9291c6b661d2517dd1d97119",
       "author": "llm:gpt-5.4",
-      "summary": "Run gpt-6.3-astra when you want the strongest design output and can ignore spend and wait time. It wins the role hard, but you will pay with 11.7-minute turns and some reliability watchfulness.",
-      "why_won": "It posts the top role score at 98.7 and leads key design evals, including 100.0 vs 93.5 on Frontier Design and 90.4 vs 75.3 on ClutterBench.",
-      "catch": "You will feel the 11.7-minute turns, 49.2 tok/s output, and a monitor-worthy real-world reliability gap despite the top score.",
-      "when_to_switch": "Switch to claude-fable-5.2 if coherence matters more than raw design edge, especially with its 80.6 vs 58.5 BSBench v2 gap and lower 0.176 tool error rate."
+      "summary": "Run gpt-6.3-astra if you want the best design output, period. It wins the role by 8.3 points, but you pay with 11.7-minute turns, $4.53 effective cost, and some real-world reliability watchfulness.",
+      "why_won": "It earned #1 by posting the top design benchmark edges, including 100.0 vs 93.5 on Frontier Design and 90.4 vs 75.3 on ClutterBench.",
+      "catch": "You will feel the slower 11.7-minute turns, 0.611% tool errors, and a 22.1-point BSBench v2 coherence gap behind Claude Fable 5.2.",
+      "when_to_switch": "Switch to Claude Fable 5.2 when cleaner coherence and lower tool-error risk matter more than absolute design peak, or to Opus 5.5 when turnaround speed matters."
     },
     "unlimited:finance": {
       "input_hash": "bb8ffcac38d4416e3bb84650",
@@ -466,12 +466,12 @@
       "when_to_switch": "Switch to Claude Opus 5.6 when hallucination control or full coverage matters more, or to GPT-6.2 Sol when 7.38-minute turns and 74.98c effective cost beat Astra's extra edge."
     },
     "unlimited:writing": {
-      "input_hash": "fe5f5379f0cee90c4b1ba61c",
+      "input_hash": "702a23e3437dad68be716f1e",
       "author": "llm:gpt-5.4",
-      "summary": "Run gpt-6.3-astra if you want the highest writing ceiling. It wins by 0.9 role points over Gemini, but you pay with 11.7-minute turns and mixed real-world writing sentiment.",
-      "why_won": "It posts the top role score at 91.4 and leads Creative Writing Arena 100.0 to 97.8, so the edge is real but close, not a blowout.",
-      "catch": "You will feel the speed: 11.7 minutes per turn versus Gemini's 4.25, plus mixed notes on non-technical writing and a monitor flag on launch reliability.",
-      "when_to_switch": "Switch to gemini-4-helium when turnaround matters or you need cleaner factual coherence, especially given its 91.6 vs 25.2 Omniscience non-hallucination gap."
+      "summary": "Run Claude Opus 5.6 if you want the best writing quality and can tolerate some safety weirdness. It only beats Sonnet 5.6 by 0.7 role points, so this is a close call, not a rout.",
+      "why_won": "It posts the top writing role score at 97.6 and wins Mazur Writing 100.0 to 96.0, which is a real edge for long-form polish.",
+      "catch": "You will feel false-positive safety refusals, and the dossier explicitly says to monitor the gap between launch buzz and real-world reliability.",
+      "when_to_switch": "Switch to Claude Sonnet 5.6 if Opus trips refusals or you want nearly the same writing score at 96.9 with faster output at 169.2 tok/s vs 125.5."
     }
   }
 }

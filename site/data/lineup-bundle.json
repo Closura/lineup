@@ -1,15 +1,15 @@
 {
   "schema": "closura.lineup.site-bundle.v1",
-  "generated_at": "2026-12-25T04:35:20Z",
-  "snapshot_date": "2026-12-24",
+  "generated_at": "2026-12-25T05:06:45Z",
+  "snapshot_date": "2026-12-25",
   "synthesis_mode": "3A",
   "channels": {
     "master": {
       "schema": "schemas/lineup.schema.json",
       "version": 1,
       "channel": "auto-recommended",
-      "generated_at": "2026-12-25T04:35:20Z",
-      "snapshot_date": "2026-12-24",
+      "generated_at": "2026-12-25T05:06:45Z",
+      "snapshot_date": "2026-12-25",
       "snapshot_source": "https://raw.githubusercontent.com/adamholter/priors/data-live/data/snapshots/latest.json.gz",
       "synthesis_mode": "3A",
       "blacklist_patterns": [
@@ -4289,7 +4289,7 @@
                   "model_id": "gpt-6.2-astra",
                   "family": "openai",
                   "effort": "medium",
-                  "role_score": 79.94,
+                  "role_score": 79.71,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 75.564,
@@ -4338,7 +4338,7 @@
                   "model_id": "gpt-6.2-sol",
                   "family": "openai",
                   "effort": "low",
-                  "role_score": 74.94,
+                  "role_score": 74.96,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 18.4191,
@@ -4370,7 +4370,7 @@
                   "model_id": "gpt-6.1-terra",
                   "family": "openai",
                   "effort": "high",
-                  "role_score": 65.79,
+                  "role_score": 66.08,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 50.0,
                   "effective_cents_per_turn": 15.591,
@@ -4416,7 +4416,7 @@
                   "model_id": "gemini-4-neon",
                   "family": "gemini",
                   "effort": "high",
-                  "role_score": 65.09,
+                  "role_score": 65.35,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 119.7652,
@@ -4458,7 +4458,7 @@
                   "model_id": "gemini-4-neon",
                   "family": "gemini",
                   "effort": "low",
-                  "role_score": 65.07,
+                  "role_score": 65.32,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 21.1696,
@@ -4500,7 +4500,7 @@
                   "model_id": "gpt-6.1-terra",
                   "family": "openai",
                   "effort": "medium",
-                  "role_score": 60.04,
+                  "role_score": 60.32,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 50.0,
                   "effective_cents_per_turn": 10.2707,
@@ -4546,7 +4546,7 @@
                   "model_id": "glm-5.3",
                   "family": "glm",
                   "effort": "high",
-                  "role_score": 52.84,
+                  "role_score": 53.25,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 90.0,
                   "effective_cents_per_turn": 28.3859,
@@ -4571,7 +4571,7 @@
                   "model_id": "gpt-6-luna",
                   "family": "openai",
                   "effort": "high",
-                  "role_score": 40.24,
+                  "role_score": 40.61,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 50.0,
                   "effective_cents_per_turn": 3.2968,
@@ -4612,7 +4612,7 @@
                   "model_id": "gpt-6-luna",
                   "family": "openai",
                   "effort": "medium",
-                  "role_score": 39.7,
+                  "role_score": 40.06,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 50.0,
                   "effective_cents_per_turn": 1.438,
@@ -5032,7 +5032,7 @@
                   "model_id": "gpt-6-luna",
                   "family": "openai",
                   "effort": "low",
-                  "role_score": 29.14,
+                  "role_score": 29.57,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 70.0,
                   "effective_cents_per_turn": 0.767,
@@ -5089,14 +5089,294 @@
               "layer": "B",
               "summary": "Long-form prose, editorial clarity, and low-slop communication.",
               "hysteresis_hold": false,
-              "incumbent_present": true,
-              "rejected_count": 52,
+              "incumbent_present": false,
+              "rejected_count": 47,
               "candidates": [
+                {
+                  "model_id": "claude-opus-5.6",
+                  "family": "claude",
+                  "effort": "high",
+                  "role_score": 97.61,
+                  "qual_adjustment": 0.0,
+                  "coverage_pct": 80.0,
+                  "effective_cents_per_turn": 117.8707,
+                  "api_usd_per_turn": 1.1787,
+                  "minutes_per_turn": 5.9,
+                  "output_tok_s": 125.5,
+                  "ttft_s": 8.97,
+                  "tool_error_pct": 0.491,
+                  "caution_flags": [
+                    "hacker-news: nerfed_version",
+                    "hacker-news: bad_press",
+                    "hacker-news: catastrophic_potential",
+                    "hacker-news: without_safeguards",
+                    "simon-willison: benchmark_hype_gap",
+                    "simon-willison: usage_restrictions",
+                    "simon-willison: lead_balloon",
+                    "simon-willison: mitigation_policy",
+                    "hacker-news: false_positives",
+                    "hacker-news: refusals",
+                    "hacker-news: unusable",
+                    "hacker-news: blocked_research",
+                    "hacker-news: long_running_tasks",
+                    "simon-willison: code_execution",
+                    "simon-willison: malicious_filename"
+                  ],
+                  "providers": {
+                    "anthropic": {
+                      "model": "claude-opus-5-6",
+                      "effort_key": "effort"
+                    },
+                    "openrouter": {
+                      "model": "anthropic/claude-opus-5.6",
+                      "effort_key": "reasoning.effort"
+                    },
+                    "bedrock": {
+                      "model": "anthropic.claude-opus-5-6-v1:0",
+                      "effort_key": "effort"
+                    },
+                    "vertex": {
+                      "model": "claude-opus-5-6",
+                      "effort_key": "effort"
+                    }
+                  },
+                  "failure_triage": [
+                    {
+                      "id": "false_positive_refusals",
+                      "title": "False-Positive Safety Refusals",
+                      "classification": "intrinsic",
+                      "verdict": "switch_model",
+                      "worth_mitigating": "no",
+                      "matched_by": [
+                        "caution_flag:refusal",
+                        "caution_flag:false_positive",
+                        "caution_flag:usage_restrictions",
+                        "caution_flag:blocked_research"
+                      ]
+                    },
+                    {
+                      "id": "benchmark_hype_gap",
+                      "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+                      "classification": "harness_mitigable",
+                      "verdict": "monitor",
+                      "worth_mitigating": "yes",
+                      "matched_by": [
+                        "caution_flag:benchmark_hype_gap",
+                        "caution_flag:nerfed_version",
+                        "caution_flag:bad_press"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "model_id": "claude-opus-5.6",
+                  "family": "claude",
+                  "effort": "medium",
+                  "role_score": 96.61,
+                  "qual_adjustment": 0.0,
+                  "coverage_pct": 80.0,
+                  "effective_cents_per_turn": 89.5766,
+                  "api_usd_per_turn": 0.8958,
+                  "minutes_per_turn": 4.73,
+                  "output_tok_s": 125.5,
+                  "ttft_s": 8.97,
+                  "tool_error_pct": 0.491,
+                  "caution_flags": [
+                    "hacker-news: nerfed_version",
+                    "hacker-news: bad_press",
+                    "hacker-news: catastrophic_potential",
+                    "hacker-news: without_safeguards",
+                    "simon-willison: benchmark_hype_gap",
+                    "simon-willison: usage_restrictions",
+                    "simon-willison: lead_balloon",
+                    "simon-willison: mitigation_policy",
+                    "hacker-news: false_positives",
+                    "hacker-news: refusals",
+                    "hacker-news: unusable",
+                    "hacker-news: blocked_research",
+                    "hacker-news: long_running_tasks",
+                    "simon-willison: code_execution",
+                    "simon-willison: malicious_filename"
+                  ],
+                  "providers": {
+                    "anthropic": {
+                      "model": "claude-opus-5-6",
+                      "effort_key": "effort"
+                    },
+                    "openrouter": {
+                      "model": "anthropic/claude-opus-5.6",
+                      "effort_key": "reasoning.effort"
+                    },
+                    "bedrock": {
+                      "model": "anthropic.claude-opus-5-6-v1:0",
+                      "effort_key": "effort"
+                    },
+                    "vertex": {
+                      "model": "claude-opus-5-6",
+                      "effort_key": "effort"
+                    }
+                  },
+                  "failure_triage": [
+                    {
+                      "id": "false_positive_refusals",
+                      "title": "False-Positive Safety Refusals",
+                      "classification": "intrinsic",
+                      "verdict": "switch_model",
+                      "worth_mitigating": "no",
+                      "matched_by": [
+                        "caution_flag:refusal",
+                        "caution_flag:false_positive",
+                        "caution_flag:usage_restrictions",
+                        "caution_flag:blocked_research"
+                      ]
+                    },
+                    {
+                      "id": "benchmark_hype_gap",
+                      "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+                      "classification": "harness_mitigable",
+                      "verdict": "monitor",
+                      "worth_mitigating": "yes",
+                      "matched_by": [
+                        "caution_flag:benchmark_hype_gap",
+                        "caution_flag:nerfed_version",
+                        "caution_flag:bad_press"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "model_id": "claude-sonnet-5.6",
+                  "family": "claude",
+                  "effort": "medium",
+                  "role_score": 95.98,
+                  "qual_adjustment": 0.0,
+                  "coverage_pct": 80.0,
+                  "effective_cents_per_turn": 45.6874,
+                  "api_usd_per_turn": 0.4569,
+                  "minutes_per_turn": 4.83,
+                  "output_tok_s": 169.2,
+                  "ttft_s": 6.69,
+                  "tool_error_pct": 0.584,
+                  "caution_flags": [
+                    "hacker-news: nerfed_version",
+                    "hacker-news: safety_concerns",
+                    "hacker-news: bad_press",
+                    "hacker-news: detached_from_reality",
+                    "simon-willison: usage_restrictions",
+                    "simon-willison: lead_balloon",
+                    "simon-willison: mitnc_1_0"
+                  ],
+                  "providers": {
+                    "anthropic": {
+                      "model": "claude-sonnet-5-6",
+                      "effort_key": "effort"
+                    },
+                    "openrouter": {
+                      "model": "anthropic/claude-sonnet-5.6",
+                      "effort_key": "reasoning.effort"
+                    },
+                    "bedrock": {
+                      "model": "anthropic.claude-sonnet-5-6-v1:0",
+                      "effort_key": "effort"
+                    },
+                    "vertex": {
+                      "model": "claude-sonnet-5-6",
+                      "effort_key": "effort"
+                    }
+                  },
+                  "failure_triage": [
+                    {
+                      "id": "false_positive_refusals",
+                      "title": "False-Positive Safety Refusals",
+                      "classification": "intrinsic",
+                      "verdict": "switch_model",
+                      "worth_mitigating": "no",
+                      "matched_by": [
+                        "caution_flag:usage_restrictions"
+                      ]
+                    },
+                    {
+                      "id": "benchmark_hype_gap",
+                      "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+                      "classification": "harness_mitigable",
+                      "verdict": "monitor",
+                      "worth_mitigating": "yes",
+                      "matched_by": [
+                        "caution_flag:nerfed_version",
+                        "caution_flag:bad_press"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "model_id": "claude-sonnet-5.6",
+                  "family": "claude",
+                  "effort": "low",
+                  "role_score": 94.51,
+                  "qual_adjustment": 0.0,
+                  "coverage_pct": 80.0,
+                  "effective_cents_per_turn": 24.3215,
+                  "api_usd_per_turn": 0.2432,
+                  "minutes_per_turn": 2.2,
+                  "output_tok_s": 169.2,
+                  "ttft_s": 6.69,
+                  "tool_error_pct": 0.584,
+                  "caution_flags": [
+                    "hacker-news: nerfed_version",
+                    "hacker-news: safety_concerns",
+                    "hacker-news: bad_press",
+                    "hacker-news: detached_from_reality",
+                    "simon-willison: usage_restrictions",
+                    "simon-willison: lead_balloon",
+                    "simon-willison: mitnc_1_0"
+                  ],
+                  "providers": {
+                    "anthropic": {
+                      "model": "claude-sonnet-5-6",
+                      "effort_key": "effort"
+                    },
+                    "openrouter": {
+                      "model": "anthropic/claude-sonnet-5.6",
+                      "effort_key": "reasoning.effort"
+                    },
+                    "bedrock": {
+                      "model": "anthropic.claude-sonnet-5-6-v1:0",
+                      "effort_key": "effort"
+                    },
+                    "vertex": {
+                      "model": "claude-sonnet-5-6",
+                      "effort_key": "effort"
+                    }
+                  },
+                  "failure_triage": [
+                    {
+                      "id": "false_positive_refusals",
+                      "title": "False-Positive Safety Refusals",
+                      "classification": "intrinsic",
+                      "verdict": "switch_model",
+                      "worth_mitigating": "no",
+                      "matched_by": [
+                        "caution_flag:usage_restrictions"
+                      ]
+                    },
+                    {
+                      "id": "benchmark_hype_gap",
+                      "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+                      "classification": "harness_mitigable",
+                      "verdict": "monitor",
+                      "worth_mitigating": "yes",
+                      "matched_by": [
+                        "caution_flag:nerfed_version",
+                        "caution_flag:bad_press"
+                      ]
+                    }
+                  ]
+                },
                 {
                   "model_id": "gemini-4-helium",
                   "family": "gemini",
                   "effort": "xhigh",
-                  "role_score": 90.46,
+                  "role_score": 90.19,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 50.0,
                   "effective_cents_per_turn": 59.28,
@@ -5188,7 +5468,7 @@
                   "model_id": "gemini-4-helium",
                   "family": "gemini",
                   "effort": "high",
-                  "role_score": 88.24,
+                  "role_score": 87.97,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 50.0,
                   "effective_cents_per_turn": 40.93,
@@ -5229,7 +5509,7 @@
                   "model_id": "gemini-4-helium",
                   "family": "gemini",
                   "effort": "low",
-                  "role_score": 87.87,
+                  "role_score": 87.61,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 50.0,
                   "effective_cents_per_turn": 18.35,
@@ -5267,51 +5547,10 @@
                   ]
                 },
                 {
-                  "model_id": "claude-fable-5.2",
-                  "family": "claude",
-                  "effort": "high",
-                  "role_score": 81.22,
-                  "qual_adjustment": 0.0,
-                  "coverage_pct": 100.0,
-                  "effective_cents_per_turn": 179.4687,
-                  "api_usd_per_turn": 1.7947,
-                  "minutes_per_turn": 5.25,
-                  "output_tok_s": 108.6,
-                  "ttft_s": 8.17,
-                  "tool_error_pct": 0.176,
-                  "caution_flags": [
-                    "hacker-news: benchmark_hype_gap",
-                    "hacker-news: writing_style_terrible",
-                    "simon-willison: benchmark_hype_gap"
-                  ],
-                  "providers": {
-                    "anthropic": {
-                      "model": "claude-fable-5-2",
-                      "effort_key": "effort"
-                    },
-                    "openrouter": {
-                      "model": "anthropic/claude-fable-5.2",
-                      "effort_key": "reasoning.effort"
-                    }
-                  },
-                  "failure_triage": [
-                    {
-                      "id": "benchmark_hype_gap",
-                      "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
-                      "classification": "harness_mitigable",
-                      "verdict": "monitor",
-                      "worth_mitigating": "yes",
-                      "matched_by": [
-                        "caution_flag:benchmark_hype_gap"
-                      ]
-                    }
-                  ]
-                },
-                {
                   "model_id": "gpt-6.2-astra",
                   "family": "openai",
                   "effort": "medium",
-                  "role_score": 74.73,
+                  "role_score": 74.63,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 75.564,
@@ -5357,66 +5596,10 @@
                   ]
                 },
                 {
-                  "model_id": "claude-opus-5.5",
-                  "family": "claude",
-                  "effort": "high",
-                  "role_score": 74.63,
-                  "qual_adjustment": 0.0,
-                  "coverage_pct": 100.0,
-                  "effective_cents_per_turn": 111.1448,
-                  "api_usd_per_turn": 1.1114,
-                  "minutes_per_turn": 4.81,
-                  "output_tok_s": 121.7,
-                  "ttft_s": 5.09,
-                  "tool_error_pct": 0.622,
-                  "caution_flags": [
-                    "hacker-news: outage",
-                    "hacker-news: terrible_writing_style",
-                    "hacker-news: ui_scrolling_horrific",
-                    "hacker-news: uncertainty_about_fit",
-                    "hacker-news: nerfed",
-                    "hacker-news: overloaded_servers",
-                    "hacker-news: dishonesty",
-                    "hacker-news: shadiness",
-                    "hacker-news: permission_requests",
-                    "simon-willison: expensive"
-                  ],
-                  "providers": {
-                    "anthropic": {
-                      "model": "claude-opus-5-5",
-                      "effort_key": "effort"
-                    },
-                    "openrouter": {
-                      "model": "anthropic/claude-opus-5.5",
-                      "effort_key": "reasoning.effort"
-                    },
-                    "bedrock": {
-                      "model": "anthropic.claude-opus-5-5-v1:0",
-                      "effort_key": "effort"
-                    },
-                    "vertex": {
-                      "model": "claude-opus-5-5",
-                      "effort_key": "effort"
-                    }
-                  },
-                  "failure_triage": [
-                    {
-                      "id": "false_positive_refusals",
-                      "title": "False-Positive Safety Refusals",
-                      "classification": "intrinsic",
-                      "verdict": "switch_model",
-                      "worth_mitigating": "no",
-                      "matched_by": [
-                        "aa-cwe-bench-refusal-rate=9.2 (gt 5)"
-                      ]
-                    }
-                  ]
-                },
-                {
                   "model_id": "glm-5.3",
                   "family": "glm",
                   "effort": "high",
-                  "role_score": 73.26,
+                  "role_score": 72.88,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 28.3859,
@@ -5438,66 +5621,10 @@
                   }
                 },
                 {
-                  "model_id": "claude-opus-5.5",
-                  "family": "claude",
-                  "effort": "medium",
-                  "role_score": 72.43,
-                  "qual_adjustment": 0.0,
-                  "coverage_pct": 100.0,
-                  "effective_cents_per_turn": 75.8571,
-                  "api_usd_per_turn": 0.7586,
-                  "minutes_per_turn": 3.63,
-                  "output_tok_s": 121.7,
-                  "ttft_s": 5.09,
-                  "tool_error_pct": 0.622,
-                  "caution_flags": [
-                    "hacker-news: outage",
-                    "hacker-news: terrible_writing_style",
-                    "hacker-news: ui_scrolling_horrific",
-                    "hacker-news: uncertainty_about_fit",
-                    "hacker-news: nerfed",
-                    "hacker-news: overloaded_servers",
-                    "hacker-news: dishonesty",
-                    "hacker-news: shadiness",
-                    "hacker-news: permission_requests",
-                    "simon-willison: expensive"
-                  ],
-                  "providers": {
-                    "anthropic": {
-                      "model": "claude-opus-5-5",
-                      "effort_key": "effort"
-                    },
-                    "openrouter": {
-                      "model": "anthropic/claude-opus-5.5",
-                      "effort_key": "reasoning.effort"
-                    },
-                    "bedrock": {
-                      "model": "anthropic.claude-opus-5-5-v1:0",
-                      "effort_key": "effort"
-                    },
-                    "vertex": {
-                      "model": "claude-opus-5-5",
-                      "effort_key": "effort"
-                    }
-                  },
-                  "failure_triage": [
-                    {
-                      "id": "false_positive_refusals",
-                      "title": "False-Positive Safety Refusals",
-                      "classification": "intrinsic",
-                      "verdict": "switch_model",
-                      "worth_mitigating": "no",
-                      "matched_by": [
-                        "aa-cwe-bench-refusal-rate=9.2 (gt 5)"
-                      ]
-                    }
-                  ]
-                },
-                {
                   "model_id": "gpt-6.1-terra",
                   "family": "openai",
                   "effort": "high",
-                  "role_score": 61.12,
+                  "role_score": 60.59,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 70.0,
                   "effective_cents_per_turn": 15.591,
@@ -5543,7 +5670,7 @@
                   "model_id": "gpt-6.1-terra",
                   "family": "openai",
                   "effort": "medium",
-                  "role_score": 61.03,
+                  "role_score": 60.49,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 70.0,
                   "effective_cents_per_turn": 10.2707,
@@ -5584,43 +5711,19 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "model_id": "glm-5.3-flash",
-                  "family": "glm",
-                  "effort": "high",
-                  "role_score": 60.28,
-                  "qual_adjustment": 0.0,
-                  "coverage_pct": 50.0,
-                  "effective_cents_per_turn": 18.93,
-                  "api_usd_per_turn": 0.1893,
-                  "minutes_per_turn": 3.27,
-                  "output_tok_s": 59.5,
-                  "ttft_s": 2.11,
-                  "tool_error_pct": 0.629,
-                  "caution_flags": [],
-                  "providers": {
-                    "openrouter": {
-                      "model": "z-ai/glm-5.3-flash:free",
-                      "effort_key": "reasoning.effort"
-                    },
-                    "opencode": {
-                      "model": "opencode/glm-5.3-flash-free",
-                      "effort_key": "variant"
-                    }
-                  }
                 }
               ],
               "interpretation": {
-                "summary": "Run Gemini 4 Helium for writing API paygo. It leads on role score at far lower cost than GPT-6.3 Astra or Claude Fable 5.2, with fast 233.2 tok/s output and manageable routing quirks.",
-                "why_won": "It posts the top role score at 90.5 while costing 59.28c versus $1.08 and $1.79, and it streams far faster at 233.2 tok/s.",
-                "catch": "Coverage is only 50%, and you need routing guardrails for malformed tool calls on aggregator endpoints plus compaction at 180k.",
-                "when_to_switch": "Switch to GPT-6.3 Astra if you need 80% coverage and slightly shorter 3.65-minute turns, or Claude Fable 5.2 if 100% coverage matters more than cost.",
+                "summary": "Run Claude Opus 5.6 if you want the best writing quality and can pay for it. It only beats Sonnet 5.6 by 1.6 role points, so this is a polish buy, not a blowout.",
+                "why_won": "It leads the writing role at 97.6 and takes a clean Mazur Writing win, 100.0 vs 96.0 for the runner-up.",
+                "catch": "You will feel the $1.18 cost and 5.9-minute turns, and false-positive safety refusals are serious enough here to justify switching models.",
+                "when_to_switch": "Switch to Claude Sonnet 5.6 when Opus quality is not worth paying over 2x more, or to Gemini 4 Helium if non-hallucination matters more than top prose.",
                 "evidence_points": [
-                  "Workability Writing: gemini-4-helium@xhigh 61.5 pct vs gpt-6.3-astra@medium 38.5 pct",
-                  "Creative Writing Arena: gemini-4-helium@xhigh 97.8 pct vs gpt-6.3-astra@medium 100.0 pct",
-                  "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]",
-                  "Turn latency: gemini-4-helium@xhigh 4.2m vs gpt-6.3-astra@medium 3.6m"
+                  "Mazur Writing: claude-opus-5.6@high 100.0 pct vs claude-sonnet-5.6@medium 96.0 pct",
+                  "Creative Writing Arena: claude-opus-5.6@high 97.2 pct vs claude-sonnet-5.6@medium 97.9 pct",
+                  "Workability Writing: claude-opus-5.6@high 96.2 pct vs claude-sonnet-5.6@medium 100.0 pct",
+                  "Omniscience non-hallucination: claude-opus-5.6 66.4 pct vs gemini-4-helium@xhigh 91.6 pct",
+                  "Failure triage: False-Positive Safety Refusals [intrinsic -> switch model]"
                 ],
                 "author": "llm:gpt-5.4"
               }
@@ -8837,7 +8940,7 @@
                   "model_id": "glm-5.3",
                   "family": "glm",
                   "effort": "low",
-                  "role_score": 52.84,
+                  "role_score": 53.25,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 90.0,
                   "effective_cents_per_turn": 0.0,
@@ -8862,7 +8965,7 @@
                   "model_id": "glm-5.3",
                   "family": "glm",
                   "effort": "medium",
-                  "role_score": 52.84,
+                  "role_score": 53.25,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 90.0,
                   "effective_cents_per_turn": 0.0,
@@ -8887,7 +8990,7 @@
                   "model_id": "glm-5.3",
                   "family": "glm",
                   "effort": "high",
-                  "role_score": 52.84,
+                  "role_score": 53.25,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 90.0,
                   "effective_cents_per_turn": 0.0,
@@ -8910,10 +9013,10 @@
                 }
               ],
               "interpretation": {
-                "summary": "Run GLM-5.3 if you need free design help that still has real frontend taste. It wins the visual-hierarchy and web UI tests hard, with fast 100 tok/s output and a 128k window.",
-                "why_won": "It earned #1 by posting 73.0% on WebDev Arena and 90.5% on Design Anti-Slop, which is exactly the stuff you feel in cleaner UI drafts.",
-                "catch": "You only get 4.09 minutes per turn, so long design-debug loops can get cut off even though the 128k context is roomy.",
-                "when_to_switch": "Switch when your design sessions regularly run past 4.09 minutes per turn or you need a stronger paid option once the free-tier ceiling starts pinching.",
+                "summary": "Run GLM-5.3 if you need free design help that actually ships UI work fast. It wins the design-facing evals hard and still gives you a 128k window with 4.09-minute turns.",
+                "why_won": "It earned #1 by posting 73.0% on WebDev Arena and 90.5% on Design Anti-Slop, which is the kind of gap you feel in cleaner layouts and less visual junk.",
+                "catch": "You are still living inside a free-tier ceiling, and 4.09 minutes per turn is fast for free but not instant if you iterate heavily on visuals.",
+                "when_to_switch": "Switch only if you need a paid lane for tighter iteration or another family that fits a different role, since this packet gives no free runner-up close enough to justify moving.",
                 "evidence_points": [
                   "WebDev Arena: glm-5.3@low 73.0 pct",
                   "Design Anti-Slop: glm-5.3@low 90.5 pct",
@@ -8949,7 +9052,7 @@
                   "model_id": "gemini-4-helium",
                   "family": "gemini",
                   "effort": "xhigh",
-                  "role_score": 90.46,
+                  "role_score": 90.19,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 50.0,
                   "effective_cents_per_turn": 0.0,
@@ -8990,7 +9093,7 @@
                   "model_id": "glm-5.3",
                   "family": "glm",
                   "effort": "high",
-                  "role_score": 73.26,
+                  "role_score": 72.88,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 0.0,
@@ -9013,13 +9116,13 @@
                 }
               ],
               "interpretation": {
-                "summary": "Run Gemini 4 Helium if you want the best free writing quality by a mile. It is much stronger than GLM-5.3, but turns run about twice as long and coverage is only 50%.",
-                "why_won": "It wins on writing quality by a blowout: 61.5% vs 7.7% on Workability Writing and 97.8% vs 85.7% on Creative Writing Arena.",
-                "catch": "You will feel the slower 4.25-minute turns, and only 50% coverage means this free path is less consistently available than GLM-5.3.",
-                "when_to_switch": "Switch to GLM-5.3 when you need full 100% free-tier coverage, faster 2.14-minute turns, or fewer tool-call issues than Helium's 0.91%.",
+                "summary": "Run Gemini 4 Helium if you want the best free writing model by a wide margin. You trade some speed and a routing quirk for much stronger prose quality than GLM-5.3.",
+                "why_won": "It wins on writing quality by a lot: 61.5% vs 7.7% on Workability Writing and 97.5% vs 84.7% on Creative Writing Arena.",
+                "catch": "It is slower at 4.25 minutes per turn vs 2.14, and aggregator routing can trigger malformed tool calls unless you mitigate in routing.",
+                "when_to_switch": "Switch to GLM-5.3 when turnaround matters more than polish, or you need full 100% coverage instead of Gemini 4 Helium's 50%.",
                 "evidence_points": [
                   "Workability Writing: gemini-4-helium@xhigh 61.5 pct vs glm-5.3@high 7.7 pct",
-                  "Creative Writing Arena: gemini-4-helium@xhigh 97.8 pct vs glm-5.3@high 85.7 pct",
+                  "Creative Writing Arena: gemini-4-helium@xhigh 97.5 pct vs glm-5.3@high 84.7 pct",
                   "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]",
                   "Turn latency: gemini-4-helium@xhigh 4.2m vs glm-5.3@high 2.1m"
                 ],
@@ -13100,7 +13203,7 @@
                   "model_id": "claude-opus-5.5",
                   "family": "claude",
                   "effort": "xhigh",
-                  "role_score": 83.55,
+                  "role_score": 83.56,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 170.6825,
@@ -13156,7 +13259,7 @@
                   "model_id": "gpt-6.2-astra",
                   "family": "openai",
                   "effort": "max",
-                  "role_score": 81.96,
+                  "role_score": 81.73,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 488.955,
@@ -13205,7 +13308,7 @@
                   "model_id": "gpt-6.2-sol",
                   "family": "openai",
                   "effort": "xhigh",
-                  "role_score": 75.22,
+                  "role_score": 75.24,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 74.985,
@@ -13237,7 +13340,7 @@
                   "model_id": "gpt-6-astra",
                   "family": "openai",
                   "effort": "xhigh",
-                  "role_score": 74.37,
+                  "role_score": 74.65,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 397.8025,
@@ -13293,7 +13396,7 @@
                   "model_id": "gpt-6.1-sol",
                   "family": "openai",
                   "effort": "medium",
-                  "role_score": 67.81,
+                  "role_score": 67.9,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 32.0145,
@@ -13343,7 +13446,7 @@
                   "model_id": "gemini-4-neon",
                   "family": "gemini",
                   "effort": "xhigh",
-                  "role_score": 67.08,
+                  "role_score": 67.34,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 284.546,
@@ -13385,7 +13488,7 @@
                   "model_id": "gpt-6.1-terra",
                   "family": "openai",
                   "effort": "high",
-                  "role_score": 65.79,
+                  "role_score": 66.08,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 50.0,
                   "effective_cents_per_turn": 15.591,
@@ -13431,7 +13534,7 @@
                   "model_id": "kimi-k3.1",
                   "family": "kimi",
                   "effort": "low",
-                  "role_score": 65.76,
+                  "role_score": 65.82,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 90.0,
                   "effective_cents_per_turn": null,
@@ -13476,7 +13579,7 @@
                   "model_id": "glm-5.3",
                   "family": "glm",
                   "effort": "high",
-                  "role_score": 52.84,
+                  "role_score": 53.25,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 90.0,
                   "effective_cents_per_turn": 28.3859,
@@ -13501,7 +13604,7 @@
                   "model_id": "grok-4.7",
                   "family": "grok",
                   "effort": "high",
-                  "role_score": 52.57,
+                  "role_score": 52.65,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": null,
@@ -13541,10 +13644,10 @@
                 }
               ],
               "interpretation": {
-                "summary": "Run gpt-6.3-astra when you want the strongest design output and can ignore spend and wait time. It wins the role hard, but you will pay with 11.7-minute turns and some reliability watchfulness.",
-                "why_won": "It posts the top role score at 98.7 and leads key design evals, including 100.0 vs 93.5 on Frontier Design and 90.4 vs 75.3 on ClutterBench.",
-                "catch": "You will feel the 11.7-minute turns, 49.2 tok/s output, and a monitor-worthy real-world reliability gap despite the top score.",
-                "when_to_switch": "Switch to claude-fable-5.2 if coherence matters more than raw design edge, especially with its 80.6 vs 58.5 BSBench v2 gap and lower 0.176 tool error rate.",
+                "summary": "Run gpt-6.3-astra if you want the best design output, period. It wins the role by 8.3 points, but you pay with 11.7-minute turns, $4.53 effective cost, and some real-world reliability watchfulness.",
+                "why_won": "It earned #1 by posting the top design benchmark edges, including 100.0 vs 93.5 on Frontier Design and 90.4 vs 75.3 on ClutterBench.",
+                "catch": "You will feel the slower 11.7-minute turns, 0.611% tool errors, and a 22.1-point BSBench v2 coherence gap behind Claude Fable 5.2.",
+                "when_to_switch": "Switch to Claude Fable 5.2 when cleaner coherence and lower tool-error risk matter more than absolute design peak, or to Opus 5.5 when turnaround speed matters.",
                 "evidence_points": [
                   "Frontier Design: gpt-6.3-astra@max 100.0 pct vs claude-fable-5.2@max 93.5 pct",
                   "ClutterBench: gpt-6.3-astra@max 90.4 pct vs claude-fable-5.2@max 75.3 pct",
@@ -14022,7 +14125,7 @@
                   "model_id": "gpt-6-luna",
                   "family": "openai",
                   "effort": "low",
-                  "role_score": 29.14,
+                  "role_score": 29.57,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 70.0,
                   "effective_cents_per_turn": 0.767,
@@ -14121,9 +14224,149 @@
               "layer": "B",
               "summary": "Long-form prose, editorial clarity, and low-slop communication.",
               "hysteresis_hold": false,
-              "incumbent_present": true,
-              "rejected_count": 27,
+              "incumbent_present": false,
+              "rejected_count": 17,
               "candidates": [
+                {
+                  "model_id": "claude-opus-5.6",
+                  "family": "claude",
+                  "effort": "high",
+                  "role_score": 97.61,
+                  "qual_adjustment": 0.0,
+                  "coverage_pct": 80.0,
+                  "effective_cents_per_turn": 117.8707,
+                  "api_usd_per_turn": 1.1787,
+                  "minutes_per_turn": 5.9,
+                  "output_tok_s": 125.5,
+                  "ttft_s": 8.97,
+                  "tool_error_pct": 0.491,
+                  "caution_flags": [
+                    "hacker-news: nerfed_version",
+                    "hacker-news: bad_press",
+                    "hacker-news: catastrophic_potential",
+                    "hacker-news: without_safeguards",
+                    "simon-willison: benchmark_hype_gap",
+                    "simon-willison: usage_restrictions",
+                    "simon-willison: lead_balloon",
+                    "simon-willison: mitigation_policy",
+                    "hacker-news: false_positives",
+                    "hacker-news: refusals",
+                    "hacker-news: unusable",
+                    "hacker-news: blocked_research",
+                    "hacker-news: long_running_tasks",
+                    "simon-willison: code_execution",
+                    "simon-willison: malicious_filename"
+                  ],
+                  "providers": {
+                    "anthropic": {
+                      "model": "claude-opus-5-6",
+                      "effort_key": "effort"
+                    },
+                    "openrouter": {
+                      "model": "anthropic/claude-opus-5.6",
+                      "effort_key": "reasoning.effort"
+                    },
+                    "bedrock": {
+                      "model": "anthropic.claude-opus-5-6-v1:0",
+                      "effort_key": "effort"
+                    },
+                    "vertex": {
+                      "model": "claude-opus-5-6",
+                      "effort_key": "effort"
+                    }
+                  },
+                  "failure_triage": [
+                    {
+                      "id": "false_positive_refusals",
+                      "title": "False-Positive Safety Refusals",
+                      "classification": "intrinsic",
+                      "verdict": "switch_model",
+                      "worth_mitigating": "no",
+                      "matched_by": [
+                        "caution_flag:refusal",
+                        "caution_flag:false_positive",
+                        "caution_flag:usage_restrictions",
+                        "caution_flag:blocked_research"
+                      ]
+                    },
+                    {
+                      "id": "benchmark_hype_gap",
+                      "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+                      "classification": "harness_mitigable",
+                      "verdict": "monitor",
+                      "worth_mitigating": "yes",
+                      "matched_by": [
+                        "caution_flag:benchmark_hype_gap",
+                        "caution_flag:nerfed_version",
+                        "caution_flag:bad_press"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "model_id": "claude-sonnet-5.6",
+                  "family": "claude",
+                  "effort": "high",
+                  "role_score": 96.94,
+                  "qual_adjustment": 0.0,
+                  "coverage_pct": 80.0,
+                  "effective_cents_per_turn": 85.9314,
+                  "api_usd_per_turn": 0.8593,
+                  "minutes_per_turn": 8.01,
+                  "output_tok_s": 169.2,
+                  "ttft_s": 6.69,
+                  "tool_error_pct": 0.584,
+                  "caution_flags": [
+                    "hacker-news: nerfed_version",
+                    "hacker-news: safety_concerns",
+                    "hacker-news: bad_press",
+                    "hacker-news: detached_from_reality",
+                    "simon-willison: usage_restrictions",
+                    "simon-willison: lead_balloon",
+                    "simon-willison: mitnc_1_0"
+                  ],
+                  "providers": {
+                    "anthropic": {
+                      "model": "claude-sonnet-5-6",
+                      "effort_key": "effort"
+                    },
+                    "openrouter": {
+                      "model": "anthropic/claude-sonnet-5.6",
+                      "effort_key": "reasoning.effort"
+                    },
+                    "bedrock": {
+                      "model": "anthropic.claude-sonnet-5-6-v1:0",
+                      "effort_key": "effort"
+                    },
+                    "vertex": {
+                      "model": "claude-sonnet-5-6",
+                      "effort_key": "effort"
+                    }
+                  },
+                  "failure_triage": [
+                    {
+                      "id": "false_positive_refusals",
+                      "title": "False-Positive Safety Refusals",
+                      "classification": "intrinsic",
+                      "verdict": "switch_model",
+                      "worth_mitigating": "no",
+                      "matched_by": [
+                        "caution_flag:usage_restrictions"
+                      ]
+                    },
+                    {
+                      "id": "benchmark_hype_gap",
+                      "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+                      "classification": "harness_mitigable",
+                      "verdict": "monitor",
+                      "worth_mitigating": "yes",
+                      "matched_by": [
+                        "caution_flag:nerfed_version",
+                        "caution_flag:bad_press"
+                      ]
+                    }
+                  ]
+                },
                 {
                   "model_id": "gpt-6.3-astra",
                   "family": "openai",
@@ -14179,7 +14422,7 @@
                   "model_id": "gemini-4-helium",
                   "family": "gemini",
                   "effort": "xhigh",
-                  "role_score": 90.46,
+                  "role_score": 90.19,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 50.0,
                   "effective_cents_per_turn": 59.28,
@@ -14220,7 +14463,7 @@
                   "model_id": "claude-fable-5.2",
                   "family": "claude",
                   "effort": "max",
-                  "role_score": 82.24,
+                  "role_score": 82.1,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 720.1576,
@@ -14261,7 +14504,7 @@
                   "model_id": "gpt-6.2-astra",
                   "family": "openai",
                   "effort": "max",
-                  "role_score": 76.73,
+                  "role_score": 76.63,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 488.955,
@@ -14310,7 +14553,7 @@
                   "model_id": "kimi-k3.1",
                   "family": "kimi",
                   "effort": "high",
-                  "role_score": 76.29,
+                  "role_score": 76.05,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": null,
@@ -14355,7 +14598,7 @@
                   "model_id": "claude-opus-5.5",
                   "family": "claude",
                   "effort": "high",
-                  "role_score": 74.63,
+                  "role_score": 74.64,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 111.1448,
@@ -14410,13 +14653,13 @@
                 {
                   "model_id": "glm-5.3",
                   "family": "glm",
-                  "effort": "high",
-                  "role_score": 73.26,
+                  "effort": "medium",
+                  "role_score": 72.89,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
-                  "effective_cents_per_turn": 28.3859,
-                  "api_usd_per_turn": 0.2839,
-                  "minutes_per_turn": 2.14,
+                  "effective_cents_per_turn": 82.69,
+                  "api_usd_per_turn": 0.8269,
+                  "minutes_per_turn": 6.29,
                   "output_tok_s": 100.0,
                   "ttft_s": 1.33,
                   "tool_error_pct": 0.421,
@@ -14436,7 +14679,7 @@
                   "model_id": "gpt-6-astra",
                   "family": "openai",
                   "effort": "high",
-                  "role_score": 71.49,
+                  "role_score": 71.53,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 282.6083,
@@ -14534,7 +14777,7 @@
                   "model_id": "glm-5.3-flash",
                   "family": "glm",
                   "effort": "max",
-                  "role_score": 62.12,
+                  "role_score": 60.83,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 50.0,
                   "effective_cents_per_turn": 39.16,
@@ -14554,106 +14797,19 @@
                       "effort_key": "variant"
                     }
                   }
-                },
-                {
-                  "model_id": "gpt-6.1-terra",
-                  "family": "openai",
-                  "effort": "high",
-                  "role_score": 61.12,
-                  "qual_adjustment": 0.0,
-                  "coverage_pct": 70.0,
-                  "effective_cents_per_turn": 15.591,
-                  "api_usd_per_turn": 0.1559,
-                  "minutes_per_turn": 3.15,
-                  "output_tok_s": 62.2,
-                  "ttft_s": 3.52,
-                  "tool_error_pct": 0.466,
-                  "caution_flags": [
-                    "hacker-news: benchmark_hype_gap",
-                    "hacker-news: confusing_positioning",
-                    "hacker-news: cost_per_task_confusion",
-                    "hacker-news: many_versions_of_same_base_model"
-                  ],
-                  "providers": {
-                    "openai": {
-                      "model": "gpt-6.1-terra",
-                      "effort_key": "reasoning.effort"
-                    },
-                    "codex": {
-                      "model": "codex/gpt-6.1-terra",
-                      "effort_key": "reasoningEffort"
-                    },
-                    "openrouter": {
-                      "model": "openai/gpt-6.1-terra",
-                      "effort_key": "reasoning.effort"
-                    }
-                  },
-                  "failure_triage": [
-                    {
-                      "id": "benchmark_hype_gap",
-                      "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
-                      "classification": "harness_mitigable",
-                      "verdict": "monitor",
-                      "worth_mitigating": "yes",
-                      "matched_by": [
-                        "caution_flag:benchmark_hype_gap"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "model_id": "gpt-6-luna",
-                  "family": "openai",
-                  "effort": "high",
-                  "role_score": 58.66,
-                  "qual_adjustment": 0.0,
-                  "coverage_pct": 70.0,
-                  "effective_cents_per_turn": 3.2968,
-                  "api_usd_per_turn": 0.033,
-                  "minutes_per_turn": 5.78,
-                  "output_tok_s": 136.3,
-                  "ttft_s": 1.1,
-                  "tool_error_pct": 0.91,
-                  "caution_flags": [],
-                  "providers": {
-                    "openai": {
-                      "model": "gpt-6-luna",
-                      "effort_key": "reasoning.effort"
-                    },
-                    "codex": {
-                      "model": "codex/gpt-6-luna",
-                      "effort_key": "reasoningEffort"
-                    },
-                    "openrouter": {
-                      "model": "openai/gpt-6-luna",
-                      "effort_key": "reasoning.effort"
-                    }
-                  },
-                  "failure_triage": [
-                    {
-                      "id": "tool_call_malformation",
-                      "title": "Malformed Tool Calls on Aggregator Endpoints",
-                      "classification": "routing_mitigable",
-                      "verdict": "mitigate_in_routing",
-                      "worth_mitigating": "yes",
-                      "matched_by": [
-                        "tool_error_pct=0.91% (>0.9%)"
-                      ]
-                    }
-                  ]
                 }
               ],
               "interpretation": {
-                "summary": "Run gpt-6.3-astra if you want the highest writing ceiling. It wins by 0.9 role points over Gemini, but you pay with 11.7-minute turns and mixed real-world writing sentiment.",
-                "why_won": "It posts the top role score at 91.4 and leads Creative Writing Arena 100.0 to 97.8, so the edge is real but close, not a blowout.",
-                "catch": "You will feel the speed: 11.7 minutes per turn versus Gemini's 4.25, plus mixed notes on non-technical writing and a monitor flag on launch reliability.",
-                "when_to_switch": "Switch to gemini-4-helium when turnaround matters or you need cleaner factual coherence, especially given its 91.6 vs 25.2 Omniscience non-hallucination gap.",
+                "summary": "Run Claude Opus 5.6 if you want the best writing quality and can tolerate some safety weirdness. It only beats Sonnet 5.6 by 0.7 role points, so this is a close call, not a rout.",
+                "why_won": "It posts the top writing role score at 97.6 and wins Mazur Writing 100.0 to 96.0, which is a real edge for long-form polish.",
+                "catch": "You will feel false-positive safety refusals, and the dossier explicitly says to monitor the gap between launch buzz and real-world reliability.",
+                "when_to_switch": "Switch to Claude Sonnet 5.6 if Opus trips refusals or you want nearly the same writing score at 96.9 with faster output at 169.2 tok/s vs 125.5.",
                 "evidence_points": [
-                  "Mazur Writing: gpt-6.3-astra@max 98.7 pct",
-                  "Creative Writing Arena: gpt-6.3-astra@max 100.0 pct vs gemini-4-helium@xhigh 97.8 pct",
-                  "Workability Writing: gpt-6.3-astra@max 38.5 pct vs gemini-4-helium@xhigh 61.5 pct",
-                  "Omniscience non-hallucination: gpt-6.3-astra 25.2 pct vs gemini-4-helium@xhigh 91.6 pct",
-                  "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]"
+                  "Mazur Writing: claude-opus-5.6@high 100.0 pct vs claude-sonnet-5.6@high 96.0 pct",
+                  "Creative Writing Arena: claude-opus-5.6@high 97.2 pct vs claude-sonnet-5.6@high 97.9 pct",
+                  "Workability Writing: claude-opus-5.6@high 96.2 pct vs claude-sonnet-5.6@high 100.0 pct",
+                  "Failure triage: False-Positive Safety Refusals [intrinsic -> switch model]",
+                  "Turn latency: claude-opus-5.6@high 5.9m vs claude-sonnet-5.6@high 8.0m"
                 ],
                 "author": "llm:gpt-5.4"
               }
@@ -19887,7 +20043,7 @@
                   "model_id": "gpt-6.2-astra",
                   "family": "openai",
                   "effort": "medium",
-                  "role_score": 79.94,
+                  "role_score": 79.71,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 75.564,
@@ -19936,7 +20092,7 @@
                   "model_id": "gpt-6.2-sol",
                   "family": "openai",
                   "effort": "low",
-                  "role_score": 74.94,
+                  "role_score": 74.96,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 18.4191,
@@ -19968,7 +20124,7 @@
                   "model_id": "gemini-4-neon",
                   "family": "gemini",
                   "effort": "low",
-                  "role_score": 65.07,
+                  "role_score": 65.32,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 21.1696,
@@ -20010,7 +20166,7 @@
                   "model_id": "gpt-6.1-terra",
                   "family": "openai",
                   "effort": "medium",
-                  "role_score": 60.04,
+                  "role_score": 60.32,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 50.0,
                   "effective_cents_per_turn": 10.2707,
@@ -20056,7 +20212,7 @@
                   "model_id": "glm-5.3",
                   "family": "glm",
                   "effort": "high",
-                  "role_score": 52.84,
+                  "role_score": 53.25,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 90.0,
                   "effective_cents_per_turn": 28.3859,
@@ -20081,7 +20237,7 @@
                   "model_id": "gpt-6-luna",
                   "family": "openai",
                   "effort": "low",
-                  "role_score": 39.15,
+                  "role_score": 39.51,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 50.0,
                   "effective_cents_per_turn": 0.767,
@@ -20120,10 +20276,10 @@
                 }
               ],
               "interpretation": {
-                "summary": "Run gpt-6.3-astra if design quality is the job. It is pricier and a bit slower than the next two, but the score gap here is a real blowout, not a rounding error.",
-                "why_won": "It wins on role score at 96.3 and the benchmark gaps are huge: 91.8 vs 24.7 on ClutterBench, 100.0 vs 90.3 on Frontier Design.",
-                "catch": "You pay $1.08 per run, turns take 3.65 minutes, and uncached context past 128k raises rebuild risk before the hard 2x cliff at 272k.",
-                "when_to_switch": "Switch to gpt-6.2-astra when latency and tool reliability matter more than top-end polish, or to claude-opus-5.5 if you need 100% coverage at lower cost.",
+                "summary": "Run gpt-6.3-astra if design quality is the job. It is slower and pricier than the next two, but the benchmark gap is big enough that you will see cleaner UI hierarchy and image-to-code output.",
+                "why_won": "It wins by a lot where this role lives: 91.8 vs 24.7 on ClutterBench, 100.0 vs 90.3 on Frontier Design, and 100.0 vs 96.7 on DesignArena HII.",
+                "catch": "You pay for it at $1.08 and 3.65 min/turn, and uncached context past 128k raises rebuild blast radius with a hard 2x cliff at 272k.",
+                "when_to_switch": "Switch to gpt-6.2-astra when latency and tool reliability matter more than top-end polish, or to claude-opus-5.5 if you need full 100% coverage at lower cost and can tolerate refusal risk.",
                 "evidence_points": [
                   "ClutterBench: gpt-6.3-astra@medium 91.8 pct vs claude-opus-5.5@medium 24.7 pct",
                   "Frontier Design: gpt-6.3-astra@medium 100.0 pct vs claude-opus-5.5@medium 90.3 pct",
@@ -20459,7 +20615,7 @@
                   "model_id": "gpt-6-luna",
                   "family": "openai",
                   "effort": "low",
-                  "role_score": 29.14,
+                  "role_score": 29.57,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 70.0,
                   "effective_cents_per_turn": 0.767,
@@ -20516,9 +20672,149 @@
               "layer": "B",
               "summary": "Long-form prose, editorial clarity, and low-slop communication.",
               "hysteresis_hold": false,
-              "incumbent_present": true,
-              "rejected_count": 61,
+              "incumbent_present": false,
+              "rejected_count": 59,
               "candidates": [
+                {
+                  "model_id": "claude-opus-5.6",
+                  "family": "claude",
+                  "effort": "low",
+                  "role_score": 95.15,
+                  "qual_adjustment": 0.0,
+                  "coverage_pct": 80.0,
+                  "effective_cents_per_turn": 74.9438,
+                  "api_usd_per_turn": 0.7494,
+                  "minutes_per_turn": 3.95,
+                  "output_tok_s": 125.5,
+                  "ttft_s": 8.97,
+                  "tool_error_pct": 0.491,
+                  "caution_flags": [
+                    "hacker-news: nerfed_version",
+                    "hacker-news: bad_press",
+                    "hacker-news: catastrophic_potential",
+                    "hacker-news: without_safeguards",
+                    "simon-willison: benchmark_hype_gap",
+                    "simon-willison: usage_restrictions",
+                    "simon-willison: lead_balloon",
+                    "simon-willison: mitigation_policy",
+                    "hacker-news: false_positives",
+                    "hacker-news: refusals",
+                    "hacker-news: unusable",
+                    "hacker-news: blocked_research",
+                    "hacker-news: long_running_tasks",
+                    "simon-willison: code_execution",
+                    "simon-willison: malicious_filename"
+                  ],
+                  "providers": {
+                    "anthropic": {
+                      "model": "claude-opus-5-6",
+                      "effort_key": "effort"
+                    },
+                    "openrouter": {
+                      "model": "anthropic/claude-opus-5.6",
+                      "effort_key": "reasoning.effort"
+                    },
+                    "bedrock": {
+                      "model": "anthropic.claude-opus-5-6-v1:0",
+                      "effort_key": "effort"
+                    },
+                    "vertex": {
+                      "model": "claude-opus-5-6",
+                      "effort_key": "effort"
+                    }
+                  },
+                  "failure_triage": [
+                    {
+                      "id": "false_positive_refusals",
+                      "title": "False-Positive Safety Refusals",
+                      "classification": "intrinsic",
+                      "verdict": "switch_model",
+                      "worth_mitigating": "no",
+                      "matched_by": [
+                        "caution_flag:refusal",
+                        "caution_flag:false_positive",
+                        "caution_flag:usage_restrictions",
+                        "caution_flag:blocked_research"
+                      ]
+                    },
+                    {
+                      "id": "benchmark_hype_gap",
+                      "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+                      "classification": "harness_mitigable",
+                      "verdict": "monitor",
+                      "worth_mitigating": "yes",
+                      "matched_by": [
+                        "caution_flag:benchmark_hype_gap",
+                        "caution_flag:nerfed_version",
+                        "caution_flag:bad_press"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "model_id": "claude-sonnet-5.6",
+                  "family": "claude",
+                  "effort": "low",
+                  "role_score": 94.51,
+                  "qual_adjustment": 0.0,
+                  "coverage_pct": 80.0,
+                  "effective_cents_per_turn": 24.3215,
+                  "api_usd_per_turn": 0.2432,
+                  "minutes_per_turn": 2.2,
+                  "output_tok_s": 169.2,
+                  "ttft_s": 6.69,
+                  "tool_error_pct": 0.584,
+                  "caution_flags": [
+                    "hacker-news: nerfed_version",
+                    "hacker-news: safety_concerns",
+                    "hacker-news: bad_press",
+                    "hacker-news: detached_from_reality",
+                    "simon-willison: usage_restrictions",
+                    "simon-willison: lead_balloon",
+                    "simon-willison: mitnc_1_0"
+                  ],
+                  "providers": {
+                    "anthropic": {
+                      "model": "claude-sonnet-5-6",
+                      "effort_key": "effort"
+                    },
+                    "openrouter": {
+                      "model": "anthropic/claude-sonnet-5.6",
+                      "effort_key": "reasoning.effort"
+                    },
+                    "bedrock": {
+                      "model": "anthropic.claude-sonnet-5-6-v1:0",
+                      "effort_key": "effort"
+                    },
+                    "vertex": {
+                      "model": "claude-sonnet-5-6",
+                      "effort_key": "effort"
+                    }
+                  },
+                  "failure_triage": [
+                    {
+                      "id": "false_positive_refusals",
+                      "title": "False-Positive Safety Refusals",
+                      "classification": "intrinsic",
+                      "verdict": "switch_model",
+                      "worth_mitigating": "no",
+                      "matched_by": [
+                        "caution_flag:usage_restrictions"
+                      ]
+                    },
+                    {
+                      "id": "benchmark_hype_gap",
+                      "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+                      "classification": "harness_mitigable",
+                      "verdict": "monitor",
+                      "worth_mitigating": "yes",
+                      "matched_by": [
+                        "caution_flag:nerfed_version",
+                        "caution_flag:bad_press"
+                      ]
+                    }
+                  ]
+                },
                 {
                   "model_id": "gpt-6.3-astra",
                   "family": "openai",
@@ -20574,7 +20870,7 @@
                   "model_id": "gemini-4-helium",
                   "family": "gemini",
                   "effort": "high",
-                  "role_score": 88.24,
+                  "role_score": 87.97,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 50.0,
                   "effective_cents_per_turn": 40.93,
@@ -20615,7 +20911,7 @@
                   "model_id": "gemini-4-helium",
                   "family": "gemini",
                   "effort": "low",
-                  "role_score": 87.87,
+                  "role_score": 87.61,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 50.0,
                   "effective_cents_per_turn": 18.35,
@@ -20656,7 +20952,7 @@
                   "model_id": "gpt-6.2-astra",
                   "family": "openai",
                   "effort": "medium",
-                  "role_score": 74.73,
+                  "role_score": 74.63,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 75.564,
@@ -20705,7 +21001,7 @@
                   "model_id": "glm-5.3",
                   "family": "glm",
                   "effort": "high",
-                  "role_score": 73.26,
+                  "role_score": 72.88,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 28.3859,
@@ -20725,62 +21021,6 @@
                       "effort_key": "variant"
                     }
                   }
-                },
-                {
-                  "model_id": "claude-opus-5.5",
-                  "family": "claude",
-                  "effort": "medium",
-                  "role_score": 72.43,
-                  "qual_adjustment": 0.0,
-                  "coverage_pct": 100.0,
-                  "effective_cents_per_turn": 75.8571,
-                  "api_usd_per_turn": 0.7586,
-                  "minutes_per_turn": 3.63,
-                  "output_tok_s": 121.7,
-                  "ttft_s": 5.09,
-                  "tool_error_pct": 0.622,
-                  "caution_flags": [
-                    "hacker-news: outage",
-                    "hacker-news: terrible_writing_style",
-                    "hacker-news: ui_scrolling_horrific",
-                    "hacker-news: uncertainty_about_fit",
-                    "hacker-news: nerfed",
-                    "hacker-news: overloaded_servers",
-                    "hacker-news: dishonesty",
-                    "hacker-news: shadiness",
-                    "hacker-news: permission_requests",
-                    "simon-willison: expensive"
-                  ],
-                  "providers": {
-                    "anthropic": {
-                      "model": "claude-opus-5-5",
-                      "effort_key": "effort"
-                    },
-                    "openrouter": {
-                      "model": "anthropic/claude-opus-5.5",
-                      "effort_key": "reasoning.effort"
-                    },
-                    "bedrock": {
-                      "model": "anthropic.claude-opus-5-5-v1:0",
-                      "effort_key": "effort"
-                    },
-                    "vertex": {
-                      "model": "claude-opus-5-5",
-                      "effort_key": "effort"
-                    }
-                  },
-                  "failure_triage": [
-                    {
-                      "id": "false_positive_refusals",
-                      "title": "False-Positive Safety Refusals",
-                      "classification": "intrinsic",
-                      "verdict": "switch_model",
-                      "worth_mitigating": "no",
-                      "matched_by": [
-                        "aa-cwe-bench-refusal-rate=9.2 (gt 5)"
-                      ]
-                    }
-                  ]
                 },
                 {
                   "model_id": "gemini-4-neon",
@@ -20828,7 +21068,7 @@
                   "model_id": "gpt-6.1-terra",
                   "family": "openai",
                   "effort": "medium",
-                  "role_score": 61.03,
+                  "role_score": 60.49,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 70.0,
                   "effective_cents_per_turn": 10.2707,
@@ -20874,7 +21114,7 @@
                   "model_id": "glm-5.3-flash",
                   "family": "glm",
                   "effort": "low",
-                  "role_score": 60.27,
+                  "role_score": 59.02,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 50.0,
                   "effective_cents_per_turn": 1.8357,
@@ -20899,7 +21139,7 @@
                   "model_id": "gpt-6-luna",
                   "family": "openai",
                   "effort": "low",
-                  "role_score": 58.48,
+                  "role_score": 58.42,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 70.0,
                   "effective_cents_per_turn": 0.767,
@@ -20939,53 +21179,8 @@
                 {
                   "model_id": "claude-haiku-5.5",
                   "family": "claude",
-                  "effort": "medium",
-                  "role_score": 40.51,
-                  "qual_adjustment": 0.0,
-                  "coverage_pct": 70.0,
-                  "effective_cents_per_turn": 2.6238,
-                  "api_usd_per_turn": 0.0262,
-                  "minutes_per_turn": 2.23,
-                  "output_tok_s": 256.5,
-                  "ttft_s": 4.77,
-                  "tool_error_pct": 1.651,
-                  "caution_flags": [
-                    "hacker-news: pricing_is_weird",
-                    "hacker-news: low_token_cutoff",
-                    "hacker-news: expensive"
-                  ],
-                  "providers": {
-                    "anthropic": {
-                      "model": "claude-haiku-5-5",
-                      "effort_key": "effort"
-                    },
-                    "openrouter": {
-                      "model": "anthropic/claude-haiku-5.5",
-                      "effort_key": "reasoning.effort"
-                    },
-                    "bedrock": {
-                      "model": "anthropic.claude-haiku-5-5-v1:0",
-                      "effort_key": "effort"
-                    }
-                  },
-                  "failure_triage": [
-                    {
-                      "id": "tool_call_malformation",
-                      "title": "Malformed Tool Calls on Aggregator Endpoints",
-                      "classification": "routing_mitigable",
-                      "verdict": "mitigate_in_routing",
-                      "worth_mitigating": "yes",
-                      "matched_by": [
-                        "tool_error_pct=1.65% (>0.9%)"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "model_id": "claude-haiku-5.5",
-                  "family": "claude",
                   "effort": "low",
-                  "role_score": 40.46,
+                  "role_score": 40.66,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 70.0,
                   "effective_cents_per_turn": 1.1215,
@@ -21028,16 +21223,16 @@
                 }
               ],
               "interpretation": {
-                "summary": "Run gpt-6.3-astra if you want the best writing quality without paying a latency tax. It wins on role score, but the margin over Gemini is tiny and Gemini is far cheaper and much faster at streaming.",
-                "why_won": "It posts the top writing score at 89.0 and leads Creative Writing Arena 100.0 to 97.8, so you get the best prose with basically no speed penalty versus Gemini.",
-                "catch": "You will feel the coherence risk: it trails Gemini by 50.0 points on Omniscience non-hallucination, costs $1.08, and has a hard 2x cliff at 272k context.",
-                "when_to_switch": "Switch to gemini-4-helium when speed and cost matter more than a 0.8 role-score edge, or when you need cleaner long-context behavior up to 180k with 233.2 tok/s output.",
+                "summary": "Run Claude Sonnet 5.6 for fast writing. It is only 0.7 role-score behind Opus 5.6, but it is faster at 2.2 minutes, cheaper at 24.32c, and streams much quicker at 169.2 tok/s.",
+                "why_won": "The gap to Opus 5.6 is basically a dead heat at 94.5 vs 95.2, while Sonnet cuts turn time from 3.95 to 2.2 minutes and cost from 74.94c to 24.32c.",
+                "catch": "You will still feel Claude-style false-positive safety refusals, and the 160k auto-compact point is a real ceiling before the 200k pricing and compaction cliff.",
+                "when_to_switch": "Switch to Claude Opus 5.6 if that last 0.7 role-score matters more than latency or spend, or to GPT-6.3 Astra if you specifically want the openai family despite 3.65-minute turns and $1.08 cost.",
                 "evidence_points": [
-                  "Mazur Writing: gpt-6.3-astra@medium 98.7 pct",
-                  "Creative Writing Arena: gpt-6.3-astra@medium 100.0 pct vs gemini-4-helium@high 97.8 pct",
-                  "Workability Writing: gpt-6.3-astra@medium 38.5 pct vs gemini-4-helium@high 61.5 pct",
-                  "Omniscience non-hallucination: gpt-6.3-astra 44.7 pct vs gemini-4-helium@high 94.7 pct",
-                  "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]"
+                  "Mazur Writing: claude-opus-5.6@low 100.0 pct vs claude-sonnet-5.6@low 96.0 pct",
+                  "Creative Writing Arena: claude-opus-5.6@low 97.2 pct vs claude-sonnet-5.6@low 97.9 pct",
+                  "Workability Writing: claude-opus-5.6@low 96.2 pct vs claude-sonnet-5.6@low 100.0 pct",
+                  "Failure triage: False-Positive Safety Refusals [intrinsic -> switch model]",
+                  "Turn latency: claude-opus-5.6@low 4.0m vs claude-sonnet-5.6@low 2.2m"
                 ],
                 "author": "llm:gpt-5.4"
               }
@@ -26291,7 +26486,7 @@
                   "model_id": "gpt-6.2-sol",
                   "family": "openai",
                   "effort": "low",
-                  "role_score": 74.94,
+                  "role_score": 74.96,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 0.8223,
@@ -26323,7 +26518,7 @@
                   "model_id": "gemini-4-neon",
                   "family": "gemini",
                   "effort": "high",
-                  "role_score": 65.09,
+                  "role_score": 65.35,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 2.2944,
@@ -26365,7 +26560,7 @@
                   "model_id": "gemini-4-neon",
                   "family": "gemini",
                   "effort": "low",
-                  "role_score": 65.07,
+                  "role_score": 65.32,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 0.4055,
@@ -26407,7 +26602,7 @@
                   "model_id": "glm-5.3",
                   "family": "glm",
                   "effort": "low",
-                  "role_score": 52.84,
+                  "role_score": 53.25,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 90.0,
                   "effective_cents_per_turn": 0.0,
@@ -26432,7 +26627,7 @@
                   "model_id": "glm-5.3",
                   "family": "glm",
                   "effort": "medium",
-                  "role_score": 52.84,
+                  "role_score": 53.25,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 90.0,
                   "effective_cents_per_turn": 0.0,
@@ -26457,7 +26652,7 @@
                   "model_id": "glm-5.3",
                   "family": "glm",
                   "effort": "high",
-                  "role_score": 52.84,
+                  "role_score": 53.25,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 90.0,
                   "effective_cents_per_turn": 0.0,
@@ -26482,7 +26677,7 @@
                   "model_id": "gpt-6-luna",
                   "family": "openai",
                   "effort": "high",
-                  "role_score": 40.24,
+                  "role_score": 40.61,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 50.0,
                   "effective_cents_per_turn": 0.2437,
@@ -26523,7 +26718,7 @@
                   "model_id": "gpt-6-luna",
                   "family": "openai",
                   "effort": "medium",
-                  "role_score": 39.7,
+                  "role_score": 40.06,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 50.0,
                   "effective_cents_per_turn": 0.1063,
@@ -26564,7 +26759,7 @@
                   "model_id": "gpt-6-luna",
                   "family": "openai",
                   "effort": "low",
-                  "role_score": 39.15,
+                  "role_score": 39.51,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 50.0,
                   "effective_cents_per_turn": 0.0567,
@@ -26603,10 +26798,10 @@
                 }
               ],
               "interpretation": {
-                "summary": "Run GPT-6.3 Astra if design quality is the job. It wins this role by a mile, but you pay more and need to watch reliability and long-context cost cliffs.",
-                "why_won": "Astra posts the top role score at 96.3 and the benchmark gaps are not close: 91.8 vs 24.7 on ClutterBench, plus 100 vs 90.3 and 96.7 on design evals.",
-                "catch": "Coverage is only 75%, effective cost is 2.06c, and uncached context gets expensive fast with a hard 2x cliff at 272k.",
-                "when_to_switch": "Pick Claude Opus 5.5 when you need full 100% coverage and cheaper runs at 1.32c, or GPT-6.2 Sol when speed and cost matter more than top-end visual judgment.",
+                "summary": "Run GPT-6.3 Astra if design quality is the job. It wins this role by a mile, but you pay more and coverage is only 75%, so edge cases still need a fallback.",
+                "why_won": "Astra earned #1 on brutal design gaps: 91.8 vs 24.7 on ClutterBench, 100 vs 90.3 on Frontier Design, and 100 vs 96.7 on DesignArena HII.",
+                "catch": "You will feel the 2.06c cost, only 75% coverage, and the 272k hard 2x cost cliff if prompts or rebuild context start ballooning.",
+                "when_to_switch": "Switch to Claude Opus 5.5 when you need full 100% coverage, cheaper 1.32c runs, and much faster 121.7 tok/s output, or to Sol for cheaper quick-turn drafts.",
                 "evidence_points": [
                   "ClutterBench: gpt-6.3-astra@medium 91.8 pct vs claude-opus-5.5@medium 24.7 pct",
                   "Frontier Design: gpt-6.3-astra@medium 100.0 pct vs claude-opus-5.5@medium 90.3 pct",
@@ -26935,7 +27130,7 @@
                   "model_id": "gpt-6-luna",
                   "family": "openai",
                   "effort": "low",
-                  "role_score": 29.14,
+                  "role_score": 29.57,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 70.0,
                   "effective_cents_per_turn": 0.0567,
@@ -26992,14 +27187,294 @@
               "layer": "B",
               "summary": "Long-form prose, editorial clarity, and low-slop communication.",
               "hysteresis_hold": false,
-              "incumbent_present": true,
-              "rejected_count": 58,
+              "incumbent_present": false,
+              "rejected_count": 53,
               "candidates": [
+                {
+                  "model_id": "claude-opus-5.6",
+                  "family": "claude",
+                  "effort": "high",
+                  "role_score": 97.61,
+                  "qual_adjustment": 0.0,
+                  "coverage_pct": 80.0,
+                  "effective_cents_per_turn": 2.0571,
+                  "api_usd_per_turn": 1.1787,
+                  "minutes_per_turn": 5.9,
+                  "output_tok_s": 125.5,
+                  "ttft_s": 8.97,
+                  "tool_error_pct": 0.491,
+                  "caution_flags": [
+                    "hacker-news: nerfed_version",
+                    "hacker-news: bad_press",
+                    "hacker-news: catastrophic_potential",
+                    "hacker-news: without_safeguards",
+                    "simon-willison: benchmark_hype_gap",
+                    "simon-willison: usage_restrictions",
+                    "simon-willison: lead_balloon",
+                    "simon-willison: mitigation_policy",
+                    "hacker-news: false_positives",
+                    "hacker-news: refusals",
+                    "hacker-news: unusable",
+                    "hacker-news: blocked_research",
+                    "hacker-news: long_running_tasks",
+                    "simon-willison: code_execution",
+                    "simon-willison: malicious_filename"
+                  ],
+                  "providers": {
+                    "anthropic": {
+                      "model": "claude-opus-5-6",
+                      "effort_key": "effort"
+                    },
+                    "openrouter": {
+                      "model": "anthropic/claude-opus-5.6",
+                      "effort_key": "reasoning.effort"
+                    },
+                    "bedrock": {
+                      "model": "anthropic.claude-opus-5-6-v1:0",
+                      "effort_key": "effort"
+                    },
+                    "vertex": {
+                      "model": "claude-opus-5-6",
+                      "effort_key": "effort"
+                    }
+                  },
+                  "failure_triage": [
+                    {
+                      "id": "false_positive_refusals",
+                      "title": "False-Positive Safety Refusals",
+                      "classification": "intrinsic",
+                      "verdict": "switch_model",
+                      "worth_mitigating": "no",
+                      "matched_by": [
+                        "caution_flag:refusal",
+                        "caution_flag:false_positive",
+                        "caution_flag:usage_restrictions",
+                        "caution_flag:blocked_research"
+                      ]
+                    },
+                    {
+                      "id": "benchmark_hype_gap",
+                      "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+                      "classification": "harness_mitigable",
+                      "verdict": "monitor",
+                      "worth_mitigating": "yes",
+                      "matched_by": [
+                        "caution_flag:benchmark_hype_gap",
+                        "caution_flag:nerfed_version",
+                        "caution_flag:bad_press"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "model_id": "claude-opus-5.6",
+                  "family": "claude",
+                  "effort": "medium",
+                  "role_score": 96.61,
+                  "qual_adjustment": 0.0,
+                  "coverage_pct": 80.0,
+                  "effective_cents_per_turn": 1.5633,
+                  "api_usd_per_turn": 0.8958,
+                  "minutes_per_turn": 4.73,
+                  "output_tok_s": 125.5,
+                  "ttft_s": 8.97,
+                  "tool_error_pct": 0.491,
+                  "caution_flags": [
+                    "hacker-news: nerfed_version",
+                    "hacker-news: bad_press",
+                    "hacker-news: catastrophic_potential",
+                    "hacker-news: without_safeguards",
+                    "simon-willison: benchmark_hype_gap",
+                    "simon-willison: usage_restrictions",
+                    "simon-willison: lead_balloon",
+                    "simon-willison: mitigation_policy",
+                    "hacker-news: false_positives",
+                    "hacker-news: refusals",
+                    "hacker-news: unusable",
+                    "hacker-news: blocked_research",
+                    "hacker-news: long_running_tasks",
+                    "simon-willison: code_execution",
+                    "simon-willison: malicious_filename"
+                  ],
+                  "providers": {
+                    "anthropic": {
+                      "model": "claude-opus-5-6",
+                      "effort_key": "effort"
+                    },
+                    "openrouter": {
+                      "model": "anthropic/claude-opus-5.6",
+                      "effort_key": "reasoning.effort"
+                    },
+                    "bedrock": {
+                      "model": "anthropic.claude-opus-5-6-v1:0",
+                      "effort_key": "effort"
+                    },
+                    "vertex": {
+                      "model": "claude-opus-5-6",
+                      "effort_key": "effort"
+                    }
+                  },
+                  "failure_triage": [
+                    {
+                      "id": "false_positive_refusals",
+                      "title": "False-Positive Safety Refusals",
+                      "classification": "intrinsic",
+                      "verdict": "switch_model",
+                      "worth_mitigating": "no",
+                      "matched_by": [
+                        "caution_flag:refusal",
+                        "caution_flag:false_positive",
+                        "caution_flag:usage_restrictions",
+                        "caution_flag:blocked_research"
+                      ]
+                    },
+                    {
+                      "id": "benchmark_hype_gap",
+                      "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+                      "classification": "harness_mitigable",
+                      "verdict": "monitor",
+                      "worth_mitigating": "yes",
+                      "matched_by": [
+                        "caution_flag:benchmark_hype_gap",
+                        "caution_flag:nerfed_version",
+                        "caution_flag:bad_press"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "model_id": "claude-sonnet-5.6",
+                  "family": "claude",
+                  "effort": "medium",
+                  "role_score": 95.98,
+                  "qual_adjustment": 0.0,
+                  "coverage_pct": 80.0,
+                  "effective_cents_per_turn": 1.0852,
+                  "api_usd_per_turn": 0.4569,
+                  "minutes_per_turn": 4.83,
+                  "output_tok_s": 169.2,
+                  "ttft_s": 6.69,
+                  "tool_error_pct": 0.584,
+                  "caution_flags": [
+                    "hacker-news: nerfed_version",
+                    "hacker-news: safety_concerns",
+                    "hacker-news: bad_press",
+                    "hacker-news: detached_from_reality",
+                    "simon-willison: usage_restrictions",
+                    "simon-willison: lead_balloon",
+                    "simon-willison: mitnc_1_0"
+                  ],
+                  "providers": {
+                    "anthropic": {
+                      "model": "claude-sonnet-5-6",
+                      "effort_key": "effort"
+                    },
+                    "openrouter": {
+                      "model": "anthropic/claude-sonnet-5.6",
+                      "effort_key": "reasoning.effort"
+                    },
+                    "bedrock": {
+                      "model": "anthropic.claude-sonnet-5-6-v1:0",
+                      "effort_key": "effort"
+                    },
+                    "vertex": {
+                      "model": "claude-sonnet-5-6",
+                      "effort_key": "effort"
+                    }
+                  },
+                  "failure_triage": [
+                    {
+                      "id": "false_positive_refusals",
+                      "title": "False-Positive Safety Refusals",
+                      "classification": "intrinsic",
+                      "verdict": "switch_model",
+                      "worth_mitigating": "no",
+                      "matched_by": [
+                        "caution_flag:usage_restrictions"
+                      ]
+                    },
+                    {
+                      "id": "benchmark_hype_gap",
+                      "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+                      "classification": "harness_mitigable",
+                      "verdict": "monitor",
+                      "worth_mitigating": "yes",
+                      "matched_by": [
+                        "caution_flag:nerfed_version",
+                        "caution_flag:bad_press"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "model_id": "claude-sonnet-5.6",
+                  "family": "claude",
+                  "effort": "low",
+                  "role_score": 94.51,
+                  "qual_adjustment": 0.0,
+                  "coverage_pct": 80.0,
+                  "effective_cents_per_turn": 0.5777,
+                  "api_usd_per_turn": 0.2432,
+                  "minutes_per_turn": 2.2,
+                  "output_tok_s": 169.2,
+                  "ttft_s": 6.69,
+                  "tool_error_pct": 0.584,
+                  "caution_flags": [
+                    "hacker-news: nerfed_version",
+                    "hacker-news: safety_concerns",
+                    "hacker-news: bad_press",
+                    "hacker-news: detached_from_reality",
+                    "simon-willison: usage_restrictions",
+                    "simon-willison: lead_balloon",
+                    "simon-willison: mitnc_1_0"
+                  ],
+                  "providers": {
+                    "anthropic": {
+                      "model": "claude-sonnet-5-6",
+                      "effort_key": "effort"
+                    },
+                    "openrouter": {
+                      "model": "anthropic/claude-sonnet-5.6",
+                      "effort_key": "reasoning.effort"
+                    },
+                    "bedrock": {
+                      "model": "anthropic.claude-sonnet-5-6-v1:0",
+                      "effort_key": "effort"
+                    },
+                    "vertex": {
+                      "model": "claude-sonnet-5-6",
+                      "effort_key": "effort"
+                    }
+                  },
+                  "failure_triage": [
+                    {
+                      "id": "false_positive_refusals",
+                      "title": "False-Positive Safety Refusals",
+                      "classification": "intrinsic",
+                      "verdict": "switch_model",
+                      "worth_mitigating": "no",
+                      "matched_by": [
+                        "caution_flag:usage_restrictions"
+                      ]
+                    },
+                    {
+                      "id": "benchmark_hype_gap",
+                      "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+                      "classification": "harness_mitigable",
+                      "verdict": "monitor",
+                      "worth_mitigating": "yes",
+                      "matched_by": [
+                        "caution_flag:nerfed_version",
+                        "caution_flag:bad_press"
+                      ]
+                    }
+                  ]
+                },
                 {
                   "model_id": "gemini-4-helium",
                   "family": "gemini",
                   "effort": "xhigh",
-                  "role_score": 90.46,
+                  "role_score": 90.19,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 50.0,
                   "effective_cents_per_turn": 1.1382,
@@ -27091,7 +27566,7 @@
                   "model_id": "gemini-4-helium",
                   "family": "gemini",
                   "effort": "high",
-                  "role_score": 88.24,
+                  "role_score": 87.97,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 50.0,
                   "effective_cents_per_turn": 0.7859,
@@ -27132,7 +27607,7 @@
                   "model_id": "gemini-4-helium",
                   "family": "gemini",
                   "effort": "low",
-                  "role_score": 87.87,
+                  "role_score": 87.61,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 50.0,
                   "effective_cents_per_turn": 0.3523,
@@ -27170,66 +27645,10 @@
                   ]
                 },
                 {
-                  "model_id": "claude-opus-5.5",
-                  "family": "claude",
-                  "effort": "high",
-                  "role_score": 74.63,
-                  "qual_adjustment": 0.0,
-                  "coverage_pct": 100.0,
-                  "effective_cents_per_turn": 1.9397,
-                  "api_usd_per_turn": 1.1114,
-                  "minutes_per_turn": 4.81,
-                  "output_tok_s": 121.7,
-                  "ttft_s": 5.09,
-                  "tool_error_pct": 0.622,
-                  "caution_flags": [
-                    "hacker-news: outage",
-                    "hacker-news: terrible_writing_style",
-                    "hacker-news: ui_scrolling_horrific",
-                    "hacker-news: uncertainty_about_fit",
-                    "hacker-news: nerfed",
-                    "hacker-news: overloaded_servers",
-                    "hacker-news: dishonesty",
-                    "hacker-news: shadiness",
-                    "hacker-news: permission_requests",
-                    "simon-willison: expensive"
-                  ],
-                  "providers": {
-                    "anthropic": {
-                      "model": "claude-opus-5-5",
-                      "effort_key": "effort"
-                    },
-                    "openrouter": {
-                      "model": "anthropic/claude-opus-5.5",
-                      "effort_key": "reasoning.effort"
-                    },
-                    "bedrock": {
-                      "model": "anthropic.claude-opus-5-5-v1:0",
-                      "effort_key": "effort"
-                    },
-                    "vertex": {
-                      "model": "claude-opus-5-5",
-                      "effort_key": "effort"
-                    }
-                  },
-                  "failure_triage": [
-                    {
-                      "id": "false_positive_refusals",
-                      "title": "False-Positive Safety Refusals",
-                      "classification": "intrinsic",
-                      "verdict": "switch_model",
-                      "worth_mitigating": "no",
-                      "matched_by": [
-                        "aa-cwe-bench-refusal-rate=9.2 (gt 5)"
-                      ]
-                    }
-                  ]
-                },
-                {
                   "model_id": "glm-5.3",
                   "family": "glm",
                   "effort": "high",
-                  "role_score": 73.26,
+                  "role_score": 72.88,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 100.0,
                   "effective_cents_per_turn": 0.0,
@@ -27251,66 +27670,10 @@
                   }
                 },
                 {
-                  "model_id": "claude-opus-5.5",
-                  "family": "claude",
-                  "effort": "medium",
-                  "role_score": 72.43,
-                  "qual_adjustment": 0.0,
-                  "coverage_pct": 100.0,
-                  "effective_cents_per_turn": 1.3239,
-                  "api_usd_per_turn": 0.7586,
-                  "minutes_per_turn": 3.63,
-                  "output_tok_s": 121.7,
-                  "ttft_s": 5.09,
-                  "tool_error_pct": 0.622,
-                  "caution_flags": [
-                    "hacker-news: outage",
-                    "hacker-news: terrible_writing_style",
-                    "hacker-news: ui_scrolling_horrific",
-                    "hacker-news: uncertainty_about_fit",
-                    "hacker-news: nerfed",
-                    "hacker-news: overloaded_servers",
-                    "hacker-news: dishonesty",
-                    "hacker-news: shadiness",
-                    "hacker-news: permission_requests",
-                    "simon-willison: expensive"
-                  ],
-                  "providers": {
-                    "anthropic": {
-                      "model": "claude-opus-5-5",
-                      "effort_key": "effort"
-                    },
-                    "openrouter": {
-                      "model": "anthropic/claude-opus-5.5",
-                      "effort_key": "reasoning.effort"
-                    },
-                    "bedrock": {
-                      "model": "anthropic.claude-opus-5-5-v1:0",
-                      "effort_key": "effort"
-                    },
-                    "vertex": {
-                      "model": "claude-opus-5-5",
-                      "effort_key": "effort"
-                    }
-                  },
-                  "failure_triage": [
-                    {
-                      "id": "false_positive_refusals",
-                      "title": "False-Positive Safety Refusals",
-                      "classification": "intrinsic",
-                      "verdict": "switch_model",
-                      "worth_mitigating": "no",
-                      "matched_by": [
-                        "aa-cwe-bench-refusal-rate=9.2 (gt 5)"
-                      ]
-                    }
-                  ]
-                },
-                {
                   "model_id": "gpt-6-luna",
                   "family": "openai",
                   "effort": "high",
-                  "role_score": 58.66,
+                  "role_score": 58.6,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 70.0,
                   "effective_cents_per_turn": 0.2437,
@@ -27351,7 +27714,7 @@
                   "model_id": "gpt-6-luna",
                   "family": "openai",
                   "effort": "low",
-                  "role_score": 58.48,
+                  "role_score": 58.42,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 70.0,
                   "effective_cents_per_turn": 0.0567,
@@ -27392,7 +27755,7 @@
                   "model_id": "claude-haiku-5.5",
                   "family": "claude",
                   "effort": "high",
-                  "role_score": 41.31,
+                  "role_score": 41.52,
                   "qual_adjustment": 0.0,
                   "coverage_pct": 70.0,
                   "effective_cents_per_turn": 0.1016,
@@ -27432,108 +27795,19 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "model_id": "claude-haiku-5.5",
-                  "family": "claude",
-                  "effort": "medium",
-                  "role_score": 40.51,
-                  "qual_adjustment": 0.0,
-                  "coverage_pct": 70.0,
-                  "effective_cents_per_turn": 0.0562,
-                  "api_usd_per_turn": 0.0262,
-                  "minutes_per_turn": 2.23,
-                  "output_tok_s": 256.5,
-                  "ttft_s": 4.77,
-                  "tool_error_pct": 1.651,
-                  "caution_flags": [
-                    "hacker-news: pricing_is_weird",
-                    "hacker-news: low_token_cutoff",
-                    "hacker-news: expensive"
-                  ],
-                  "providers": {
-                    "anthropic": {
-                      "model": "claude-haiku-5-5",
-                      "effort_key": "effort"
-                    },
-                    "openrouter": {
-                      "model": "anthropic/claude-haiku-5.5",
-                      "effort_key": "reasoning.effort"
-                    },
-                    "bedrock": {
-                      "model": "anthropic.claude-haiku-5-5-v1:0",
-                      "effort_key": "effort"
-                    }
-                  },
-                  "failure_triage": [
-                    {
-                      "id": "tool_call_malformation",
-                      "title": "Malformed Tool Calls on Aggregator Endpoints",
-                      "classification": "routing_mitigable",
-                      "verdict": "mitigate_in_routing",
-                      "worth_mitigating": "yes",
-                      "matched_by": [
-                        "tool_error_pct=1.65% (>0.9%)"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "model_id": "claude-haiku-5.5",
-                  "family": "claude",
-                  "effort": "low",
-                  "role_score": 40.46,
-                  "qual_adjustment": 0.0,
-                  "coverage_pct": 70.0,
-                  "effective_cents_per_turn": 0.024,
-                  "api_usd_per_turn": 0.0112,
-                  "minutes_per_turn": 0.89,
-                  "output_tok_s": 256.5,
-                  "ttft_s": 4.77,
-                  "tool_error_pct": 1.651,
-                  "caution_flags": [
-                    "hacker-news: pricing_is_weird",
-                    "hacker-news: low_token_cutoff",
-                    "hacker-news: expensive"
-                  ],
-                  "providers": {
-                    "anthropic": {
-                      "model": "claude-haiku-5-5",
-                      "effort_key": "effort"
-                    },
-                    "openrouter": {
-                      "model": "anthropic/claude-haiku-5.5",
-                      "effort_key": "reasoning.effort"
-                    },
-                    "bedrock": {
-                      "model": "anthropic.claude-haiku-5-5-v1:0",
-                      "effort_key": "effort"
-                    }
-                  },
-                  "failure_triage": [
-                    {
-                      "id": "tool_call_malformation",
-                      "title": "Malformed Tool Calls on Aggregator Endpoints",
-                      "classification": "routing_mitigable",
-                      "verdict": "mitigate_in_routing",
-                      "worth_mitigating": "yes",
-                      "matched_by": [
-                        "tool_error_pct=1.65% (>0.9%)"
-                      ]
-                    }
-                  ]
                 }
               ],
               "interpretation": {
-                "summary": "Run Gemini 4 Helium for writing if you want the best prose score at the lowest subscription-adjusted cost. You give up some coverage, but the 1.5-point lead over Astra is basically a dead heat, not a rout.",
-                "why_won": "It posts the top role score at 90.5 while also being the cheapest at 1.14c, which is the rare case where #1 is also the budget pick.",
-                "catch": "Coverage is only 50%, so you will hit more unsupported paths, and aggregator routing can throw malformed tool calls unless you fence it off.",
-                "when_to_switch": "Switch to GPT-6.3 Astra when you need broader 80% coverage and slightly faster turns at 3.65 minutes, or to Opus 5.5 if full 100% coverage matters more than score.",
+                "summary": "Run Claude Opus 5.6 if writing quality is the job. It leads this role, but Sonnet 5.6 is only 1.6 points back at about half the effective cost and faster output.",
+                "why_won": "It posts the top role score at 97.6 and crushes Mazur Writing 100.0 to 96.0, which is a real gap, not benchmark noise.",
+                "catch": "You will feel false-positive safety refusals, and turns are slower at 5.9 minutes with 125.5 tok/s than Sonnet 5.6 or Gemini 4 Helium.",
+                "when_to_switch": "Switch to Claude Sonnet 5.6 when cost or throughput matters more than the last 1.6 points, or to Gemini 4 Helium if non-hallucination matters most.",
                 "evidence_points": [
-                  "Workability Writing: gemini-4-helium@xhigh 61.5 pct vs gpt-6.3-astra@medium 38.5 pct",
-                  "Creative Writing Arena: gemini-4-helium@xhigh 97.8 pct vs gpt-6.3-astra@medium 100.0 pct",
-                  "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]",
-                  "Turn latency: gemini-4-helium@xhigh 4.2m vs gpt-6.3-astra@medium 3.6m"
+                  "Mazur Writing: claude-opus-5.6@high 100.0 pct vs claude-sonnet-5.6@medium 96.0 pct",
+                  "Creative Writing Arena: claude-opus-5.6@high 97.2 pct vs claude-sonnet-5.6@medium 97.9 pct",
+                  "Workability Writing: claude-opus-5.6@high 96.2 pct vs claude-sonnet-5.6@medium 100.0 pct",
+                  "Omniscience non-hallucination: claude-opus-5.6 66.4 pct vs gemini-4-helium@xhigh 91.6 pct",
+                  "Failure triage: False-Positive Safety Refusals [intrinsic -> switch model]"
                 ],
                 "author": "llm:gpt-5.4"
               }
@@ -60351,11 +60625,35 @@
       }
     },
     {
+      "lens": "subs-standard",
+      "role": "writing",
+      "master": {
+        "model_id": "claude-opus-5.6",
+        "effort": "high"
+      },
+      "accepted": {
+        "model_id": "gemini-4-helium",
+        "effort": "xhigh"
+      }
+    },
+    {
       "lens": "unlimited",
       "role": "orchestrator",
       "master": {
         "model_id": "claude-opus-5.6",
         "effort": "max"
+      },
+      "accepted": {
+        "model_id": "gpt-6.3-astra",
+        "effort": "max"
+      }
+    },
+    {
+      "lens": "unlimited",
+      "role": "writing",
+      "master": {
+        "model_id": "claude-opus-5.6",
+        "effort": "high"
       },
       "accepted": {
         "model_id": "gpt-6.3-astra",
@@ -60372,6 +60670,30 @@
       "accepted": {
         "model_id": "gpt-6.3-astra",
         "effort": "medium"
+      }
+    },
+    {
+      "lens": "fast",
+      "role": "writing",
+      "master": {
+        "model_id": "claude-opus-5.6",
+        "effort": "low"
+      },
+      "accepted": {
+        "model_id": "gpt-6.3-astra",
+        "effort": "medium"
+      }
+    },
+    {
+      "lens": "api-payg",
+      "role": "writing",
+      "master": {
+        "model_id": "claude-opus-5.6",
+        "effort": "high"
+      },
+      "accepted": {
+        "model_id": "gemini-4-helium",
+        "effort": "xhigh"
       }
     }
   ],

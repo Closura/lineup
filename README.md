@@ -46,7 +46,7 @@
 ## Current Lineup
 
 <!-- LINEUP:AUTOGEN:START -->
-> Snapshot `2026-12-24` · Channel `auto-recommended` · 12 roles · 5 lenses · 29 dossiers
+> Snapshot `2026-12-25` · Channel `auto-recommended` · 12 roles · 5 lenses · 29 dossiers
 
 ### Standard Developer Subscriptions (`subs-standard`)
 
@@ -122,7 +122,7 @@
 - **`@heavy`:** Run Claude Opus 5.6 if you want the strongest heavy-loop coding model. It wins on raw task completion, but Gemini 4 Neon is close and cleaner when hallucination control matters.
 - **`@orchestrator`:** Run Claude Opus 5.6 first. It is the cheapest top scorer and wins memory and steerability, but you will feel occasional safety refusals and weaker BS detection than Gemini.
 - **`@daily`:** Run Gemini 4 Helium if you want the best daily driver and can tolerate slower turns. It wins by a wide quality margin, but Sonnet 5.6 feels snappier and cheaper for tight interactive loops.
-- **`@design`:** Run GPT-6.3 Astra if design quality is the job. It wins this role by a mile, but you pay more and need to watch reliability and long-context cost cliffs.
+- **`@design`:** Run GPT-6.3 Astra if design quality is the job. It wins this role by a mile, but you pay more and coverage is only 75%, so edge cases still need a fallback.
 - **`@vision`:** Run GPT-6.3 Astra for vision when you need the best screenshot, PDF, chart, and multimodal read quality. You pay more and eat slower 6.36-minute turns, but the benchmark lead is not subtle.
 
 </details>

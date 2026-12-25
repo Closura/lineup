@@ -3,7 +3,7 @@
   <path d="M1 6a5 5 0 0 1 5-5h884a5 5 0 0 1 5 5v38H1V6Z" fill="#faf9f5"/>
   <line x1="1" y1="44" x2="895" y2="44" stroke="#e4e2da"/>
   <text x="20" y="26.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#161615">Day-0 Quarantine (14 launches)</text>
-  <text x="876" y="26.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#75736b">60% coverage &amp; 1.5% tool-error gate · 2026-12-24</text>
+  <text x="876" y="26.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#75736b">60% coverage &amp; 1.5% tool-error gate · 2026-12-25</text>
   <text x="20" y="62.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#75736b">MODEL</text>
   <text x="280" y="62.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#75736b">LAB</text>
   <text x="382" y="62.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#75736b">COVERAGE (60% GATE)</text>
