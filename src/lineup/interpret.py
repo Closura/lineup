@@ -23,7 +23,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from lineup.compiler import benchmark_percentiles, index_snapshot
 
-PROMPT_VERSION = "v2-analyst"
+PROMPT_VERSION = "v3-effort-percentiles"
 
 BENCH_LABELS: Dict[str, str] = {
     "aa-frontiercode-2-0": "FrontierCode 2.0",
@@ -45,6 +45,14 @@ BENCH_LABELS: Dict[str, str] = {
     "bsbench-v2": "BSBench v2",
     "yesman": "YesMan Anti-Sycophancy",
     "arena-webdev": "WebDev Arena",
+    "arena-webdev-html": "Arena WebDev HTML",
+    "arena-webdev-react": "Arena WebDev React",
+    "arena-image-to-webdev": "Arena Image to WebDev",
+    "aa-code2video-aa": "Code2Video-AA",
+    "tastebench-visual-design-slides": "TasteBench Slides",
+    "tastebench-visual-design-own-world": "TasteBench Original Design",
+    "tastebench-visual-design-websites": "TasteBench Websites",
+    "tastebench-visual-design-web-apps": "TasteBench Web Apps",
     "frontier-design": "Frontier Design",
     "designarena-hii": "DesignArena HII",
     "frontier-design-critique": "Design Critique",
@@ -83,6 +91,8 @@ ANALYST_SYSTEM_PROMPT = """You write short, sharp practitioner notes for Closura
 Write like an experienced staff engineer giving blunt, practical advice on which model to actually run and what you will feel in production.
 
 Hard rules:
+Benchmark values are percentile ranks. Never express them as percentages, accuracy or win rates.
+Always name the measured effort when citing a rank. A borrowed rank is an estimate for the selected effort.
 1. Ground every single number, benchmark name, latency, price, and dossier fact strictly in the supplied JSON packet. Never invent numbers or external facts.
 2. Never use em dashes (no "—" or "--") and never use robotic template phrases ("Based on X, Y takes #1", "delve", "stands out", "testament", "impressive", "notably", "solid choice", "in summary", "boasts", "leveraging").
 3. Translate numbers into human engineering judgment: explain what the gap actually means in practice (e.g., a 0.6-pt dead heat vs a 14-pt blowout, refusal quirks vs clean coherence, 24-minute max turns vs 7-minute turns, free-tier ceiling).
@@ -222,19 +232,13 @@ def _fallback_insight(packet: Dict[str, Any]) -> Dict[str, Any]:
     coh_gaps = packet.get("coherence_gaps") or []
     triage = top.get("failure_triage") or []
 
-    margin = round(top["role_score"] - alt["role_score"], 1) if alt else None
     top_tag = f"{top['model_id']}@{top['effort']}"
     alt_tag = f"{alt['model_id']}@{alt['effort']}" if alt else None
 
     if alt and drivers:
         d0 = drivers[0]
-        edge_str = (
-            f"{d0['benchmark']} ({d0['winner_pct']:.0f} vs {d0['runner_up_pct']:.0f} pct)"
-            if d0.get("runner_up_pct") is not None
-            else f"{d0['benchmark']} ({d0['winner_pct']:.0f} pct)"
-        )
-        race = "in a near-tie" if (margin is not None and margin < 0.8) else f"by +{margin:.1f} pts"
-        why_won = f"{top_tag} edges {alt_tag} {race}, pulled ahead on {edge_str}."
+        why_won = (f"{top_tag} scores {top['role_score']:.1f} vs {alt_tag} at {alt['role_score']:.1f}. "
+                   f"{d0['comparison']}.")
     elif alt:
         why_won = f"{top_tag} leads {alt_tag} at {top['role_score']:.1f} vs {alt['role_score']:.1f}."
     else:
@@ -242,7 +246,7 @@ def _fallback_insight(packet: Dict[str, Any]) -> Dict[str, Any]:
 
     if coh_gaps:
         g = coh_gaps[0]
-        catch = f"Trails {g['challenger']} on {g['benchmark']} ({g['winner_pct']:.0f} vs {g['challenger_pct']:.0f} pct)."
+        catch = g["comparison"] + "."
     elif triage:
         t0 = triage[0]
         catch = f"Carries an active triage flag: {t0['title']} ({t0['verdict'].replace('_', ' ')})."
@@ -329,6 +333,14 @@ def attach_interpretations(
         lens_label = ldata.get("label", lens_name)
         for role_name, rdata in (ldata.get("roles") or {}).items():
             cands = rdata.get("candidates") or []
+            if rdata.get("shadow_only"):
+                rdata["interpretation"] = {
+                    "summary": rdata["summary"], "why_won": "No source has cleared validation.",
+                    "catch": "Candidate results appear only in design replay.",
+                    "when_to_switch": "Wait for a validated board before routing this role.",
+                    "evidence_points": [], "author": "fallback",
+                }
+                continue
             if not cands:
                 rdata["interpretation"] = {
                     "summary": f"No curated model currently clears all {lens_name} gates for @{role_name}.",
@@ -345,6 +357,13 @@ def attach_interpretations(
             weights = (roles_meta.get(role_name) or {}).get("weights") or {}
             evidence_points: List[str] = []
 
+            def measured(bid, candidate):
+                pcts, best = get_b(bid)
+                mid, effort = candidate["model_id"], candidate["effort"]
+                if (mid, effort) in pcts:
+                    return f"{mid}@{effort}"
+                return f"{mid}@{best[mid][1]} (inferred for {effort})"
+
             # Collect top benchmark drivers (positive & negative vs runner-up).
             deltas: List[Tuple[float, str, float, Optional[float]]] = []
             for bid, w in weights.items():
@@ -358,19 +377,18 @@ def attach_interpretations(
 
             top_edges: List[Dict[str, Any]] = []
             for _, bid, p_top, p_alt in deltas[:3]:
+                comparison = f"{_label(bid)} percentile rank: {measured(bid, top)} {p_top:.1f}"
+                if p_alt is not None:
+                    comparison += f" vs {measured(bid, alt)} {p_alt:.1f}"
+                evidence_points.append(comparison)
                 top_edges.append(
                     {
                         "benchmark": _label(bid),
+                        "comparison": comparison,
                         "winner_pct": round(p_top, 1),
                         "runner_up_pct": round(p_alt, 1) if p_alt is not None else None,
                     }
                 )
-                if p_alt is not None:
-                    evidence_points.append(
-                        f"{_label(bid)}: {top['model_id']}@{top['effort']} {p_top:.1f} pct vs {alt['model_id']}@{alt['effort']} {p_alt:.1f} pct"
-                    )
-                else:
-                    evidence_points.append(f"{_label(bid)}: {top['model_id']}@{top['effort']} {p_top:.1f} pct")
 
             runner_up_edges: List[Dict[str, Any]] = []
             if alt:
@@ -379,6 +397,7 @@ def attach_interpretations(
                         runner_up_edges.append(
                             {
                                 "benchmark": _label(bid),
+                                "measured_at": [measured(bid, top), measured(bid, alt)],
                                 "winner_pct": round(p_top, 1),
                                 "runner_up_pct": round(p_alt, 1),
                             }
@@ -401,6 +420,8 @@ def attach_interpretations(
                         coh_gaps.append(
                             {
                                 "benchmark": blabel,
+                                "comparison": (f"{blabel} percentile rank: {measured(bid, top)} {p_top:.1f}"
+                                               f" vs {measured(bid, coh_ref)} {p_ref:.1f}"),
                                 "winner_pct": round(p_top, 1),
                                 "challenger": f"{coh_ref['model_id']}@{coh_ref['effort']}",
                                 "challenger_pct": round(p_ref, 1),
@@ -410,9 +431,7 @@ def attach_interpretations(
                 coh_gaps.sort(key=lambda x: x["gap"], reverse=True)
                 if coh_gaps:
                     g0 = coh_gaps[0]
-                    evidence_points.append(
-                        f"{g0['benchmark']}: {top['model_id']} {g0['winner_pct']:.1f} pct vs {g0['challenger']} {g0['challenger_pct']:.1f} pct"
-                    )
+                    evidence_points.append(g0["comparison"])
 
             # Compact top candidate summaries + dossier highlights.
             top_cands_summary: List[Dict[str, Any]] = []
@@ -451,6 +470,9 @@ def attach_interpretations(
                         "effort": c["effort"],
                         "role_score": round(float(c["role_score"]), 1),
                         "coverage_pct": round(float(c["coverage_pct"]), 1),
+                        "direct_coverage_pct": c.get("direct_coverage_pct"),
+                        "inferred_coverage_pct": c.get("inferred_coverage_pct"),
+                        "inferred_from": c.get("inferred_from", {}),
                         "effective_cost": _fmt_cost(c.get("effective_cents_per_turn")),
                         "minutes_per_turn": c.get("minutes_per_turn"),
                         "output_tok_s": c.get("output_tok_s"),

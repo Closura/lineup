@@ -46,7 +46,7 @@
 ## Current Lineup
 
 <!-- LINEUP:AUTOGEN:START -->
-> Snapshot `2026-12-26` · Channel `auto-recommended` · 12 roles · 5 lenses · 29 dossiers
+> Snapshot `2026-12-26` · Channel `auto-recommended` · 19 roles · 5 lenses · 29 dossiers
 
 ### Standard Developer Subscriptions (`subs-standard`)
 
@@ -118,12 +118,12 @@
 <details>
 <summary><strong>Analyst Notes</strong> (why #1 won, practical catches, and when to switch)</summary>
 
-- **`@advisor`:** Run Claude Opus 5.6 for advisor work. It leads on role score at 98.1 and is far cheaper than GPT-6.2 Astra, but you will hit safety refusals and need context discipline past 160k.
-- **`@heavy`:** Run Claude Opus 5.6 if you want the strongest heavy coding loop. It wins on raw implementation quality, but Gemini 4 Neon is close and cleaner on hallucination control.
-- **`@orchestrator`:** Run Claude Opus 5.6 first for orchestration. It wins on role score at 87.6 and is much cheaper at 2.00c, but you will hit safety refusals and weaker BS detection than Gemini 4 Neon.
-- **`@daily`:** Run Gemini 4 Helium for daily work. It wins by a wide margin on reliability-style evals and still stays fast; the trade-off is higher tool error than Claude and a 180k compaction point.
-- **`@design`:** Run GPT-6.3 Astra for design work if you care about output quality first. It is far ahead on design benchmarks, but you pay more and only get 75% coverage under this subscription lens.
-- **`@vision`:** Run GPT-6.3 Astra for vision when PDFs, charts, and screenshot reads matter most. It wins the hard visual evals by double digits, but you pay more and its coherence can wobble.
+- **`@advisor`:** claude-opus-5.6@xhigh scores 98.1 vs gpt-6.2-astra@xhigh at 94.5. Briefcase percentile rank: claude-opus-5.6@xhigh 96.2 vs gpt-6.2-astra@xhigh 84.1. Carries an active triage flag: False-Positive Safety Refusals (switch model).
+- **`@heavy`:** claude-opus-5.6@high scores 93.7 vs gemini-4-neon@high at 92.4. FrontierCode 2.0 percentile rank: claude-opus-5.6@high 99.1 vs gemini-4-neon@high 87.8. Omniscience non-hallucination percentile rank: claude-opus-5.6@high 66.1 vs gemini-4-neon@high 96.0.
+- **`@orchestrator`:** claude-opus-5.6@high scores 87.6 vs gemini-4-neon@xhigh at 85.3. FrontierMemory percentile rank: claude-opus-5.6@max (inferred for high) 100.0 vs gemini-4-neon@xhigh 92.6. Omniscience non-hallucination percentile rank: claude-opus-5.6@high 66.1 vs gemini-4-neon@xhigh 95.6.
+- **`@daily`:** gemini-4-helium@high scores 89.7 vs claude-sonnet-5.6@low at 71.6. Omniscience Non-Hallucination percentile rank: gemini-4-helium@high 94.7 vs claude-sonnet-5.6@low 53.3. No major benchmark weak spot; compact sessions near 180k tokens.
+- **`@design`:** gpt-6.3-astra@medium scores 96.3 vs claude-opus-5.5@medium at 81.1. ClutterBench percentile rank: gpt-6.3-astra@medium 91.8 vs claude-opus-5.5@medium 24.7. Carries an active triage flag: Day-1 Launch Hype vs Real-World Reliability Gap (monitor).
+- **`@vision`:** gpt-6.3-astra@high scores 92.5 vs claude-opus-5.6@high at 86.4. GDP-PDF percentile rank: gpt-6.3-astra@high 93.1 vs claude-opus-5.6@high 73.3. BSBench v2 percentile rank: gpt-6.3-astra@max (inferred for high) 58.3 vs claude-opus-5.6@low (inferred for high) 87.7.
 
 </details>
 
@@ -141,7 +141,7 @@
 </details>
 
 <details>
-<summary><strong>Historical Replay Scorecard</strong> (25 point-in-time releases, 20 with cited dossiers, lens <code>subs-standard</code>)</summary>
+<summary><strong>Historical Replay Scorecard</strong> (25 release-date slices, 20 with cited dossiers, lens <code>subs-standard</code>)</summary>
 
 | Synthesis Mode | F1 | Precision | Recall | TP / FP | TN / FN |
 | :--- | ---: | ---: | ---: | :---: | :---: |
@@ -228,7 +228,7 @@ curl -s https://raw.githubusercontent.com/Closura/lineup/master/profiles/by-lens
 ```mermaid
 flowchart LR
   S["Benchmarks & Releases<br/>OpenRouter · MyPriors · AA<br/>Slopalytics · Cited Reviews"]
-  G["GitHub Actions<br/>Compile · Effort Guard<br/>60% Coverage · Schema Check"]
+  G["GitHub Actions<br/>Compile · Effort Guard<br/>50% Role Coverage · Schema Check"]
   M["master<br/>Auto-Recommended Live"]
   E["Web Explorer (site/)<br/>Lineup · Frontier · Dossiers · Replay"]
   A["accepted<br/>Verified Production"]
@@ -243,7 +243,45 @@ flowchart LR
 
 - **`accepted` (`1.0x`):** MyPriors (Adam Holter), OpenRouter catalog, Artificial Analysis, Slopalytics, Theo (`t3.gg`).
 - **`provisional` (`0.4x - 0.5x`, cited only):** Simon Willison, Matt Pocock, Hacker News launch consensus, SWE-bench, LMArena.
-- **`candidate` (`0.0x`, passive watch):** Community feeds monitored with zero influence on `master` until backtest-promoted.
+- **`candidate` (`0.0x`, passive watch):** Community feeds and experimental boards carry zero ranking weight until backtest promotion.
+
+### Design profiles
+
+Use `design` for general work. The specialist roles are `design-creative`, `design-web`,
+`design-product`, `design-reproduction`, `design-motion`, `design-slides` and `design-vector`.
+Check for an empty `candidates` array before routing. SVG remains in replay while its source
+awaits validation. Each role inherits the general design cost, latency and tool-error limits.
+
+`coverage_pct` combines the benchmark weight measured at the requested effort
+(`direct_coverage_pct`) and the weight borrowed from other efforts (`inferred_coverage_pct`).
+`inferred_from` gives the measured effort per borrowed benchmark. Role eligibility requires
+50% combined coverage. New-model staging has a separate 60% threshold.
+Percentile ranks describe relative position among measured variants. A rank of 100 means
+the variant placed first, regardless of the fraction of tasks it solved.
+
+`design_workflow` gives optional landing-page guidance for general, creative and web picks.
+An empty `recommended_skills` list means use the brief and assets without an extra skill.
+Missing guidance means the exact model lacks a recommendation. WhichAI samples count
+renders across workflows for one brief. Labels were visible and attempts can be correlated.
+The workflow's effort may differ from the lens pick. Unreported settings are null and
+unversioned skills have no verified revision. `configuration_coverage_pct` counts only
+direct weight whose scored observation explicitly records the matching `configuration.harness`
+and `configuration.skills` (including version pins or an explicit empty list) at the workflow
+effort. Zero means no verified match. Null means no workflow applies.
+
+Run `lineup design-replay` for a read-only sensitivity check. Repeat `--snapshot PATH`
+to compare dated Priors archives. [Candidate inputs](config/design-replay.yaml) are
+partial, dated extracts from the [source registry](config/sources.yaml). Arena WebDev
+and DesignArena are separate boards. Replay ranks only mapped versions, keeps unknown
+effort inferred and skips snapshots predating the extracts. Kimi K3.1 Pro remains
+separate from Kimi K3.1. Its exploratory workflow was frontend-design at high in
+OpenCode across a 15-render comparison. The replay reports shared model counts and
+correlations between percentile ranks. Repeated snapshots using the same extract cannot
+establish independent predictive lift.
+
+Use the [offline blind evaluation](docs/design-eval.md) for matched comparisons across
+ten briefs and four workflows. Keep all study inputs, keys, ballots and reports outside
+this checkout.
 
 ---
 

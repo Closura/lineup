@@ -1,0 +1,112 @@
+# Isolated candidate evidence. Source IDs map to config/sources.yaml.
+# These are partial board extracts. Compare only the listed model versions.
+# Unlabelled effort is unknown, never an alias for a specific reasoning setting.
+observed_at: '2026-12-25'
+weights:
+  design:
+    arena-webdev: 15
+    frontier-design: 25
+    designarena-hii: 5
+    frontier-design-critique: 10
+    frontier-design-slop: 10
+    clutterbench-raw: 5
+    designarena-html: 10
+    designarena-react: 10
+    figmaeval: 5
+    designworld: 5
+  design-web: {designarena-html: 35, designarena-react: 35, frontier-design: 30}
+  design-product: {figmaeval: 50, designworld: 25, arena-webdev-react: 25}
+  design-reproduction: {designarena-image: 70, arena-image-to-webdev: 30}
+  design-motion: {designarena-video: 70, aa-code2video-aa: 30}
+  design-slides: {contra-slides: 75, tastebench-visual-design-slides: 25}
+  design-vector: {rapidata-svg: 100}
+boards:
+  designarena-html:
+    metric: elo
+    values:
+      gpt-6.3-astra@max: 1373
+      claude-fable-5.2: 1345
+      gpt-6-astra@max: 1332
+      gemini-4-neon: 1326
+      gemini-4-carbon: 1323
+      gpt-6.2-sol: 1323
+      claude-opus-5.5: 1321
+      gpt-6.2-astra: 1319
+      kimi-k3.1-pro: 1314
+  designarena-react:
+    metric: elo
+    values:
+      gpt-6.3-astra@max: 1377
+      claude-fable-5.2: 1335
+      gpt-6-astra@max: 1335
+      gpt-6.2-astra@max: 1320
+      gemini-4-carbon: 1316
+      claude-opus-5.5: 1302
+      gemini-4-neon: 1290
+      kimi-k3.1-pro: 1285
+      claude-sonnet-5.5: 1277
+  figmaeval:
+    metric: overall_rubric
+    values:
+      claude-opus-5.5: 86.70
+      gpt-6-astra: 85.70
+      claude-sonnet-5.5: 81.93
+      gpt-6.1-sol: 81.60
+      glm-5.3-flash: 76.59
+  designworld:
+    metric: layered_reconstruction
+    values:
+      gemini-4-neon@high: 73.0
+      claude-opus-5.5@xhigh: 72.6
+  designarena-image:
+    metric: elo
+    values:
+      kimi-k3.1-pro: 1297
+      gemini-4-argon: 1280
+      claude-opus-5.5: 1272
+      gemini-4-neon: 1260
+      claude-sonnet-5.5: 1230
+      gpt-6-astra@xhigh: 1216
+      gpt-6.1-sol: 1187
+  designarena-video:
+    metric: elo
+    values:
+      gpt-6.3-astra@max: 1532
+      claude-fable-5.2: 1427
+      gpt-6.2-astra@max: 1355
+      gemini-4-neon: 1327
+      deepseek-v4.1-flash-1214: 1316
+      claude-opus-5.5: 1298
+      gpt-6.2-sol: 1298
+      claude-sonnet-5.5: 1280
+      gemini-4-carbon: 1263
+      gemini-4-hydrogen: 1251
+      gpt-6-astra@xhigh: 1234
+  contra-slides:
+    metric: elo
+    values:
+      gpt-6.3-astra: 1781
+      gpt-6.2-astra: 1633
+      gemini-4-helium: 1592
+      gpt-6.2-sol: 1572
+      claude-opus-5.5: 1551
+      claude-fable-5.2: 1541
+      claude-sonnet-5.5: 1516
+      gemini-4-neon: 1491
+      gemini-4-carbon: 1485
+      kimi-k3.1-pro: 1464
+  rapidata-svg:
+    metric: rank
+    values:
+      gpt-6.3-astra: 1
+      claude-opus-5.6: 2
+      gpt-6.2-astra: 3
+      gemini-4-helium: 4
+      claude-fable-5.2: 5
+      gpt-6.2-sol: 6
+      gemini-4-neon: 6
+      gpt-6.1-sol: 12
+      claude-sonnet-5.5: 13
+      claude-opus-5.5: 14
+      gpt-6-astra: 16
+      kimi-k3.1-pro: 17

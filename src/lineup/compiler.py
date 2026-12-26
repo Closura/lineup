@@ -154,6 +154,8 @@ def latest_aa_index_ids(idx: Dict[str, Any]) -> List[str]:
 def benchmark_percentiles(
     idx: Dict[str, Any],
     bid: str,
+    *,
+    configurations: Optional[Dict[Tuple[str, str], dict]] = None,
 ) -> Tuple[Dict[Tuple[str, str], float], Dict[str, Tuple[float, str]]]:
     bmeta = idx["benchmarks"].get(bid) or {}
     hi = bool(bmeta.get("higherIsBetter", True))
@@ -168,14 +170,20 @@ def benchmark_percentiles(
         eff = idx["var_effort"].get(vid, vid.split("@")[1] if "@" in vid else "default")
         if (mid, eff) not in by_ve:
             by_ve[(mid, eff)] = float(val)
+            if configurations is not None and isinstance(o.get("configuration"), dict):
+                configurations[(mid, eff)] = o["configuration"]
         if mid not in by_m or (hi and val > by_m[mid][0]) or (not hi and val < by_m[mid][0]):
             by_m[mid] = (float(val), eff)
 
     ranked = sorted(by_ve.items(), key=lambda item: item[1], reverse=hi)
     n = len(ranked)
     pcts: Dict[Tuple[str, str], float] = {}
-    for pos, (key, _) in enumerate(ranked):
-        pcts[key] = 100.0 * (1.0 - pos / max(n - 1, 1)) if n > 1 else 100.0
+    for pos, (key, value) in enumerate(ranked):
+        # Candidate boards can publish tied ranks. Preserve existing Priors scoring.
+        if pos and bmeta.get("sharedRanks") and value == ranked[pos - 1][1]:
+            pcts[key] = pcts[ranked[pos - 1][0]]
+        else:
+            pcts[key] = 100.0 * (1.0 - pos / max(n - 1, 1)) if n > 1 else 100.0
     return pcts, by_m
 
 
@@ -474,9 +482,11 @@ def compile_lineup(
         str, Tuple[Dict[Tuple[str, str], float], Dict[str, Tuple[float, str]], Dict[str, set[str]]]
     ] = {}
 
+    configurations: Dict[str, dict] = defaultdict(dict)
+
     def get_bench(bid: str):
         if bid not in bench_cache:
-            ve_pcts, m_best = benchmark_percentiles(idx, bid)
+            ve_pcts, m_best = benchmark_percentiles(idx, bid, configurations=configurations[bid])
             m_effs: Dict[str, set[str]] = defaultdict(set)
             for m_key, e_key in ve_pcts:
                 m_effs[m_key].add(e_key)
@@ -491,6 +501,13 @@ def compile_lineup(
         prev_roles = (((previous_lineup or {}).get("lenses") or {}).get(lens_name) or {}).get("roles") or {}
 
         for role_name, rspec in (roles_cfg.get("roles") or {}).items():
+            if rspec.get("shadow_only"):
+                compiled_roles[role_name] = {
+                    "layer": rspec["layer"], "summary": rspec["summary"], "shadow_only": True,
+                    "hysteresis_hold": False, "incumbent_present": False, "rejected_count": 0,
+                    "candidates": [],
+                }
+                continue
             weights: Dict[str, float] = {k: float(v) for k, v in (rspec.get("weights") or {}).items()}
             tot_w = sum(weights.values())
             is_cost_blind = lens_spec.get("mode") == "cost_blind"
@@ -518,6 +535,9 @@ def compile_lineup(
                 te_val = tool_err_by_m[mid][0] if mid in tool_err_by_m else None
                 known_effs = idx["model_efforts"].get(mid, set())
                 model_scored: List[Dict[str, Any]] = []
+                workflow = (roles_cfg.get("design_workflows") or {}).get(mid) if role_name in (
+                    "design", "design-web", "design-creative"
+                ) else None
 
                 for eff in mspec.get("allowed_efforts") or []:
                     if eff in banned_effs:
@@ -569,16 +589,24 @@ def compile_lineup(
 
                     w_sum = 0.0
                     s_sum = 0.0
+                    direct = exact = 0.0
+                    borrowed = {}
                     for bid, w in weights.items():
                         ve_pcts, m_best, m_effs = get_bench(bid)
                         if (mid, eff) in ve_pcts:
                             s_sum += ve_pcts[(mid, eff)] * w
                             w_sum += w
+                            direct += w
+                            config = configurations[bid].get((mid, eff), {})
+                            if (workflow and workflow["harness"] and workflow["effort"] == eff
+                                    and config.get("harness") == workflow["harness"]
+                                    and config.get("skills") == workflow["recommended_skills"]
+                                    and all("@" in skill for skill in config["skills"])):
+                                exact += w
                         elif mid in m_best:
                             best_eff = m_best[mid][1]
                             if (mid, best_eff) in ve_pcts:
-                                # Preserve full measured coverage when the benchmark has data for this model;
-                                # apply a gentle monotonic score discount when borrowing from another effort.
+                                borrowed[bid] = best_eff
                                 eff_rank_cur = EFFORT_RANK.get(eff, 3)
                                 eff_rank_best = EFFORT_RANK.get(best_eff, 3)
                                 if len(m_effs.get(mid, ())) <= 1:
@@ -593,7 +621,7 @@ def compile_lineup(
                                 w_sum += w
 
                     cov = w_sum / tot_w if tot_w > 0 else 0.0
-                    if cov < min_cov:
+                    if not w_sum or cov < min_cov:
                         rejected_count += 1
                         continue
 
@@ -608,6 +636,14 @@ def compile_lineup(
                             "role_score": role_score,
                             "qual_adjustment": 0.0,
                             "coverage_pct": round(cov * 100.0, 1),
+                            "direct_coverage_pct": round(direct / tot_w * 100, 1),
+                            "inferred_coverage_pct": round((w_sum - direct) / tot_w * 100, 1),
+                            "configuration_coverage_pct": round(exact / tot_w * 100, 1) if workflow else None,
+                            "inferred_from": borrowed,
+                            **({"design_workflow": {
+                                **workflow, "source": "whichai", "confidence": "exploratory",
+                                "briefs": 1,
+                            }} if workflow else {}),
                             "effective_cents_per_turn": eff_cents,
                             "api_usd_per_turn": round(api_c, 4) if api_c is not None else None,
                             "minutes_per_turn": mins,
@@ -740,7 +776,8 @@ def compile_lineup(
     cutoff_date = (snap_dt - dt.timedelta(days=days_ago)).isoformat()
 
     core_benchmarks = sorted(
-        {bid for rspec in (roles_cfg.get("roles") or {}).values() for bid in (rspec.get("weights") or {})}
+        {bid for name, rspec in (roles_cfg.get("roles") or {}).items()
+         if not name.startswith("design-") for bid in (rspec.get("weights") or {})}
     )
 
     staging: List[Dict[str, Any]] = []

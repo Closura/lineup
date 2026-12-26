@@ -96,6 +96,7 @@
                 "layer": { "type": "string", "enum": ["A", "B"] },
                 "summary": { "type": "string" },
                 "cross_family": { "type": "boolean" },
+                "shadow_only": { "type": "boolean" },
                 "hysteresis_hold": { "type": "boolean" },
                 "incumbent_present": { "type": "boolean" },
                 "rejected_count": { "type": "integer", "minimum": 0 },
@@ -125,6 +126,25 @@
                       "role_score": { "type": "number" },
                       "qual_adjustment": { "type": "number" },
                       "coverage_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+                      "direct_coverage_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+                      "inferred_coverage_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+                      "configuration_coverage_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+                      "inferred_from": { "type": "object", "additionalProperties": { "type": "string" } },
+                      "design_workflow": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["harness", "effort", "recommended_skills", "alternative_skills", "samples", "briefs", "source", "confidence"],
+                        "properties": {
+                          "harness": { "type": ["string", "null"], "minLength": 1 },
+                          "effort": { "type": ["string", "null"], "minLength": 1 },
+                          "recommended_skills": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+                          "alternative_skills": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+                          "samples": { "type": "integer", "minimum": 1 },
+                          "briefs": { "type": "integer", "minimum": 1 },
+                          "source": { "const": "whichai" },
+                          "confidence": { "const": "exploratory" }
+                        }
+                      },
                       "effective_cents_per_turn": { "type": ["number", "null"] },
                       "api_usd_per_turn": { "type": ["number", "null"] },
                       "minutes_per_turn": { "type": ["number", "null"] },

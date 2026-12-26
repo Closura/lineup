@@ -8,6 +8,8 @@ from typing import Any, Dict, List
 import jsonschema
 import yaml
 
+from lineup.design_replay import validate_experiment
+
 
 def load_yaml(path: Path) -> Dict[str, Any]:
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -42,6 +44,10 @@ def validate_repo_configs(repo_root: Path) -> List[str]:
     overrides = load_yaml(repo_root / "config/overrides.yaml")
 
     errors.extend(validate_json_schema(sources, repo_root / "schemas/sources.schema.json"))
+    try:
+        validate_experiment(load_yaml(repo_root / "config/design-replay.yaml"), roles, sources)
+    except (KeyError, TypeError, ValueError) as exc:
+        errors.append(f"config/design-replay.yaml: {exc}")
 
     fm_path = repo_root / "config/failure-modes.yaml"
     if fm_path.exists():
@@ -67,6 +73,10 @@ def validate_repo_configs(repo_root: Path) -> List[str]:
                 errors.append(f"config/roles.yaml: role {rname!r} missing cap for lens {lname!r}")
 
     model_map = models.get("models") or {}
+    for mid, workflow in roles.get("design_workflows", {}).items():
+        if mid not in model_map or (workflow.get("effort") and
+                                    workflow["effort"] not in model_map[mid]["allowed_efforts"]):
+            errors.append(f"config/roles.yaml: unknown workflow model or effort for {mid}")
     if not model_map:
         errors.append("config/models.yaml: missing models")
     for mid, mspec in model_map.items():

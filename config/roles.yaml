@@ -122,7 +122,7 @@ roles:
       aa-automationbench-aa: 25
       aa-omniscience-v1-1-non-hallucination: 15
 
-  design:
+  design: &design
     layer: B
     summary: "Frontend UI, layout craft, anti-slop visual hierarchy, and image-to-code."
     max_effective_cents_per_turn:
@@ -141,6 +141,53 @@ roles:
       frontier-design-critique: 10
       frontier-design-slop: 15
       clutterbench-raw: 10
+
+  design-creative:
+    <<: *design
+    summary: "Art direction and original concepts, using visual preference and anti-slop proxies."
+    weights:
+      frontier-design: 40
+      frontier-design-slop: 35
+      tastebench-visual-design-own-world: 25
+
+  design-web:
+    <<: *design
+    summary: "Landing pages, responsive HTML and React websites."
+    weights:
+      arena-webdev-html: 30
+      arena-webdev-react: 30
+      frontier-design: 30
+      tastebench-visual-design-websites: 10
+
+  design-product:
+    <<: *design
+    summary: "Application UI, information hierarchy and visual density."
+    weights:
+      arena-webdev-react: 35
+      tastebench-visual-design-web-apps: 25
+      clutterbench-raw: 25
+      frontier-design-critique: 15
+
+  design-reproduction:
+    <<: *design
+    summary: "Recreate an interface from a reference image."
+    weights: {arena-image-to-webdev: 100}
+
+  design-motion:
+    <<: *design
+    summary: "Programmatic animation and code-generated explainers."
+    weights: {aa-code2video-aa: 100}
+
+  design-slides:
+    <<: *design
+    summary: "Presentation layout and visual storytelling."
+    weights: {tastebench-visual-design-slides: 100}
+
+  design-vector:
+    <<: *design
+    summary: "SVG illustration. Awaiting a validated vector benchmark."
+    shadow_only: true
+    weights: {rapidata-svg: 100}
 
   3d:
     layer: B
@@ -253,3 +300,56 @@ roles:
       chartography: 20
       epoch-furniture-assembly: 20
       humanitys-sixth-sense: 15
+
+# Advisory only. One WhichAI landing-page brief, five renders per condition.
+# null = unreported. Empty recommended_skills explicitly means plain.
+design_workflows:
+  gpt-6.3-astra:
+    harness: Codex CLI
+    effort: xhigh
+    recommended_skills: []
+    alternative_skills: [anthropics/frontend-design]
+    samples: 10
+  gpt-6.2-astra:
+    harness: Codex CLI
+    effort: xhigh
+    recommended_skills: []
+    alternative_skills: [anthropics/frontend-design, taste-skill@2.5.1]
+    samples: 25
+  gpt-6.2-sol:
+    harness: Codex CLI
+    effort: xhigh
+    recommended_skills: []
+    alternative_skills: [anthropics/frontend-design, taste-skill@2.5.1]
+    samples: 15
+  claude-opus-5.6: &claude_web
+    harness: Claude Code
+    effort: xhigh
+    recommended_skills: [anthropics/frontend-design]
+    alternative_skills: [taste-skill@2.6]
+    samples: 15
+  claude-sonnet-5.6: *claude_web
+  claude-fable-5.2:
+    harness: null
+    effort: null
+    recommended_skills: [anthropics/frontend-design]
+    alternative_skills: [plain]
+    samples: 20
+  claude-opus-5.5:
+    harness: null
+    effort: null
+    recommended_skills: [anthropics/frontend-design]
+    alternative_skills: [taste-skill@2]
+    samples: 25
+  gemini-4-neon:
+    harness: Antigravity
+    effort: high
+    recommended_skills: [google/gemini-frontend-design]
+    alternative_skills: [plain]
+    samples: 15
+  gemini-4-helium:
+    harness: Antigravity
+    effort: xhigh
+    recommended_skills: [anthropics/frontend-design]
+    alternative_skills: [plain]
+    samples: 10

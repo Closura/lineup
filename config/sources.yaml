@@ -124,8 +124,62 @@ tiers:
 
   candidate:
     description: "Potential / newly discovered sources. Passively logged and backtest-scored; zero influence on master until promoted."
-    quantitative: []
+    quantitative:
+      - id: designarena-html
+        name: "DesignArena HTML"
+        kind: leaderboard
+        url: "https://intelligence.ai/leaderboard/code/website"
+        weight: 0.0
+        triggers_dispatch: false
+      - id: designarena-react
+        name: "DesignArena React"
+        kind: leaderboard
+        url: "https://intelligence.ai/leaderboard/code/webapps"
+        weight: 0.0
+        triggers_dispatch: false
+      - id: figmaeval
+        name: "FigmaEval"
+        kind: leaderboard
+        url: "https://github.com/PCNNgyy/figmaeval"
+        weight: 0.0
+        triggers_dispatch: false
+      - id: designworld
+        name: "DesignWorld"
+        kind: leaderboard
+        url: "https://perpetualresearch.si/designworld/"
+        weight: 0.0
+        triggers_dispatch: false
+      - id: contra-slides
+        name: "Frontier Design Slides"
+        kind: leaderboard
+        url: "https://contralabs.com/frontierdesign/slides/leaderboard?view=chart"
+        weight: 0.0
+        triggers_dispatch: false
+      - id: rapidata-svg
+        name: "Rapidata SVG"
+        kind: leaderboard
+        url: "https://www.benchmark.ai/svg"
+        weight: 0.0
+        triggers_dispatch: false
+      - id: designarena-video
+        name: "DesignArena Code to Video"
+        kind: leaderboard
+        url: "https://intelligence.ai/leaderboard/code/code-to-video"
+        weight: 0.0
+        triggers_dispatch: false
+      - id: designarena-image
+        name: "DesignArena Image to Frontend"
+        kind: leaderboard
+        url: "https://intelligence.ai/leaderboard/code/image-to-webapp"
+        weight: 0.0
+        triggers_dispatch: false
     qualitative:
+      - id: whichai
+        name: "WhichAI design gallery"
+        kind: gallery
+        url: "https://www.whichai.dev/"
+        weight: 0.0
+        triggers_dispatch: false
       - id: reddit-localllama
         name: "r/LocalLLaMA Model Threads"
         kind: reddit_json

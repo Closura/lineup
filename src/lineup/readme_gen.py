@@ -18,6 +18,13 @@ ROLE_ORDER = (
     "daily",
     "small",
     "design",
+    "design-creative",
+    "design-web",
+    "design-product",
+    "design-reproduction",
+    "design-motion",
+    "design-slides",
+    "design-vector",
     "3d",
     "writing",
     "review",
@@ -27,7 +34,7 @@ ROLE_ORDER = (
 )
 
 CORE_ROLES = ("advisor", "heavy", "orchestrator", "daily", "small")
-SPECIALIST_ROLES = ("design", "3d", "writing", "review", "finance", "sre", "vision")
+SPECIALIST_ROLES = ROLE_ORDER[len(CORE_ROLES):]
 
 ROLE_SUBTITLES: Dict[str, str] = {
     "advisor": "Architecture & hard bugs",
@@ -36,6 +43,13 @@ ROLE_SUBTITLES: Dict[str, str] = {
     "daily": "Everyday coding & Q&A",
     "small": "High-volume & triage",
     "design": "Frontend UI & layout",
+    "design-creative": "Art direction & concepts",
+    "design-web": "HTML & React websites",
+    "design-product": "Application interfaces",
+    "design-reproduction": "Screenshot to code",
+    "design-motion": "Code to video",
+    "design-slides": "Presentation design",
+    "design-vector": "SVG illustration",
     "3d": "WebGL, CAD & spatial",
     "writing": "Long-form editorial",
     "review": "Adversarial code audit",
@@ -443,8 +457,9 @@ def render_lens_table_svg(
                 )
 
             if not cands:
+                reason = "Awaiting benchmark validation" if rdata.get("shadow_only") else "No eligible model in this lens"
                 parts.append(
-                    f'  <text x="216" y="{y0 + 28}" font-family="{font_sans}" font-size="12" font-style="italic" fill="{muted}">No eligible model in this lens</text>'
+                    f'  <text x="216" y="{y0 + 28}" font-family="{font_sans}" font-size="12" font-style="italic" fill="{muted}">{reason}</text>'
                 )
                 continue
 
@@ -756,7 +771,7 @@ def render_tables_markdown(lineup: Dict[str, Any], repo_root: Optional[Path] = N
         lines.append("<details>")
         lines.append(
             f"<summary><strong>Historical Replay Scorecard</strong> "
-            f"({replay.get('releases_tested', 0)} point-in-time releases, "
+            f"({replay.get('releases_tested', 0)} release-date slices, "
             f"{replay.get('releases_with_pit_dossiers', 0)} with cited dossiers, lens <code>{replay.get('lens', 'subs-standard')}</code>)</summary>"
         )
         lines.append("")

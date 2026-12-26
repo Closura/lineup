@@ -10,6 +10,8 @@ from typing import Any, Dict, List
 
 import yaml
 
+from lineup import design_eval
+from lineup.design_replay import compare_design, validate_experiment
 from lineup.compiler import compile_lineup, merge_local_eval_overlays
 from lineup.interpret import attach_interpretations
 from lineup.orch_eval import (
@@ -194,6 +196,19 @@ def cmd_compile(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_design_replay(args: argparse.Namespace) -> int:
+    root = _repo_root(args.root) / "config"
+    sources = load_yaml(root / "sources.yaml")
+    experiment = load_yaml(root / "design-replay.yaml")
+    roles = load_yaml(root / "roles.yaml")
+    validate_experiment(experiment, roles, sources)
+    configs = [load_yaml(root / f"{key}.yaml") for key in ("models", "lenses", "overrides")]
+    reports = [compare_design(load_priors_snapshot(path), experiment, roles, *configs)
+               for path in args.snapshot or [_priors_url(sources)]]
+    print(json.dumps(reports, indent=2))
+    return 0
+
+
 def cmd_replay(args: argparse.Namespace) -> int:
     root = _repo_root(args.root)
     roles_cfg = load_yaml(root / "config/roles.yaml")
@@ -355,6 +370,10 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="lineup", description="Closura Lineup CLI")
     p.add_argument("--root", default=None, help="Repository root (defaults to cwd)")
     sub = p.add_subparsers(dest="command", required=True)
+    design_eval.add_parser(sub)
+    design = sub.add_parser("design-replay", help="Compare candidate design weights without publishing")
+    design.add_argument("--snapshot", action="append", help="Repeat for each dated Priors snapshot")
+    design.set_defaults(func=cmd_design_replay)
 
     p_chk = sub.add_parser("check", help="Validate all configs, compiled profiles, and JSON schemas")
     p_chk.set_defaults(func=cmd_check)

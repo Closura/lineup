@@ -50,6 +50,13 @@
     "daily",
     "small",
     "design",
+    "design-creative",
+    "design-web",
+    "design-product",
+    "design-reproduction",
+    "design-motion",
+    "design-slides",
+    "design-vector",
     "3d",
     "writing",
     "review",
@@ -65,6 +72,13 @@
     daily: "Everyday coding & Q&A",
     small: "High-volume & triage",
     design: "Frontend UI & layout",
+    "design-creative": "Art direction & concepts",
+    "design-web": "HTML & React websites",
+    "design-product": "Application interfaces",
+    "design-reproduction": "Screenshot to code",
+    "design-motion": "Code to video",
+    "design-slides": "Presentation design",
+    "design-vector": "SVG illustration",
     "3d": "WebGL, CAD & spatial",
     writing: "Long-form editorial",
     review: "Adversarial code audit",
@@ -383,6 +397,7 @@
             lens: state.lens,
             model_id: cand.model_id,
             effort: cand.effort,
+            ...candidateEvidence(cand),
             role_score: cand.role_score,
             auto_compact_at: modelMeta && modelMeta.context ? modelMeta.context.auto_compact_at : null,
             providers: cand.providers || {},
@@ -469,7 +484,7 @@
     const raw = [
       `BASE=https://raw.githubusercontent.com/Closura/lineup/${state.channel}`,
       `curl -s "$BASE/profiles/by-lens/${state.lens}.json" \\`,
-      `  | jq '.roles.${roleName}.candidates[0] | {model_id, effort, providers}'`,
+      `  | jq '.roles["${roleName}"].candidates[0] | {model_id, effort, providers}'`,
       ``,
       `# Live resolution for @${roleName}:`,
       `# model_id:   ${cand ? cand.model_id : "none"}`,
@@ -479,7 +494,7 @@
     const html = [
       `BASE=<span class="tok-s">https://raw.githubusercontent.com/Closura/lineup/${esc(state.channel)}</span>`,
       `<span class="tok-k">curl</span> -s <span class="tok-s">"$BASE/profiles/by-lens/${esc(state.lens)}.json"</span> \\`,
-      `  | <span class="tok-k">jq</span> <span class="tok-s">'.roles.${esc(roleName)}.candidates[0] | {model_id, effort, providers}'</span>`,
+      `  | <span class="tok-k">jq</span> <span class="tok-s">'.roles["${esc(roleName)}"].candidates[0] | {model_id, effort, providers}'</span>`,
       ``,
       `<span class="tok-c"># Live resolution for @${esc(roleName)}:</span>`,
       `<span class="tok-c"># model_id:   </span><span class="tok-s">${esc(cand ? cand.model_id : "none")}</span>`,
@@ -640,7 +655,7 @@
       for (const r of filteredRoles) {
         const top = ((rolesMap[r] && rolesMap[r].candidates) || [])[0];
         out.roles[r] = top
-          ? { model_id: top.model_id, effort: top.effort, role_score: top.role_score, providers: top.providers || {} }
+          ? { ...candidateEvidence(top), model_id: top.model_id, effort: top.effort, role_score: top.role_score, providers: top.providers || {} }
           : null;
       }
       return JSON.stringify(out, null, 2);
@@ -670,7 +685,7 @@
             `
             <tr class="${isSel ? "selected" : ""}" data-role="${esc(r)}">
               <td><div class="role-cell"><span class="role-handle">@${esc(r)}</span><span class="role-layer">${esc(subLabel)}</span></div></td>
-              <td colspan="6" class="mono-muted">No model eligible under ${esc(state.lens)} constraints</td>
+              <td colspan="6" class="mono-muted">${rd.shadow_only ? "Awaiting benchmark validation" : `No model eligible under ${esc(state.lens)} constraints`}</td>
               <td class="r"><span class="row-arrow">&rarr;</span></td>
             </tr>`
           );
@@ -792,7 +807,7 @@
         <button type="button" class="proof-cell is-link" data-nav-view="staging">
           <div class="proof-top"><span class="proof-value num">${stagingCount}</span><span class="proof-arrow">&rarr;</span></div>
           <span class="proof-label">Staged &amp; Guarded</span>
-          <span class="proof-sub">60% coverage gate + effort ban</span>
+          <span class="proof-sub">50% coverage gate + effort ban</span>
         </button>
       </section>
 
@@ -882,6 +897,32 @@
     `;
   }
 
+  function candidateEvidence(c) {
+    const { coverage_pct, direct_coverage_pct, inferred_coverage_pct, configuration_coverage_pct,
+            inferred_from, design_workflow } = c;
+    return { coverage_pct, direct_coverage_pct, inferred_coverage_pct, configuration_coverage_pct,
+             inferred_from, design_workflow };
+  }
+
+  function renderEvidence(c) {
+    if (c.direct_coverage_pct == null) return "";
+    const w = c.design_workflow;
+    const borrowed = Object.entries(c.inferred_from || {});
+    return `<div class="evidence-detail">
+      <div class="sec-label">Benchmark weight covered</div>
+      <strong>${esc(c.direct_coverage_pct)}% direct</strong> at ${esc(c.effort)}
+      &middot; ${esc(c.inferred_coverage_pct)}% inferred
+      ${borrowed.length ? `<details><summary>Measured efforts</summary>${borrowed.map(
+        ([id, effort]) => `<div>${esc(id)} &middot; ${esc(effort)}</div>`).join("")}</details>` : ""}
+      ${w ? `<div class="sec-label">Landing page workflow &middot; exploratory</div>
+        <strong>${esc(w.recommended_skills.join(", ") || "No added skill")}</strong>
+        <div>${esc(w.harness || "Harness unreported")} &middot; ${esc(w.effort || "Effort unreported")}</div>
+        <div>Alternatives &middot; ${esc(w.alternative_skills.join(", "))}</div>
+        <div><a href="https://www.whichai.dev/">WhichAI</a> &middot; ${esc(w.samples)} renders across workflows on one brief</div>
+        <div>${esc(c.configuration_coverage_pct)}% of benchmark weight verifies this setup at the selected effort.</div>` : ""}
+    </div>`;
+  }
+
   function renderInspector(roleName, roleData, activeCand, lu) {
     const roleMeta = ((state.bundle.roles_meta || {}).roles || {})[roleName] || {};
     const cands = roleData.candidates || [];
@@ -955,6 +996,7 @@
         lens: state.lens,
         model_id: activeCand.model_id,
         effort: activeCand.effort,
+        ...candidateEvidence(activeCand),
         role_score: activeCand.role_score,
         context: ctx,
         providers: activeCand.providers || {},
@@ -962,6 +1004,7 @@
       const jsonStr = JSON.stringify(jsonObj, null, 2);
 
       providerBlockHtml = `
+        ${renderEvidence(activeCand)}
         <div>
           <div class="sec-head">
             <span class="sec-label">Providers · ${esc(activeCand.model_id)} (${esc(activeCand.effort)})</span>
@@ -2089,7 +2132,7 @@
         <div class="pipe-step">
           <span class="pipe-num">03 / GATE</span>
           <span class="pipe-title">Deterministic Checks</span>
-          <span class="pipe-desc">60% coverage floor, &le;1.5% tool-error ceiling, cost caps, and effort-regression ban.</span>
+          <span class="pipe-desc">50% combined coverage floor, &le;1.5% tool-error ceiling, cost caps, and effort-regression ban.</span>
         </div>
         <div class="pipe-step">
           <span class="pipe-num">04 / LIVE</span>
