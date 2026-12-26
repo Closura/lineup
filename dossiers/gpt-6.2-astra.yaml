@@ -53,8 +53,6 @@ evidence:
   url: https://www.youtube.com/watch?v=z2m8RI1upl4
   title: GPT-6.2 Is Destroying Your Codebase
   sentiment: 0.0
-  summary: 'GPT-6.2 Is Destroying Your Codebase: Gpt 6.2 Sol and Astra are over engineering tasks so severely, I need to crash
-    out about it  Thanks to WorkOS for sponsoring! Check them out here: https://soydev.link/workos  Want to sponsor a video?
-    Learn more here: https://soydev.link/spon'
+  summary: GPT-6.2 Is Destroying Your Codebase
   caution_flags: []
   extractor: heuristic
