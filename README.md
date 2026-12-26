@@ -118,12 +118,12 @@
 <details>
 <summary><strong>Analyst Notes</strong> (why #1 won, practical catches, and when to switch)</summary>
 
-- **`@advisor`:** Run Claude Opus 5.6 for top-end advisor work. It leads on role score and benchmark spread while costing far less than GPT-6.2 Astra, but you will hit safety refusals and long-context care points.
-- **`@heavy`:** Run Claude Opus 5.6 if you want the strongest heavy-loop coding model. It wins on raw engineering task quality, but Gemini 4 Neon is nearly tied overall and cleaner on hallucination control.
-- **`@orchestrator`:** Run Claude Opus 5.6 first. It wins on role score at 87.6 and is much cheaper than Gemini 4 Neon, but you will hit safety refusals and weaker BS detection than the runner-up.
-- **`@daily`:** Run Gemini 4 Helium if you want the best daily driver and can afford a slightly slower, pricier loop. It wins by a wide quality margin, but Sonnet 5.6 feels snappier and cheaper.
-- **`@design`:** Run GPT-6.3 Astra if you want the best design output quality. You pay more and lose some coverage, but the gap here is big enough to feel in actual UI craft and image-to-code work.
-- **`@vision`:** Run GPT-6.3 Astra for vision when you need the strongest screenshot, PDF, chart, and schematic read. You pay more and wait a bit longer, but the benchmark gap is a real blowout, not a rounding error.
+- **`@advisor`:** Run Claude Opus 5.6 for top-end advisor work. It leads on score and output speed at the lowest cost here, but you will hit occasional false safety refusals and need context discipline.
+- **`@heavy`:** Run Claude Opus 5.6 if you want the strongest heavy-code finisher. It wins on core coding evals, but Gemini 4 Neon is close overall and much cleaner on hallucination control.
+- **`@orchestrator`:** Run Claude Opus 5.6 first for orchestration. It wins on role score at 87.6 and is much cheaper than Gemini 4 Neon, but you will hit occasional false safety refusals and weaker BS sniffing.
+- **`@daily`:** Run Gemini 4 Helium if you want the best daily driver and can tolerate slower turns. It wins by a wide quality margin, but Sonnet 5.6 feels snappier and cheaper per turn.
+- **`@design`:** Run GPT-6.3 Astra for design work. It crushes the design benchmarks, but you pay more and only get 75% coverage, so watch reliability and have a fallback.
+- **`@vision`:** Run GPT-6.3 Astra for vision when PDFs, charts, and screenshot QA are the job. It wins the visual benchmarks hard, but you pay more and its coherence can wobble.
 
 </details>
 
