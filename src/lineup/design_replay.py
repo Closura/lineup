@@ -76,9 +76,13 @@ def compare_design(snapshot, experiment, roles, models, lenses, overrides):
     if when < date.fromisoformat(experiment["observed_at"]):
         return {"date": str(when), "skipped": "Candidate observations postdate this snapshot"}
     # A replay uses the actual snapshot for each day, never today's scores sliced by release date.
-    snapshot = {**snapshot, "observations": [
-        o for o in snapshot["observations"] if str(o.get("observedAt") or "")[:10] <= str(when)
-    ]}
+    snapshot = {
+        **snapshot,
+        "models": [m for m in snapshot["models"] if str(m.get("releaseDate") or "")[:10] <= str(when)],
+        "observations": [
+            o for o in snapshot["observations"] if str(o.get("observedAt") or "")[:10] <= str(when)
+        ],
+    }
     specs = {k: v for k, v in roles["roles"].items() if k == "design" or k.startswith("design-")}
     shadow = dict(specs)
     for name, weights in experiment["weights"].items():
@@ -98,7 +102,7 @@ def compare_design(snapshot, experiment, roles, models, lenses, overrides):
 
     baseline = picks(snapshot, specs)
     proposed = picks(augmented, shadow)
-    bids = set().union(*(s["weights"] for s in shadow.values()))
+    bids = {bid for group in (specs, shadow) for spec in group.values() for bid in spec["weights"]}
     return {
         "date": str(when), "observed_at": experiment["observed_at"],
         "scope": "Partial candidate boards, deterministic scoring without incumbent holds or nudges.",

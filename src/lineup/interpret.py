@@ -309,10 +309,12 @@ def attach_interpretations(
     """Attach grounded analyst `interpretation` objects to every compiled `(lens, role)`."""
     idx = index_snapshot(snapshot)
     bench_cache: Dict[str, Tuple[Dict[Tuple[str, str], float], Dict[str, Tuple[float, str]]]] = {}
+    unspecified: Dict[str, set] = {}
 
     def get_b(bid: str) -> Tuple[Dict[Tuple[str, str], float], Dict[str, Tuple[float, str]]]:
         if bid not in bench_cache:
-            bench_cache[bid] = benchmark_percentiles(idx, bid)
+            unspecified[bid] = set()
+            bench_cache[bid] = benchmark_percentiles(idx, bid, unspecified=unspecified[bid])
         return bench_cache[bid]
 
     roles_meta = roles_cfg.get("roles") or {}
@@ -360,6 +362,9 @@ def attach_interpretations(
             def measured(bid, candidate):
                 pcts, best = get_b(bid)
                 mid, effort = candidate["model_id"], candidate["effort"]
+                source = effort if (mid, effort) in pcts else best[mid][1]
+                if (mid, source) in unspecified[bid]:
+                    return f"{mid} (effort unknown, inferred for {effort})"
                 if (mid, effort) in pcts:
                     return f"{mid}@{effort}"
                 return f"{mid}@{best[mid][1]} (inferred for {effort})"

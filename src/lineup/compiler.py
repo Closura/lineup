@@ -156,6 +156,7 @@ def benchmark_percentiles(
     bid: str,
     *,
     configurations: Optional[Dict[Tuple[str, str], dict]] = None,
+    unspecified: Optional[set[Tuple[str, str]]] = None,
 ) -> Tuple[Dict[Tuple[str, str], float], Dict[str, Tuple[float, str]]]:
     bmeta = idx["benchmarks"].get(bid) or {}
     hi = bool(bmeta.get("higherIsBetter", True))
@@ -170,6 +171,10 @@ def benchmark_percentiles(
         eff = idx["var_effort"].get(vid, vid.split("@")[1] if "@" in vid else "default")
         if (mid, eff) not in by_ve:
             by_ve[(mid, eff)] = float(val)
+            if unspecified is not None and (
+                eff == "unknown" or "effort unspecified" in str(o.get("note", "")).lower()
+            ):
+                unspecified.add((mid, eff))
             if configurations is not None and isinstance(o.get("configuration"), dict):
                 configurations[(mid, eff)] = o["configuration"]
         if mid not in by_m or (hi and val > by_m[mid][0]) or (not hi and val < by_m[mid][0]):
@@ -483,10 +488,13 @@ def compile_lineup(
     ] = {}
 
     configurations: Dict[str, dict] = defaultdict(dict)
+    unspecified: Dict[str, set] = defaultdict(set)
 
     def get_bench(bid: str):
         if bid not in bench_cache:
-            ve_pcts, m_best = benchmark_percentiles(idx, bid, configurations=configurations[bid])
+            ve_pcts, m_best = benchmark_percentiles(
+                idx, bid, configurations=configurations[bid], unspecified=unspecified[bid]
+            )
             m_effs: Dict[str, set[str]] = defaultdict(set)
             for m_key, e_key in ve_pcts:
                 m_effs[m_key].add(e_key)
@@ -596,6 +604,10 @@ def compile_lineup(
                         if (mid, eff) in ve_pcts:
                             s_sum += ve_pcts[(mid, eff)] * w
                             w_sum += w
+                            # Preserve Priors scoring keys while reporting only observed effort as direct.
+                            if (mid, eff) in unspecified[bid]:
+                                borrowed[bid] = "unknown"
+                                continue
                             direct += w
                             config = configurations[bid].get((mid, eff), {})
                             if (workflow and workflow["harness"] and workflow["effort"] == eff
@@ -606,10 +618,12 @@ def compile_lineup(
                         elif mid in m_best:
                             best_eff = m_best[mid][1]
                             if (mid, best_eff) in ve_pcts:
-                                borrowed[bid] = best_eff
+                                borrowed[bid] = "unknown" if (mid, best_eff) in unspecified[bid] else best_eff
                                 eff_rank_cur = EFFORT_RANK.get(eff, 3)
                                 eff_rank_best = EFFORT_RANK.get(best_eff, 3)
-                                if len(m_effs.get(mid, ())) <= 1:
+                                if best_eff == "unknown":
+                                    score_factor = 0.97
+                                elif len(m_effs.get(mid, ())) <= 1:
                                     score_factor = (
                                         1.0
                                         if eff_rank_cur == eff_rank_best

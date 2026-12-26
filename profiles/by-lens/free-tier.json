@@ -160,7 +160,7 @@
             "aa-terminalbench-science": "max",
             "aa-mlcr-aa": "max",
             "aa-hle-diamond": "max",
-            "honeybench-v0.2.2": "max"
+            "honeybench-v0.2.2": "unknown"
           },
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.9589,
@@ -220,7 +220,7 @@
             "aa-terminalbench-science": "max",
             "aa-mlcr-aa": "max",
             "aa-hle-diamond": "max",
-            "honeybench-v0.2.2": "max"
+            "honeybench-v0.2.2": "unknown"
           },
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.2777,
@@ -1168,7 +1168,7 @@
       "layer": "B",
       "summary": "Art direction and original concepts, using visual preference and anti-slop proxies.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 80,
       "candidates": [
         {
@@ -1284,7 +1284,7 @@
       "layer": "B",
       "summary": "Landing pages, responsive HTML and React websites.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 68,
       "candidates": [
         {
@@ -1448,7 +1448,7 @@
       "layer": "B",
       "summary": "Application UI, information hierarchy and visual density.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 77,
       "candidates": [
         {
@@ -1602,7 +1602,7 @@
       "layer": "B",
       "summary": "Recreate an interface from a reference image.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 80,
       "candidates": [
         {
@@ -1650,7 +1650,7 @@
       "layer": "B",
       "summary": "Programmatic animation and code-generated explainers.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 77,
       "candidates": [
         {
@@ -1862,7 +1862,7 @@
           "inferred_from": {
             "arena-text-creative-writing": "max",
             "mazur-creative-writing": "max",
-            "bh-slop-index": "max",
+            "bh-slop-index": "unknown",
             "workability-writing": "default"
           },
           "effective_cents_per_turn": 0.0,
@@ -1918,7 +1918,7 @@
             "bsbench-v2": "minimal",
             "aa-deepsec-bench": "max",
             "aa-frontiercode-2-0": "max",
-            "honeybench-v0.2.2": "max"
+            "honeybench-v0.2.2": "unknown"
           },
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": 0.2777,

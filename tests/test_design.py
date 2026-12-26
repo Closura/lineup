@@ -1,6 +1,9 @@
 """Design role, provenance and replay regression tests."""
 import copy
+import json
 from pathlib import Path
+import shutil
+import subprocess
 import unittest
 
 from lineup.cli import build_parser
@@ -102,7 +105,64 @@ class DesignTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Candidate board"):
             validate_experiment(self.experiment, self.roles, self.sources)
 
+    def test_unspecified_effort_is_inferred_even_on_matching_variant(self):
+        for obs in self.snap["observations"]:
+            obs.update(note="effort unspecified; attributed to " + obs["variantId"].split("@")[1],
+                       configuration={"harness": "Codex CLI", "skills": []})
+        role = self.compile()["design"]
+        candidate = role["candidates"][0]
+        self.assertEqual(candidate["direct_coverage_pct"], 0)
+        self.assertEqual(candidate["inferred_coverage_pct"], 50)
+        self.assertEqual(candidate["configuration_coverage_pct"], 0)
+        self.assertEqual(set(candidate["inferred_from"].values()), {"unknown"})
+        self.assertIn("effort unknown", role["interpretation"]["evidence_points"][0])
+
+    def test_replay_respects_release_date_and_compares_displaced_boards(self):
+        self.snap["models"][0]["releaseDate"] = "2027-01-01"
+        report = compare_design(self.snap, self.experiment, self.roles, self.models, self.lenses, self.overrides)
+        for mode in ("baseline", "proposed"):
+            self.assertFalse(any(report[mode]["unlimited"].values()))
+        overlap = {tuple(row["boards"]): row["shared_models"] for row in report["overlap"]}
+        self.assertEqual(overlap["arena-webdev-html", "designarena-html"], 0)
+
+    def test_unknown_board_scores_do_not_favor_medium(self):
+        scores = []
+        for effort in ("low", "medium", "xhigh", "max"):
+            self.models["models"][self.mid]["allowed_efforts"] = [effort]
+            self.snap["variants"] = [{"id": self.mid + "@" + effort, "modelId": self.mid, "effort": effort}]
+            report = compare_design(self.snap, self.experiment, self.roles, self.models, self.lenses, self.overrides)
+            scores.append(report["proposed"]["unlimited"]["design-vector"][0]["role_score"])
+        self.assertEqual(len(set(scores)), 1)
+
     def test_cli_wiring(self):
         parser = build_parser()
         self.assertTrue(callable(parser.parse_args(["eval-design", "catalog"]).func))
         self.assertTrue(callable(parser.parse_args(["design-replay"]).func))
+
+    @unittest.skipUnless(shutil.which("node"), "JavaScript runtime required for explorer examples")
+    def test_exported_snippets_handle_pending_vector_role(self):
+        # Exercise the explorer's copy action with the published empty role.
+        script = """
+        const src = require("fs").readFileSync("site/app.js", "utf8");
+        eval(src.replace("  boot();", `
+          const examples = {};
+          for (const lang of ["py", "ts", "curl"]) {
+            state.consumeLang = lang;
+            examples[lang] = buildConsumePayload("design-vector", null, null, true).raw;
+          }
+          state.consumeMode = "json";
+          examples.json = buildConsumePayload("design-vector", null, null, true).raw;
+          console.log(JSON.stringify(examples));
+        `));
+        """
+        examples = json.loads(subprocess.check_output(["node", "-e", script], cwd=ROOT))
+        self.assertEqual(json.loads(examples["json"])["status"], "awaiting_validation")
+        for lang in ("py", "ts", "curl"):
+            self.assertIn("awaiting_validation", examples[lang])
+        import urllib.request
+        from unittest.mock import patch
+        with (ROOT / "profiles/by-lens/subs-standard.json").open() as profile:
+            with patch.object(urllib.request, "urlopen", return_value=profile):
+                scope = {}
+                exec(examples["py"], scope)
+                self.assertIsNone(scope["pick"])

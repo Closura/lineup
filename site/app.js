@@ -387,7 +387,8 @@
 
   /* ======================== CONSUME SNIPPET GENERATOR ======================== */
 
-  function buildConsumePayload(roleName, cand, modelMeta) {
+  function buildConsumePayload(roleName, cand, modelMeta, shadowOnly) {
+    const empty = shadowOnly ? "awaiting_validation" : "none_eligible";
     const rawUrl = `https://raw.githubusercontent.com/Closura/lineup/${state.channel}/profiles/by-lens/${state.lens}.json`;
     if (state.consumeMode === "json") {
       const obj = cand
@@ -402,7 +403,7 @@
             auto_compact_at: modelMeta && modelMeta.context ? modelMeta.context.auto_compact_at : null,
             providers: cand.providers || {},
           }
-        : { role: "@" + roleName, status: "none_eligible" };
+        : { role: "@" + roleName, status: empty };
       const raw = JSON.stringify(obj, null, 2);
       const html = esc(raw)
         .replace(/(&quot;[^&]+&quot;)(\s*:)/g, '<span class="tok-k">$1</span>$2')
@@ -415,14 +416,14 @@
       const raw = [
         `# Add to CLAUDE.md, AGENTS.md, or your orchestrator:`,
         `Fetch ${rawUrl}`,
-        `Resolve role "@${roleName}" -> candidates[0].`,
+        `Resolve role "@${roleName}". Stop if candidates is empty, otherwise use the first pick.`,
         `Use providers.<your_provider>.model + effort_key.`,
         `Compact context at models[model_id].context.auto_compact_at.`,
       ].join("\n");
       const html = [
         `<span class="tok-c"># Add to CLAUDE.md, AGENTS.md, or your orchestrator:</span>`,
         `<span class="tok-k">Fetch</span> <span class="tok-s">${esc(rawUrl)}</span>`,
-        `Resolve role <span class="tok-s">"@${esc(roleName)}"</span> -&gt; candidates[<span class="tok-n">0</span>].`,
+        `Resolve role <span class="tok-s">"@${esc(roleName)}"</span>. Stop if candidates is empty, otherwise use the first pick.`,
         `Use <span class="tok-k">providers.&lt;your_provider&gt;.model</span> + <span class="tok-k">effort_key</span>.`,
         `Compact context at <span class="tok-k">context.auto_compact_at</span>.`,
       ].join("\n");
@@ -439,20 +440,20 @@
         `const BASE = "https://raw.githubusercontent.com/Closura/lineup";`,
         `const url = \`\${BASE}/${state.channel}/profiles/by-lens/${state.lens}.json\`;`,
         `const { roles } = await fetch(url).then(r => r.json());`,
-        `const pick = roles["${roleName}"].candidates[0];`,
+        `const pick = roles["${roleName}"]?.candidates?.[0] ?? null;`,
         ``,
         `// Resolved @${roleName} (${state.channel} / ${state.lens}):`,
-        `// ${cand ? cand.model_id + " · effort=" + cand.effort + " · score=" + cand.role_score.toFixed(1) : "n/a"}`,
+        `// ${cand ? cand.model_id + " · effort=" + cand.effort + " · score=" + cand.role_score.toFixed(1) : empty}`,
         `// ${provSample} · compact_at=${compactAt}`,
       ].join("\n");
       const html = [
         `<span class="tok-k">const</span> BASE = <span class="tok-s">"https://raw.githubusercontent.com/Closura/lineup"</span>;`,
         `<span class="tok-k">const</span> url = <span class="tok-s">\`\${BASE}/${esc(state.channel)}/profiles/by-lens/${esc(state.lens)}.json\`</span>;`,
         `<span class="tok-k">const</span> { roles } = <span class="tok-k">await</span> fetch(url).then(r =&gt; r.json());`,
-        `<span class="tok-k">const</span> pick = roles[<span class="tok-s">"${esc(roleName)}"</span>].candidates[<span class="tok-n">0</span>];`,
+        `<span class="tok-k">const</span> pick = roles[<span class="tok-s">"${esc(roleName)}"</span>]?.candidates?.[<span class="tok-n">0</span>] ?? null;`,
         ``,
         `<span class="tok-c">// Resolved @${esc(roleName)} (${esc(state.channel)} / ${esc(state.lens)}):</span>`,
-        `<span class="tok-c">// ${esc(cand ? cand.model_id + " · effort=" + cand.effort + " · score=" + cand.role_score.toFixed(1) : "n/a")}</span>`,
+        `<span class="tok-c">// ${esc(cand ? cand.model_id + " · effort=" + cand.effort + " · score=" + cand.role_score.toFixed(1) : empty)}</span>`,
         `<span class="tok-c">// ${esc(provSample)} · compact_at=${esc(compactAt)}</span>`,
       ].join("\n");
       return { raw, html };
@@ -465,8 +466,9 @@
         `  "https://raw.githubusercontent.com/Closura/lineup/"`,
         `  "${state.channel}/profiles/by-lens/${state.lens}.json"`,
         `)`,
-        `pick = json.load(urllib.request.urlopen(url))["roles"]["${roleName}"]["candidates"][0]`,
-        `# -> ${cand ? cand.model_id + " (" + cand.effort + ", " + cand.role_score.toFixed(1) + ")" : "n/a"}`,
+        `role = json.load(urllib.request.urlopen(url))["roles"].get("${roleName}", {})`,
+        `pick = next(iter(role.get("candidates", [])), None)`,
+        `# -> ${cand ? cand.model_id + " (" + cand.effort + ", " + cand.role_score.toFixed(1) + ")" : empty}`,
       ].join("\n");
       const html = [
         `<span class="tok-k">import</span> json, urllib.request`,
@@ -474,8 +476,9 @@
         `  <span class="tok-s">"https://raw.githubusercontent.com/Closura/lineup/"</span>`,
         `  <span class="tok-s">"${esc(state.channel)}/profiles/by-lens/${esc(state.lens)}.json"</span>`,
         `)`,
-        `pick = json.load(urllib.request.urlopen(url))[<span class="tok-s">"roles"</span>][<span class="tok-s">"${esc(roleName)}"</span>][<span class="tok-s">"candidates"</span>][<span class="tok-n">0</span>]`,
-        `<span class="tok-c"># -&gt; ${esc(cand ? cand.model_id + " (" + cand.effort + ", " + cand.role_score.toFixed(1) + ")" : "n/a")}</span>`,
+        `role = json.load(urllib.request.urlopen(url))[<span class="tok-s">"roles"</span>].get(<span class="tok-s">"${esc(roleName)}"</span>, {})`,
+        `pick = next(iter(role.get(<span class="tok-s">"candidates"</span>, [])), None)`,
+        `<span class="tok-c"># -&gt; ${esc(cand ? cand.model_id + " (" + cand.effort + ", " + cand.role_score.toFixed(1) + ")" : empty)}</span>`,
       ].join("\n");
       return { raw, html };
     }
@@ -484,20 +487,20 @@
     const raw = [
       `BASE=https://raw.githubusercontent.com/Closura/lineup/${state.channel}`,
       `curl -s "$BASE/profiles/by-lens/${state.lens}.json" \\`,
-      `  | jq '.roles["${roleName}"].candidates[0] | {model_id, effort, providers}'`,
+      `  | jq '.roles["${roleName}"].candidates[0] | if . then {model_id, effort, providers} else null end'`,
       ``,
       `# Live resolution for @${roleName}:`,
-      `# model_id:   ${cand ? cand.model_id : "none"}`,
+      `# model_id:   ${cand ? cand.model_id : empty}`,
       `# effort:     ${cand ? cand.effort : "-"}  (score ${cand ? cand.role_score.toFixed(1) : "-"})`,
       `# provider:   ${provSample} · compact_at ${compactAt}`,
     ].join("\n");
     const html = [
       `BASE=<span class="tok-s">https://raw.githubusercontent.com/Closura/lineup/${esc(state.channel)}</span>`,
       `<span class="tok-k">curl</span> -s <span class="tok-s">"$BASE/profiles/by-lens/${esc(state.lens)}.json"</span> \\`,
-      `  | <span class="tok-k">jq</span> <span class="tok-s">'.roles["${esc(roleName)}"].candidates[0] | {model_id, effort, providers}'</span>`,
+      `  | <span class="tok-k">jq</span> <span class="tok-s">'.roles["${esc(roleName)}"].candidates[0] | if . then {model_id, effort, providers} else null end'</span>`,
       ``,
       `<span class="tok-c"># Live resolution for @${esc(roleName)}:</span>`,
-      `<span class="tok-c"># model_id:   </span><span class="tok-s">${esc(cand ? cand.model_id : "none")}</span>`,
+      `<span class="tok-c"># model_id:   </span><span class="tok-s">${esc(cand ? cand.model_id : empty)}</span>`,
       `<span class="tok-c"># effort:     </span><span class="tok-n">${esc(cand ? cand.effort : "-")}</span><span class="tok-c">  (score ${esc(cand ? cand.role_score.toFixed(1) : "-")})</span>`,
       `<span class="tok-c"># provider:   ${esc(provSample)} · compact_at ${esc(compactAt)}</span>`,
     ].join("\n");
@@ -529,7 +532,7 @@
     if (state.selectedCandidateIdx >= selCands.length) state.selectedCandidateIdx = 0;
     const activeCand = selCands[state.selectedCandidateIdx] || null;
     const activeModelMeta = activeCand && lu.models ? lu.models[activeCand.model_id] : null;
-    const consume = buildConsumePayload(state.selectedRole, activeCand, activeModelMeta);
+    const consume = buildConsumePayload(state.selectedRole, activeCand, activeModelMeta, selRoleData.shadow_only);
 
     // Hero diff badge
     const diffBadgeHtml = allDiffs.length
@@ -797,7 +800,7 @@
         <button type="button" class="proof-cell is-link" data-nav-view="replay">
           <div class="proof-top"><span class="proof-value num">${esc(f1Active)}</span><span class="proof-arrow">&rarr;</span></div>
           <span class="proof-label">Replay Backtest F1</span>
-          <span class="proof-sub">25 releases scored point-in-time</span>
+          <span class="proof-sub">25 release-date slices</span>
         </button>
         <button type="button" class="proof-cell is-link" data-nav-view="dossiers">
           <div class="proof-top"><span class="proof-value num">${dossierCount}</span><span class="proof-arrow">&rarr;</span></div>
@@ -807,7 +810,7 @@
         <button type="button" class="proof-cell is-link" data-nav-view="staging">
           <div class="proof-top"><span class="proof-value num">${stagingCount}</span><span class="proof-arrow">&rarr;</span></div>
           <span class="proof-label">Staged &amp; Guarded</span>
-          <span class="proof-sub">50% coverage gate + effort ban</span>
+          <span class="proof-sub">60% coverage gate + effort ban</span>
         </button>
       </section>
 
@@ -912,7 +915,7 @@
       <div class="sec-label">Benchmark weight covered</div>
       <strong>${esc(c.direct_coverage_pct)}% direct</strong> at ${esc(c.effort)}
       &middot; ${esc(c.inferred_coverage_pct)}% inferred
-      ${borrowed.length ? `<details><summary>Measured efforts</summary>${borrowed.map(
+      ${borrowed.length ? `<details><summary>Source efforts</summary>${borrowed.map(
         ([id, effort]) => `<div>${esc(id)} &middot; ${esc(effort)}</div>`).join("")}</details>` : ""}
       ${w ? `<div class="sec-label">Landing page workflow &middot; exploratory</div>
         <strong>${esc(w.recommended_skills.join(", ") || "No added skill")}</strong>

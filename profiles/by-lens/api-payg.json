@@ -434,7 +434,7 @@
           "inferred_coverage_pct": 10.0,
           "configuration_coverage_pct": null,
           "inferred_from": {
-            "honeybench-v0.2.2": "max"
+            "honeybench-v0.2.2": "unknown"
           },
           "effective_cents_per_turn": 193.7805,
           "api_usd_per_turn": 1.9378,
@@ -505,11 +505,12 @@
           "role_score": 92.38,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "direct_coverage_pct": 85.0,
-          "inferred_coverage_pct": 15.0,
+          "direct_coverage_pct": 75.0,
+          "inferred_coverage_pct": 25.0,
           "configuration_coverage_pct": null,
           "inferred_from": {
-            "frontierswe-v2": "max"
+            "frontierswe-v2": "max",
+            "honeybench-v0.2.2": "unknown"
           },
           "effective_cents_per_turn": 252.0323,
           "api_usd_per_turn": 2.5203,
@@ -570,7 +571,7 @@
           "inferred_coverage_pct": 10.0,
           "configuration_coverage_pct": null,
           "inferred_from": {
-            "honeybench-v0.2.2": "max"
+            "honeybench-v0.2.2": "unknown"
           },
           "effective_cents_per_turn": 130.7107,
           "api_usd_per_turn": 1.3071,
@@ -646,7 +647,7 @@
           "configuration_coverage_pct": null,
           "inferred_from": {
             "frontierswe-v2": "max",
-            "honeybench-v0.2.2": "xhigh"
+            "honeybench-v0.2.2": "unknown"
           },
           "effective_cents_per_turn": 116.4191,
           "api_usd_per_turn": 1.1642,
@@ -708,7 +709,7 @@
           "configuration_coverage_pct": null,
           "inferred_from": {
             "aa-mlcr-aa": "max",
-            "honeybench-v0.2.2": "max"
+            "honeybench-v0.2.2": "unknown"
           },
           "effective_cents_per_turn": 108.4242,
           "api_usd_per_turn": 1.0842,
@@ -4390,7 +4391,7 @@
       "layer": "B",
       "summary": "Art direction and original concepts, using visual preference and anti-slop proxies.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 68,
       "candidates": [
         {
@@ -4405,7 +4406,7 @@
           "configuration_coverage_pct": 0.0,
           "inferred_from": {
             "frontier-design": "max",
-            "tastebench-visual-design-own-world": "max"
+            "tastebench-visual-design-own-world": "unknown"
           },
           "design_workflow": {
             "harness": "Codex CLI",
@@ -4476,7 +4477,7 @@
           "inferred_from": {
             "frontier-design": "max",
             "frontier-design-slop": "max",
-            "tastebench-visual-design-own-world": "max"
+            "tastebench-visual-design-own-world": "unknown"
           },
           "design_workflow": {
             "harness": null,
@@ -4643,7 +4644,7 @@
           "inferred_from": {
             "frontier-design": "xhigh",
             "frontier-design-slop": "xhigh",
-            "tastebench-visual-design-own-world": "xhigh"
+            "tastebench-visual-design-own-world": "unknown"
           },
           "design_workflow": {
             "harness": "Antigravity",
@@ -4748,12 +4749,12 @@
         }
       ],
       "interpretation": {
-        "summary": "gpt-6.3-astra@medium scores 97.0 vs claude-opus-5.5@medium at 79.5. TasteBench Original Design percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0 vs claude-opus-5.5@max (inferred for medium) 83.3. Carries an active triage flag: Day-1 Launch Hype vs Real-World Reliability Gap (monitor).",
-        "why_won": "gpt-6.3-astra@medium scores 97.0 vs claude-opus-5.5@medium at 79.5. TasteBench Original Design percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0 vs claude-opus-5.5@max (inferred for medium) 83.3.",
+        "summary": "gpt-6.3-astra@medium scores 97.0 vs claude-opus-5.5@medium at 79.5. TasteBench Original Design percentile rank: gpt-6.3-astra (effort unknown, inferred for medium) 100.0 vs claude-opus-5.5 (effort unknown, inferred for medium) 83.3. Carries an active triage flag: Day-1 Launch Hype vs Real-World Reliability Gap (monitor).",
+        "why_won": "gpt-6.3-astra@medium scores 97.0 vs claude-opus-5.5@medium at 79.5. TasteBench Original Design percentile rank: gpt-6.3-astra (effort unknown, inferred for medium) 100.0 vs claude-opus-5.5 (effort unknown, inferred for medium) 83.3.",
         "catch": "Carries an active triage flag: Day-1 Launch Hype vs Real-World Reliability Gap (monitor).",
         "when_to_switch": "Swap to claude-opus-5.5@medium (79.5, 3.6m) for a second opinion or lighter turn profile.",
         "evidence_points": [
-          "TasteBench Original Design percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0 vs claude-opus-5.5@max (inferred for medium) 83.3",
+          "TasteBench Original Design percentile rank: gpt-6.3-astra (effort unknown, inferred for medium) 100.0 vs claude-opus-5.5 (effort unknown, inferred for medium) 83.3",
           "Frontier Design percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0 vs claude-opus-5.5@max (inferred for medium) 90.3",
           "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]",
           "Turn latency: gpt-6.3-astra@medium 3.6m vs claude-opus-5.5@medium 3.6m"
@@ -4765,7 +4766,7 @@
       "layer": "B",
       "summary": "Landing pages, responsive HTML and React websites.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 51,
       "candidates": [
         {
@@ -4876,7 +4877,7 @@
             "arena-webdev-html": "max",
             "arena-webdev-react": "max",
             "frontier-design": "max",
-            "tastebench-visual-design-websites": "max"
+            "tastebench-visual-design-websites": "unknown"
           },
           "design_workflow": {
             "harness": "Codex CLI",
@@ -5481,7 +5482,7 @@
       "layer": "B",
       "summary": "Application UI, information hierarchy and visual density.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 61,
       "candidates": [
         {
@@ -5496,7 +5497,7 @@
           "configuration_coverage_pct": null,
           "inferred_from": {
             "arena-webdev-react": "max",
-            "tastebench-visual-design-web-apps": "max"
+            "tastebench-visual-design-web-apps": "unknown"
           },
           "effective_cents_per_turn": 108.4242,
           "api_usd_per_turn": 1.0842,
@@ -5932,7 +5933,7 @@
           "configuration_coverage_pct": null,
           "inferred_from": {
             "arena-webdev-react": "xhigh",
-            "tastebench-visual-design-web-apps": "xhigh",
+            "tastebench-visual-design-web-apps": "unknown",
             "frontier-design-critique": "xhigh"
           },
           "effective_cents_per_turn": 116.4191,
@@ -5982,7 +5983,7 @@
           "configuration_coverage_pct": null,
           "inferred_from": {
             "arena-webdev-react": "xhigh",
-            "tastebench-visual-design-web-apps": "xhigh",
+            "tastebench-visual-design-web-apps": "unknown",
             "clutterbench-raw": "high",
             "frontier-design-critique": "xhigh"
           },
@@ -6093,12 +6094,12 @@
         }
       ],
       "interpretation": {
-        "summary": "gpt-6.3-astra@medium scores 95.5 vs gpt-6.2-sol@low at 92.5. TasteBench Web Apps percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0. BSBench v2 percentile rank: gpt-6.3-astra@max (inferred for medium) 58.3 vs claude-opus-5.6@low (inferred for medium) 87.7.",
-        "why_won": "gpt-6.3-astra@medium scores 95.5 vs gpt-6.2-sol@low at 92.5. TasteBench Web Apps percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0.",
+        "summary": "gpt-6.3-astra@medium scores 95.5 vs gpt-6.2-sol@low at 92.5. TasteBench Web Apps percentile rank: gpt-6.3-astra (effort unknown, inferred for medium) 100.0. BSBench v2 percentile rank: gpt-6.3-astra@max (inferred for medium) 58.3 vs claude-opus-5.6@low (inferred for medium) 87.7.",
+        "why_won": "gpt-6.3-astra@medium scores 95.5 vs gpt-6.2-sol@low at 92.5. TasteBench Web Apps percentile rank: gpt-6.3-astra (effort unknown, inferred for medium) 100.0.",
         "catch": "BSBench v2 percentile rank: gpt-6.3-astra@max (inferred for medium) 58.3 vs claude-opus-5.6@low (inferred for medium) 87.7.",
         "when_to_switch": "Swap to claude-opus-5.6@medium when BSBench v2 matters more than peak role score.",
         "evidence_points": [
-          "TasteBench Web Apps percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0",
+          "TasteBench Web Apps percentile rank: gpt-6.3-astra (effort unknown, inferred for medium) 100.0",
           "Arena WebDev React percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0 vs gpt-6.2-sol@max (inferred for low) 91.9",
           "ClutterBench percentile rank: gpt-6.3-astra@medium 91.8 vs gpt-6.2-sol@low 97.3",
           "BSBench v2 percentile rank: gpt-6.3-astra@max (inferred for medium) 58.3 vs claude-opus-5.6@low (inferred for medium) 87.7",
@@ -6111,7 +6112,7 @@
       "layer": "B",
       "summary": "Recreate an interface from a reference image.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 66,
       "candidates": [
         {
@@ -6435,7 +6436,7 @@
       "layer": "B",
       "summary": "Programmatic animation and code-generated explainers.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 70,
       "candidates": [
         {
@@ -6763,7 +6764,7 @@
       "layer": "B",
       "summary": "Presentation layout and visual storytelling.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 77,
       "candidates": [
         {
@@ -6777,7 +6778,7 @@
           "inferred_coverage_pct": 100.0,
           "configuration_coverage_pct": null,
           "inferred_from": {
-            "tastebench-visual-design-slides": "max"
+            "tastebench-visual-design-slides": "unknown"
           },
           "effective_cents_per_turn": 108.4242,
           "api_usd_per_turn": 1.0842,
@@ -6834,7 +6835,7 @@
           "inferred_coverage_pct": 100.0,
           "configuration_coverage_pct": null,
           "inferred_from": {
-            "tastebench-visual-design-slides": "max"
+            "tastebench-visual-design-slides": "unknown"
           },
           "effective_cents_per_turn": 76.9257,
           "api_usd_per_turn": 0.7693,
@@ -6896,7 +6897,7 @@
           "inferred_coverage_pct": 100.0,
           "configuration_coverage_pct": null,
           "inferred_from": {
-            "tastebench-visual-design-slides": "xhigh"
+            "tastebench-visual-design-slides": "unknown"
           },
           "effective_cents_per_turn": 23.1851,
           "api_usd_per_turn": 0.2319,
@@ -6935,12 +6936,12 @@
         }
       ],
       "interpretation": {
-        "summary": "gpt-6.3-astra@medium scores 97.0 vs claude-opus-5.5@medium at 83.1. TasteBench Slides percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0 vs claude-opus-5.5@max (inferred for medium) 85.7. Carries an active triage flag: Day-1 Launch Hype vs Real-World Reliability Gap (monitor).",
-        "why_won": "gpt-6.3-astra@medium scores 97.0 vs claude-opus-5.5@medium at 83.1. TasteBench Slides percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0 vs claude-opus-5.5@max (inferred for medium) 85.7.",
+        "summary": "gpt-6.3-astra@medium scores 97.0 vs claude-opus-5.5@medium at 83.1. TasteBench Slides percentile rank: gpt-6.3-astra (effort unknown, inferred for medium) 100.0 vs claude-opus-5.5 (effort unknown, inferred for medium) 85.7. Carries an active triage flag: Day-1 Launch Hype vs Real-World Reliability Gap (monitor).",
+        "why_won": "gpt-6.3-astra@medium scores 97.0 vs claude-opus-5.5@medium at 83.1. TasteBench Slides percentile rank: gpt-6.3-astra (effort unknown, inferred for medium) 100.0 vs claude-opus-5.5 (effort unknown, inferred for medium) 85.7.",
         "catch": "Carries an active triage flag: Day-1 Launch Hype vs Real-World Reliability Gap (monitor).",
         "when_to_switch": "Swap to claude-opus-5.5@medium (83.1, 3.6m) for a second opinion or lighter turn profile.",
         "evidence_points": [
-          "TasteBench Slides percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0 vs claude-opus-5.5@max (inferred for medium) 85.7",
+          "TasteBench Slides percentile rank: gpt-6.3-astra (effort unknown, inferred for medium) 100.0 vs claude-opus-5.5 (effort unknown, inferred for medium) 85.7",
           "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]",
           "Turn latency: gpt-6.3-astra@medium 3.6m vs claude-opus-5.5@medium 3.6m"
         ],
@@ -6983,7 +6984,7 @@
           "configuration_coverage_pct": null,
           "inferred_from": {
             "aa-3d": "max",
-            "blueprintbench-2": "max",
+            "blueprintbench-2": "unknown",
             "voxelbench-text": "max"
           },
           "effective_cents_per_turn": 108.4242,
@@ -7043,7 +7044,7 @@
           "inferred_from": {
             "aa-3d": "max",
             "bg-cadbench": "xhigh",
-            "blueprintbench-2": "max",
+            "blueprintbench-2": "unknown",
             "voxelbench-text": "max"
           },
           "effective_cents_per_turn": 74.3791,
@@ -7100,7 +7101,7 @@
           "configuration_coverage_pct": null,
           "inferred_from": {
             "aa-3d": "max",
-            "blueprintbench-2": "max",
+            "blueprintbench-2": "unknown",
             "voxelbench-text": "max"
           },
           "effective_cents_per_turn": 18.3722,
@@ -7140,7 +7141,7 @@
           "configuration_coverage_pct": null,
           "inferred_from": {
             "aa-3d": "max",
-            "blueprintbench-2": "max",
+            "blueprintbench-2": "unknown",
             "voxelbench-text": "max"
           },
           "effective_cents_per_turn": 75.0885,
@@ -7390,7 +7391,7 @@
           "configuration_coverage_pct": null,
           "inferred_from": {
             "aa-3d": "max",
-            "blueprintbench-2": "max",
+            "blueprintbench-2": "unknown",
             "voxelbench-text": "max"
           },
           "effective_cents_per_turn": 0.7575,
@@ -7424,7 +7425,7 @@
         "evidence_points": [
           "AA 3D percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0 vs gpt-6.2-astra@max (inferred for medium) 95.5",
           "VoxelBench percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0 vs gpt-6.2-astra@max (inferred for medium) 89.6",
-          "BlueprintBench 2 percentile rank: gpt-6.3-astra@max (inferred for medium) 94.6 vs gpt-6.2-astra@max (inferred for medium) 97.3",
+          "BlueprintBench 2 percentile rank: gpt-6.3-astra (effort unknown, inferred for medium) 94.6 vs gpt-6.2-astra (effort unknown, inferred for medium) 97.3",
           "BSBench v2 percentile rank: gpt-6.3-astra@max (inferred for medium) 58.3 vs claude-opus-5.6@low 87.7",
           "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]"
         ],
@@ -7924,7 +7925,7 @@
           "inferred_from": {
             "arena-text-creative-writing": "max",
             "mazur-creative-writing": "high",
-            "bh-slop-index": "max",
+            "bh-slop-index": "unknown",
             "workability-writing": "high"
           },
           "effective_cents_per_turn": 74.3791,
@@ -7982,7 +7983,7 @@
           "inferred_from": {
             "arena-text-creative-writing": "max",
             "mazur-creative-writing": "max",
-            "bh-slop-index": "max",
+            "bh-slop-index": "unknown",
             "workability-writing": "default"
           },
           "effective_cents_per_turn": 27.765,
@@ -8046,7 +8047,7 @@
           "configuration_coverage_pct": null,
           "inferred_from": {
             "arena-text-creative-writing": "max",
-            "bh-slop-index": "max"
+            "bh-slop-index": "unknown"
           },
           "effective_cents_per_turn": 15.8466,
           "api_usd_per_turn": 0.1585,
@@ -8122,7 +8123,7 @@
           "configuration_coverage_pct": null,
           "inferred_from": {
             "bsbench-v2": "max",
-            "honeybench-v0.2.2": "max"
+            "honeybench-v0.2.2": "unknown"
           },
           "effective_cents_per_turn": 74.3791,
           "api_usd_per_turn": 0.7438,
@@ -8302,7 +8303,7 @@
           "configuration_coverage_pct": null,
           "inferred_from": {
             "bsbench-v2": "xhigh",
-            "honeybench-v0.2.2": "xhigh"
+            "honeybench-v0.2.2": "unknown"
           },
           "effective_cents_per_turn": 116.4191,
           "api_usd_per_turn": 1.1642,
@@ -8401,7 +8402,7 @@
           "configuration_coverage_pct": null,
           "inferred_from": {
             "yesman": "high",
-            "honeybench-v0.2.2": "xhigh"
+            "honeybench-v0.2.2": "unknown"
           },
           "effective_cents_per_turn": 23.1851,
           "api_usd_per_turn": 0.2319,
@@ -8452,7 +8453,7 @@
             "bsbench-v2": "minimal",
             "aa-deepsec-bench": "max",
             "aa-frontiercode-2-0": "max",
-            "honeybench-v0.2.2": "max"
+            "honeybench-v0.2.2": "unknown"
           },
           "effective_cents_per_turn": 27.765,
           "api_usd_per_turn": 0.2777,
@@ -8583,12 +8584,12 @@
       ],
       "cross_family": true,
       "interpretation": {
-        "summary": "gpt-6.2-astra@medium scores 84.1 vs gpt-6.2-sol@medium at 75.5. HoneyBench percentile rank: gpt-6.2-astra@max (inferred for medium) 95.8. Carries an active triage flag: Sycophancy & Plausible-Output Rubber-Stamping (switch model).",
-        "why_won": "gpt-6.2-astra@medium scores 84.1 vs gpt-6.2-sol@medium at 75.5. HoneyBench percentile rank: gpt-6.2-astra@max (inferred for medium) 95.8.",
+        "summary": "gpt-6.2-astra@medium scores 84.1 vs gpt-6.2-sol@medium at 75.5. HoneyBench percentile rank: gpt-6.2-astra (effort unknown, inferred for medium) 95.8. Carries an active triage flag: Sycophancy & Plausible-Output Rubber-Stamping (switch model).",
+        "why_won": "gpt-6.2-astra@medium scores 84.1 vs gpt-6.2-sol@medium at 75.5. HoneyBench percentile rank: gpt-6.2-astra (effort unknown, inferred for medium) 95.8.",
         "catch": "Carries an active triage flag: Sycophancy & Plausible-Output Rubber-Stamping (switch model).",
         "when_to_switch": "Swap to gpt-6.2-sol@medium (75.5, 3.8m) for a second opinion or lighter turn profile.",
         "evidence_points": [
-          "HoneyBench percentile rank: gpt-6.2-astra@max (inferred for medium) 95.8",
+          "HoneyBench percentile rank: gpt-6.2-astra (effort unknown, inferred for medium) 95.8",
           "DeepSecBench percentile rank: gpt-6.2-astra@medium 100.0 vs gpt-6.2-sol@medium 83.3",
           "BSBench v2 percentile rank: gpt-6.2-astra@max (inferred for medium) 63.5 vs gpt-6.2-sol@low (inferred for medium) 51.2",
           "Failure triage: Sycophancy & Plausible-Output Rubber-Stamping [intrinsic -> switch model]",

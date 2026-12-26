@@ -254,7 +254,8 @@ awaits validation. Each role inherits the general design cost, latency and tool-
 
 `coverage_pct` combines the benchmark weight measured at the requested effort
 (`direct_coverage_pct`) and the weight borrowed from other efforts (`inferred_coverage_pct`).
-`inferred_from` gives the measured effort per borrowed benchmark. Role eligibility requires
+`inferred_from` gives the source effort per borrowed benchmark. An `unknown` entry means
+the board omitted effort, even if Priors assigned a variant for scoring. Role eligibility requires
 50% combined coverage. New-model staging has a separate 60% threshold.
 Percentile ranks describe relative position among measured variants. A rank of 100 means
 the variant placed first, regardless of the fraction of tasks it solved.
