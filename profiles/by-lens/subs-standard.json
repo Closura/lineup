@@ -3059,10 +3059,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Gemini 4 Helium for daily work. It is far ahead on role score and key reliability benches, but you pay a small speed and price tax versus Sonnet.",
-        "why_won": "It leads 89.7 to 71.6 overall and posts blowout wins on Omniscience Non-Hallucination 94.7 vs 53.3, Briefcase 92.8 vs 63.3, and AutomationBench 92.2 vs 74.7.",
-        "catch": "Turns are slower at 3.23 minutes vs 2.42 for Sonnet, and it costs 0.70c vs 0.62c, so you will feel more wait time in tight chat loops.",
-        "when_to_switch": "Switch to Claude Sonnet 5.6 if you care more about faster, cheaper back-and-forth or to DeepSeek V4.1 Flash 1214 if the free tier matters more than the 20-point score gap.",
+        "summary": "Run Gemini 4 Helium for daily work. It is far ahead on role score and crushes the reliability-style evals, but you pay a small speed and cost tax versus Sonnet.",
+        "why_won": "It leads 89.7 to 71.6 on role score and posts blowout gaps on Omniscience Non-Hallucination 94.7 vs 53.3, Briefcase 92.8 vs 63.3, and AutomationBench 92.2 vs 74.7.",
+        "catch": "Turns are slower at 3.23 minutes and pricier at 0.70c than Sonnet's 2.42 minutes and 0.62c, so you will feel more drag in tight chat loops.",
+        "when_to_switch": "Switch to Claude Sonnet 5.6 if you care more about faster, cheaper iteration or to DeepSeek V4.1 Flash 1214 if the free tier matters and 96k compaction is enough.",
         "evidence_points": [
           "Omniscience Non-Hallucination: gemini-4-helium@high 94.7 pct vs claude-sonnet-5.6@low 53.3 pct",
           "Briefcase: gemini-4-helium@high 92.8 pct vs claude-sonnet-5.6@low 63.3 pct",
@@ -3355,10 +3355,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run DeepSeek V4.1 Flash for cheap high-volume subagents. It clears the field on automation and terminal work, but watch for occasional tool-call weirdness and English-to-Chinese flips.",
-        "why_won": "It wins the work that matters here: 81.2 on AutomationBench, 86.1 on Terminal-Bench 4.1, and a 63.8 vs 43.2 blowout on FrontierCode 2.0.",
-        "catch": "You may hit tool-call errors and rare English-to-Chinese switches, so keep routing guards around user-facing or brittle tool paths.",
-        "when_to_switch": "Pick GLM-5.3 if non-hallucination matters more than raw automation, since it posts 59.9 vs 24.2 there and still stays free.",
+        "summary": "Run DeepSeek V4.1 Flash 1214 for cheap, high-volume subagents. It wins by a wide margin on automation and terminal work, but you need to watch occasional tool-call and language-switch weirdness.",
+        "why_won": "It leads this role at 68.9 and posts big benchmark gaps: 81.2 on AutomationBench, 63.8 vs 43.2 on FrontierCode 2.0, and 86.1 vs 72.7 on Terminal-Bench 4.1.",
+        "catch": "You will feel some tool-call glitches and occasional English-to-Chinese switches, even though reports say it has fewer tool-call errors than the prior model.",
+        "when_to_switch": "Pick GLM-5.3 if hallucination control matters more than raw task throughput, since it hits 59.9 on Omniscience Non-Hallucination versus DeepSeek's 24.2.",
         "evidence_points": [
           "AutomationBench: deepseek-v4.1-flash-1214@max 81.2 pct",
           "FrontierCode 2.0: deepseek-v4.1-flash-1214@max 63.8 pct vs glm-5.3@high 43.2 pct",
