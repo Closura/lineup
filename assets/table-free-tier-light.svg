@@ -107,15 +107,15 @@
   <text x="242" y="394.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#9a6024">GLM 5.3</text>
   <rect x="306.1" y="381.5" width="36.0" height="17" rx="3" fill="#f1efe7"/>
   <text x="324.1" y="393" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#57554d">low</text>
-  <text x="480" y="388" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#161615">53.1</text>
+  <text x="480" y="388" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#161615">53.3</text>
   <text x="606" y="388" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#b45309">tie</text>
   <rect x="480" y="396" width="126" height="4" rx="2" fill="#e8e6de"/>
-  <rect x="480" y="396" width="35.1" height="4" rx="2" fill="#9a6024"/>
+  <rect x="480" y="396" width="35.5" height="4" rx="2" fill="#9a6024"/>
   <text x="720" y="387.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#161615">$0</text>
   <text x="720" y="401.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#75736b">4.1m / turn</text>
   <g transform="translate(744.0,377.0) scale(0.812)"><path fill="none" stroke="#9a6024" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M3.0 3.3h10.0L3.0 12.7h10.0"/></g>
   <text x="762" y="387.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#3f3f3a">GLM 5.3</text>
-  <text x="762" y="401.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#75736b">medium · 53.1</text>
+  <text x="762" y="401.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#75736b">medium · 53.3</text>
   <line x1="16" y1="414" x2="880" y2="414" stroke="#eeece4"/>
   <text x="20" y="435" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#161615">@3d</text>
   <text x="20" y="450" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#75736b">WebGL, CAD &amp; spatial</text>
@@ -128,14 +128,14 @@
   <rect x="367.9" y="477.5" width="44.5" height="17" rx="3" fill="#f1efe7"/>
   <text x="390.2" y="489" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#57554d">xhigh</text>
   <text x="480" y="484" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#161615">90.2</text>
-  <text x="606" y="484" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#15803d">+17.3</text>
+  <text x="606" y="484" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#15803d">+17.4</text>
   <rect x="480" y="492" width="126" height="4" rx="2" fill="#e8e6de"/>
   <rect x="480" y="492" width="107.0" height="4" rx="2" fill="#0d8a78"/>
   <text x="720" y="483.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#161615">$0</text>
   <text x="720" y="497.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#75736b">4.2m / turn</text>
   <g transform="translate(744.0,473.0) scale(0.812)"><path fill="none" stroke="#9a6024" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M3.0 3.3h10.0L3.0 12.7h10.0"/></g>
   <text x="762" y="483.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#3f3f3a">GLM 5.3</text>
-  <text x="762" y="497.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#75736b">high · 72.9</text>
+  <text x="762" y="497.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#75736b">high · 72.8</text>
   <line x1="16" y1="510" x2="880" y2="510" stroke="#eeece4"/>
   <text x="20" y="531" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#161615">@review</text>
   <text x="20" y="546" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#75736b">Adversarial code audit</text>
@@ -145,7 +145,7 @@
   <text x="325.1" y="537" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#57554d">high</text>
   <text x="480" y="532" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#161615">53.3</text>
   <rect x="480" y="540" width="126" height="4" rx="2" fill="#e8e6de"/>
-  <rect x="480" y="540" width="35.5" height="4" rx="2" fill="#9a6024"/>
+  <rect x="480" y="540" width="35.4" height="4" rx="2" fill="#9a6024"/>
   <text x="720" y="531.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#161615">$0</text>
   <text x="720" y="545.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#75736b">2.1m / turn</text>
   <text x="744" y="538" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#75736b">-</text>
