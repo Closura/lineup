@@ -3076,7 +3076,7 @@
       "layer": "A",
       "summary": "High-volume mechanical tasks, triage, classification, and fast subagents.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 75,
       "candidates": [
         {
