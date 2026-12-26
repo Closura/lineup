@@ -2,7 +2,7 @@
   "schema": "schemas/lineup.schema.json",
   "version": 1,
   "channel": "auto-recommended",
-  "snapshot_date": "2026-12-25",
+  "snapshot_date": "2026-12-26",
   "synthesis_mode": "3A",
   "lens": "free-tier",
   "label": "Free Tier ($0)",
@@ -13,7 +13,7 @@
       "summary": "Frontier reasoning, architecture, hard debugging, and high-stakes decisions.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 70,
+      "rejected_count": 67,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
@@ -23,11 +23,11 @@
           "qual_adjustment": 0.0,
           "coverage_pct": 90.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.5928,
-          "minutes_per_turn": 4.25,
+          "api_usd_per_turn": 0.5271,
+          "minutes_per_turn": 4.18,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.904,
+          "tool_error_pct": 0.838,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -42,19 +42,7 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.90% (>0.9%)"
-              ]
-            }
-          ]
+          }
         },
         {
           "model_id": "kimi-k3.2-flash",
@@ -68,7 +56,7 @@
           "minutes_per_turn": null,
           "output_tok_s": null,
           "ttft_s": null,
-          "tool_error_pct": 0.0,
+          "tool_error_pct": 0.074,
           "caution_flags": [
             "hacker-news: delayed_open_release",
             "hacker-news: openness_will_evaporate"
@@ -97,28 +85,25 @@
           ]
         },
         {
-          "model_id": "deepseek-v4.1-flash-1017",
+          "model_id": "deepseek-v4.1-flash-1214",
           "family": "deepseek",
-          "effort": "low",
-          "role_score": 58.31,
+          "effort": "max",
+          "role_score": 76.68,
           "qual_adjustment": 0.0,
-          "coverage_pct": 85.0,
+          "coverage_pct": 75.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.1022,
-          "minutes_per_turn": 6.6,
-          "output_tok_s": 252.3,
-          "ttft_s": 0.84,
-          "tool_error_pct": 0.419,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "output_tok_s": 213.0,
+          "ttft_s": 0.78,
+          "tool_error_pct": 0.344,
           "caution_flags": [
-            "hacker-news: verbose",
-            "hacker-news: expensive",
-            "hacker-news: high_latency",
-            "hacker-news: effort_regression",
-            "hacker-news: task_failure"
+            "hacker-news: tool_call_errors",
+            "hacker-news: english_to_chinese_switch"
           ],
           "providers": {
             "deepseek": {
-              "model": "deepseek-v4.1-flash-1017",
+              "model": "deepseek-v4.1-flash",
               "effort_key": "reasoning_effort"
             },
             "opencode": {
@@ -138,17 +123,7 @@
               "verdict": "mitigate_in_harness",
               "worth_mitigating": "yes",
               "matched_by": [
-                "aa-mlcr-aa=26.7 (lt 35)"
-              ]
-            },
-            {
-              "id": "long_horizon_coherence_drift",
-              "title": "Long-Horizon Autonomous Coherence Drift",
-              "classification": "harness_mitigable",
-              "verdict": "mitigate_in_harness",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "misalignmentbench=62.6 (lt 65)"
+                "aa-mlcr-aa=32.2 (lt 35)"
               ]
             }
           ]
@@ -161,11 +136,11 @@
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.8269,
+          "api_usd_per_turn": 0.9589,
           "minutes_per_turn": 6.29,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.413,
+          "tool_error_pct": 0.393,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -208,11 +183,11 @@
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.2839,
-          "minutes_per_turn": 2.14,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.413,
+          "tool_error_pct": 0.393,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -249,15 +224,14 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Gemini 4 Helium if you want the best free advisor. It wins by a wide margin on hard reasoning and code, with fast 4.25-minute turns, but you need routing guardrails for tool calls.",
-        "why_won": "It earned #1 by pairing the top role score at 87.4 with big benchmark gaps: 82.6 vs 68.1 on FrontierCode 2.0 and 91.3 vs 71.3 on HLE Diamond.",
-        "catch": "The operational catch is malformed tool calls on aggregator endpoints, so this is not a fire-and-forget pick if your stack depends on tool routing.",
-        "when_to_switch": "Switch to Kimi K3.2 Flash if tool-call cleanliness matters more than raw advisor quality, or to DeepSeek only if you can live with a much weaker 58.3 role score.",
+        "summary": "Run Gemini 4 Helium if you want the strongest free advisor. It is the clear quality leader, but you pay with a 4.18-minute turn time and a higher 0.838% tool error rate.",
+        "why_won": "It wins on raw reasoning by a lot: 82.6% on FrontierCode 2.0 and 91.3% on HLE Diamond, with a 87.4 role score vs 78.0 and 76.7.",
+        "catch": "You will feel the slower 4.18-minute turns, and its 0.838% tool error rate is much worse than Kimi's 0.074% and DeepSeek's 0.344%.",
+        "when_to_switch": "Switch to Kimi if tool reliability matters more than peak reasoning, or to DeepSeek if you want faster 213.0 tok/s output with a lower tool error rate.",
         "evidence_points": [
           "FrontierSWE v2: gemini-4-helium@xhigh 75.0 pct",
           "FrontierCode 2.0: gemini-4-helium@xhigh 82.6 pct vs kimi-k3.2-flash@max 68.1 pct",
-          "HLE Diamond: gemini-4-helium@xhigh 91.3 pct vs kimi-k3.2-flash@max 71.3 pct",
-          "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]"
+          "HLE Diamond: gemini-4-helium@xhigh 91.3 pct vs kimi-k3.2-flash@max 71.3 pct"
         ],
         "author": "llm:gpt-5.4"
       }
@@ -267,7 +241,7 @@
       "summary": "Complex multi-file implementation, refactors, and long-horizon autonomous engineering loops.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 71,
+      "rejected_count": 68,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
@@ -277,11 +251,11 @@
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.5928,
-          "minutes_per_turn": 4.25,
+          "api_usd_per_turn": 0.5271,
+          "minutes_per_turn": 4.18,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.904,
+          "tool_error_pct": 0.838,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -296,19 +270,7 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.90% (>0.9%)"
-              ]
-            }
-          ]
+          }
         },
         {
           "model_id": "kimi-k3.2-flash",
@@ -322,7 +284,7 @@
           "minutes_per_turn": null,
           "output_tok_s": null,
           "ttft_s": null,
-          "tool_error_pct": 0.0,
+          "tool_error_pct": 0.074,
           "caution_flags": [
             "hacker-news: delayed_open_release",
             "hacker-news: openness_will_evaporate"
@@ -351,6 +313,50 @@
           ]
         },
         {
+          "model_id": "deepseek-v4.1-flash-1214",
+          "family": "deepseek",
+          "effort": "max",
+          "role_score": 70.35,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 75.0,
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "output_tok_s": 213.0,
+          "ttft_s": 0.78,
+          "tool_error_pct": 0.344,
+          "caution_flags": [
+            "hacker-news: tool_call_errors",
+            "hacker-news: english_to_chinese_switch"
+          ],
+          "providers": {
+            "deepseek": {
+              "model": "deepseek-v4.1-flash",
+              "effort_key": "reasoning_effort"
+            },
+            "opencode": {
+              "model": "opencode/deepseek-v4.1-flash-free",
+              "effort_key": "variant"
+            },
+            "openrouter": {
+              "model": "deepseek/deepseek-v4.1-flash:free",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=32.2 (lt 35)"
+              ]
+            }
+          ]
+        },
+        {
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "medium",
@@ -358,11 +364,11 @@
           "qual_adjustment": 0.0,
           "coverage_pct": 90.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.8269,
+          "api_usd_per_turn": 0.9589,
           "minutes_per_turn": 6.29,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.413,
+          "tool_error_pct": 0.393,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -405,11 +411,11 @@
           "qual_adjustment": 0.0,
           "coverage_pct": 90.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.2839,
-          "minutes_per_turn": 2.14,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.413,
+          "tool_error_pct": 0.393,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -446,15 +452,14 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium for free heavy engineering work. It is far ahead on coding and autonomy, and 4.25 min turns with 228.7 tok/s feel much snappier than the rest.",
-        "why_won": "It wins by a lot where this role hurts: 82.6 vs 68.1 on FrontierCode 2.0, 96.8 vs 80.5 on AutomationBench, and 91.6 vs 73.1 on non-hallucination.",
-        "catch": "You need routing guardrails for malformed tool calls on aggregator endpoints, and it auto-compacts at 180k so very long runs still need context hygiene.",
-        "when_to_switch": "Switch to kimi-k3.2-flash if tool-call cleanliness matters more than raw capability, or if you want a 256k native window and can tolerate coherence rot risk.",
+        "summary": "Run Gemini 4 Helium if you want the strongest free heavy-coding agent. It wins by a wide margin and is fast, but its tool error rate is much higher than the other free options.",
+        "why_won": "It leads 90.9 to 80.1 on role score and posts blowout benchmark gaps: 82.6 vs 68.1 on FrontierCode 2.0, 96.8 vs 80.5 on AutomationBench.",
+        "catch": "You will feel the 0.838% tool error rate in real loops, and you need compaction at 180k to avoid long-context degradation.",
+        "when_to_switch": "Switch to Kimi K3.2 Flash if tool reliability matters more than raw coding strength, or to DeepSeek if you want 213.0 tok/s and parallel-task bias.",
         "evidence_points": [
           "FrontierCode 2.0: gemini-4-helium@xhigh 82.6 pct vs kimi-k3.2-flash@max 68.1 pct",
           "Omniscience Non-Hallucination: gemini-4-helium@xhigh 91.6 pct vs kimi-k3.2-flash@max 73.1 pct",
-          "AutomationBench: gemini-4-helium@xhigh 96.8 pct vs kimi-k3.2-flash@max 80.5 pct",
-          "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]"
+          "AutomationBench: gemini-4-helium@xhigh 96.8 pct vs kimi-k3.2-flash@max 80.5 pct"
         ],
         "author": "llm:gpt-5.4"
       }
@@ -474,11 +479,11 @@
           "qual_adjustment": 0.0,
           "coverage_pct": 70.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.5375,
+          "api_usd_per_turn": 0.6233,
           "minutes_per_turn": 4.09,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.413,
+          "tool_error_pct": 0.393,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -521,11 +526,11 @@
           "qual_adjustment": 0.0,
           "coverage_pct": 70.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.8269,
+          "api_usd_per_turn": 0.9589,
           "minutes_per_turn": 6.29,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.413,
+          "tool_error_pct": 0.393,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -568,11 +573,11 @@
           "qual_adjustment": 0.0,
           "coverage_pct": 70.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.2839,
-          "minutes_per_turn": 2.14,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.413,
+          "tool_error_pct": 0.393,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -609,10 +614,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run glm-5.3 if you need a free orchestrator now. It wins on BS detection and steerability, but you will need prompt and harness guardrails for delegation and long-context drift.",
-        "why_won": "It earned #1 here by posting 86.6 on BSBench v2, plus 30.9 on Agent Steerability and 25.9 on FrontierMemory.",
-        "catch": "You will feel cross-family delegation friction, prompt hoarding, and long-context coherence rot; the 4.09-minute turns also cap how much orchestration you can do interactively.",
-        "when_to_switch": "Switch when your runs depend on clean cross-family worker handoffs or sustained context past its 96k auto-compact point, because those are the failure modes you will keep patching.",
+        "summary": "Run GLM-5.3 if you need a free orchestrator now. It wins on BS detection and steerability, but you will need prompt guardrails for delegation and harness guardrails as context gets long.",
+        "why_won": "It earned #1 on the free tier with 86.6% BSBench v2, plus 30.9% Agent Steerability and 25.9% FrontierMemory.",
+        "catch": "You will feel prompt hoarding on cross-family handoffs, and long runs need harness compaction before the 96k auto-compact point inside its 128k window.",
+        "when_to_switch": "Switch when cross-family delegation quality matters more than free access, or when your turns regularly push past 4.09 minutes and long-context coherence starts to rot.",
         "evidence_points": [
           "BSBench v2: glm-5.3@low 86.6 pct",
           "Agent Steerability: glm-5.3@low 30.9 pct",
@@ -627,7 +632,7 @@
       "summary": "Fast, reliable everyday coding, Q&A, and interactive tool use.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 75,
+      "rejected_count": 73,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
@@ -637,11 +642,11 @@
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.4093,
-          "minutes_per_turn": 3.28,
+          "api_usd_per_turn": 0.364,
+          "minutes_per_turn": 3.23,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.904,
+          "tool_error_pct": 0.838,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -656,19 +661,7 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.90% (>0.9%)"
-              ]
-            }
-          ]
+          }
         },
         {
           "model_id": "kimi-k3.2-flash",
@@ -682,7 +675,7 @@
           "minutes_per_turn": null,
           "output_tok_s": null,
           "ttft_s": null,
-          "tool_error_pct": 0.0,
+          "tool_error_pct": 0.074,
           "caution_flags": [
             "hacker-news: delayed_open_release",
             "hacker-news: openness_will_evaporate"
@@ -699,6 +692,38 @@
           }
         },
         {
+          "model_id": "deepseek-v4.1-flash-1214",
+          "family": "deepseek",
+          "effort": "max",
+          "role_score": 69.15,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "output_tok_s": 213.0,
+          "ttft_s": 0.78,
+          "tool_error_pct": 0.344,
+          "caution_flags": [
+            "hacker-news: tool_call_errors",
+            "hacker-news: english_to_chinese_switch"
+          ],
+          "providers": {
+            "deepseek": {
+              "model": "deepseek-v4.1-flash",
+              "effort_key": "reasoning_effort"
+            },
+            "opencode": {
+              "model": "opencode/deepseek-v4.1-flash-free",
+              "effort_key": "variant"
+            },
+            "openrouter": {
+              "model": "deepseek/deepseek-v4.1-flash:free",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
@@ -706,11 +731,11 @@
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.2839,
-          "minutes_per_turn": 2.14,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.413,
+          "tool_error_pct": 0.393,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -725,15 +750,14 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium on free tier. It is far ahead on daily work quality and still fast, with the main catch being occasional malformed tool calls on some aggregator routes.",
-        "why_won": "It wins by real margins, 94.7 vs 73.1 on Omniscience Non-Hallucination, 92.2 vs 80.5 on AutomationBench, and 78.9 vs 68.1 on FrontierCode 2.0.",
-        "catch": "You may hit malformed tool calls on aggregator endpoints, so route carefully; it also compacts at 180k context.",
-        "when_to_switch": "Switch to kimi-k3.2-flash if you need cleaner tool calling or Briefcase-style work, where it leads 98.0 vs 92.8.",
+        "summary": "Run Gemini 4 Helium on free tier. It is far ahead on daily work quality and still fast, but you need to compact around 180k context to keep it from getting mushy.",
+        "why_won": "It wins by real margins, not noise: 94.7 vs 73.1 on Omniscience Non-Hallucination, 92.2 vs 80.5 on AutomationBench, and 78.9 vs 68.1 on FrontierCode 2.0.",
+        "catch": "Tool errors are the tax here at 0.838%, much worse than Kimi's 0.074%, so if your workflow is tool-call heavy you will feel more retries and cleanup.",
+        "when_to_switch": "Switch to Kimi K3.2 Flash if tool reliability matters more than raw answer quality, or if Briefcase-style work is your bottleneck since it posts 98.0 vs Gemini's 92.8.",
         "evidence_points": [
           "Omniscience Non-Hallucination: gemini-4-helium@high 94.7 pct vs kimi-k3.2-flash@max 73.1 pct",
           "AutomationBench: gemini-4-helium@high 92.2 pct vs kimi-k3.2-flash@max 80.5 pct",
-          "FrontierCode 2.0: gemini-4-helium@high 78.9 pct vs kimi-k3.2-flash@max 68.1 pct",
-          "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]"
+          "FrontierCode 2.0: gemini-4-helium@high 78.9 pct vs kimi-k3.2-flash@max 68.1 pct"
         ],
         "author": "llm:gpt-5.4"
       }
@@ -743,7 +767,7 @@
       "summary": "High-volume mechanical tasks, triage, classification, and fast subagents.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 75,
+      "rejected_count": 73,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
@@ -753,11 +777,11 @@
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.4093,
-          "minutes_per_turn": 3.28,
+          "api_usd_per_turn": 0.364,
+          "minutes_per_turn": 3.23,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.904,
+          "tool_error_pct": 0.838,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -772,19 +796,7 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.90% (>0.9%)"
-              ]
-            }
-          ]
+          }
         },
         {
           "model_id": "kimi-k3.2-flash",
@@ -798,7 +810,7 @@
           "minutes_per_turn": null,
           "output_tok_s": null,
           "ttft_s": null,
-          "tool_error_pct": 0.0,
+          "tool_error_pct": 0.074,
           "caution_flags": [
             "hacker-news: delayed_open_release",
             "hacker-news: openness_will_evaporate"
@@ -815,6 +827,38 @@
           }
         },
         {
+          "model_id": "deepseek-v4.1-flash-1214",
+          "family": "deepseek",
+          "effort": "max",
+          "role_score": 68.9,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "output_tok_s": 213.0,
+          "ttft_s": 0.78,
+          "tool_error_pct": 0.344,
+          "caution_flags": [
+            "hacker-news: tool_call_errors",
+            "hacker-news: english_to_chinese_switch"
+          ],
+          "providers": {
+            "deepseek": {
+              "model": "deepseek-v4.1-flash",
+              "effort_key": "reasoning_effort"
+            },
+            "opencode": {
+              "model": "opencode/deepseek-v4.1-flash-free",
+              "effort_key": "variant"
+            },
+            "openrouter": {
+              "model": "deepseek/deepseek-v4.1-flash:free",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
@@ -822,11 +866,11 @@
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.2839,
-          "minutes_per_turn": 2.14,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.413,
+          "tool_error_pct": 0.393,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -841,15 +885,14 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium for free small-task fleets. It wins by a wide margin on role score and benchmark spread, with very fast 228.7 tok/s output, but you need routing guardrails for tool calls.",
-        "why_won": "It leads 87.9 to 78.4 on role score and posts big benchmark gaps: 78.9 vs 68.1 on FrontierCode 2.0, 94.7 vs 73.1 on Non-Hallucination, 92.2 vs 80.5 on AutomationBench.",
-        "catch": "You will feel malformed tool calls on aggregator endpoints, so this only stays painless if your routing layer mitigates that failure mode.",
-        "when_to_switch": "Switch to kimi-k3.2-flash if tool-call cleanliness matters more than raw lead, since it shows 0.0% tool errors and keeps full coverage at $0.",
+        "summary": "Run Gemini 4 Helium if you want the best free small-agent default. It wins by a wide score margin and is also the only option here with known fast turns and 228.7 tok/s output.",
+        "why_won": "It leads 87.9 to 78.4, with big benchmark gaps: 78.9 vs 68.1 on FrontierCode 2.0, 94.7 vs 73.1 on Non-Hallucination, and 92.2 vs 80.5 on AutomationBench.",
+        "catch": "Tool errors are the real tax: 0.838% here versus 0.074% on Kimi, so if your workflow is tool-call heavy you will feel more retries and guardrail work.",
+        "when_to_switch": "Switch to Kimi K3.2 Flash when tool-call reliability matters more than raw model quality, or to DeepSeek if you need a 256k or 128k native window instead of Helium's 180k compact point.",
         "evidence_points": [
           "FrontierCode 2.0: gemini-4-helium@high 78.9 pct vs kimi-k3.2-flash@max 68.1 pct",
           "Omniscience Non-Hallucination: gemini-4-helium@high 94.7 pct vs kimi-k3.2-flash@max 73.1 pct",
-          "AutomationBench: gemini-4-helium@high 92.2 pct vs kimi-k3.2-flash@max 80.5 pct",
-          "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]"
+          "AutomationBench: gemini-4-helium@high 92.2 pct vs kimi-k3.2-flash@max 80.5 pct"
         ],
         "author": "llm:gpt-5.4"
       }
@@ -865,15 +908,15 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "low",
-          "role_score": 53.25,
+          "role_score": 53.11,
           "qual_adjustment": 0.0,
           "coverage_pct": 90.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.5375,
+          "api_usd_per_turn": 0.6233,
           "minutes_per_turn": 4.09,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.413,
+          "tool_error_pct": 0.393,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -890,15 +933,15 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "medium",
-          "role_score": 53.25,
+          "role_score": 53.11,
           "qual_adjustment": 0.0,
           "coverage_pct": 90.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.8269,
+          "api_usd_per_turn": 0.9589,
           "minutes_per_turn": 6.29,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.413,
+          "tool_error_pct": 0.393,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -915,15 +958,15 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 53.25,
+          "role_score": 53.11,
           "qual_adjustment": 0.0,
           "coverage_pct": 90.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.2839,
-          "minutes_per_turn": 2.14,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.413,
+          "tool_error_pct": 0.393,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -938,10 +981,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run GLM-5.3 if you need free design help that still ships usable UI. It is fast enough to iterate, handles long context, and its design scores are not close.",
-        "why_won": "It cleared the field on the supplied design set with 73.0% WebDev Arena, 90.5% Design Anti-Slop, and 32.3% Frontier Design at $0.",
-        "catch": "You still live inside a 4.09-minute turn budget, and auto-compaction starts at 96k tokens, so very long design threads will eventually get squeezed.",
-        "when_to_switch": "Switch only when free is no longer the constraint and you need a paid model with better fit for your exact workflow, since no free runner-up is supplied here.",
+        "summary": "Run glm-5.3 if you need free design help that still ships usable UI code fast. It wins on web and anti-slop design work, with a real 128k window and quick output.",
+        "why_won": "It earned #1 by posting 73.0% on WebDev Arena and 90.5% on Design Anti-Slop while staying free and fast at 93.5 tok/s.",
+        "catch": "You only get about 4.09 minutes per turn, so long design-debug loops can hit the wall even with the 128k context.",
+        "when_to_switch": "Switch when your design sessions regularly run past 4.09 minutes per turn or you need a stronger paid option for deeper multi-step UI iteration.",
         "evidence_points": [
           "WebDev Arena: glm-5.3@low 73.0 pct",
           "Design Anti-Slop: glm-5.3@low 90.5 pct",
@@ -981,11 +1024,11 @@
           "qual_adjustment": 0.0,
           "coverage_pct": 50.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.5928,
-          "minutes_per_turn": 4.25,
+          "api_usd_per_turn": 0.5271,
+          "minutes_per_turn": 4.18,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.904,
+          "tool_error_pct": 0.838,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -1000,19 +1043,7 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.90% (>0.9%)"
-              ]
-            }
-          ]
+          }
         },
         {
           "model_id": "glm-5.3",
@@ -1022,11 +1053,11 @@
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.2839,
-          "minutes_per_turn": 2.14,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.413,
+          "tool_error_pct": 0.393,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1041,14 +1072,13 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Gemini 4 Helium if you want the best free writing quality by a wide margin. You trade for longer turns and a routing quirk on some aggregator tool paths.",
-        "why_won": "It wins on writing by a blowout: 61.5% vs 7.7% on Workability Writing and 97.5% vs 84.7% on Creative Writing Arena.",
-        "catch": "You will feel the slower 4.25-minute turns, and some aggregator endpoints can emit malformed tool calls unless you route around it.",
-        "when_to_switch": "Switch to GLM-5.3 when turnaround matters more than prose quality, since it cuts turns to 2.14 minutes and has lower tool error at 0.413%.",
+        "summary": "Run Gemini 4 Helium if you want the best free writing quality. It is much stronger than GLM-5.3, but you only get 50% coverage and longer 4.18-minute turns.",
+        "why_won": "It wins by a mile on writing quality: 61.5% vs 7.7% on Workability Writing and 97.5% vs 84.7% on Creative Writing Arena.",
+        "catch": "You will feel the 50% coverage cap and slower 4.18-minute turns, so this is not the free option for every request path.",
+        "when_to_switch": "Switch to GLM-5.3 when you need full 100% free-tier coverage, faster 2.15-minute turns, or lower tool error at 0.393% vs 0.838%.",
         "evidence_points": [
           "Workability Writing: gemini-4-helium@xhigh 61.5 pct vs glm-5.3@high 7.7 pct",
           "Creative Writing Arena: gemini-4-helium@xhigh 97.5 pct vs glm-5.3@high 84.7 pct",
-          "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]",
           "Turn latency: gemini-4-helium@xhigh 4.2m vs glm-5.3@high 2.1m"
         ],
         "author": "llm:gpt-5.4"
@@ -1069,11 +1099,11 @@
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.2839,
-          "minutes_per_turn": 2.14,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.413,
+          "tool_error_pct": 0.393,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1089,10 +1119,10 @@
       ],
       "cross_family": true,
       "interpretation": {
-        "summary": "Run GLM-5.3 if you need free review that actually pushes back. It wins on BS detection and security review, with fast 2.14-minute turns and a 128k window.",
-        "why_won": "It earned #1 by posting 86.6% on BSBench v2, plus 43.2% on FrontierCode 2.0 and 40.5% on DeepSecBench.",
-        "catch": "Coverage is 80%, so expect gaps, and the 96k auto-compact point can bite on very long review threads before the 128k window does.",
-        "when_to_switch": "Switch when you need broader than 80% role coverage or your review flow regularly runs past the 96k auto-compact point.",
+        "summary": "Run GLM-5.3 if you need free review that actually pushes back. It is fast enough at 2.15 min turns and unusually strong on BS detection, code review, and security checks.",
+        "why_won": "It earned #1 here on free tier by pairing 86.6% on BSBench v2 with 43.2% on FrontierCode 2.0 and 40.5% on DeepSecBench.",
+        "catch": "You only get 80% role coverage, so expect gaps outside core review work even if the model itself is quick and cheap.",
+        "when_to_switch": "Switch when you need broader than 80% review coverage or a different family for edge cases this single free option does not cover.",
         "evidence_points": [
           "BSBench v2: glm-5.3@high 86.6 pct",
           "FrontierCode 2.0: glm-5.3@high 43.2 pct",
@@ -1106,7 +1136,7 @@
       "summary": "Financial analysis, spreadsheet/briefcase workflows, and low-hallucination reasoning.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 72,
+      "rejected_count": 70,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
@@ -1116,11 +1146,11 @@
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.5928,
-          "minutes_per_turn": 4.25,
+          "api_usd_per_turn": 0.5271,
+          "minutes_per_turn": 4.18,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.904,
+          "tool_error_pct": 0.838,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -1135,19 +1165,7 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.90% (>0.9%)"
-              ]
-            }
-          ]
+          }
         },
         {
           "model_id": "kimi-k3.2-flash",
@@ -1161,7 +1179,7 @@
           "minutes_per_turn": null,
           "output_tok_s": null,
           "ttft_s": null,
-          "tool_error_pct": 0.0,
+          "tool_error_pct": 0.074,
           "caution_flags": [
             "hacker-news: delayed_open_release",
             "hacker-news: openness_will_evaporate"
@@ -1197,11 +1215,11 @@
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.2839,
-          "minutes_per_turn": 2.14,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.413,
+          "tool_error_pct": 0.393,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1225,18 +1243,61 @@
               ]
             }
           ]
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1214",
+          "family": "deepseek",
+          "effort": "max",
+          "role_score": 66.57,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 85.0,
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "output_tok_s": 213.0,
+          "ttft_s": 0.78,
+          "tool_error_pct": 0.344,
+          "caution_flags": [
+            "hacker-news: tool_call_errors",
+            "hacker-news: english_to_chinese_switch"
+          ],
+          "providers": {
+            "deepseek": {
+              "model": "deepseek-v4.1-flash",
+              "effort_key": "reasoning_effort"
+            },
+            "opencode": {
+              "model": "opencode/deepseek-v4.1-flash-free",
+              "effort_key": "variant"
+            },
+            "openrouter": {
+              "model": "deepseek/deepseek-v4.1-flash:free",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "context_rot_and_price_cliff",
+              "title": "Long-Context Coherence Rot & Billing Cliff",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "aa-mlcr-aa=32.2 (lt 35)"
+              ]
+            }
+          ]
         }
       ],
       "interpretation": {
-        "summary": "Run Gemini 4 Helium on free tier for finance work. It is far ahead on finance, non-hallucination, and automation, but you pay with slower 4.25-minute turns and routing cleanup.",
-        "why_won": "It earned #1 by posting 82.1% on Vals Finance, 91.6% on Omniscience Non-Hallucination, and 96.8% on AutomationBench, with the best 91.5 role score.",
-        "catch": "You will feel the latency: 4.25 minutes per turn, plus malformed tool calls on aggregator endpoints unless you handle routing carefully.",
-        "when_to_switch": "Switch to GLM 5.3 if turnaround matters more than top accuracy, or to Kimi K3.2 Flash if you need a 256k native window and can manage long-context coherence rot.",
+        "summary": "Run Gemini 4 Helium on free tier. It is far ahead for finance work and still fast enough; the trade-off is a higher 0.838% tool error rate than the other free options.",
+        "why_won": "It wins where finance teams get burned: 82.1% on Vals Finance, 91.6% on Omniscience Non-Hallucination, and 96.8% on AutomationBench.",
+        "catch": "You will feel the higher tool error rate at 0.838%, so wire retries and compact before its 180k auto-compact point on long spreadsheet-heavy threads.",
+        "when_to_switch": "Switch to Kimi K3.2 Flash if tool-call reliability matters more than raw finance quality, or to GLM-5.3 if you need quicker 2.15-minute turns over Helium's 4.18.",
         "evidence_points": [
           "Vals Finance: gemini-4-helium@xhigh 82.1 pct",
           "Omniscience Non-Hallucination: gemini-4-helium@xhigh 91.6 pct vs kimi-k3.2-flash@max 73.1 pct",
-          "AutomationBench: gemini-4-helium@xhigh 96.8 pct vs kimi-k3.2-flash@max 80.5 pct",
-          "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]"
+          "AutomationBench: gemini-4-helium@xhigh 96.8 pct vs kimi-k3.2-flash@max 80.5 pct"
         ],
         "author": "llm:gpt-5.4"
       }
@@ -1256,11 +1317,11 @@
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.5375,
+          "api_usd_per_turn": 0.6233,
           "minutes_per_turn": 4.09,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.413,
+          "tool_error_pct": 0.393,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1275,10 +1336,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run glm-5.3 if you need a free SRE agent that can actually work the terminal. It wins the ops-heavy checks cleanly and stays fast enough for live incident loops.",
-        "why_won": "It earned #1 by posting 57.9% on Vals SREBench and 68.5% on Terminal-Bench 4.1, with 4.09-minute turns at $0.",
-        "catch": "Security depth is the softer spot: DeepSecBench is 40.5%, so expect more verification on hardening and security-sensitive changes.",
-        "when_to_switch": "Switch when security hardening matters more than terminal throughput, or when 4.09-minute turns and the 96k auto-compact point start slowing long incidents.",
+        "summary": "Run glm-5.3 if you need free SRE coverage with real terminal speed. You get broad incident and ops capability, but security depth is only mid-pack by the numbers here.",
+        "why_won": "It clears the full SRE set at $0 and pairs 57.9% on Vals SREBench with 68.5% on Terminal-Bench 4.1, so it is the practical free default.",
+        "catch": "DeepSecBench is 40.5%, so hard security and exploit-heavy work will feel less reliable than its incident and terminal numbers suggest.",
+        "when_to_switch": "Switch when security hardening is the main job or when 4.09-minute turns are too slow for your incident loop.",
         "evidence_points": [
           "Vals SREBench: glm-5.3@low 57.9 pct",
           "Terminal-Bench 4.1: glm-5.3@low 68.5 pct",
@@ -1302,11 +1363,11 @@
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.2823,
-          "minutes_per_turn": 2.43,
+          "api_usd_per_turn": 0.251,
+          "minutes_per_turn": 2.39,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.904,
+          "tool_error_pct": 0.838,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -1321,19 +1382,7 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.90% (>0.9%)"
-              ]
-            }
-          ]
+          }
         },
         {
           "model_id": "deepseek-v4.1-flash-1017",
@@ -1343,11 +1392,11 @@
           "qual_adjustment": 0.0,
           "coverage_pct": 65.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.1022,
-          "minutes_per_turn": 6.6,
+          "api_usd_per_turn": 0.1069,
+          "minutes_per_turn": 6.64,
           "output_tok_s": 252.3,
           "ttft_s": 0.84,
-          "tool_error_pct": 0.419,
+          "tool_error_pct": 0.399,
           "caution_flags": [
             "hacker-news: verbose",
             "hacker-news: expensive",
@@ -1378,11 +1427,11 @@
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.3916,
-          "minutes_per_turn": 5.81,
+          "api_usd_per_turn": 0.257,
+          "minutes_per_turn": 5.76,
           "output_tok_s": 60.0,
           "ttft_s": 2.06,
-          "tool_error_pct": 0.608,
+          "tool_error_pct": 0.583,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1397,15 +1446,14 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Gemini 4 Helium. It is the only free vision pick that is actually strong here, with far better visual and PDF coverage plus much faster turns than the other $0 options.",
-        "why_won": "It wins on role score at 76.9 and crushes the cited vision tests: 83.0 on Chartography, 81.1 vs 21.6 on Multimodal Knowledge, and 72.4 vs 30.2 on GDP-PDF.",
-        "catch": "You will feel malformed tool calls on aggregator endpoints, so route around that, and compact before 180k context to avoid quality drift.",
-        "when_to_switch": "Switch only if your stack cannot mitigate Gemini routing issues; then take GLM for broader 80% coverage, or DeepSeek if lower tool error matters more than vision quality.",
+        "summary": "Run Gemini 4 Helium on free tier for vision work. It is not close here: far better role score and benchmark coverage, with much shorter turns than the other free options.",
+        "why_won": "It wins by a mile on vision evals: 83.0 on Chartography, 81.1 vs 21.6 on Multimodal Knowledge, and 72.4 vs 30.2 on GDP-PDF.",
+        "catch": "Tool errors are highest here at 0.838%, so if your flow depends on repeated tool calls, you will feel more retries even though the model itself is much faster.",
+        "when_to_switch": "Switch to GLM-5.3 Flash if you need broader coverage at 80% vs DeepSeek's 65%, or to DeepSeek if lower tool error matters more than raw vision quality.",
         "evidence_points": [
           "Chartography: gemini-4-helium@medium 83.0 pct",
           "Multimodal Knowledge: gemini-4-helium@medium 81.1 pct vs deepseek-v4.1-flash-1017@low 21.6 pct",
           "GDP-PDF: gemini-4-helium@medium 72.4 pct vs deepseek-v4.1-flash-1017@low 30.2 pct",
-          "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]",
           "Turn latency: gemini-4-helium@medium 2.4m vs deepseek-v4.1-flash-1017@low 6.6m"
         ],
         "author": "llm:gpt-5.4"
@@ -2028,10 +2076,10 @@
       "open_weights": false,
       "aa_score": 50.51,
       "coverage_pct": 76.2,
-      "tool_error_pct": 3.005,
+      "tool_error_pct": 2.979,
       "status": "quarantined",
       "quarantine_reasons": [
-        "tool_error 3.00% > 1.5%"
+        "tool_error 2.98% > 1.5%"
       ]
     },
     {
@@ -2057,7 +2105,7 @@
       "open_weights": false,
       "aa_score": 43.39,
       "coverage_pct": 40.5,
-      "tool_error_pct": 0.631,
+      "tool_error_pct": 0.517,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 40.5% < 60%"
@@ -2086,7 +2134,7 @@
       "open_weights": true,
       "aa_score": 37.17,
       "coverage_pct": 52.4,
-      "tool_error_pct": 0.533,
+      "tool_error_pct": 0.472,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 52.4% < 60%"
@@ -2100,7 +2148,7 @@
       "open_weights": true,
       "aa_score": 36.74,
       "coverage_pct": 42.9,
-      "tool_error_pct": 0.773,
+      "tool_error_pct": 0.507,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 42.9% < 60%"
@@ -2129,11 +2177,11 @@
       "open_weights": true,
       "aa_score": 33.52,
       "coverage_pct": 33.3,
-      "tool_error_pct": 1.702,
+      "tool_error_pct": 2.665,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 33.3% < 60%",
-        "tool_error 1.70% > 1.5%"
+        "tool_error 2.67% > 1.5%"
       ]
     },
     {
@@ -2144,7 +2192,7 @@
       "open_weights": true,
       "aa_score": 30.96,
       "coverage_pct": 28.6,
-      "tool_error_pct": 0.423,
+      "tool_error_pct": 0.307,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 28.6% < 60%"
@@ -2188,11 +2236,11 @@
       "open_weights": true,
       "aa_score": 29.06,
       "coverage_pct": 47.6,
-      "tool_error_pct": 3.895,
+      "tool_error_pct": 3.717,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 47.6% < 60%",
-        "tool_error 3.90% > 1.5%"
+        "tool_error 3.72% > 1.5%"
       ]
     },
     {
@@ -2218,7 +2266,7 @@
       "open_weights": true,
       "aa_score": 27.88,
       "coverage_pct": 57.1,
-      "tool_error_pct": 0.135,
+      "tool_error_pct": 0.068,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 57.1% < 60%"
@@ -2232,7 +2280,7 @@
       "open_weights": true,
       "aa_score": 24.88,
       "coverage_pct": 40.5,
-      "tool_error_pct": 0.649,
+      "tool_error_pct": 0.802,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 40.5% < 60%"
