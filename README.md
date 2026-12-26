@@ -46,7 +46,7 @@
 ## Current Lineup
 
 <!-- LINEUP:AUTOGEN:START -->
-> Snapshot `2026-12-24` · Channel `auto-recommended` · 12 roles · 5 lenses · 29 dossiers
+> Snapshot `2026-12-26` · Channel `auto-recommended` · 12 roles · 5 lenses · 29 dossiers
 
 ### Standard Developer Subscriptions (`subs-standard`)
 
@@ -118,17 +118,17 @@
 <details>
 <summary><strong>Analyst Notes</strong> (why #1 won, practical catches, and when to switch)</summary>
 
-- **`@advisor`:** Run Claude Opus 5.6 for top-end advisor work. It leads on role score at 98.1 and is far cheaper at 3.10c, but you will hit occasional false safety refusals and an 8.37-minute turn is still long.
-- **`@heavy`:** Run Claude Opus 5.6 for heavy coding loops. It wins on raw implementation quality, but you will pay with safety refusals and you must keep context below the 160k compaction line.
-- **`@orchestrator`:** Run Gemini 4 Neon for orchestration if you need full coverage and top role score. It wins by a hair, but you are buying longer turns, higher cost, and long-context cliff management.
-- **`@daily`:** Run Gemini 4 Helium if you want the best daily driver and can tolerate slower 3.16-minute turns. It wins by a mile on reliability-style evals, but Sonnet 5.6 feels snappier and cheaper.
-- **`@design`:** Run GPT-6.3 Astra for design work if you want the best visual judgment and image-to-code output. You pay more than the others and only get 75% coverage, but the quality gap is not subtle.
-- **`@vision`:** Run GPT-6.3 Astra for vision when you need the best screenshot, PDF, chart, and schematic reads. It wins hard on core visual benchmarks, but you pay more and its non-hallucination gap is real.
+- **`@advisor`:** Run Claude Opus 5.6 for advisor work. It leads on role score at 98.1 and is far cheaper than GPT-6.2 Astra, but you will hit safety refusals and need context discipline past 160k.
+- **`@heavy`:** Run Claude Opus 5.6 if you want the strongest heavy coding loop. It wins on raw implementation quality, but Gemini 4 Neon is close and cleaner on hallucination control.
+- **`@orchestrator`:** Run Claude Opus 5.6 first for orchestration. It wins on role score at 87.6 and is much cheaper at 2.00c, but you will hit safety refusals and weaker BS detection than Gemini 4 Neon.
+- **`@daily`:** Run Gemini 4 Helium for daily work. It wins by a wide margin on this lens, but you pay with slower turns and a higher tool error rate than Sonnet or DeepSeek.
+- **`@design`:** Run GPT-6.3 Astra for design work if you care about output quality first. It is far ahead on design benchmarks, but you pay more and only get 75% coverage under this subscription lens.
+- **`@vision`:** Run GPT-6.3 Astra for vision when PDFs, charts, and screenshot reads matter most. It wins the hard visual evals by double digits, but you pay more and its coherence can wobble.
 
 </details>
 
 <details>
-<summary><strong>Staging Queue</strong> (14 recent releases held below 60% coverage or tool-error gate)</summary>
+<summary><strong>Staging Queue</strong> (16 recent releases held below 60% coverage or tool-error gate)</summary>
 
 <p>
   <picture>

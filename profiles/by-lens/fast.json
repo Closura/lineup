@@ -2,7 +2,7 @@
   "schema": "schemas/lineup.schema.json",
   "version": 1,
   "channel": "auto-recommended",
-  "snapshot_date": "2026-12-24",
+  "snapshot_date": "2026-12-26",
   "synthesis_mode": "3A",
   "lens": "fast",
   "label": "Fast (Low Latency)",
@@ -13,117 +13,21 @@
       "summary": "Frontier reasoning, architecture, hard debugging, and high-stakes decisions.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 62,
+      "rejected_count": 63,
       "candidates": [
-        {
-          "model_id": "claude-opus-5.6",
-          "family": "claude",
-          "effort": "low",
-          "role_score": 95.22,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 75.0,
-          "effective_cents_per_turn": 74.1078,
-          "api_usd_per_turn": 0.7411,
-          "minutes_per_turn": 3.89,
-          "output_tok_s": 126.8,
-          "ttft_s": 9.15,
-          "tool_error_pct": 0.438,
-          "caution_flags": [
-            "hacker-news: nerfed_version",
-            "hacker-news: bad_press",
-            "hacker-news: catastrophic_potential",
-            "hacker-news: without_safeguards",
-            "simon-willison: benchmark_hype_gap",
-            "simon-willison: usage_restrictions",
-            "simon-willison: lead_balloon",
-            "simon-willison: mitigation_policy",
-            "hacker-news: false_positives",
-            "hacker-news: refusals",
-            "hacker-news: unusable",
-            "hacker-news: blocked_research",
-            "hacker-news: long_running_tasks",
-            "simon-willison: code_execution",
-            "simon-willison: malicious_filename"
-          ],
-          "providers": {
-            "anthropic": {
-              "model": "claude-opus-5-6",
-              "effort_key": "effort"
-            },
-            "openrouter": {
-              "model": "anthropic/claude-opus-5.6",
-              "effort_key": "reasoning.effort"
-            },
-            "bedrock": {
-              "model": "anthropic.claude-opus-5-6-v1:0",
-              "effort_key": "effort"
-            },
-            "vertex": {
-              "model": "claude-opus-5-6",
-              "effort_key": "effort"
-            }
-          },
-          "failure_triage": [
-            {
-              "id": "false_positive_refusals",
-              "title": "False-Positive Safety Refusals",
-              "classification": "intrinsic",
-              "verdict": "switch_model",
-              "worth_mitigating": "no",
-              "matched_by": [
-                "caution_flag:refusal",
-                "caution_flag:false_positive",
-                "caution_flag:usage_restrictions",
-                "caution_flag:blocked_research"
-              ]
-            },
-            {
-              "id": "context_rot_and_price_cliff",
-              "title": "Long-Context Coherence Rot & Billing Cliff",
-              "classification": "harness_mitigable",
-              "verdict": "mitigate_in_harness",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "context_cliff=200k"
-              ]
-            },
-            {
-              "id": "long_horizon_coherence_drift",
-              "title": "Long-Horizon Autonomous Coherence Drift",
-              "classification": "harness_mitigable",
-              "verdict": "mitigate_in_harness",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "caution_flag:long_running_tasks"
-              ]
-            },
-            {
-              "id": "benchmark_hype_gap",
-              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
-              "classification": "harness_mitigable",
-              "verdict": "monitor",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "caution_flag:benchmark_hype_gap",
-                "caution_flag:nerfed_version",
-                "caution_flag:bad_press"
-              ]
-            }
-          ]
-        },
         {
           "model_id": "gpt-6.3-astra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 88.17,
+          "role_score": 88.15,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
-          "effective_cents_per_turn": 108.1617,
-          "api_usd_per_turn": 1.0816,
+          "effective_cents_per_turn": 108.4242,
+          "api_usd_per_turn": 1.0842,
           "minutes_per_turn": 3.65,
-          "output_tok_s": 52.8,
-          "ttft_s": 2.22,
-          "tool_error_pct": 0.575,
+          "output_tok_s": 50.5,
+          "ttft_s": 2.15,
+          "tool_error_pct": 0.639,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -176,15 +80,15 @@
           "model_id": "gpt-6.2-astra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 87.52,
+          "role_score": 87.42,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
-          "effective_cents_per_turn": 75.4181,
-          "api_usd_per_turn": 0.7542,
+          "effective_cents_per_turn": 74.3791,
+          "api_usd_per_turn": 0.7438,
           "minutes_per_turn": 2.87,
-          "output_tok_s": 61.2,
-          "ttft_s": 2.44,
-          "tool_error_pct": 0.171,
+          "output_tok_s": 57.9,
+          "ttft_s": 2.22,
+          "tool_error_pct": 0.213,
           "caution_flags": [
             "hacker-news: bad_experience",
             "hacker-news: coherent_english_problems",
@@ -245,15 +149,15 @@
           "model_id": "gemini-4-helium",
           "family": "gemini",
           "effort": "high",
-          "role_score": 83.3,
+          "role_score": 83.34,
           "qual_adjustment": 0.0,
           "coverage_pct": 90.0,
-          "effective_cents_per_turn": 39.5,
-          "api_usd_per_turn": 0.395,
-          "minutes_per_turn": 3.16,
-          "output_tok_s": 237.8,
-          "ttft_s": 2.93,
-          "tool_error_pct": 0.934,
+          "effective_cents_per_turn": 36.4,
+          "api_usd_per_turn": 0.364,
+          "minutes_per_turn": 3.23,
+          "output_tok_s": 228.7,
+          "ttft_s": 2.78,
+          "tool_error_pct": 0.798,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -268,33 +172,21 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.93% (>0.9%)"
-              ]
-            }
-          ]
+          }
         },
         {
           "model_id": "claude-sonnet-5.6",
           "family": "claude",
           "effort": "low",
-          "role_score": 80.76,
+          "role_score": 80.7,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
-          "effective_cents_per_turn": 22.5867,
-          "api_usd_per_turn": 0.2259,
-          "minutes_per_turn": 2.02,
+          "effective_cents_per_turn": 26.1998,
+          "api_usd_per_turn": 0.262,
+          "minutes_per_turn": 2.42,
           "output_tok_s": 169.5,
-          "ttft_s": 6.98,
-          "tool_error_pct": 0.634,
+          "ttft_s": 6.47,
+          "tool_error_pct": 0.484,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -360,15 +252,15 @@
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "low",
-          "role_score": 71.63,
+          "role_score": 71.59,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 23.0693,
-          "api_usd_per_turn": 0.2307,
-          "minutes_per_turn": 1.44,
-          "output_tok_s": 131.0,
-          "ttft_s": 14.06,
-          "tool_error_pct": 1.036,
+          "effective_cents_per_turn": 23.1851,
+          "api_usd_per_turn": 0.2319,
+          "minutes_per_turn": 1.4,
+          "output_tok_s": 126.7,
+          "ttft_s": 13.63,
+          "tool_error_pct": 0.496,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -408,16 +300,6 @@
                 "aa-mlcr-aa=31.7 (lt 35)",
                 "context_cliff=200k"
               ]
-            },
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=1.04% (>0.9%)"
-              ]
             }
           ]
         },
@@ -425,15 +307,15 @@
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "low",
-          "role_score": 69.26,
+          "role_score": 69.06,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
-          "effective_cents_per_turn": 18.488,
-          "api_usd_per_turn": 0.1849,
-          "minutes_per_turn": 2.06,
-          "output_tok_s": 66.1,
-          "ttft_s": 1.74,
-          "tool_error_pct": 0.433,
+          "effective_cents_per_turn": 18.3722,
+          "api_usd_per_turn": 0.1837,
+          "minutes_per_turn": 2.05,
+          "output_tok_s": 67.0,
+          "ttft_s": 1.57,
+          "tool_error_pct": 0.722,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -479,15 +361,15 @@
           "model_id": "gpt-6.1-terra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 66.45,
+          "role_score": 66.28,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
-          "effective_cents_per_turn": 10.2468,
-          "api_usd_per_turn": 0.1025,
+          "effective_cents_per_turn": 10.1852,
+          "api_usd_per_turn": 0.1019,
           "minutes_per_turn": 2.0,
-          "output_tok_s": 63.1,
-          "ttft_s": 3.64,
-          "tool_error_pct": 0.45,
+          "output_tok_s": 64.8,
+          "ttft_s": 3.15,
+          "tool_error_pct": 0.365,
           "caution_flags": [
             "hacker-news: benchmark_hype_gap",
             "hacker-news: confusing_positioning",
@@ -546,15 +428,15 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 48.12,
+          "role_score": 47.88,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 27.6524,
-          "api_usd_per_turn": 0.2765,
-          "minutes_per_turn": 2.08,
-          "output_tok_s": 98.0,
-          "ttft_s": 1.31,
-          "tool_error_pct": 0.517,
+          "effective_cents_per_turn": 27.765,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
+          "output_tok_s": 93.5,
+          "ttft_s": 1.33,
+          "tool_error_pct": 0.391,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -593,15 +475,15 @@
           "model_id": "glm-5.3-flash",
           "family": "glm",
           "effort": "low",
-          "role_score": 40.14,
+          "role_score": 39.87,
           "qual_adjustment": 0.0,
           "coverage_pct": 90.0,
-          "effective_cents_per_turn": 1.8357,
-          "api_usd_per_turn": 0.0184,
-          "minutes_per_turn": 1.11,
-          "output_tok_s": 62.6,
+          "effective_cents_per_turn": 5.57,
+          "api_usd_per_turn": 0.0557,
+          "minutes_per_turn": 1.56,
+          "output_tok_s": 60.0,
           "ttft_s": 2.06,
-          "tool_error_pct": 0.666,
+          "tool_error_pct": 0.574,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -640,15 +522,15 @@
           "model_id": "gpt-6-luna",
           "family": "openai",
           "effort": "low",
-          "role_score": 20.21,
+          "role_score": 20.07,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
-          "effective_cents_per_turn": 0.7813,
-          "api_usd_per_turn": 0.0078,
+          "effective_cents_per_turn": 0.7575,
+          "api_usd_per_turn": 0.0076,
           "minutes_per_turn": 1.74,
-          "output_tok_s": 144.0,
+          "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.929,
+          "tool_error_pct": 0.863,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -677,16 +559,6 @@
               ]
             },
             {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.93% (>0.9%)"
-              ]
-            },
-            {
               "id": "long_horizon_coherence_drift",
               "title": "Long-Horizon Autonomous Coherence Drift",
               "classification": "harness_mitigable",
@@ -700,16 +572,16 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Claude Opus 5.6 if you want the strongest fast advisor without paying Astra 6.3 money. It wins on role score and still stays near Astra on turn time, but safety refusals are the tax.",
-        "why_won": "It leads the advisor role at 95.2 and posts clear benchmark gaps: 100.0 vs 90.5 on FrontierCode 2.0, 87.5 vs 70.6 on Briefcase, and 94.8 vs 83.7 on HLE Diamond.",
-        "catch": "You will feel false-positive safety refusals, and long threads need compaction discipline before the 160k pricing and coherence cliff.",
-        "when_to_switch": "Switch to GPT-6.2 Astra when refusals block real work or you need faster 2.87-minute turns with much lower tool error at 0.171.",
+        "summary": "Run gpt-6.3-astra when you want the strongest fast advisor and can pay for it. It wins on core reasoning, but the gain over 6.2 is small while latency, cost, and tool errors are worse.",
+        "why_won": "It leads the key advisor set: Briefcase 70.5 vs 61.3, MLCR Long-Context 97.7 vs 89.6, and Terminal-Bench 4.1 92.6 vs 90.5.",
+        "catch": "You will feel the slower 3.65 min turns, higher $1.08 cost, 0.639% tool errors, and the hard 2x cost cliff at 272k context.",
+        "when_to_switch": "Pick gpt-6.2-astra if you want near-tie quality at 74.38c, 2.87 min turns, and 0.213% tool errors; jump to Gemini if hallucination control matters most.",
         "evidence_points": [
-          "FrontierCode 2.0: claude-opus-5.6@low 100.0 pct vs gpt-6.3-astra@medium 90.5 pct",
-          "Briefcase: claude-opus-5.6@low 87.5 pct vs gpt-6.3-astra@medium 70.6 pct",
-          "HLE Diamond: claude-opus-5.6@low 94.8 pct vs gpt-6.3-astra@medium 83.7 pct",
-          "Failure triage: False-Positive Safety Refusals [intrinsic -> switch model]",
-          "Turn latency: claude-opus-5.6@low 3.9m vs gpt-6.3-astra@medium 3.6m"
+          "Briefcase: gpt-6.3-astra@medium 70.5 pct vs gpt-6.2-astra@medium 61.3 pct",
+          "MLCR Long-Context: gpt-6.3-astra@medium 97.7 pct vs gpt-6.2-astra@medium 89.6 pct",
+          "Terminal-Bench 4.1: gpt-6.3-astra@medium 92.6 pct vs gpt-6.2-astra@medium 90.5 pct",
+          "Omniscience non-hallucination: gpt-6.3-astra 44.5 pct vs gemini-4-helium@high 94.7 pct",
+          "Failure triage: Long-Context Coherence Rot & Billing Cliff [harness_mitigable -> mitigate in harness]"
         ],
         "author": "llm:gpt-5.4"
       }
@@ -719,117 +591,21 @@
       "summary": "Complex multi-file implementation, refactors, and long-horizon autonomous engineering loops.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 62,
+      "rejected_count": 63,
       "candidates": [
-        {
-          "model_id": "claude-opus-5.6",
-          "family": "claude",
-          "effort": "low",
-          "role_score": 91.18,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 75.0,
-          "effective_cents_per_turn": 74.1078,
-          "api_usd_per_turn": 0.7411,
-          "minutes_per_turn": 3.89,
-          "output_tok_s": 126.8,
-          "ttft_s": 9.15,
-          "tool_error_pct": 0.438,
-          "caution_flags": [
-            "hacker-news: nerfed_version",
-            "hacker-news: bad_press",
-            "hacker-news: catastrophic_potential",
-            "hacker-news: without_safeguards",
-            "simon-willison: benchmark_hype_gap",
-            "simon-willison: usage_restrictions",
-            "simon-willison: lead_balloon",
-            "simon-willison: mitigation_policy",
-            "hacker-news: false_positives",
-            "hacker-news: refusals",
-            "hacker-news: unusable",
-            "hacker-news: blocked_research",
-            "hacker-news: long_running_tasks",
-            "simon-willison: code_execution",
-            "simon-willison: malicious_filename"
-          ],
-          "providers": {
-            "anthropic": {
-              "model": "claude-opus-5-6",
-              "effort_key": "effort"
-            },
-            "openrouter": {
-              "model": "anthropic/claude-opus-5.6",
-              "effort_key": "reasoning.effort"
-            },
-            "bedrock": {
-              "model": "anthropic.claude-opus-5-6-v1:0",
-              "effort_key": "effort"
-            },
-            "vertex": {
-              "model": "claude-opus-5-6",
-              "effort_key": "effort"
-            }
-          },
-          "failure_triage": [
-            {
-              "id": "false_positive_refusals",
-              "title": "False-Positive Safety Refusals",
-              "classification": "intrinsic",
-              "verdict": "switch_model",
-              "worth_mitigating": "no",
-              "matched_by": [
-                "caution_flag:refusal",
-                "caution_flag:false_positive",
-                "caution_flag:usage_restrictions",
-                "caution_flag:blocked_research"
-              ]
-            },
-            {
-              "id": "context_rot_and_price_cliff",
-              "title": "Long-Context Coherence Rot & Billing Cliff",
-              "classification": "harness_mitigable",
-              "verdict": "mitigate_in_harness",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "context_cliff=200k"
-              ]
-            },
-            {
-              "id": "long_horizon_coherence_drift",
-              "title": "Long-Horizon Autonomous Coherence Drift",
-              "classification": "harness_mitigable",
-              "verdict": "mitigate_in_harness",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "caution_flag:long_running_tasks"
-              ]
-            },
-            {
-              "id": "benchmark_hype_gap",
-              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
-              "classification": "harness_mitigable",
-              "verdict": "monitor",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "caution_flag:benchmark_hype_gap",
-                "caution_flag:nerfed_version",
-                "caution_flag:bad_press"
-              ]
-            }
-          ]
-        },
         {
           "model_id": "gemini-4-helium",
           "family": "gemini",
           "effort": "high",
-          "role_score": 87.54,
+          "role_score": 87.56,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
-          "effective_cents_per_turn": 39.5,
-          "api_usd_per_turn": 0.395,
-          "minutes_per_turn": 3.16,
-          "output_tok_s": 237.8,
-          "ttft_s": 2.93,
-          "tool_error_pct": 0.934,
+          "effective_cents_per_turn": 36.4,
+          "api_usd_per_turn": 0.364,
+          "minutes_per_turn": 3.23,
+          "output_tok_s": 228.7,
+          "ttft_s": 2.78,
+          "tool_error_pct": 0.798,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -844,33 +620,21 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.93% (>0.9%)"
-              ]
-            }
-          ]
+          }
         },
         {
           "model_id": "gpt-6.3-astra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 79.92,
+          "role_score": 79.75,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
-          "effective_cents_per_turn": 108.1617,
-          "api_usd_per_turn": 1.0816,
+          "effective_cents_per_turn": 108.4242,
+          "api_usd_per_turn": 1.0842,
           "minutes_per_turn": 3.65,
-          "output_tok_s": 52.8,
-          "ttft_s": 2.22,
-          "tool_error_pct": 0.575,
+          "output_tok_s": 50.5,
+          "ttft_s": 2.15,
+          "tool_error_pct": 0.639,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -923,15 +687,15 @@
           "model_id": "claude-sonnet-5.6",
           "family": "claude",
           "effort": "low",
-          "role_score": 76.16,
+          "role_score": 75.97,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
-          "effective_cents_per_turn": 22.5867,
-          "api_usd_per_turn": 0.2259,
-          "minutes_per_turn": 2.02,
+          "effective_cents_per_turn": 26.1998,
+          "api_usd_per_turn": 0.262,
+          "minutes_per_turn": 2.42,
           "output_tok_s": 169.5,
-          "ttft_s": 6.98,
-          "tool_error_pct": 0.634,
+          "ttft_s": 6.47,
+          "tool_error_pct": 0.484,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -997,15 +761,15 @@
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "low",
-          "role_score": 72.25,
+          "role_score": 72.2,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 23.0693,
-          "api_usd_per_turn": 0.2307,
-          "minutes_per_turn": 1.44,
-          "output_tok_s": 131.0,
-          "ttft_s": 14.06,
-          "tool_error_pct": 1.036,
+          "effective_cents_per_turn": 23.1851,
+          "api_usd_per_turn": 0.2319,
+          "minutes_per_turn": 1.4,
+          "output_tok_s": 126.7,
+          "ttft_s": 13.63,
+          "tool_error_pct": 0.496,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -1045,16 +809,6 @@
                 "aa-mlcr-aa=31.7 (lt 35)",
                 "context_cliff=200k"
               ]
-            },
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=1.04% (>0.9%)"
-              ]
             }
           ]
         },
@@ -1062,15 +816,15 @@
           "model_id": "gpt-6.2-astra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 71.81,
+          "role_score": 71.74,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 75.4181,
-          "api_usd_per_turn": 0.7542,
+          "effective_cents_per_turn": 74.3791,
+          "api_usd_per_turn": 0.7438,
           "minutes_per_turn": 2.87,
-          "output_tok_s": 61.2,
-          "ttft_s": 2.44,
-          "tool_error_pct": 0.171,
+          "output_tok_s": 57.9,
+          "ttft_s": 2.22,
+          "tool_error_pct": 0.213,
           "caution_flags": [
             "hacker-news: bad_experience",
             "hacker-news: coherent_english_problems",
@@ -1131,15 +885,15 @@
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "low",
-          "role_score": 57.27,
+          "role_score": 57.23,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 18.488,
-          "api_usd_per_turn": 0.1849,
-          "minutes_per_turn": 2.06,
-          "output_tok_s": 66.1,
-          "ttft_s": 1.74,
-          "tool_error_pct": 0.433,
+          "effective_cents_per_turn": 18.3722,
+          "api_usd_per_turn": 0.1837,
+          "minutes_per_turn": 2.05,
+          "output_tok_s": 67.0,
+          "ttft_s": 1.57,
+          "tool_error_pct": 0.722,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -1185,15 +939,15 @@
           "model_id": "gpt-6.1-terra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 54.29,
+          "role_score": 54.38,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 10.2468,
-          "api_usd_per_turn": 0.1025,
+          "effective_cents_per_turn": 10.1852,
+          "api_usd_per_turn": 0.1019,
           "minutes_per_turn": 2.0,
-          "output_tok_s": 63.1,
-          "ttft_s": 3.64,
-          "tool_error_pct": 0.45,
+          "output_tok_s": 64.8,
+          "ttft_s": 3.15,
+          "tool_error_pct": 0.365,
           "caution_flags": [
             "hacker-news: benchmark_hype_gap",
             "hacker-news: confusing_positioning",
@@ -1252,15 +1006,15 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 49.29,
+          "role_score": 49.28,
           "qual_adjustment": 0.0,
           "coverage_pct": 90.0,
-          "effective_cents_per_turn": 27.6524,
-          "api_usd_per_turn": 0.2765,
-          "minutes_per_turn": 2.08,
-          "output_tok_s": 98.0,
-          "ttft_s": 1.31,
-          "tool_error_pct": 0.517,
+          "effective_cents_per_turn": 27.765,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
+          "output_tok_s": 93.5,
+          "ttft_s": 1.33,
+          "tool_error_pct": 0.391,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1299,15 +1053,15 @@
           "model_id": "glm-5.3-flash",
           "family": "glm",
           "effort": "low",
-          "role_score": 42.24,
+          "role_score": 42.25,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 1.8357,
-          "api_usd_per_turn": 0.0184,
-          "minutes_per_turn": 1.11,
-          "output_tok_s": 62.6,
+          "effective_cents_per_turn": 5.57,
+          "api_usd_per_turn": 0.0557,
+          "minutes_per_turn": 1.56,
+          "output_tok_s": 60.0,
           "ttft_s": 2.06,
-          "tool_error_pct": 0.666,
+          "tool_error_pct": 0.574,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1346,15 +1100,15 @@
           "model_id": "gpt-6-luna",
           "family": "openai",
           "effort": "low",
-          "role_score": 16.55,
+          "role_score": 16.63,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 0.7813,
-          "api_usd_per_turn": 0.0078,
+          "effective_cents_per_turn": 0.7575,
+          "api_usd_per_turn": 0.0076,
           "minutes_per_turn": 1.74,
-          "output_tok_s": 144.0,
+          "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.929,
+          "tool_error_pct": 0.863,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -1383,16 +1137,6 @@
               ]
             },
             {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.93% (>0.9%)"
-              ]
-            },
-            {
               "id": "long_horizon_coherence_drift",
               "title": "Long-Horizon Autonomous Coherence Drift",
               "classification": "harness_mitigable",
@@ -1406,16 +1150,15 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Claude Opus 5.6 if you want the best heavy-code hit rate without waiting longer than the pack. You pay 74.11c and live with refusal quirks plus a 160k context hygiene limit.",
-        "why_won": "It wins on role score at 91.2 and posts a real coding blowout on FrontierCode 2.0, 100.0 vs 78.7, while staying near the same 3 to 4 minute turn time.",
-        "catch": "You will feel false-positive safety refusals, and after 160k context you need compaction or coherence and billing get ugly near the 200k cliff.",
-        "when_to_switch": "Switch to Gemini 4 Helium if refusals block work or hallucination control matters more, since it is faster at 3.16 min, cheaper at 39.50c, and crushes Omniscience 94.7 vs 64.0.",
+        "summary": "Run gemini-4-helium for fast heavy engineering loops. It wins by a wide score margin and keeps turns near Astra speed, but you pay more than Sonnet and need compaction discipline at 180k.",
+        "why_won": "It leads 87.6 vs 79.8 and posts blowout benchmark gaps like 94.7 vs 44.5 on Omniscience Non-Hallucination while staying at 3.23 min/turn.",
+        "catch": "Cost is 36.40c vs Sonnet's 26.20c, and you need to compact at 180k or long runs will drift toward context degradation.",
+        "when_to_switch": "Switch to claude-sonnet-5.6 if latency and cost matter more than top-end score, or to gpt-6.3-astra if FrontierCode 2.0 style coding is your main bottleneck.",
         "evidence_points": [
-          "FrontierCode 2.0: claude-opus-5.6@low 100.0 pct vs gemini-4-helium@high 78.7 pct",
-          "Terminal-Bench 4.1: claude-opus-5.6@low 96.4 pct vs gemini-4-helium@high 90.1 pct",
-          "AutomationBench: claude-opus-5.6@low 89.5 pct vs gemini-4-helium@high 92.2 pct",
-          "Omniscience non-hallucination: claude-opus-5.6 64.0 pct vs gemini-4-helium@high 94.7 pct",
-          "Failure triage: False-Positive Safety Refusals [intrinsic -> switch model]"
+          "Omniscience Non-Hallucination: gemini-4-helium@high 94.7 pct vs gpt-6.3-astra@medium 44.5 pct",
+          "Briefcase: gemini-4-helium@high 92.8 pct vs gpt-6.3-astra@medium 70.5 pct",
+          "AutomationBench: gemini-4-helium@high 92.2 pct vs gpt-6.3-astra@medium 71.4 pct",
+          "Turn latency: gemini-4-helium@high 3.2m vs gpt-6.3-astra@medium 3.6m"
         ],
         "author": "llm:gpt-5.4"
       }
@@ -1425,21 +1168,21 @@
       "summary": "Multi-agent delegation, cross-family worker briefing, handoff memory, and BS/failure detection.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 67,
+      "rejected_count": 68,
       "candidates": [
         {
           "model_id": "gpt-6.3-astra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 83.07,
+          "role_score": 80.15,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
-          "effective_cents_per_turn": 108.1617,
-          "api_usd_per_turn": 1.0816,
+          "effective_cents_per_turn": 108.4242,
+          "api_usd_per_turn": 1.0842,
           "minutes_per_turn": 3.65,
-          "output_tok_s": 52.8,
-          "ttft_s": 2.22,
-          "tool_error_pct": 0.575,
+          "output_tok_s": 50.5,
+          "ttft_s": 2.15,
+          "tool_error_pct": 0.639,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -1499,78 +1242,47 @@
           ]
         },
         {
-          "model_id": "claude-opus-5.6",
-          "family": "claude",
+          "model_id": "gemini-4-neon",
+          "family": "gemini",
           "effort": "low",
-          "role_score": 82.07,
+          "role_score": 78.35,
           "qual_adjustment": 0.0,
-          "coverage_pct": 50.0,
-          "effective_cents_per_turn": 74.1078,
-          "api_usd_per_turn": 0.7411,
-          "minutes_per_turn": 3.89,
-          "output_tok_s": 126.8,
-          "ttft_s": 9.15,
-          "tool_error_pct": 0.438,
+          "coverage_pct": 100.0,
+          "effective_cents_per_turn": 23.1851,
+          "api_usd_per_turn": 0.2319,
+          "minutes_per_turn": 1.4,
+          "output_tok_s": 126.7,
+          "ttft_s": 13.63,
+          "tool_error_pct": 0.496,
           "caution_flags": [
-            "hacker-news: nerfed_version",
-            "hacker-news: bad_press",
-            "hacker-news: catastrophic_potential",
-            "hacker-news: without_safeguards",
-            "simon-willison: benchmark_hype_gap",
-            "simon-willison: usage_restrictions",
-            "simon-willison: lead_balloon",
-            "simon-willison: mitigation_policy",
-            "hacker-news: false_positives",
-            "hacker-news: refusals",
-            "hacker-news: unusable",
-            "hacker-news: blocked_research",
-            "hacker-news: long_running_tasks",
-            "simon-willison: code_execution",
-            "simon-willison: malicious_filename"
+            "hacker-news: confusing_naming_convention",
+            "hacker-news: access_restrictions",
+            "hacker-news: expensive",
+            "hacker-news: release_fatigue",
+            "hacker-news: benchmaxed",
+            "hacker-news: misleading_benchmark",
+            "hacker-news: hard_to_access",
+            "hacker-news: slow"
           ],
           "providers": {
-            "anthropic": {
-              "model": "claude-opus-5-6",
-              "effort_key": "effort"
+            "google": {
+              "model": "gemini-4-neon",
+              "effort_key": "thinkingLevel"
             },
-            "openrouter": {
-              "model": "anthropic/claude-opus-5.6",
-              "effort_key": "reasoning.effort"
-            },
-            "bedrock": {
-              "model": "anthropic.claude-opus-5-6-v1:0",
-              "effort_key": "effort"
+            "antigravity": {
+              "model": "gemini-4-neon",
+              "effort_key": "thought_level"
             },
             "vertex": {
-              "model": "claude-opus-5-6",
-              "effort_key": "effort"
+              "model": "gemini-4-neon",
+              "effort_key": "thinkingLevel"
+            },
+            "openrouter": {
+              "model": "google/gemini-4-neon",
+              "effort_key": "reasoning.effort"
             }
           },
           "failure_triage": [
-            {
-              "id": "false_positive_refusals",
-              "title": "False-Positive Safety Refusals",
-              "classification": "intrinsic",
-              "verdict": "switch_model",
-              "worth_mitigating": "no",
-              "matched_by": [
-                "caution_flag:refusal",
-                "caution_flag:false_positive",
-                "caution_flag:usage_restrictions",
-                "caution_flag:blocked_research"
-              ]
-            },
-            {
-              "id": "cross_family_prompt_hoarding",
-              "title": "Cross-Family Delegation & Prompt Hoarding",
-              "classification": "prompt_mitigable",
-              "verdict": "mitigate_in_prompt",
-              "worth_mitigating": "conditional",
-              "matched_by": [
-                "model_profile:claude-opus-5.6",
-                "colleague-bench=53.7 (lt 56)"
-              ]
-            },
             {
               "id": "context_rot_and_price_cliff",
               "title": "Long-Context Coherence Rot & Billing Cliff",
@@ -1578,19 +1290,8 @@
               "verdict": "mitigate_in_harness",
               "worth_mitigating": "yes",
               "matched_by": [
+                "aa-mlcr-aa=31.7 (lt 35)",
                 "context_cliff=200k"
-              ]
-            },
-            {
-              "id": "benchmark_hype_gap",
-              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
-              "classification": "harness_mitigable",
-              "verdict": "monitor",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "caution_flag:benchmark_hype_gap",
-                "caution_flag:nerfed_version",
-                "caution_flag:bad_press"
               ]
             }
           ]
@@ -1599,15 +1300,15 @@
           "model_id": "gpt-6.2-astra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 79.48,
+          "role_score": 78.26,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 75.4181,
-          "api_usd_per_turn": 0.7542,
+          "effective_cents_per_turn": 74.3791,
+          "api_usd_per_turn": 0.7438,
           "minutes_per_turn": 2.87,
-          "output_tok_s": 61.2,
-          "ttft_s": 2.44,
-          "tool_error_pct": 0.171,
+          "output_tok_s": 57.9,
+          "ttft_s": 2.22,
+          "tool_error_pct": 0.213,
           "caution_flags": [
             "hacker-news: bad_experience",
             "hacker-news: coherent_english_problems",
@@ -1665,161 +1366,18 @@
           ]
         },
         {
-          "model_id": "gemini-4-neon",
-          "family": "gemini",
-          "effort": "low",
-          "role_score": 79.09,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 100.0,
-          "effective_cents_per_turn": 23.0693,
-          "api_usd_per_turn": 0.2307,
-          "minutes_per_turn": 1.44,
-          "output_tok_s": 131.0,
-          "ttft_s": 14.06,
-          "tool_error_pct": 1.036,
-          "caution_flags": [
-            "hacker-news: confusing_naming_convention",
-            "hacker-news: access_restrictions",
-            "hacker-news: expensive",
-            "hacker-news: release_fatigue",
-            "hacker-news: benchmaxed",
-            "hacker-news: misleading_benchmark",
-            "hacker-news: hard_to_access",
-            "hacker-news: slow"
-          ],
-          "providers": {
-            "google": {
-              "model": "gemini-4-neon",
-              "effort_key": "thinkingLevel"
-            },
-            "antigravity": {
-              "model": "gemini-4-neon",
-              "effort_key": "thought_level"
-            },
-            "vertex": {
-              "model": "gemini-4-neon",
-              "effort_key": "thinkingLevel"
-            },
-            "openrouter": {
-              "model": "google/gemini-4-neon",
-              "effort_key": "reasoning.effort"
-            }
-          },
-          "failure_triage": [
-            {
-              "id": "context_rot_and_price_cliff",
-              "title": "Long-Context Coherence Rot & Billing Cliff",
-              "classification": "harness_mitigable",
-              "verdict": "mitigate_in_harness",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "aa-mlcr-aa=31.7 (lt 35)",
-                "context_cliff=200k"
-              ]
-            },
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=1.04% (>0.9%)"
-              ]
-            }
-          ]
-        },
-        {
-          "model_id": "claude-opus-5.5",
-          "family": "claude",
-          "effort": "medium",
-          "role_score": 77.84,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 100.0,
-          "effective_cents_per_turn": 75.2998,
-          "api_usd_per_turn": 0.753,
-          "minutes_per_turn": 3.62,
-          "output_tok_s": 121.5,
-          "ttft_s": 5.47,
-          "tool_error_pct": 0.608,
-          "caution_flags": [
-            "hacker-news: outage",
-            "hacker-news: terrible_writing_style",
-            "hacker-news: ui_scrolling_horrific",
-            "hacker-news: uncertainty_about_fit",
-            "hacker-news: nerfed",
-            "hacker-news: overloaded_servers",
-            "hacker-news: dishonesty",
-            "hacker-news: shadiness",
-            "hacker-news: permission_requests",
-            "simon-willison: expensive"
-          ],
-          "providers": {
-            "anthropic": {
-              "model": "claude-opus-5-5",
-              "effort_key": "effort"
-            },
-            "openrouter": {
-              "model": "anthropic/claude-opus-5.5",
-              "effort_key": "reasoning.effort"
-            },
-            "bedrock": {
-              "model": "anthropic.claude-opus-5-5-v1:0",
-              "effort_key": "effort"
-            },
-            "vertex": {
-              "model": "claude-opus-5-5",
-              "effort_key": "effort"
-            }
-          },
-          "failure_triage": [
-            {
-              "id": "false_positive_refusals",
-              "title": "False-Positive Safety Refusals",
-              "classification": "intrinsic",
-              "verdict": "switch_model",
-              "worth_mitigating": "no",
-              "matched_by": [
-                "aa-cwe-bench-refusal-rate=9.2 (gt 5)"
-              ]
-            },
-            {
-              "id": "cross_family_prompt_hoarding",
-              "title": "Cross-Family Delegation & Prompt Hoarding",
-              "classification": "prompt_mitigable",
-              "verdict": "mitigate_in_prompt",
-              "worth_mitigating": "conditional",
-              "matched_by": [
-                "model_profile:claude-opus-5.5",
-                "colleague-bench=51.2 (lt 56)"
-              ]
-            },
-            {
-              "id": "context_rot_and_price_cliff",
-              "title": "Long-Context Coherence Rot & Billing Cliff",
-              "classification": "harness_mitigable",
-              "verdict": "mitigate_in_harness",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "aa-mlcr-aa=27.8 (lt 35)",
-                "context_cliff=200k"
-              ]
-            }
-          ]
-        },
-        {
           "model_id": "claude-sonnet-5.6",
           "family": "claude",
           "effort": "low",
-          "role_score": 76.39,
+          "role_score": 77.46,
           "qual_adjustment": 0.0,
-          "coverage_pct": 50.0,
-          "effective_cents_per_turn": 22.5867,
-          "api_usd_per_turn": 0.2259,
-          "minutes_per_turn": 2.02,
+          "coverage_pct": 65.0,
+          "effective_cents_per_turn": 26.1998,
+          "api_usd_per_turn": 0.262,
+          "minutes_per_turn": 2.42,
           "output_tok_s": 169.5,
-          "ttft_s": 6.98,
-          "tool_error_pct": 0.634,
+          "ttft_s": 6.47,
+          "tool_error_pct": 0.484,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -1895,15 +1453,15 @@
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "low",
-          "role_score": 53.19,
+          "role_score": 54.97,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 18.488,
-          "api_usd_per_turn": 0.1849,
-          "minutes_per_turn": 2.06,
-          "output_tok_s": 66.1,
-          "ttft_s": 1.74,
-          "tool_error_pct": 0.433,
+          "effective_cents_per_turn": 18.3722,
+          "api_usd_per_turn": 0.1837,
+          "minutes_per_turn": 2.05,
+          "output_tok_s": 67.0,
+          "ttft_s": 1.57,
+          "tool_error_pct": 0.722,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -1959,15 +1517,15 @@
           "model_id": "gpt-6.1-terra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 44.88,
+          "role_score": 44.35,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
-          "effective_cents_per_turn": 10.2468,
-          "api_usd_per_turn": 0.1025,
+          "effective_cents_per_turn": 10.1852,
+          "api_usd_per_turn": 0.1019,
           "minutes_per_turn": 2.0,
-          "output_tok_s": 63.1,
-          "ttft_s": 3.64,
-          "tool_error_pct": 0.45,
+          "output_tok_s": 64.8,
+          "ttft_s": 3.15,
+          "tool_error_pct": 0.365,
           "caution_flags": [
             "hacker-news: benchmark_hype_gap",
             "hacker-news: confusing_positioning",
@@ -2026,15 +1584,15 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 37.49,
+          "role_score": 29.97,
           "qual_adjustment": 0.0,
           "coverage_pct": 70.0,
-          "effective_cents_per_turn": 27.6524,
-          "api_usd_per_turn": 0.2765,
-          "minutes_per_turn": 2.08,
-          "output_tok_s": 98.0,
-          "ttft_s": 1.31,
-          "tool_error_pct": 0.517,
+          "effective_cents_per_turn": 27.765,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
+          "output_tok_s": 93.5,
+          "ttft_s": 1.33,
+          "tool_error_pct": 0.391,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2073,15 +1631,15 @@
           "model_id": "gpt-6-luna",
           "family": "openai",
           "effort": "low",
-          "role_score": 24.88,
+          "role_score": 24.46,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
-          "effective_cents_per_turn": 0.7813,
-          "api_usd_per_turn": 0.0078,
+          "effective_cents_per_turn": 0.7575,
+          "api_usd_per_turn": 0.0076,
           "minutes_per_turn": 1.74,
-          "output_tok_s": 144.0,
+          "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.929,
+          "tool_error_pct": 0.863,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -2108,30 +1666,20 @@
                 "aa-mlcr-aa=26.1 (lt 35)",
                 "context_cliff=272k"
               ]
-            },
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.93% (>0.9%)"
-              ]
             }
           ]
         }
       ],
       "interpretation": {
-        "summary": "Run GPT-6.3 Astra if the orchestrator must catch BS and keep handoffs straight. You pay more than the others for a small role-score lead, but its memory and colleague-style delegation wins are real.",
-        "why_won": "It earned #1 on role fit with 83.1, plus big edges on FrontierMemory 84.6 and ColleagueBench 100 vs 76, which matters for multi-agent handoffs.",
-        "catch": "You will feel the cost at $1.08 and the long-context cliff past 128k, and its sycophancy means it can still rubber-stamp bad worker output.",
-        "when_to_switch": "Switch to GPT-6.2 Astra when latency and tool reliability matter more than a 3.6-point role-score drop, or to Claude Opus 5.6 if falsehood resistance matters more than cross-family delegation.",
+        "summary": "Run Gemini 4 Neon for fast orchestration. It is far cheaper and much faster than Astra, with full coverage and better tool reliability, but you give up a small role-score lead and some top-end steering wins.",
+        "why_won": "1.4 min turns, 126.7 tok/s, 23.19c cost, and 0.496% tool errors beat Astra's 3.65 min, 50.5 tok/s, $1.08, and 0.639% for a speed-first orchestrator.",
+        "catch": "Astra still leads role score 80.2 vs 78.3 and wins ColleagueBench 100 vs 92, so Neon is the faster operator, not the strongest delegator.",
+        "when_to_switch": "Switch to GPT-6.3 Astra if worker control quality matters more than latency, or if Neon's weaker BS and hallucination checks start leaking bad handoffs.",
         "evidence_points": [
-          "FrontierMemory: gpt-6.3-astra@medium 84.6 pct",
-          "BSBench v2: gpt-6.3-astra@medium 59.9 pct",
-          "ColleagueBench: gpt-6.3-astra@medium 100.0 pct vs claude-opus-5.6@low 76.0 pct",
-          "Omniscience non-hallucination: gpt-6.3-astra 44.9 pct vs claude-opus-5.6@low 64.0 pct",
+          "ColleagueBench: gpt-6.3-astra@medium 100.0 pct vs gemini-4-neon@low 92.0 pct",
+          "Agent Steerability: gpt-6.3-astra@medium 95.1 pct vs gemini-4-neon@low 92.6 pct",
+          "AutomationBench: gpt-6.3-astra@medium 71.4 pct vs gemini-4-neon@low 69.5 pct",
+          "Omniscience non-hallucination: gpt-6.3-astra 44.5 pct vs gemini-4-neon@low 90.7 pct",
           "Failure triage: Long-Context Coherence Rot & Billing Cliff [harness_mitigable -> mitigate in harness]"
         ],
         "author": "llm:gpt-5.4"
@@ -2148,15 +1696,15 @@
           "model_id": "claude-sonnet-5.6",
           "family": "claude",
           "effort": "low",
-          "role_score": 71.9,
+          "role_score": 71.62,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 22.5867,
-          "api_usd_per_turn": 0.2259,
-          "minutes_per_turn": 2.02,
+          "effective_cents_per_turn": 26.1998,
+          "api_usd_per_turn": 0.262,
+          "minutes_per_turn": 2.42,
           "output_tok_s": 169.5,
-          "ttft_s": 6.98,
-          "tool_error_pct": 0.634,
+          "ttft_s": 6.47,
+          "tool_error_pct": 0.484,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -2212,15 +1760,15 @@
           "model_id": "gemini-4-helium",
           "family": "gemini",
           "effort": "medium",
-          "role_score": 71.03,
+          "role_score": 70.76,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 27.24,
-          "api_usd_per_turn": 0.2724,
-          "minutes_per_turn": 2.34,
-          "output_tok_s": 237.8,
-          "ttft_s": 2.93,
-          "tool_error_pct": 0.934,
+          "effective_cents_per_turn": 25.1,
+          "api_usd_per_turn": 0.251,
+          "minutes_per_turn": 2.39,
+          "output_tok_s": 228.7,
+          "ttft_s": 2.78,
+          "tool_error_pct": 0.798,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -2235,33 +1783,21 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.93% (>0.9%)"
-              ]
-            }
-          ]
+          }
         },
         {
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "low",
-          "role_score": 67.9,
+          "role_score": 67.77,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 23.0693,
-          "api_usd_per_turn": 0.2307,
-          "minutes_per_turn": 1.44,
-          "output_tok_s": 131.0,
-          "ttft_s": 14.06,
-          "tool_error_pct": 1.036,
+          "effective_cents_per_turn": 23.1851,
+          "api_usd_per_turn": 0.2319,
+          "minutes_per_turn": 1.4,
+          "output_tok_s": 126.7,
+          "ttft_s": 13.63,
+          "tool_error_pct": 0.496,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -2289,33 +1825,21 @@
               "model": "google/gemini-4-neon",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=1.04% (>0.9%)"
-              ]
-            }
-          ]
+          }
         },
         {
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 58.65,
+          "role_score": 58.29,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
-          "effective_cents_per_turn": 27.6524,
-          "api_usd_per_turn": 0.2765,
-          "minutes_per_turn": 2.08,
-          "output_tok_s": 98.0,
-          "ttft_s": 1.31,
-          "tool_error_pct": 0.517,
+          "effective_cents_per_turn": 27.765,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
+          "output_tok_s": 93.5,
+          "ttft_s": 1.33,
+          "tool_error_pct": 0.391,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2332,15 +1856,15 @@
           "model_id": "gpt-6.1-terra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 57.31,
+          "role_score": 57.07,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 10.2468,
-          "api_usd_per_turn": 0.1025,
+          "effective_cents_per_turn": 10.1852,
+          "api_usd_per_turn": 0.1019,
           "minutes_per_turn": 2.0,
-          "output_tok_s": 63.1,
-          "ttft_s": 3.64,
-          "tool_error_pct": 0.45,
+          "output_tok_s": 64.8,
+          "ttft_s": 3.15,
+          "tool_error_pct": 0.365,
           "caution_flags": [
             "hacker-news: benchmark_hype_gap",
             "hacker-news: confusing_positioning",
@@ -2378,15 +1902,15 @@
           "model_id": "glm-5.3-flash",
           "family": "glm",
           "effort": "low",
-          "role_score": 51.94,
+          "role_score": 51.57,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 1.8357,
-          "api_usd_per_turn": 0.0184,
-          "minutes_per_turn": 1.11,
-          "output_tok_s": 62.6,
+          "effective_cents_per_turn": 5.57,
+          "api_usd_per_turn": 0.0557,
+          "minutes_per_turn": 1.56,
+          "output_tok_s": 60.0,
           "ttft_s": 2.06,
-          "tool_error_pct": 0.666,
+          "tool_error_pct": 0.574,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2402,16 +1926,16 @@
         {
           "model_id": "claude-haiku-5.5",
           "family": "claude",
-          "effort": "low",
-          "role_score": 36.47,
+          "effort": "medium",
+          "role_score": 43.04,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 1.0898,
-          "api_usd_per_turn": 0.0109,
-          "minutes_per_turn": 0.88,
-          "output_tok_s": 255.4,
-          "ttft_s": 5.05,
-          "tool_error_pct": 1.608,
+          "effective_cents_per_turn": 2.6867,
+          "api_usd_per_turn": 0.0269,
+          "minutes_per_turn": 2.25,
+          "output_tok_s": 257.4,
+          "ttft_s": 5.24,
+          "tool_error_pct": 1.797,
           "caution_flags": [
             "hacker-news: pricing_is_weird",
             "hacker-news: low_token_cutoff",
@@ -2439,7 +1963,52 @@
               "verdict": "mitigate_in_routing",
               "worth_mitigating": "yes",
               "matched_by": [
-                "tool_error_pct=1.61% (>0.9%)"
+                "tool_error_pct=1.80% (>0.9%)"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "claude-haiku-5.5",
+          "family": "claude",
+          "effort": "low",
+          "role_score": 36.2,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "effective_cents_per_turn": 1.1194,
+          "api_usd_per_turn": 0.0112,
+          "minutes_per_turn": 0.89,
+          "output_tok_s": 257.4,
+          "ttft_s": 5.24,
+          "tool_error_pct": 1.797,
+          "caution_flags": [
+            "hacker-news: pricing_is_weird",
+            "hacker-news: low_token_cutoff",
+            "hacker-news: expensive"
+          ],
+          "providers": {
+            "anthropic": {
+              "model": "claude-haiku-5-5",
+              "effort_key": "effort"
+            },
+            "openrouter": {
+              "model": "anthropic/claude-haiku-5.5",
+              "effort_key": "reasoning.effort"
+            },
+            "bedrock": {
+              "model": "anthropic.claude-haiku-5-5-v1:0",
+              "effort_key": "effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=1.80% (>0.9%)"
               ]
             }
           ]
@@ -2448,15 +2017,15 @@
           "model_id": "gpt-6-luna",
           "family": "openai",
           "effort": "low",
-          "role_score": 11.73,
+          "role_score": 11.64,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 0.7813,
-          "api_usd_per_turn": 0.0078,
+          "effective_cents_per_turn": 0.7575,
+          "api_usd_per_turn": 0.0076,
           "minutes_per_turn": 1.74,
-          "output_tok_s": 144.0,
+          "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.929,
+          "tool_error_pct": 0.863,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -2471,31 +2040,19 @@
               "model": "openai/gpt-6-luna",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.93% (>0.9%)"
-              ]
-            }
-          ]
+          }
         }
       ],
       "interpretation": {
-        "summary": "Run Claude Sonnet 5.6 for fast daily work. It wins on role score and crushes coding and terminal benchmarks, but you will eat occasional false safety refusals and weaker non-hallucination.",
-        "why_won": "It leads the role at 71.9 and posts blowout benchmark wins: 89.6 vs 49.8 on FrontierCode 2.0, 75.2 vs 68.0 on AutomationBench, and 77.3 vs 71.9 on Terminal-Bench 4.1.",
-        "catch": "The real production pain is false-positive safety refusals, plus a huge 35.6-point non-hallucination gap where Gemini 4 Helium scores 89.3 vs 53.8.",
-        "when_to_switch": "Switch to Gemini 4 Helium if refusals block normal work or you need cleaner factual coherence; pick Gemini 4 Neon only when 1.44-minute turns matter more than the 4.0-point role drop.",
+        "summary": "Run Claude Sonnet 5.6 for fast daily work if you want the best coding and tool-use hit rate. You pay a small speed and cost penalty versus Gemini, but the capability gap is real.",
+        "why_won": "It wins on role score 71.6 and posts blowout benchmark leads: 89.7 vs 49.3 on FrontierCode 2.0, 74.7 vs 67.5 on AutomationBench, and 77.2 vs 71.5 on Terminal-Bench 4.1.",
+        "catch": "You will feel false-positive safety refusals, and its 53.3 on Omniscience non-hallucination vs Helium's 89.4 means coherence can break in ways benchmarks do not hide.",
+        "when_to_switch": "Switch to Gemini 4 Helium if refusals block normal work or you need cleaner factual coherence; switch to Gemini 4 Neon if 1.4-minute turns matter more than the 67.8 role score.",
         "evidence_points": [
-          "FrontierCode 2.0: claude-sonnet-5.6@low 89.6 pct vs gemini-4-helium@medium 49.8 pct",
-          "AutomationBench: claude-sonnet-5.6@low 75.2 pct vs gemini-4-helium@medium 68.0 pct",
-          "Terminal-Bench 4.1: claude-sonnet-5.6@low 77.3 pct vs gemini-4-helium@medium 71.9 pct",
-          "Omniscience non-hallucination: claude-sonnet-5.6 53.8 pct vs gemini-4-helium@medium 89.3 pct",
+          "FrontierCode 2.0: claude-sonnet-5.6@low 89.7 pct vs gemini-4-helium@medium 49.3 pct",
+          "AutomationBench: claude-sonnet-5.6@low 74.7 pct vs gemini-4-helium@medium 67.5 pct",
+          "Terminal-Bench 4.1: claude-sonnet-5.6@low 77.2 pct vs gemini-4-helium@medium 71.5 pct",
+          "Omniscience non-hallucination: claude-sonnet-5.6 53.3 pct vs gemini-4-helium@medium 89.4 pct",
           "Failure triage: False-Positive Safety Refusals [intrinsic -> switch model]"
         ],
         "author": "llm:gpt-5.4"
@@ -2512,15 +2069,15 @@
           "model_id": "claude-sonnet-5.6",
           "family": "claude",
           "effort": "low",
-          "role_score": 76.92,
+          "role_score": 76.71,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 22.5867,
-          "api_usd_per_turn": 0.2259,
-          "minutes_per_turn": 2.02,
+          "effective_cents_per_turn": 26.1998,
+          "api_usd_per_turn": 0.262,
+          "minutes_per_turn": 2.42,
           "output_tok_s": 169.5,
-          "ttft_s": 6.98,
-          "tool_error_pct": 0.634,
+          "ttft_s": 6.47,
+          "tool_error_pct": 0.484,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -2576,15 +2133,15 @@
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "low",
-          "role_score": 68.45,
+          "role_score": 68.35,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 23.0693,
-          "api_usd_per_turn": 0.2307,
-          "minutes_per_turn": 1.44,
-          "output_tok_s": 131.0,
-          "ttft_s": 14.06,
-          "tool_error_pct": 1.036,
+          "effective_cents_per_turn": 23.1851,
+          "api_usd_per_turn": 0.2319,
+          "minutes_per_turn": 1.4,
+          "output_tok_s": 126.7,
+          "ttft_s": 13.63,
+          "tool_error_pct": 0.496,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -2612,33 +2169,21 @@
               "model": "google/gemini-4-neon",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=1.04% (>0.9%)"
-              ]
-            }
-          ]
+          }
         },
         {
           "model_id": "gpt-6.1-terra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 61.1,
+          "role_score": 60.91,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 10.2468,
-          "api_usd_per_turn": 0.1025,
+          "effective_cents_per_turn": 10.1852,
+          "api_usd_per_turn": 0.1019,
           "minutes_per_turn": 2.0,
-          "output_tok_s": 63.1,
-          "ttft_s": 3.64,
-          "tool_error_pct": 0.45,
+          "output_tok_s": 64.8,
+          "ttft_s": 3.15,
+          "tool_error_pct": 0.365,
           "caution_flags": [
             "hacker-news: benchmark_hype_gap",
             "hacker-news: confusing_positioning",
@@ -2676,15 +2221,15 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 55.26,
+          "role_score": 54.84,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
-          "effective_cents_per_turn": 27.6524,
-          "api_usd_per_turn": 0.2765,
-          "minutes_per_turn": 2.08,
-          "output_tok_s": 98.0,
-          "ttft_s": 1.31,
-          "tool_error_pct": 0.517,
+          "effective_cents_per_turn": 27.765,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
+          "output_tok_s": 93.5,
+          "ttft_s": 1.33,
+          "tool_error_pct": 0.391,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2701,15 +2246,15 @@
           "model_id": "glm-5.3-flash",
           "family": "glm",
           "effort": "low",
-          "role_score": 48.01,
+          "role_score": 47.65,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 1.8357,
-          "api_usd_per_turn": 0.0184,
-          "minutes_per_turn": 1.11,
-          "output_tok_s": 62.6,
+          "effective_cents_per_turn": 5.57,
+          "api_usd_per_turn": 0.0557,
+          "minutes_per_turn": 1.56,
+          "output_tok_s": 60.0,
           "ttft_s": 2.06,
-          "tool_error_pct": 0.666,
+          "tool_error_pct": 0.574,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2725,16 +2270,16 @@
         {
           "model_id": "claude-haiku-5.5",
           "family": "claude",
-          "effort": "low",
-          "role_score": 33.25,
+          "effort": "medium",
+          "role_score": 37.58,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 1.0898,
-          "api_usd_per_turn": 0.0109,
-          "minutes_per_turn": 0.88,
-          "output_tok_s": 255.4,
-          "ttft_s": 5.05,
-          "tool_error_pct": 1.608,
+          "effective_cents_per_turn": 2.6867,
+          "api_usd_per_turn": 0.0269,
+          "minutes_per_turn": 2.25,
+          "output_tok_s": 257.4,
+          "ttft_s": 5.24,
+          "tool_error_pct": 1.797,
           "caution_flags": [
             "hacker-news: pricing_is_weird",
             "hacker-news: low_token_cutoff",
@@ -2762,7 +2307,52 @@
               "verdict": "mitigate_in_routing",
               "worth_mitigating": "yes",
               "matched_by": [
-                "tool_error_pct=1.61% (>0.9%)"
+                "tool_error_pct=1.80% (>0.9%)"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "claude-haiku-5.5",
+          "family": "claude",
+          "effort": "low",
+          "role_score": 33.01,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "effective_cents_per_turn": 1.1194,
+          "api_usd_per_turn": 0.0112,
+          "minutes_per_turn": 0.89,
+          "output_tok_s": 257.4,
+          "ttft_s": 5.24,
+          "tool_error_pct": 1.797,
+          "caution_flags": [
+            "hacker-news: pricing_is_weird",
+            "hacker-news: low_token_cutoff",
+            "hacker-news: expensive"
+          ],
+          "providers": {
+            "anthropic": {
+              "model": "claude-haiku-5-5",
+              "effort_key": "effort"
+            },
+            "openrouter": {
+              "model": "anthropic/claude-haiku-5.5",
+              "effort_key": "reasoning.effort"
+            },
+            "bedrock": {
+              "model": "anthropic.claude-haiku-5-5-v1:0",
+              "effort_key": "effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=1.80% (>0.9%)"
               ]
             }
           ]
@@ -2771,15 +2361,15 @@
           "model_id": "gpt-6-luna",
           "family": "openai",
           "effort": "low",
-          "role_score": 9.01,
+          "role_score": 8.94,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 0.7813,
-          "api_usd_per_turn": 0.0078,
+          "effective_cents_per_turn": 0.7575,
+          "api_usd_per_turn": 0.0076,
           "minutes_per_turn": 1.74,
-          "output_tok_s": 144.0,
+          "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.929,
+          "tool_error_pct": 0.863,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -2794,31 +2384,19 @@
               "model": "openai/gpt-6-luna",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.93% (>0.9%)"
-              ]
-            }
-          ]
+          }
         }
       ],
       "interpretation": {
-        "summary": "Run Claude Sonnet 5.6 if you want the best fast small-worker quality. It is not the quickest or cheapest, but the score gap is big enough that you will feel fewer dumb misses.",
-        "why_won": "It leads 76.9 vs 68.5, with big wins on FrontierCode 2.0 at 89.6 vs 58.3 and Terminal-Bench 4.1 at 77.3 vs 66.3.",
-        "catch": "You will feel false-positive safety refusals, and its 2.02-minute turns are slower than Gemini 4 Neon at 1.44 minutes.",
-        "when_to_switch": "Switch to Gemini 4 Neon when latency matters more than quality, or when Sonnet's refusal behavior blocks normal work; pick GPT-6.1 Terra when cost is the real constraint at 10.25c.",
+        "summary": "Run Claude Sonnet 5.6 if you want the best fast small-worker quality. It wins by a lot on core task benchmarks, but you pay with 2.42-minute turns and occasional safety refusals.",
+        "why_won": "It is not a close call on task strength: 89.7 vs 58.7 on FrontierCode 2.0 and 77.2 vs 65.9 on Terminal-Bench 4.1.",
+        "catch": "You will feel the 2.42-minute turns, 26.20c effective cost, and false-positive safety refusals when benign work gets blocked.",
+        "when_to_switch": "Switch to Gemini 4 Neon when latency matters more than peak quality, or when hallucination control matters because it leads 90.7 vs 53.3 there.",
         "evidence_points": [
-          "FrontierCode 2.0: claude-sonnet-5.6@low 89.6 pct vs gemini-4-neon@low 58.3 pct",
-          "Terminal-Bench 4.1: claude-sonnet-5.6@low 77.3 pct vs gemini-4-neon@low 66.3 pct",
-          "AutomationBench: claude-sonnet-5.6@low 75.2 pct vs gemini-4-neon@low 69.9 pct",
-          "Omniscience non-hallucination: claude-sonnet-5.6 53.8 pct vs gemini-4-neon@low 90.7 pct",
+          "FrontierCode 2.0: claude-sonnet-5.6@low 89.7 pct vs gemini-4-neon@low 58.7 pct",
+          "Terminal-Bench 4.1: claude-sonnet-5.6@low 77.2 pct vs gemini-4-neon@low 65.9 pct",
+          "AutomationBench: claude-sonnet-5.6@low 74.7 pct vs gemini-4-neon@low 69.5 pct",
+          "Omniscience non-hallucination: claude-sonnet-5.6 53.3 pct vs gemini-4-neon@low 90.7 pct",
           "Failure triage: False-Positive Safety Refusals [intrinsic -> switch model]"
         ],
         "author": "llm:gpt-5.4"
@@ -2835,15 +2413,15 @@
           "model_id": "gpt-6.3-astra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 96.13,
+          "role_score": 96.3,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
-          "effective_cents_per_turn": 108.1617,
-          "api_usd_per_turn": 1.0816,
+          "effective_cents_per_turn": 108.4242,
+          "api_usd_per_turn": 1.0842,
           "minutes_per_turn": 3.65,
-          "output_tok_s": 52.8,
-          "ttft_s": 2.22,
-          "tool_error_pct": 0.575,
+          "output_tok_s": 50.5,
+          "ttft_s": 2.15,
+          "tool_error_pct": 0.639,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -2886,15 +2464,15 @@
           "model_id": "claude-opus-5.5",
           "family": "claude",
           "effort": "medium",
-          "role_score": 81.47,
+          "role_score": 81.11,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 75.2998,
-          "api_usd_per_turn": 0.753,
-          "minutes_per_turn": 3.62,
-          "output_tok_s": 121.5,
-          "ttft_s": 5.47,
-          "tool_error_pct": 0.608,
+          "effective_cents_per_turn": 76.9257,
+          "api_usd_per_turn": 0.7693,
+          "minutes_per_turn": 3.63,
+          "output_tok_s": 120.4,
+          "ttft_s": 5.04,
+          "tool_error_pct": 0.622,
           "caution_flags": [
             "hacker-news: outage",
             "hacker-news: terrible_writing_style",
@@ -2942,15 +2520,15 @@
           "model_id": "gpt-6.2-astra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 79.88,
+          "role_score": 79.75,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 75.4181,
-          "api_usd_per_turn": 0.7542,
+          "effective_cents_per_turn": 74.3791,
+          "api_usd_per_turn": 0.7438,
           "minutes_per_turn": 2.87,
-          "output_tok_s": 61.2,
-          "ttft_s": 2.44,
-          "tool_error_pct": 0.171,
+          "output_tok_s": 57.9,
+          "ttft_s": 2.22,
+          "tool_error_pct": 0.213,
           "caution_flags": [
             "hacker-news: bad_experience",
             "hacker-news: coherent_english_problems",
@@ -2991,15 +2569,15 @@
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "low",
-          "role_score": 74.87,
+          "role_score": 74.79,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 18.488,
-          "api_usd_per_turn": 0.1849,
-          "minutes_per_turn": 2.06,
-          "output_tok_s": 66.1,
-          "ttft_s": 1.74,
-          "tool_error_pct": 0.433,
+          "effective_cents_per_turn": 18.3722,
+          "api_usd_per_turn": 0.1837,
+          "minutes_per_turn": 2.05,
+          "output_tok_s": 67.0,
+          "ttft_s": 1.57,
+          "tool_error_pct": 0.722,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -3023,15 +2601,15 @@
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "low",
-          "role_score": 65.15,
+          "role_score": 65.37,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 23.0693,
-          "api_usd_per_turn": 0.2307,
-          "minutes_per_turn": 1.44,
-          "output_tok_s": 131.0,
-          "ttft_s": 14.06,
-          "tool_error_pct": 1.036,
+          "effective_cents_per_turn": 23.1851,
+          "api_usd_per_turn": 0.2319,
+          "minutes_per_turn": 1.4,
+          "output_tok_s": 126.7,
+          "ttft_s": 13.63,
+          "tool_error_pct": 0.496,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -3059,33 +2637,21 @@
               "model": "google/gemini-4-neon",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=1.04% (>0.9%)"
-              ]
-            }
-          ]
+          }
         },
         {
           "model_id": "gpt-6.1-terra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 61.01,
+          "role_score": 60.29,
           "qual_adjustment": 0.0,
           "coverage_pct": 50.0,
-          "effective_cents_per_turn": 10.2468,
-          "api_usd_per_turn": 0.1025,
+          "effective_cents_per_turn": 10.1852,
+          "api_usd_per_turn": 0.1019,
           "minutes_per_turn": 2.0,
-          "output_tok_s": 63.1,
-          "ttft_s": 3.64,
-          "tool_error_pct": 0.45,
+          "output_tok_s": 64.8,
+          "ttft_s": 3.15,
+          "tool_error_pct": 0.365,
           "caution_flags": [
             "hacker-news: benchmark_hype_gap",
             "hacker-news: confusing_positioning",
@@ -3123,15 +2689,15 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 52.83,
+          "role_score": 53.29,
           "qual_adjustment": 0.0,
           "coverage_pct": 90.0,
-          "effective_cents_per_turn": 27.6524,
-          "api_usd_per_turn": 0.2765,
-          "minutes_per_turn": 2.08,
-          "output_tok_s": 98.0,
-          "ttft_s": 1.31,
-          "tool_error_pct": 0.517,
+          "effective_cents_per_turn": 27.765,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
+          "output_tok_s": 93.5,
+          "ttft_s": 1.33,
+          "tool_error_pct": 0.391,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -3148,15 +2714,15 @@
           "model_id": "gpt-6-luna",
           "family": "openai",
           "effort": "low",
-          "role_score": 39.84,
+          "role_score": 39.86,
           "qual_adjustment": 0.0,
           "coverage_pct": 50.0,
-          "effective_cents_per_turn": 0.7813,
-          "api_usd_per_turn": 0.0078,
+          "effective_cents_per_turn": 0.7575,
+          "api_usd_per_turn": 0.0076,
           "minutes_per_turn": 1.74,
-          "output_tok_s": 144.0,
+          "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.929,
+          "tool_error_pct": 0.863,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -3171,30 +2737,18 @@
               "model": "openai/gpt-6-luna",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.93% (>0.9%)"
-              ]
-            }
-          ]
+          }
         }
       ],
       "interpretation": {
-        "summary": "Run GPT-6.3 Astra if design quality is the job. It is pricier and a bit slower than the cheaper options, but the benchmark gap is big enough that you will see it in layout taste and image-to-code output.",
-        "why_won": "It wins by a mile on ClutterBench 90.5 vs 28.6, plus 100.0 vs 90.3 on Frontier Design and 100.0 vs 96.6 on DesignArena HII.",
-        "catch": "You pay $1.08 and wait 3.65 minutes per turn, with a hard 2x cost cliff at 272k and mixed reports on real-world reliability.",
-        "when_to_switch": "Switch to GPT-6.2 Astra when latency and tool reliability matter more than top-end taste: 2.87 min turns, 0.171% tool errors, and 75.42c cost.",
+        "summary": "Run gpt-6.3-astra if design quality is the job. It wins this role by a mile, but you pay more and accept slower output plus some day-1 reliability watchfulness.",
+        "why_won": "Its role score is 96.3 vs 81.1 and 79.8, with huge benchmark gaps like 91.8 vs 24.7 on ClutterBench and 100.0 vs 90.3 on Frontier Design.",
+        "catch": "You will feel the higher cost at $1.08 and slower 50.5 tok/s output, and the packet explicitly flags a real-world reliability gap to monitor.",
+        "when_to_switch": "Switch to claude-opus-5.5 if you need full coverage at lower cost and much faster 120.4 tok/s output, or to gpt-6.2-astra if you want the fastest turns at 2.87 min.",
         "evidence_points": [
-          "ClutterBench: gpt-6.3-astra@medium 90.5 pct vs claude-opus-5.5@medium 28.6 pct",
+          "ClutterBench: gpt-6.3-astra@medium 91.8 pct vs claude-opus-5.5@medium 24.7 pct",
           "Frontier Design: gpt-6.3-astra@medium 100.0 pct vs claude-opus-5.5@medium 90.3 pct",
-          "DesignArena HII: gpt-6.3-astra@medium 100.0 pct vs claude-opus-5.5@medium 96.6 pct",
+          "DesignArena HII: gpt-6.3-astra@medium 100.0 pct vs claude-opus-5.5@medium 96.8 pct",
           "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]",
           "Turn latency: gpt-6.3-astra@medium 3.6m vs claude-opus-5.5@medium 3.6m"
         ],
@@ -3206,21 +2760,21 @@
       "summary": "3D scene generation, Three.js/WebGL, CAD, and spatial reasoning.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 75,
+      "rejected_count": 74,
       "candidates": [
         {
           "model_id": "gpt-6.3-astra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 95.57,
+          "role_score": 95.88,
           "qual_adjustment": 0.0,
-          "coverage_pct": 55.0,
-          "effective_cents_per_turn": 108.1617,
-          "api_usd_per_turn": 1.0816,
+          "coverage_pct": 70.0,
+          "effective_cents_per_turn": 108.4242,
+          "api_usd_per_turn": 1.0842,
           "minutes_per_turn": 3.65,
-          "output_tok_s": 52.8,
-          "ttft_s": 2.22,
-          "tool_error_pct": 0.575,
+          "output_tok_s": 50.5,
+          "ttft_s": 2.15,
+          "tool_error_pct": 0.639,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -3263,15 +2817,15 @@
           "model_id": "gpt-6.2-astra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 94.46,
+          "role_score": 93.33,
           "qual_adjustment": 0.0,
-          "coverage_pct": 85.0,
-          "effective_cents_per_turn": 75.4181,
-          "api_usd_per_turn": 0.7542,
+          "coverage_pct": 100.0,
+          "effective_cents_per_turn": 74.3791,
+          "api_usd_per_turn": 0.7438,
           "minutes_per_turn": 2.87,
-          "output_tok_s": 61.2,
-          "ttft_s": 2.44,
-          "tool_error_pct": 0.171,
+          "output_tok_s": 57.9,
+          "ttft_s": 2.22,
+          "tool_error_pct": 0.213,
           "caution_flags": [
             "hacker-news: bad_experience",
             "hacker-news: coherent_english_problems",
@@ -3312,15 +2866,15 @@
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "low",
-          "role_score": 87.73,
+          "role_score": 88.41,
           "qual_adjustment": 0.0,
-          "coverage_pct": 55.0,
-          "effective_cents_per_turn": 18.488,
-          "api_usd_per_turn": 0.1849,
-          "minutes_per_turn": 2.06,
-          "output_tok_s": 66.1,
-          "ttft_s": 1.74,
-          "tool_error_pct": 0.433,
+          "coverage_pct": 70.0,
+          "effective_cents_per_turn": 18.3722,
+          "api_usd_per_turn": 0.1837,
+          "minutes_per_turn": 2.05,
+          "output_tok_s": 67.0,
+          "ttft_s": 1.57,
+          "tool_error_pct": 0.722,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -3341,50 +2895,42 @@
           }
         },
         {
-          "model_id": "claude-opus-5.6",
+          "model_id": "claude-sonnet-5.6",
           "family": "claude",
           "effort": "low",
-          "role_score": 84.17,
+          "role_score": 86.28,
           "qual_adjustment": 0.0,
           "coverage_pct": 55.0,
-          "effective_cents_per_turn": 74.1078,
-          "api_usd_per_turn": 0.7411,
-          "minutes_per_turn": 3.89,
-          "output_tok_s": 126.8,
-          "ttft_s": 9.15,
-          "tool_error_pct": 0.438,
+          "effective_cents_per_turn": 26.1998,
+          "api_usd_per_turn": 0.262,
+          "minutes_per_turn": 2.42,
+          "output_tok_s": 169.5,
+          "ttft_s": 6.47,
+          "tool_error_pct": 0.484,
           "caution_flags": [
             "hacker-news: nerfed_version",
+            "hacker-news: safety_concerns",
             "hacker-news: bad_press",
-            "hacker-news: catastrophic_potential",
-            "hacker-news: without_safeguards",
-            "simon-willison: benchmark_hype_gap",
+            "hacker-news: detached_from_reality",
             "simon-willison: usage_restrictions",
             "simon-willison: lead_balloon",
-            "simon-willison: mitigation_policy",
-            "hacker-news: false_positives",
-            "hacker-news: refusals",
-            "hacker-news: unusable",
-            "hacker-news: blocked_research",
-            "hacker-news: long_running_tasks",
-            "simon-willison: code_execution",
-            "simon-willison: malicious_filename"
+            "simon-willison: mitnc_1_0"
           ],
           "providers": {
             "anthropic": {
-              "model": "claude-opus-5-6",
+              "model": "claude-sonnet-5-6",
               "effort_key": "effort"
             },
             "openrouter": {
-              "model": "anthropic/claude-opus-5.6",
+              "model": "anthropic/claude-sonnet-5.6",
               "effort_key": "reasoning.effort"
             },
             "bedrock": {
-              "model": "anthropic.claude-opus-5-6-v1:0",
+              "model": "anthropic.claude-sonnet-5-6-v1:0",
               "effort_key": "effort"
             },
             "vertex": {
-              "model": "claude-opus-5-6",
+              "model": "claude-sonnet-5-6",
               "effort_key": "effort"
             }
           },
@@ -3396,10 +2942,7 @@
               "verdict": "switch_model",
               "worth_mitigating": "no",
               "matched_by": [
-                "caution_flag:refusal",
-                "caution_flag:false_positive",
-                "caution_flag:usage_restrictions",
-                "caution_flag:blocked_research"
+                "caution_flag:usage_restrictions"
               ]
             },
             {
@@ -3409,7 +2952,6 @@
               "verdict": "monitor",
               "worth_mitigating": "yes",
               "matched_by": [
-                "caution_flag:benchmark_hype_gap",
                 "caution_flag:nerfed_version",
                 "caution_flag:bad_press"
               ]
@@ -3417,74 +2959,60 @@
           ]
         },
         {
-          "model_id": "claude-opus-5.5",
-          "family": "claude",
-          "effort": "medium",
-          "role_score": 70.01,
+          "model_id": "gemini-4-neon",
+          "family": "gemini",
+          "effort": "low",
+          "role_score": 75.46,
           "qual_adjustment": 0.0,
-          "coverage_pct": 70.0,
-          "effective_cents_per_turn": 75.2998,
-          "api_usd_per_turn": 0.753,
-          "minutes_per_turn": 3.62,
-          "output_tok_s": 121.5,
-          "ttft_s": 5.47,
-          "tool_error_pct": 0.608,
+          "coverage_pct": 55.0,
+          "effective_cents_per_turn": 23.1851,
+          "api_usd_per_turn": 0.2319,
+          "minutes_per_turn": 1.4,
+          "output_tok_s": 126.7,
+          "ttft_s": 13.63,
+          "tool_error_pct": 0.496,
           "caution_flags": [
-            "hacker-news: outage",
-            "hacker-news: terrible_writing_style",
-            "hacker-news: ui_scrolling_horrific",
-            "hacker-news: uncertainty_about_fit",
-            "hacker-news: nerfed",
-            "hacker-news: overloaded_servers",
-            "hacker-news: dishonesty",
-            "hacker-news: shadiness",
-            "hacker-news: permission_requests",
-            "simon-willison: expensive"
+            "hacker-news: confusing_naming_convention",
+            "hacker-news: access_restrictions",
+            "hacker-news: expensive",
+            "hacker-news: release_fatigue",
+            "hacker-news: benchmaxed",
+            "hacker-news: misleading_benchmark",
+            "hacker-news: hard_to_access",
+            "hacker-news: slow"
           ],
           "providers": {
-            "anthropic": {
-              "model": "claude-opus-5-5",
-              "effort_key": "effort"
+            "google": {
+              "model": "gemini-4-neon",
+              "effort_key": "thinkingLevel"
             },
-            "openrouter": {
-              "model": "anthropic/claude-opus-5.5",
-              "effort_key": "reasoning.effort"
-            },
-            "bedrock": {
-              "model": "anthropic.claude-opus-5-5-v1:0",
-              "effort_key": "effort"
+            "antigravity": {
+              "model": "gemini-4-neon",
+              "effort_key": "thought_level"
             },
             "vertex": {
-              "model": "claude-opus-5-5",
-              "effort_key": "effort"
+              "model": "gemini-4-neon",
+              "effort_key": "thinkingLevel"
+            },
+            "openrouter": {
+              "model": "google/gemini-4-neon",
+              "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "false_positive_refusals",
-              "title": "False-Positive Safety Refusals",
-              "classification": "intrinsic",
-              "verdict": "switch_model",
-              "worth_mitigating": "no",
-              "matched_by": [
-                "aa-cwe-bench-refusal-rate=9.2 (gt 5)"
-              ]
-            }
-          ]
+          }
         },
         {
           "model_id": "gpt-6-luna",
           "family": "openai",
           "effort": "low",
-          "role_score": 36.7,
+          "role_score": 29.14,
           "qual_adjustment": 0.0,
           "coverage_pct": 70.0,
-          "effective_cents_per_turn": 0.7813,
-          "api_usd_per_turn": 0.0078,
+          "effective_cents_per_turn": 0.7575,
+          "api_usd_per_turn": 0.0076,
           "minutes_per_turn": 1.74,
-          "output_tok_s": 144.0,
+          "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.929,
+          "tool_error_pct": 0.863,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -3499,32 +3027,20 @@
               "model": "openai/gpt-6-luna",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.93% (>0.9%)"
-              ]
-            }
-          ]
+          }
         }
       ],
       "interpretation": {
-        "summary": "Run GPT-6.2 Astra for fast 3D work. It is only 1.1 role points behind 6.3-astra, but it is faster, cheaper, and far cleaner on tool use, which you will feel every day.",
-        "why_won": "At 2.87 min/turn, 61.2 tok/s, 75.42c, and 0.171% tool errors, gpt-6.2-astra gives the best speed-reliability trade for 3D despite trailing 6.3-astra by just 1.1 role points.",
-        "catch": "You may still hit coherence complaints in practice, and the launch-hype reliability gap is flagged to monitor, so do not treat it as fully settled under messy production load.",
-        "when_to_switch": "Switch to GPT-6.3 Astra if AA 3D peak quality matters more than latency and cost, or to Claude Opus 5.6@low if non-hallucination failures are the thing hurting you most.",
+        "summary": "Run GPT-6.3 Astra if raw 3D output quality matters most. It wins the core 3D benches, but you pay with slower 3.65-minute turns, higher tool errors, and a higher $1.08 effective cost.",
+        "why_won": "It took AA 3D 100.0 vs 95.5 and VoxelBench 100.0 vs 89.6, which is a real quality gap, not a rounding-error win.",
+        "catch": "You will feel the 3.65-minute turns, 0.639% tool errors, and $1.08 effective cost versus GPT-6.2 Astra at 2.87 minutes, 0.213%, and 74.38c.",
+        "when_to_switch": "Switch to GPT-6.2 Astra when you need full 100.0% coverage, lower tool breakage, and faster cheaper iteration more than the last few points of 3D quality.",
         "evidence_points": [
           "AA 3D: gpt-6.3-astra@medium 100.0 pct vs gpt-6.2-astra@medium 95.5 pct",
+          "VoxelBench: gpt-6.3-astra@medium 100.0 pct vs gpt-6.2-astra@medium 89.6 pct",
           "BlueprintBench 2: gpt-6.3-astra@medium 94.6 pct vs gpt-6.2-astra@medium 97.3 pct",
-          "Omniscience non-hallucination: gpt-6.3-astra 44.9 pct vs claude-opus-5.6@low 64.0 pct",
-          "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]",
-          "Turn latency: gpt-6.3-astra@medium 3.6m vs gpt-6.2-astra@medium 2.9m"
+          "BSBench v2: gpt-6.3-astra 58.3 pct vs claude-sonnet-5.6@low 81.3 pct",
+          "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]"
         ],
         "author": "llm:gpt-5.4"
       }
@@ -3534,21 +3050,85 @@
       "summary": "Long-form prose, editorial clarity, and low-slop communication.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 61,
+      "rejected_count": 60,
       "candidates": [
+        {
+          "model_id": "claude-sonnet-5.6",
+          "family": "claude",
+          "effort": "low",
+          "role_score": 94.51,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 80.0,
+          "effective_cents_per_turn": 26.1998,
+          "api_usd_per_turn": 0.262,
+          "minutes_per_turn": 2.42,
+          "output_tok_s": 169.5,
+          "ttft_s": 6.47,
+          "tool_error_pct": 0.484,
+          "caution_flags": [
+            "hacker-news: nerfed_version",
+            "hacker-news: safety_concerns",
+            "hacker-news: bad_press",
+            "hacker-news: detached_from_reality",
+            "simon-willison: usage_restrictions",
+            "simon-willison: lead_balloon",
+            "simon-willison: mitnc_1_0"
+          ],
+          "providers": {
+            "anthropic": {
+              "model": "claude-sonnet-5-6",
+              "effort_key": "effort"
+            },
+            "openrouter": {
+              "model": "anthropic/claude-sonnet-5.6",
+              "effort_key": "reasoning.effort"
+            },
+            "bedrock": {
+              "model": "anthropic.claude-sonnet-5-6-v1:0",
+              "effort_key": "effort"
+            },
+            "vertex": {
+              "model": "claude-sonnet-5-6",
+              "effort_key": "effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "caution_flag:usage_restrictions"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:nerfed_version",
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
+        },
         {
           "model_id": "gpt-6.3-astra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 89.04,
+          "role_score": 89.05,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
-          "effective_cents_per_turn": 108.1617,
-          "api_usd_per_turn": 1.0816,
+          "effective_cents_per_turn": 108.4242,
+          "api_usd_per_turn": 1.0842,
           "minutes_per_turn": 3.65,
-          "output_tok_s": 52.8,
-          "ttft_s": 2.22,
-          "tool_error_pct": 0.575,
+          "output_tok_s": 50.5,
+          "ttft_s": 2.15,
+          "tool_error_pct": 0.639,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -3591,15 +3171,15 @@
           "model_id": "gemini-4-helium",
           "family": "gemini",
           "effort": "high",
-          "role_score": 88.24,
+          "role_score": 87.98,
           "qual_adjustment": 0.0,
           "coverage_pct": 50.0,
-          "effective_cents_per_turn": 39.5,
-          "api_usd_per_turn": 0.395,
-          "minutes_per_turn": 3.16,
-          "output_tok_s": 237.8,
-          "ttft_s": 2.93,
-          "tool_error_pct": 0.934,
+          "effective_cents_per_turn": 36.4,
+          "api_usd_per_turn": 0.364,
+          "minutes_per_turn": 3.23,
+          "output_tok_s": 228.7,
+          "ttft_s": 2.78,
+          "tool_error_pct": 0.798,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -3614,33 +3194,21 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.93% (>0.9%)"
-              ]
-            }
-          ]
+          }
         },
         {
           "model_id": "gemini-4-helium",
           "family": "gemini",
           "effort": "low",
-          "role_score": 87.87,
+          "role_score": 87.61,
           "qual_adjustment": 0.0,
           "coverage_pct": 50.0,
-          "effective_cents_per_turn": 17.7,
-          "api_usd_per_turn": 0.177,
-          "minutes_per_turn": 1.52,
-          "output_tok_s": 237.8,
-          "ttft_s": 2.93,
-          "tool_error_pct": 0.934,
+          "effective_cents_per_turn": 16.32,
+          "api_usd_per_turn": 0.1632,
+          "minutes_per_turn": 1.55,
+          "output_tok_s": 228.7,
+          "ttft_s": 2.78,
+          "tool_error_pct": 0.798,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -3655,33 +3223,21 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.93% (>0.9%)"
-              ]
-            }
-          ]
+          }
         },
         {
           "model_id": "gpt-6.2-astra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 74.91,
+          "role_score": 74.51,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 75.4181,
-          "api_usd_per_turn": 0.7542,
+          "effective_cents_per_turn": 74.3791,
+          "api_usd_per_turn": 0.7438,
           "minutes_per_turn": 2.87,
-          "output_tok_s": 61.2,
-          "ttft_s": 2.44,
-          "tool_error_pct": 0.171,
+          "output_tok_s": 57.9,
+          "ttft_s": 2.22,
+          "tool_error_pct": 0.213,
           "caution_flags": [
             "hacker-news: bad_experience",
             "hacker-news: coherent_english_problems",
@@ -3722,15 +3278,15 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 73.46,
+          "role_score": 72.77,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 27.6524,
-          "api_usd_per_turn": 0.2765,
-          "minutes_per_turn": 2.08,
-          "output_tok_s": 98.0,
-          "ttft_s": 1.31,
-          "tool_error_pct": 0.517,
+          "effective_cents_per_turn": 27.765,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
+          "output_tok_s": 93.5,
+          "ttft_s": 1.33,
+          "tool_error_pct": 0.391,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -3747,15 +3303,15 @@
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "low",
-          "role_score": 72.81,
+          "role_score": 68.39,
           "qual_adjustment": 0.0,
-          "coverage_pct": 70.0,
-          "effective_cents_per_turn": 23.0693,
-          "api_usd_per_turn": 0.2307,
-          "minutes_per_turn": 1.44,
-          "output_tok_s": 131.0,
-          "ttft_s": 14.06,
-          "tool_error_pct": 1.036,
+          "coverage_pct": 100.0,
+          "effective_cents_per_turn": 23.1851,
+          "api_usd_per_turn": 0.2319,
+          "minutes_per_turn": 1.4,
+          "output_tok_s": 126.7,
+          "ttft_s": 13.63,
+          "tool_error_pct": 0.496,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -3783,89 +3339,21 @@
               "model": "google/gemini-4-neon",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=1.04% (>0.9%)"
-              ]
-            }
-          ]
-        },
-        {
-          "model_id": "claude-opus-5.5",
-          "family": "claude",
-          "effort": "medium",
-          "role_score": 72.14,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 100.0,
-          "effective_cents_per_turn": 75.2998,
-          "api_usd_per_turn": 0.753,
-          "minutes_per_turn": 3.62,
-          "output_tok_s": 121.5,
-          "ttft_s": 5.47,
-          "tool_error_pct": 0.608,
-          "caution_flags": [
-            "hacker-news: outage",
-            "hacker-news: terrible_writing_style",
-            "hacker-news: ui_scrolling_horrific",
-            "hacker-news: uncertainty_about_fit",
-            "hacker-news: nerfed",
-            "hacker-news: overloaded_servers",
-            "hacker-news: dishonesty",
-            "hacker-news: shadiness",
-            "hacker-news: permission_requests",
-            "simon-willison: expensive"
-          ],
-          "providers": {
-            "anthropic": {
-              "model": "claude-opus-5-5",
-              "effort_key": "effort"
-            },
-            "openrouter": {
-              "model": "anthropic/claude-opus-5.5",
-              "effort_key": "reasoning.effort"
-            },
-            "bedrock": {
-              "model": "anthropic.claude-opus-5-5-v1:0",
-              "effort_key": "effort"
-            },
-            "vertex": {
-              "model": "claude-opus-5-5",
-              "effort_key": "effort"
-            }
-          },
-          "failure_triage": [
-            {
-              "id": "false_positive_refusals",
-              "title": "False-Positive Safety Refusals",
-              "classification": "intrinsic",
-              "verdict": "switch_model",
-              "worth_mitigating": "no",
-              "matched_by": [
-                "aa-cwe-bench-refusal-rate=9.2 (gt 5)"
-              ]
-            }
-          ]
+          }
         },
         {
           "model_id": "gpt-6.1-terra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 61.05,
+          "role_score": 60.32,
           "qual_adjustment": 0.0,
           "coverage_pct": 70.0,
-          "effective_cents_per_turn": 10.2468,
-          "api_usd_per_turn": 0.1025,
+          "effective_cents_per_turn": 10.1852,
+          "api_usd_per_turn": 0.1019,
           "minutes_per_turn": 2.0,
-          "output_tok_s": 63.1,
-          "ttft_s": 3.64,
-          "tool_error_pct": 0.45,
+          "output_tok_s": 64.8,
+          "ttft_s": 3.15,
+          "tool_error_pct": 0.365,
           "caution_flags": [
             "hacker-news: benchmark_hype_gap",
             "hacker-news: confusing_positioning",
@@ -3903,15 +3391,15 @@
           "model_id": "glm-5.3-flash",
           "family": "glm",
           "effort": "low",
-          "role_score": 60.27,
+          "role_score": 58.81,
           "qual_adjustment": 0.0,
           "coverage_pct": 50.0,
-          "effective_cents_per_turn": 1.8357,
-          "api_usd_per_turn": 0.0184,
-          "minutes_per_turn": 1.11,
-          "output_tok_s": 62.6,
+          "effective_cents_per_turn": 5.57,
+          "api_usd_per_turn": 0.0557,
+          "minutes_per_turn": 1.56,
+          "output_tok_s": 60.0,
           "ttft_s": 2.06,
-          "tool_error_pct": 0.666,
+          "tool_error_pct": 0.574,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -3928,15 +3416,15 @@
           "model_id": "gpt-6-luna",
           "family": "openai",
           "effort": "low",
-          "role_score": 58.79,
+          "role_score": 58.3,
           "qual_adjustment": 0.0,
           "coverage_pct": 70.0,
-          "effective_cents_per_turn": 0.7813,
-          "api_usd_per_turn": 0.0078,
+          "effective_cents_per_turn": 0.7575,
+          "api_usd_per_turn": 0.0076,
           "minutes_per_turn": 1.74,
-          "output_tok_s": 144.0,
+          "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.929,
+          "tool_error_pct": 0.863,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -3951,33 +3439,21 @@
               "model": "openai/gpt-6-luna",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.93% (>0.9%)"
-              ]
-            }
-          ]
+          }
         },
         {
           "model_id": "claude-haiku-5.5",
           "family": "claude",
           "effort": "medium",
-          "role_score": 40.64,
+          "role_score": 40.62,
           "qual_adjustment": 0.0,
           "coverage_pct": 70.0,
-          "effective_cents_per_turn": 2.5061,
-          "api_usd_per_turn": 0.0251,
-          "minutes_per_turn": 2.22,
-          "output_tok_s": 255.4,
-          "ttft_s": 5.05,
-          "tool_error_pct": 1.608,
+          "effective_cents_per_turn": 2.6867,
+          "api_usd_per_turn": 0.0269,
+          "minutes_per_turn": 2.25,
+          "output_tok_s": 257.4,
+          "ttft_s": 5.24,
+          "tool_error_pct": 1.797,
           "caution_flags": [
             "hacker-news: pricing_is_weird",
             "hacker-news: low_token_cutoff",
@@ -4005,7 +3481,7 @@
               "verdict": "mitigate_in_routing",
               "worth_mitigating": "yes",
               "matched_by": [
-                "tool_error_pct=1.61% (>0.9%)"
+                "tool_error_pct=1.80% (>0.9%)"
               ]
             }
           ]
@@ -4014,15 +3490,15 @@
           "model_id": "claude-haiku-5.5",
           "family": "claude",
           "effort": "low",
-          "role_score": 40.59,
+          "role_score": 40.57,
           "qual_adjustment": 0.0,
           "coverage_pct": 70.0,
-          "effective_cents_per_turn": 1.0898,
-          "api_usd_per_turn": 0.0109,
-          "minutes_per_turn": 0.88,
-          "output_tok_s": 255.4,
-          "ttft_s": 5.05,
-          "tool_error_pct": 1.608,
+          "effective_cents_per_turn": 1.1194,
+          "api_usd_per_turn": 0.0112,
+          "minutes_per_turn": 0.89,
+          "output_tok_s": 257.4,
+          "ttft_s": 5.24,
+          "tool_error_pct": 1.797,
           "caution_flags": [
             "hacker-news: pricing_is_weird",
             "hacker-news: low_token_cutoff",
@@ -4050,23 +3526,23 @@
               "verdict": "mitigate_in_routing",
               "worth_mitigating": "yes",
               "matched_by": [
-                "tool_error_pct=1.61% (>0.9%)"
+                "tool_error_pct=1.80% (>0.9%)"
               ]
             }
           ]
         }
       ],
       "interpretation": {
-        "summary": "Run GPT-6.3 Astra if writing quality is the job and you still need fast turns. It wins on role score, but you pay more and accept slower output than Gemini.",
-        "why_won": "It leads the writing stack at 89.0 role score and posts near-clean wins on Mazur Writing at 98.6 and Creative Writing Arena at 100.0.",
-        "catch": "You will feel the $1.08 cost, 3.65-minute turns, and mixed reports on non-technical writing quality despite the benchmark lead.",
-        "when_to_switch": "Switch to Gemini 4 Helium when throughput and cost matter more than the last writing edge: 237.8 tok/s, 3.16-minute turns, and 39.50c are hard to ignore.",
+        "summary": "Run Claude Sonnet 5.6 for fast writing. It is the clear latency and cost winner here, with enough writing quality headroom that the 5.5-point role lead is easy to feel in production.",
+        "why_won": "It pairs the top writing role score at 94.5 with the fastest turn time at 2.42 min, 169.5 tok/s output, and the lowest cost at 26.20c.",
+        "catch": "You will feel false-positive safety refusals, and the 160k auto-compact line means very long drafts need tighter context hygiene than Gemini.",
+        "when_to_switch": "Switch to Gemini 4 Helium if you need more context headroom and raw output speed, or to GPT-6.3 Astra if Claude refusals start blocking normal editorial work.",
         "evidence_points": [
-          "Mazur Writing: gpt-6.3-astra@medium 98.6 pct",
-          "Creative Writing Arena: gpt-6.3-astra@medium 100.0 pct vs gemini-4-helium@high 97.8 pct",
-          "Workability Writing: gpt-6.3-astra@medium 38.5 pct vs gemini-4-helium@high 61.5 pct",
-          "Omniscience non-hallucination: gpt-6.3-astra 44.9 pct vs gemini-4-helium@high 94.7 pct",
-          "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]"
+          "Workability Writing: claude-sonnet-5.6@low 100.0 pct vs gpt-6.3-astra@medium 38.5 pct",
+          "Mazur Writing: claude-sonnet-5.6@low 96.0 pct vs gpt-6.3-astra@medium 98.7 pct",
+          "Creative Writing Arena: claude-sonnet-5.6@low 97.9 pct vs gpt-6.3-astra@medium 100.0 pct",
+          "Failure triage: False-Positive Safety Refusals [intrinsic -> switch model]",
+          "Turn latency: claude-sonnet-5.6@low 2.4m vs gpt-6.3-astra@medium 3.6m"
         ],
         "author": "llm:gpt-5.4"
       }
@@ -4082,15 +3558,15 @@
           "model_id": "gpt-6.2-astra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 84.56,
+          "role_score": 84.09,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
-          "effective_cents_per_turn": 75.4181,
-          "api_usd_per_turn": 0.7542,
+          "effective_cents_per_turn": 74.3791,
+          "api_usd_per_turn": 0.7438,
           "minutes_per_turn": 2.87,
-          "output_tok_s": 61.2,
-          "ttft_s": 2.44,
-          "tool_error_pct": 0.171,
+          "output_tok_s": 57.9,
+          "ttft_s": 2.22,
+          "tool_error_pct": 0.213,
           "caution_flags": [
             "hacker-news: bad_experience",
             "hacker-news: coherent_english_problems",
@@ -4141,15 +3617,15 @@
           "model_id": "claude-opus-5.5",
           "family": "claude",
           "effort": "medium",
-          "role_score": 72.22,
+          "role_score": 71.99,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 75.2998,
-          "api_usd_per_turn": 0.753,
-          "minutes_per_turn": 3.62,
-          "output_tok_s": 121.5,
-          "ttft_s": 5.47,
-          "tool_error_pct": 0.608,
+          "effective_cents_per_turn": 76.9257,
+          "api_usd_per_turn": 0.7693,
+          "minutes_per_turn": 3.63,
+          "output_tok_s": 120.4,
+          "ttft_s": 5.04,
+          "tool_error_pct": 0.622,
           "caution_flags": [
             "hacker-news: outage",
             "hacker-news: terrible_writing_style",
@@ -4197,15 +3673,15 @@
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "low",
-          "role_score": 67.01,
+          "role_score": 66.51,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
-          "effective_cents_per_turn": 18.488,
-          "api_usd_per_turn": 0.1849,
-          "minutes_per_turn": 2.06,
-          "output_tok_s": 66.1,
-          "ttft_s": 1.74,
-          "tool_error_pct": 0.433,
+          "effective_cents_per_turn": 18.3722,
+          "api_usd_per_turn": 0.1837,
+          "minutes_per_turn": 2.05,
+          "output_tok_s": 67.0,
+          "ttft_s": 1.57,
+          "tool_error_pct": 0.722,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -4241,15 +3717,15 @@
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "low",
-          "role_score": 61.53,
+          "role_score": 61.24,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
-          "effective_cents_per_turn": 23.0693,
-          "api_usd_per_turn": 0.2307,
-          "minutes_per_turn": 1.44,
-          "output_tok_s": 131.0,
-          "ttft_s": 14.06,
-          "tool_error_pct": 1.036,
+          "effective_cents_per_turn": 23.1851,
+          "api_usd_per_turn": 0.2319,
+          "minutes_per_turn": 1.4,
+          "output_tok_s": 126.7,
+          "ttft_s": 13.63,
+          "tool_error_pct": 0.496,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -4277,33 +3753,21 @@
               "model": "google/gemini-4-neon",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=1.04% (>0.9%)"
-              ]
-            }
-          ]
+          }
         },
         {
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 54.03,
+          "role_score": 53.28,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
-          "effective_cents_per_turn": 27.6524,
-          "api_usd_per_turn": 0.2765,
-          "minutes_per_turn": 2.08,
-          "output_tok_s": 98.0,
-          "ttft_s": 1.31,
-          "tool_error_pct": 0.517,
+          "effective_cents_per_turn": 27.765,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
+          "output_tok_s": 93.5,
+          "ttft_s": 1.33,
+          "tool_error_pct": 0.391,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -4320,15 +3784,15 @@
           "model_id": "gpt-6-luna",
           "family": "openai",
           "effort": "low",
-          "role_score": 42.29,
+          "role_score": 41.01,
           "qual_adjustment": 0.0,
           "coverage_pct": 65.0,
-          "effective_cents_per_turn": 0.7813,
-          "api_usd_per_turn": 0.0078,
+          "effective_cents_per_turn": 0.7575,
+          "api_usd_per_turn": 0.0076,
           "minutes_per_turn": 1.74,
-          "output_tok_s": 144.0,
+          "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.929,
+          "tool_error_pct": 0.863,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -4343,30 +3807,18 @@
               "model": "openai/gpt-6-luna",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.93% (>0.9%)"
-              ]
-            }
-          ]
+          }
         }
       ],
       "cross_family": true,
       "interpretation": {
-        "summary": "Run GPT-6.2 Astra for fast review when you need the strongest security and code-audit hit rate. You pay about the same as Opus 5.5 for a much higher review score, but you must watch for rubber-stamping.",
-        "why_won": "Astra earned #1 by posting an 84.6 role score and big review-task wins: 100.0 vs 57.5 on DeepSecBench, 91.9 vs 72.0 on FrontierCode 2.0, and 95.8 vs 83.3 on HoneyBench.",
-        "catch": "The failure you will feel is sycophancy and plausible-sounding approval, plus mixed reports on basic coherence and legal text, so bad reviews can look polished until they bite you.",
-        "when_to_switch": "Switch to Claude Opus 5.5 if BS detection is the job, since it flips BSBench v2 83.8 to 65.2, or if you need 100.0% coverage and can tolerate slower 3.62-minute turns and more tool errors.",
+        "summary": "Run GPT-6.2 Astra if you want the fastest serious reviewer. It wins this role hard, but you will feel its sycophancy risk and mixed real-world reliability.",
+        "why_won": "Astra earned #1 by crushing DeepSecBench 100.0% vs 57.1%, FrontierCode 2.0 92.0% vs 72.3%, while staying near Opus on cost at 2.87 min/turn.",
+        "catch": "It has intrinsic sycophancy and plausible-output rubber-stamping, plus mixed reports on coherence and legal text, so bad reviews can look polished enough to slip through.",
+        "when_to_switch": "Switch to Claude Opus 5.5 when you need full 100.0% coverage or stronger BSBench v2 skepticism at 82.9% vs Astra-style rubber-stamping risk.",
         "evidence_points": [
-          "DeepSecBench: gpt-6.2-astra@medium 100.0 pct vs claude-opus-5.5@medium 57.5 pct",
-          "FrontierCode 2.0: gpt-6.2-astra@medium 91.9 pct vs claude-opus-5.5@medium 72.0 pct",
+          "DeepSecBench: gpt-6.2-astra@medium 100.0 pct vs claude-opus-5.5@medium 57.1 pct",
+          "FrontierCode 2.0: gpt-6.2-astra@medium 92.0 pct vs claude-opus-5.5@medium 72.3 pct",
           "HoneyBench: gpt-6.2-astra@medium 95.8 pct vs claude-opus-5.5@medium 83.3 pct",
           "Failure triage: Sycophancy & Plausible-Output Rubber-Stamping [intrinsic -> switch model]",
           "Turn latency: gpt-6.2-astra@medium 2.9m vs claude-opus-5.5@medium 3.6m"
@@ -4379,21 +3831,21 @@
       "summary": "Financial analysis, spreadsheet/briefcase workflows, and low-hallucination reasoning.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 62,
+      "rejected_count": 63,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
           "family": "gemini",
           "effort": "high",
-          "role_score": 89.94,
+          "role_score": 89.97,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
-          "effective_cents_per_turn": 39.5,
-          "api_usd_per_turn": 0.395,
-          "minutes_per_turn": 3.16,
-          "output_tok_s": 237.8,
-          "ttft_s": 2.93,
-          "tool_error_pct": 0.934,
+          "effective_cents_per_turn": 36.4,
+          "api_usd_per_turn": 0.364,
+          "minutes_per_turn": 3.23,
+          "output_tok_s": 228.7,
+          "ttft_s": 2.78,
+          "tool_error_pct": 0.798,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -4408,33 +3860,21 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.93% (>0.9%)"
-              ]
-            }
-          ]
+          }
         },
         {
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "low",
-          "role_score": 81.79,
+          "role_score": 81.66,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 23.0693,
-          "api_usd_per_turn": 0.2307,
-          "minutes_per_turn": 1.44,
-          "output_tok_s": 131.0,
-          "ttft_s": 14.06,
-          "tool_error_pct": 1.036,
+          "effective_cents_per_turn": 23.1851,
+          "api_usd_per_turn": 0.2319,
+          "minutes_per_turn": 1.4,
+          "output_tok_s": 126.7,
+          "ttft_s": 13.63,
+          "tool_error_pct": 0.496,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -4474,102 +3914,6 @@
                 "aa-mlcr-aa=31.7 (lt 35)",
                 "context_cliff=200k"
               ]
-            },
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=1.04% (>0.9%)"
-              ]
-            }
-          ]
-        },
-        {
-          "model_id": "claude-opus-5.6",
-          "family": "claude",
-          "effort": "low",
-          "role_score": 81.68,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 85.0,
-          "effective_cents_per_turn": 74.1078,
-          "api_usd_per_turn": 0.7411,
-          "minutes_per_turn": 3.89,
-          "output_tok_s": 126.8,
-          "ttft_s": 9.15,
-          "tool_error_pct": 0.438,
-          "caution_flags": [
-            "hacker-news: nerfed_version",
-            "hacker-news: bad_press",
-            "hacker-news: catastrophic_potential",
-            "hacker-news: without_safeguards",
-            "simon-willison: benchmark_hype_gap",
-            "simon-willison: usage_restrictions",
-            "simon-willison: lead_balloon",
-            "simon-willison: mitigation_policy",
-            "hacker-news: false_positives",
-            "hacker-news: refusals",
-            "hacker-news: unusable",
-            "hacker-news: blocked_research",
-            "hacker-news: long_running_tasks",
-            "simon-willison: code_execution",
-            "simon-willison: malicious_filename"
-          ],
-          "providers": {
-            "anthropic": {
-              "model": "claude-opus-5-6",
-              "effort_key": "effort"
-            },
-            "openrouter": {
-              "model": "anthropic/claude-opus-5.6",
-              "effort_key": "reasoning.effort"
-            },
-            "bedrock": {
-              "model": "anthropic.claude-opus-5-6-v1:0",
-              "effort_key": "effort"
-            },
-            "vertex": {
-              "model": "claude-opus-5-6",
-              "effort_key": "effort"
-            }
-          },
-          "failure_triage": [
-            {
-              "id": "false_positive_refusals",
-              "title": "False-Positive Safety Refusals",
-              "classification": "intrinsic",
-              "verdict": "switch_model",
-              "worth_mitigating": "no",
-              "matched_by": [
-                "caution_flag:refusal",
-                "caution_flag:false_positive",
-                "caution_flag:usage_restrictions",
-                "caution_flag:blocked_research"
-              ]
-            },
-            {
-              "id": "context_rot_and_price_cliff",
-              "title": "Long-Context Coherence Rot & Billing Cliff",
-              "classification": "harness_mitigable",
-              "verdict": "mitigate_in_harness",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "context_cliff=200k"
-              ]
-            },
-            {
-              "id": "benchmark_hype_gap",
-              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
-              "classification": "harness_mitigable",
-              "verdict": "monitor",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "caution_flag:benchmark_hype_gap",
-                "caution_flag:nerfed_version",
-                "caution_flag:bad_press"
-              ]
             }
           ]
         },
@@ -4577,15 +3921,15 @@
           "model_id": "gpt-6.3-astra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 67.03,
+          "role_score": 66.79,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
-          "effective_cents_per_turn": 108.1617,
-          "api_usd_per_turn": 1.0816,
+          "effective_cents_per_turn": 108.4242,
+          "api_usd_per_turn": 1.0842,
           "minutes_per_turn": 3.65,
-          "output_tok_s": 52.8,
-          "ttft_s": 2.22,
-          "tool_error_pct": 0.575,
+          "output_tok_s": 50.5,
+          "ttft_s": 2.15,
+          "tool_error_pct": 0.639,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -4638,15 +3982,15 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 66.93,
+          "role_score": 66.77,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
-          "effective_cents_per_turn": 27.6524,
-          "api_usd_per_turn": 0.2765,
-          "minutes_per_turn": 2.08,
-          "output_tok_s": 98.0,
-          "ttft_s": 1.31,
-          "tool_error_pct": 0.517,
+          "effective_cents_per_turn": 27.765,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
+          "output_tok_s": 93.5,
+          "ttft_s": 1.33,
+          "tool_error_pct": 0.391,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -4675,15 +4019,15 @@
           "model_id": "claude-sonnet-5.6",
           "family": "claude",
           "effort": "low",
-          "role_score": 64.68,
+          "role_score": 64.36,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
-          "effective_cents_per_turn": 22.5867,
-          "api_usd_per_turn": 0.2259,
-          "minutes_per_turn": 2.02,
+          "effective_cents_per_turn": 26.1998,
+          "api_usd_per_turn": 0.262,
+          "minutes_per_turn": 2.42,
           "output_tok_s": 169.5,
-          "ttft_s": 6.98,
-          "tool_error_pct": 0.634,
+          "ttft_s": 6.47,
+          "tool_error_pct": 0.484,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -4749,15 +4093,15 @@
           "model_id": "gpt-6-astra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 54.54,
+          "role_score": 54.34,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
-          "effective_cents_per_turn": 199.0939,
-          "api_usd_per_turn": 1.9909,
-          "minutes_per_turn": 3.33,
-          "output_tok_s": 71.2,
-          "ttft_s": 2.44,
-          "tool_error_pct": 0.044,
+          "effective_cents_per_turn": 187.1399,
+          "api_usd_per_turn": 1.8714,
+          "minutes_per_turn": 3.36,
+          "output_tok_s": 65.2,
+          "ttft_s": 2.57,
+          "tool_error_pct": 0.042,
           "caution_flags": [
             "hacker-news: benchmark_hype_gap",
             "hacker-news: benchmark_gamed_suspicion",
@@ -4815,15 +4159,15 @@
           "model_id": "gpt-6.2-astra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 53.92,
+          "role_score": 53.65,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
-          "effective_cents_per_turn": 75.4181,
-          "api_usd_per_turn": 0.7542,
+          "effective_cents_per_turn": 74.3791,
+          "api_usd_per_turn": 0.7438,
           "minutes_per_turn": 2.87,
-          "output_tok_s": 61.2,
-          "ttft_s": 2.44,
-          "tool_error_pct": 0.171,
+          "output_tok_s": 57.9,
+          "ttft_s": 2.22,
+          "tool_error_pct": 0.213,
           "caution_flags": [
             "hacker-news: bad_experience",
             "hacker-news: coherent_english_problems",
@@ -4874,15 +4218,15 @@
           "model_id": "glm-5.3-flash",
           "family": "glm",
           "effort": "low",
-          "role_score": 45.76,
+          "role_score": 45.5,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
-          "effective_cents_per_turn": 1.8357,
-          "api_usd_per_turn": 0.0184,
-          "minutes_per_turn": 1.11,
-          "output_tok_s": 62.6,
+          "effective_cents_per_turn": 5.57,
+          "api_usd_per_turn": 0.0557,
+          "minutes_per_turn": 1.56,
+          "output_tok_s": 60.0,
           "ttft_s": 2.06,
-          "tool_error_pct": 0.666,
+          "tool_error_pct": 0.574,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -4911,15 +4255,15 @@
           "model_id": "gpt-6.1-terra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 45.71,
+          "role_score": 45.5,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 10.2468,
-          "api_usd_per_turn": 0.1025,
+          "effective_cents_per_turn": 10.1852,
+          "api_usd_per_turn": 0.1019,
           "minutes_per_turn": 2.0,
-          "output_tok_s": 63.1,
-          "ttft_s": 3.64,
-          "tool_error_pct": 0.45,
+          "output_tok_s": 64.8,
+          "ttft_s": 3.15,
+          "tool_error_pct": 0.365,
           "caution_flags": [
             "hacker-news: benchmark_hype_gap",
             "hacker-news: confusing_positioning",
@@ -4968,15 +4312,15 @@
           "model_id": "gpt-6-luna",
           "family": "openai",
           "effort": "low",
-          "role_score": 15.33,
+          "role_score": 15.26,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
-          "effective_cents_per_turn": 0.7813,
-          "api_usd_per_turn": 0.0078,
+          "effective_cents_per_turn": 0.7575,
+          "api_usd_per_turn": 0.0076,
           "minutes_per_turn": 1.74,
-          "output_tok_s": 144.0,
+          "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.929,
+          "tool_error_pct": 0.863,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -5003,30 +4347,19 @@
                 "aa-mlcr-aa=26.1 (lt 35)",
                 "context_cliff=272k"
               ]
-            },
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.93% (>0.9%)"
-              ]
             }
           ]
         }
       ],
       "interpretation": {
-        "summary": "Run Gemini 4 Helium if finance accuracy matters more than raw speed. It is much stronger than the pack here, and the 3.16-minute turns are still faster than Opus 5.6.",
-        "why_won": "Helium earned it with an 89.9 role score and big benchmark gaps: 92.7 vs 54.4 on Briefcase and 92.2 vs 69.9 on AutomationBench.",
-        "catch": "You pay 39.50c and still need routing guardrails for malformed tool calls on aggregator endpoints.",
-        "when_to_switch": "Switch to Gemini 4 Neon when 1.44-minute turns and 23.07c matter more than the 8.1-point role-score drop, or when you need its 100% Vals Finance coverage.",
+        "summary": "Run Gemini 4 Helium if finance accuracy matters more than raw speed. It is much stronger on briefcase-style work and hallucination control, but Neon is over 2x faster and cheaper.",
+        "why_won": "Helium earned #1 with big benchmark gaps: 92.8 vs 54.0 on Briefcase, 92.2 vs 69.5 on AutomationBench, and 94.7 vs 90.7 on non-hallucination.",
+        "catch": "You will pay with latency and cost: 3.23 min/turn and 36.40c effective cost vs Neon at 1.4 min and 23.19c, plus slightly higher tool errors at 0.798%.",
+        "when_to_switch": "Switch to Gemini 4 Neon when turnaround time or budget is tight, or when Vals Finance coverage matters most since Neon posts 100.0 vs Helium's 82.1.",
         "evidence_points": [
-          "Briefcase: gemini-4-helium@high 92.7 pct vs gemini-4-neon@low 54.4 pct",
-          "AutomationBench: gemini-4-helium@high 92.2 pct vs gemini-4-neon@low 69.9 pct",
+          "Briefcase: gemini-4-helium@high 92.8 pct vs gemini-4-neon@low 54.0 pct",
+          "AutomationBench: gemini-4-helium@high 92.2 pct vs gemini-4-neon@low 69.5 pct",
           "Omniscience Non-Hallucination: gemini-4-helium@high 94.7 pct vs gemini-4-neon@low 90.7 pct",
-          "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]",
           "Turn latency: gemini-4-helium@high 3.2m vs gemini-4-neon@low 1.4m"
         ],
         "author": "llm:gpt-5.4"
@@ -5043,15 +4376,15 @@
           "model_id": "gpt-6.3-astra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 95.26,
+          "role_score": 95.16,
           "qual_adjustment": 0.0,
           "coverage_pct": 60.0,
-          "effective_cents_per_turn": 108.1617,
-          "api_usd_per_turn": 1.0816,
+          "effective_cents_per_turn": 108.4242,
+          "api_usd_per_turn": 1.0842,
           "minutes_per_turn": 3.65,
-          "output_tok_s": 52.8,
-          "ttft_s": 2.22,
-          "tool_error_pct": 0.575,
+          "output_tok_s": 50.5,
+          "ttft_s": 2.15,
+          "tool_error_pct": 0.639,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -5094,15 +4427,15 @@
           "model_id": "gpt-6.2-astra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 91.58,
+          "role_score": 91.61,
           "qual_adjustment": 0.0,
           "coverage_pct": 65.0,
-          "effective_cents_per_turn": 75.4181,
-          "api_usd_per_turn": 0.7542,
+          "effective_cents_per_turn": 74.3791,
+          "api_usd_per_turn": 0.7438,
           "minutes_per_turn": 2.87,
-          "output_tok_s": 61.2,
-          "ttft_s": 2.44,
-          "tool_error_pct": 0.171,
+          "output_tok_s": 57.9,
+          "ttft_s": 2.22,
+          "tool_error_pct": 0.213,
           "caution_flags": [
             "hacker-news: bad_experience",
             "hacker-news: coherent_english_problems",
@@ -5143,15 +4476,15 @@
           "model_id": "claude-opus-5.5",
           "family": "claude",
           "effort": "medium",
-          "role_score": 70.66,
+          "role_score": 70.38,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 75.2998,
-          "api_usd_per_turn": 0.753,
-          "minutes_per_turn": 3.62,
-          "output_tok_s": 121.5,
-          "ttft_s": 5.47,
-          "tool_error_pct": 0.608,
+          "effective_cents_per_turn": 76.9257,
+          "api_usd_per_turn": 0.7693,
+          "minutes_per_turn": 3.63,
+          "output_tok_s": 120.4,
+          "ttft_s": 5.04,
+          "tool_error_pct": 0.622,
           "caution_flags": [
             "hacker-news: outage",
             "hacker-news: terrible_writing_style",
@@ -5199,15 +4532,15 @@
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "low",
-          "role_score": 61.8,
+          "role_score": 61.15,
           "qual_adjustment": 0.0,
           "coverage_pct": 65.0,
-          "effective_cents_per_turn": 18.488,
-          "api_usd_per_turn": 0.1849,
-          "minutes_per_turn": 2.06,
-          "output_tok_s": 66.1,
-          "ttft_s": 1.74,
-          "tool_error_pct": 0.433,
+          "effective_cents_per_turn": 18.3722,
+          "api_usd_per_turn": 0.1837,
+          "minutes_per_turn": 2.05,
+          "output_tok_s": 67.0,
+          "ttft_s": 1.57,
+          "tool_error_pct": 0.722,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -5231,15 +4564,15 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 51.36,
+          "role_score": 50.66,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 27.6524,
-          "api_usd_per_turn": 0.2765,
-          "minutes_per_turn": 2.08,
-          "output_tok_s": 98.0,
-          "ttft_s": 1.31,
-          "tool_error_pct": 0.517,
+          "effective_cents_per_turn": 27.765,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
+          "output_tok_s": 93.5,
+          "ttft_s": 1.33,
+          "tool_error_pct": 0.391,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -5256,15 +4589,15 @@
           "model_id": "glm-5.3-flash",
           "family": "glm",
           "effort": "low",
-          "role_score": 36.23,
+          "role_score": 35.61,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 1.8357,
-          "api_usd_per_turn": 0.0184,
-          "minutes_per_turn": 1.11,
-          "output_tok_s": 62.6,
+          "effective_cents_per_turn": 5.57,
+          "api_usd_per_turn": 0.0557,
+          "minutes_per_turn": 1.56,
+          "output_tok_s": 60.0,
           "ttft_s": 2.06,
-          "tool_error_pct": 0.666,
+          "tool_error_pct": 0.574,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -5281,15 +4614,15 @@
           "model_id": "gpt-6-luna",
           "family": "openai",
           "effort": "low",
-          "role_score": 28.01,
+          "role_score": 27.41,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 0.7813,
-          "api_usd_per_turn": 0.0078,
+          "effective_cents_per_turn": 0.7575,
+          "api_usd_per_turn": 0.0076,
           "minutes_per_turn": 1.74,
-          "output_tok_s": 144.0,
+          "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.929,
+          "tool_error_pct": 0.863,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -5304,29 +4637,17 @@
               "model": "openai/gpt-6-luna",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.93% (>0.9%)"
-              ]
-            }
-          ]
+          }
         }
       ],
       "interpretation": {
-        "summary": "Run GPT-6.3 Astra if you want the top SRE score and can eat a bit more latency and cost. It wins on incident-grade capability, but GPT-6.2 Astra is the smoother fast-path default if tool reliability matters more.",
-        "why_won": "It leads this pack at 95.3 role score, wins Vals SREBench at 100.0%, and beats the next Terminal-Bench 4.1 result by 2.1 points.",
-        "catch": "You will pay for the edge: 3.65 min turns vs 2.87, $1.08 vs 75.42c, and tool errors are 0.575% vs 0.171% on GPT-6.2 Astra.",
-        "when_to_switch": "Switch to GPT-6.2 Astra when pager work needs faster turns and fewer tool slips, or to Claude Opus 5.5 if you need 100% coverage and can tolerate refusal risk.",
+        "summary": "Run gpt-6.3-astra if you want the top SRE score, but it is not the fastest or cheapest here. gpt-6.2-astra is the practical swap if you care more about snappier turns and fewer tool misses.",
+        "why_won": "It leads this pack on role_score at 95.2 and posts the top listed result on Terminal-Bench 4.1 at 92.6 vs 90.5, so the quality edge is real but not huge.",
+        "catch": "You will pay for that edge with slower turns at 3.65 min, higher cost at $1.08, and a 0.639% tool error rate that is worse than gpt-6.2-astra's 0.213%.",
+        "when_to_switch": "Switch to gpt-6.2-astra when incident loops need faster 2.87-minute turns, lower cost at 74.38c, or cleaner tool reliability than 6.3 gives you.",
         "evidence_points": [
           "Vals SREBench: gpt-6.3-astra@medium 100.0 pct",
-          "Terminal-Bench 4.1: gpt-6.3-astra@medium 92.8 pct vs gpt-6.2-astra@medium 90.7 pct",
+          "Terminal-Bench 4.1: gpt-6.3-astra@medium 92.6 pct vs gpt-6.2-astra@medium 90.5 pct",
           "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]",
           "Turn latency: gpt-6.3-astra@medium 3.6m vs gpt-6.2-astra@medium 2.9m"
         ],
@@ -5338,21 +4659,21 @@
       "summary": "Visual QA, screenshot inspection, dense PDFs, charts, schematics, and multimodal verification.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 65,
+      "rejected_count": 66,
       "candidates": [
         {
           "model_id": "gpt-6.3-astra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 91.46,
+          "role_score": 91.49,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
-          "effective_cents_per_turn": 108.1617,
-          "api_usd_per_turn": 1.0816,
+          "effective_cents_per_turn": 108.4242,
+          "api_usd_per_turn": 1.0842,
           "minutes_per_turn": 3.65,
-          "output_tok_s": 52.8,
-          "ttft_s": 2.22,
-          "tool_error_pct": 0.575,
+          "output_tok_s": 50.5,
+          "ttft_s": 2.15,
+          "tool_error_pct": 0.639,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -5392,94 +4713,18 @@
           ]
         },
         {
-          "model_id": "claude-opus-5.6",
-          "family": "claude",
-          "effort": "low",
-          "role_score": 84.33,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 100.0,
-          "effective_cents_per_turn": 74.1078,
-          "api_usd_per_turn": 0.7411,
-          "minutes_per_turn": 3.89,
-          "output_tok_s": 126.8,
-          "ttft_s": 9.15,
-          "tool_error_pct": 0.438,
-          "caution_flags": [
-            "hacker-news: nerfed_version",
-            "hacker-news: bad_press",
-            "hacker-news: catastrophic_potential",
-            "hacker-news: without_safeguards",
-            "simon-willison: benchmark_hype_gap",
-            "simon-willison: usage_restrictions",
-            "simon-willison: lead_balloon",
-            "simon-willison: mitigation_policy",
-            "hacker-news: false_positives",
-            "hacker-news: refusals",
-            "hacker-news: unusable",
-            "hacker-news: blocked_research",
-            "hacker-news: long_running_tasks",
-            "simon-willison: code_execution",
-            "simon-willison: malicious_filename"
-          ],
-          "providers": {
-            "anthropic": {
-              "model": "claude-opus-5-6",
-              "effort_key": "effort"
-            },
-            "openrouter": {
-              "model": "anthropic/claude-opus-5.6",
-              "effort_key": "reasoning.effort"
-            },
-            "bedrock": {
-              "model": "anthropic.claude-opus-5-6-v1:0",
-              "effort_key": "effort"
-            },
-            "vertex": {
-              "model": "claude-opus-5-6",
-              "effort_key": "effort"
-            }
-          },
-          "failure_triage": [
-            {
-              "id": "false_positive_refusals",
-              "title": "False-Positive Safety Refusals",
-              "classification": "intrinsic",
-              "verdict": "switch_model",
-              "worth_mitigating": "no",
-              "matched_by": [
-                "caution_flag:refusal",
-                "caution_flag:false_positive",
-                "caution_flag:usage_restrictions",
-                "caution_flag:blocked_research"
-              ]
-            },
-            {
-              "id": "benchmark_hype_gap",
-              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
-              "classification": "harness_mitigable",
-              "verdict": "monitor",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "caution_flag:benchmark_hype_gap",
-                "caution_flag:nerfed_version",
-                "caution_flag:bad_press"
-              ]
-            }
-          ]
-        },
-        {
           "model_id": "gpt-6.2-astra",
           "family": "openai",
           "effort": "medium",
           "role_score": 81.16,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
-          "effective_cents_per_turn": 75.4181,
-          "api_usd_per_turn": 0.7542,
+          "effective_cents_per_turn": 74.3791,
+          "api_usd_per_turn": 0.7438,
           "minutes_per_turn": 2.87,
-          "output_tok_s": 61.2,
-          "ttft_s": 2.44,
-          "tool_error_pct": 0.171,
+          "output_tok_s": 57.9,
+          "ttft_s": 2.22,
+          "tool_error_pct": 0.213,
           "caution_flags": [
             "hacker-news: bad_experience",
             "hacker-news: coherent_english_problems",
@@ -5520,15 +4765,15 @@
           "model_id": "gpt-6.2-sol",
           "family": "openai",
           "effort": "low",
-          "role_score": 79.45,
+          "role_score": 79.55,
           "qual_adjustment": 0.0,
           "coverage_pct": 75.0,
-          "effective_cents_per_turn": 18.488,
-          "api_usd_per_turn": 0.1849,
-          "minutes_per_turn": 2.06,
-          "output_tok_s": 66.1,
-          "ttft_s": 1.74,
-          "tool_error_pct": 0.433,
+          "effective_cents_per_turn": 18.3722,
+          "api_usd_per_turn": 0.1837,
+          "minutes_per_turn": 2.05,
+          "output_tok_s": 67.0,
+          "ttft_s": 1.57,
+          "tool_error_pct": 0.722,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -5552,15 +4797,15 @@
           "model_id": "gemini-4-helium",
           "family": "gemini",
           "effort": "medium",
-          "role_score": 76.8,
+          "role_score": 76.86,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
-          "effective_cents_per_turn": 27.24,
-          "api_usd_per_turn": 0.2724,
-          "minutes_per_turn": 2.34,
-          "output_tok_s": 237.8,
-          "ttft_s": 2.93,
-          "tool_error_pct": 0.934,
+          "effective_cents_per_turn": 25.1,
+          "api_usd_per_turn": 0.251,
+          "minutes_per_turn": 2.39,
+          "output_tok_s": 228.7,
+          "ttft_s": 2.78,
+          "tool_error_pct": 0.798,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -5575,33 +4820,21 @@
               "model": "google/gemini-4-helium",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.93% (>0.9%)"
-              ]
-            }
-          ]
+          }
         },
         {
           "model_id": "claude-opus-5.5",
           "family": "claude",
           "effort": "medium",
-          "role_score": 73.24,
+          "role_score": 73.33,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 75.2998,
-          "api_usd_per_turn": 0.753,
-          "minutes_per_turn": 3.62,
-          "output_tok_s": 121.5,
-          "ttft_s": 5.47,
-          "tool_error_pct": 0.608,
+          "effective_cents_per_turn": 76.9257,
+          "api_usd_per_turn": 0.7693,
+          "minutes_per_turn": 3.63,
+          "output_tok_s": 120.4,
+          "ttft_s": 5.04,
+          "tool_error_pct": 0.622,
           "caution_flags": [
             "hacker-news: outage",
             "hacker-news: terrible_writing_style",
@@ -5649,15 +4882,15 @@
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "low",
-          "role_score": 72.98,
+          "role_score": 73.01,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 23.0693,
-          "api_usd_per_turn": 0.2307,
-          "minutes_per_turn": 1.44,
-          "output_tok_s": 131.0,
-          "ttft_s": 14.06,
-          "tool_error_pct": 1.036,
+          "effective_cents_per_turn": 23.1851,
+          "api_usd_per_turn": 0.2319,
+          "minutes_per_turn": 1.4,
+          "output_tok_s": 126.7,
+          "ttft_s": 13.63,
+          "tool_error_pct": 0.496,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -5685,33 +4918,21 @@
               "model": "google/gemini-4-neon",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=1.04% (>0.9%)"
-              ]
-            }
-          ]
+          }
         },
         {
           "model_id": "claude-sonnet-5.6",
           "family": "claude",
           "effort": "low",
-          "role_score": 58.95,
+          "role_score": 59.08,
           "qual_adjustment": 0.0,
           "coverage_pct": 65.0,
-          "effective_cents_per_turn": 22.5867,
-          "api_usd_per_turn": 0.2259,
-          "minutes_per_turn": 2.02,
+          "effective_cents_per_turn": 26.1998,
+          "api_usd_per_turn": 0.262,
+          "minutes_per_turn": 2.42,
           "output_tok_s": 169.5,
-          "ttft_s": 6.98,
-          "tool_error_pct": 0.634,
+          "ttft_s": 6.47,
+          "tool_error_pct": 0.484,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -5767,15 +4988,15 @@
           "model_id": "gpt-6.1-terra",
           "family": "openai",
           "effort": "medium",
-          "role_score": 57.02,
+          "role_score": 57.11,
           "qual_adjustment": 0.0,
           "coverage_pct": 65.0,
-          "effective_cents_per_turn": 10.2468,
-          "api_usd_per_turn": 0.1025,
+          "effective_cents_per_turn": 10.1852,
+          "api_usd_per_turn": 0.1019,
           "minutes_per_turn": 2.0,
-          "output_tok_s": 63.1,
-          "ttft_s": 3.64,
-          "tool_error_pct": 0.45,
+          "output_tok_s": 64.8,
+          "ttft_s": 3.15,
+          "tool_error_pct": 0.365,
           "caution_flags": [
             "hacker-news: benchmark_hype_gap",
             "hacker-news: confusing_positioning",
@@ -5813,15 +5034,15 @@
           "model_id": "glm-5.3-flash",
           "family": "glm",
           "effort": "low",
-          "role_score": 24.17,
+          "role_score": 24.12,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
-          "effective_cents_per_turn": 1.8357,
-          "api_usd_per_turn": 0.0184,
-          "minutes_per_turn": 1.11,
-          "output_tok_s": 62.6,
+          "effective_cents_per_turn": 5.57,
+          "api_usd_per_turn": 0.0557,
+          "minutes_per_turn": 1.56,
+          "output_tok_s": 60.0,
           "ttft_s": 2.06,
-          "tool_error_pct": 0.666,
+          "tool_error_pct": 0.574,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -5841,12 +5062,12 @@
           "role_score": 21.87,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
-          "effective_cents_per_turn": 0.7813,
-          "api_usd_per_turn": 0.0078,
+          "effective_cents_per_turn": 0.7575,
+          "api_usd_per_turn": 0.0076,
           "minutes_per_turn": 1.74,
-          "output_tok_s": 144.0,
+          "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.929,
+          "tool_error_pct": 0.863,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -5861,32 +5082,20 @@
               "model": "openai/gpt-6-luna",
               "effort_key": "reasoning.effort"
             }
-          },
-          "failure_triage": [
-            {
-              "id": "tool_call_malformation",
-              "title": "Malformed Tool Calls on Aggregator Endpoints",
-              "classification": "routing_mitigable",
-              "verdict": "mitigate_in_routing",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "tool_error_pct=0.93% (>0.9%)"
-              ]
-            }
-          ]
+          }
         }
       ],
       "interpretation": {
-        "summary": "Run GPT-6.3 Astra if vision accuracy is the job. It wins this lane by a mile, but you pay more and get slower output than Claude Opus 5.6.",
-        "why_won": "It posts blowout leads on Multimodal Knowledge 91.9 vs 73.0 and GDP-PDF 88.7 vs 69.6, which is the kind of gap you actually notice on screenshots and dense docs.",
-        "catch": "You will feel the higher cost at $1.08 and slower 52.8 tok/s output, plus a 19.1-point non-hallucination deficit vs Claude that can show up as shakier verification.",
-        "when_to_switch": "Switch to Claude Opus 5.6 when you need full coverage, cheaper runs at 74.11c, faster 126.8 tok/s output, or cleaner non-hallucination, and can tolerate false-positive refusals.",
+        "summary": "Run gpt-6.3-astra if vision accuracy is the job. It costs more and is slower than 6.2, but the score gap here is big enough that you will notice fewer misses on PDFs, charts, and screenshots.",
+        "why_won": "It leads the role at 91.5 and posts the top vision benchmarks: 88.8 on GDP-PDF, 91.9 on Multimodal Knowledge, and 100.0 on Chartography.",
+        "catch": "You pay for it in production: $1.08 effective cost, 3.65 minutes per turn, and a 2x long-context cliff at 272k with launch-hype reliability still marked monitor.",
+        "when_to_switch": "Switch to gpt-6.2-astra when latency, cost, or tool stability matter more than top-end vision accuracy: 2.87 min/turn, 74.38c, and 0.213% tool errors vs 0.639%.",
         "evidence_points": [
-          "Multimodal Knowledge: gpt-6.3-astra@medium 91.9 pct vs claude-opus-5.6@low 73.0 pct",
-          "GDP-PDF: gpt-6.3-astra@medium 88.7 pct vs claude-opus-5.6@low 69.6 pct",
-          "Chartography: gpt-6.3-astra@medium 100.0 pct vs claude-opus-5.6@low 97.9 pct",
-          "Omniscience non-hallucination: gpt-6.3-astra 44.9 pct vs claude-opus-5.6@low 64.0 pct",
-          "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]"
+          "GDP-PDF: gpt-6.3-astra@medium 88.8 pct",
+          "Multimodal Knowledge: gpt-6.3-astra@medium 91.9 pct vs gpt-6.2-astra@medium 64.9 pct",
+          "Chartography: gpt-6.3-astra@medium 100.0 pct vs gpt-6.2-astra@medium 95.7 pct",
+          "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]",
+          "Turn latency: gpt-6.3-astra@medium 3.6m vs gpt-6.2-astra@medium 2.9m"
         ],
         "author": "llm:gpt-5.4"
       }
@@ -6508,10 +5717,10 @@
       "open_weights": false,
       "aa_score": 50.51,
       "coverage_pct": 76.2,
-      "tool_error_pct": 2.599,
+      "tool_error_pct": 3.055,
       "status": "quarantined",
       "quarantine_reasons": [
-        "tool_error 2.60% > 1.5%"
+        "tool_error 3.06% > 1.5%"
       ]
     },
     {
@@ -6537,10 +5746,25 @@
       "open_weights": false,
       "aa_score": 43.39,
       "coverage_pct": 40.5,
-      "tool_error_pct": 0.435,
+      "tool_error_pct": 0.475,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 40.5% < 60%"
+      ]
+    },
+    {
+      "model_id": "ling-3.3-flash",
+      "name": "Ling 3.3 Flash",
+      "lab": "Ant Group",
+      "release_date": "2026-12-25",
+      "open_weights": true,
+      "aa_score": 41.1,
+      "coverage_pct": 19.0,
+      "tool_error_pct": null,
+      "status": "quarantined",
+      "quarantine_reasons": [
+        "coverage 19.0% < 60%",
+        "tool_error unmeasured"
       ]
     },
     {
@@ -6551,7 +5775,7 @@
       "open_weights": true,
       "aa_score": 37.17,
       "coverage_pct": 52.4,
-      "tool_error_pct": 0.628,
+      "tool_error_pct": 0.474,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 52.4% < 60%"
@@ -6564,11 +5788,11 @@
       "release_date": "2026-12-17",
       "open_weights": true,
       "aa_score": 36.74,
-      "coverage_pct": 38.1,
-      "tool_error_pct": 1.102,
+      "coverage_pct": 42.9,
+      "tool_error_pct": 0.514,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 38.1% < 60%"
+        "coverage 42.9% < 60%"
       ]
     },
     {
@@ -6578,11 +5802,11 @@
       "release_date": "2026-12-01",
       "open_weights": true,
       "aa_score": 35.07,
-      "coverage_pct": 45.2,
+      "coverage_pct": 47.6,
       "tool_error_pct": null,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 45.2% < 60%",
+        "coverage 47.6% < 60%",
         "tool_error unmeasured"
       ]
     },
@@ -6594,11 +5818,25 @@
       "open_weights": true,
       "aa_score": 33.52,
       "coverage_pct": 33.3,
-      "tool_error_pct": 1.506,
+      "tool_error_pct": 2.572,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 33.3% < 60%",
-        "tool_error 1.51% > 1.5%"
+        "tool_error 2.57% > 1.5%"
+      ]
+    },
+    {
+      "model_id": "hy-4",
+      "name": "Hy4",
+      "lab": "Tencent",
+      "release_date": "2026-11-03",
+      "open_weights": true,
+      "aa_score": 32.22,
+      "coverage_pct": 52.4,
+      "tool_error_pct": 0.986,
+      "status": "quarantined",
+      "quarantine_reasons": [
+        "coverage 52.4% < 60%"
       ]
     },
     {
@@ -6609,7 +5847,7 @@
       "open_weights": true,
       "aa_score": 30.96,
       "coverage_pct": 28.6,
-      "tool_error_pct": 0.611,
+      "tool_error_pct": 0.3,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 28.6% < 60%"
@@ -6653,11 +5891,11 @@
       "open_weights": true,
       "aa_score": 29.06,
       "coverage_pct": 47.6,
-      "tool_error_pct": 3.804,
+      "tool_error_pct": 3.782,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 47.6% < 60%",
-        "tool_error 3.80% > 1.5%"
+        "tool_error 3.78% > 1.5%"
       ]
     },
     {
@@ -6683,7 +5921,7 @@
       "open_weights": true,
       "aa_score": 27.88,
       "coverage_pct": 57.1,
-      "tool_error_pct": 0.215,
+      "tool_error_pct": 0.072,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 57.1% < 60%"
@@ -6696,11 +5934,11 @@
       "release_date": "2026-10-15",
       "open_weights": true,
       "aa_score": 24.88,
-      "coverage_pct": 38.1,
-      "tool_error_pct": 0.402,
+      "coverage_pct": 40.5,
+      "tool_error_pct": 0.764,
       "status": "quarantined",
       "quarantine_reasons": [
-        "coverage 38.1% < 60%"
+        "coverage 40.5% < 60%"
       ]
     }
   ]

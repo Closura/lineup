@@ -8,7 +8,7 @@
   <g transform="translate(112.3,15.0) scale(0.938)"><path fill="none" stroke="#dfa66b" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M3.0 3.3h10.0L3.0 12.7h10.0"/></g>
   <text x="132.3" y="27" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#dfa66b">Zhipu</text>
   <text x="171.9" y="27" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#f4f4f5">4</text>
-  <text x="876" y="27" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#71717a">free-tier · 2026-12-24</text>
+  <text x="876" y="27" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#71717a">free-tier · 2026-12-26</text>
   <text x="20" y="64.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#71717a">ROLE</text>
   <text x="216" y="64.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#71717a">#1 PICK</text>
   <text x="480" y="64.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#71717a">SCORE &amp; LEAD</text>
@@ -25,11 +25,11 @@
   <rect x="367.9" y="115.5" width="44.5" height="17" rx="3" fill="#18181f"/>
   <text x="390.2" y="127" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#a1a1aa">xhigh</text>
   <text x="480" y="122" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f4f4f5">87.4</text>
-  <text x="606" y="122" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#4ade80">+9.3</text>
+  <text x="606" y="122" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#4ade80">+9.5</text>
   <rect x="480" y="130" width="126" height="4" rx="2" fill="#1d1d24"/>
-  <rect x="480" y="130" width="101.5" height="4" rx="2" fill="#34d399"/>
+  <rect x="480" y="130" width="101.7" height="4" rx="2" fill="#34d399"/>
   <text x="720" y="121.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f4f4f5">$0</text>
-  <text x="720" y="135.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">4.1m / turn</text>
+  <text x="720" y="135.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">4.2m / turn</text>
   <g transform="translate(744.0,111.0) scale(0.812)"><path fill="#a69dfa" d="M3.0 2.6h2.2v10.8H3.0V2.6Zm2.5 5.4 4.8-5.4h2.7L8.1 8l5.1 5.4h-2.8L5.5 8Z"/><circle cx="13.2" cy="3.6" r="1.4" fill="#38bdf8"/></g>
   <text x="762" y="121.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#d4d4d8">Kimi K3.2 Flash</text>
   <text x="762" y="135.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">max · 78.0</text>
@@ -40,15 +40,15 @@
   <text x="242" y="176.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#34d399">Gemini 4 Helium</text>
   <rect x="367.9" y="163.5" width="44.5" height="17" rx="3" fill="#18181f"/>
   <text x="390.2" y="175" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#a1a1aa">xhigh</text>
-  <text x="480" y="170" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f4f4f5">90.8</text>
-  <text x="606" y="170" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#4ade80">+10.6</text>
+  <text x="480" y="170" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f4f4f5">90.9</text>
+  <text x="606" y="170" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#4ade80">+10.8</text>
   <rect x="480" y="178" width="126" height="4" rx="2" fill="#1d1d24"/>
-  <rect x="480" y="178" width="108.3" height="4" rx="2" fill="#34d399"/>
+  <rect x="480" y="178" width="108.4" height="4" rx="2" fill="#34d399"/>
   <text x="720" y="169.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f4f4f5">$0</text>
-  <text x="720" y="183.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">4.1m / turn</text>
+  <text x="720" y="183.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">4.2m / turn</text>
   <g transform="translate(744.0,159.0) scale(0.812)"><path fill="#a69dfa" d="M3.0 2.6h2.2v10.8H3.0V2.6Zm2.5 5.4 4.8-5.4h2.7L8.1 8l5.1 5.4h-2.8L5.5 8Z"/><circle cx="13.2" cy="3.6" r="1.4" fill="#38bdf8"/></g>
   <text x="762" y="169.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#d4d4d8">Kimi K3.2 Flash</text>
-  <text x="762" y="183.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">max · 80.2</text>
+  <text x="762" y="183.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">max · 80.1</text>
   <line x1="16" y1="196" x2="880" y2="196" stroke="#18181d"/>
   <text x="20" y="217" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f4f4f5">@orchestrator</text>
   <text x="20" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#71717a">Multi-agent delegation</text>
@@ -56,7 +56,7 @@
   <text x="242" y="224.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#dfa66b">GLM 5.3</text>
   <rect x="306.1" y="211.5" width="36.0" height="17" rx="3" fill="#18181f"/>
   <text x="324.1" y="223" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#a1a1aa">low</text>
-  <text x="480" y="218" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f4f4f5">37.5</text>
+  <text x="480" y="218" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f4f4f5">30.0</text>
   <text x="606" y="218" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#fbbf24">tie</text>
   <rect x="480" y="226" width="126" height="4" rx="2" fill="#1d1d24"/>
   <rect x="480" y="226" width="7.6" height="4" rx="2" fill="#dfa66b"/>
@@ -64,7 +64,7 @@
   <text x="720" y="231.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">4.1m / turn</text>
   <g transform="translate(744.0,207.0) scale(0.812)"><path fill="none" stroke="#dfa66b" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M3.0 3.3h10.0L3.0 12.7h10.0"/></g>
   <text x="762" y="217.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#d4d4d8">GLM 5.3</text>
-  <text x="762" y="231.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">medium · 37.5</text>
+  <text x="762" y="231.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">medium · 30.0</text>
   <line x1="16" y1="244" x2="880" y2="244" stroke="#18181d"/>
   <text x="20" y="265" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f4f4f5">@daily</text>
   <text x="20" y="280" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#71717a">Everyday coding &amp; Q&amp;A</text>
@@ -73,14 +73,14 @@
   <rect x="367.9" y="259.5" width="38.0" height="17" rx="3" fill="#18181f"/>
   <text x="386.9" y="271" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#a1a1aa">high</text>
   <text x="480" y="266" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f4f4f5">89.7</text>
-  <text x="606" y="266" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#4ade80">+7.7</text>
+  <text x="606" y="266" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#4ade80">+7.8</text>
   <rect x="480" y="274" width="126" height="4" rx="2" fill="#1d1d24"/>
   <rect x="480" y="274" width="106.0" height="4" rx="2" fill="#34d399"/>
   <text x="720" y="265.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f4f4f5">$0</text>
   <text x="720" y="279.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">3.2m / turn</text>
   <g transform="translate(744.0,255.0) scale(0.812)"><path fill="#a69dfa" d="M3.0 2.6h2.2v10.8H3.0V2.6Zm2.5 5.4 4.8-5.4h2.7L8.1 8l5.1 5.4h-2.8L5.5 8Z"/><circle cx="13.2" cy="3.6" r="1.4" fill="#38bdf8"/></g>
   <text x="762" y="265.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#d4d4d8">Kimi K3.2 Flash</text>
-  <text x="762" y="279.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">max · 82.0</text>
+  <text x="762" y="279.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">max · 81.9</text>
   <line x1="16" y1="292" x2="880" y2="292" stroke="#18181d"/>
   <text x="20" y="313" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f4f4f5">@small</text>
   <text x="20" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#71717a">High-volume &amp; triage</text>
@@ -89,14 +89,14 @@
   <rect x="367.9" y="307.5" width="38.0" height="17" rx="3" fill="#18181f"/>
   <text x="386.9" y="319" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#a1a1aa">high</text>
   <text x="480" y="314" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f4f4f5">87.9</text>
-  <text x="606" y="314" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#4ade80">+9.3</text>
+  <text x="606" y="314" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#4ade80">+9.5</text>
   <rect x="480" y="322" width="126" height="4" rx="2" fill="#1d1d24"/>
   <rect x="480" y="322" width="102.5" height="4" rx="2" fill="#34d399"/>
   <text x="720" y="313.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f4f4f5">$0</text>
   <text x="720" y="327.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">3.2m / turn</text>
   <g transform="translate(744.0,303.0) scale(0.812)"><path fill="#a69dfa" d="M3.0 2.6h2.2v10.8H3.0V2.6Zm2.5 5.4 4.8-5.4h2.7L8.1 8l5.1 5.4h-2.8L5.5 8Z"/><circle cx="13.2" cy="3.6" r="1.4" fill="#38bdf8"/></g>
   <text x="762" y="313.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#d4d4d8">Kimi K3.2 Flash</text>
-  <text x="762" y="327.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">max · 78.5</text>
+  <text x="762" y="327.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">max · 78.4</text>
   <line x1="1" y1="340" x2="895" y2="340" stroke="#232329"/>
   <rect x="1" y="340" width="894" height="26" fill="#111115"/>
   <text x="20" y="356.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#71717a">SPECIALISTS</text>
@@ -107,15 +107,15 @@
   <text x="242" y="394.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#dfa66b">GLM 5.3</text>
   <rect x="306.1" y="381.5" width="36.0" height="17" rx="3" fill="#18181f"/>
   <text x="324.1" y="393" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#a1a1aa">low</text>
-  <text x="480" y="388" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f4f4f5">52.8</text>
+  <text x="480" y="388" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f4f4f5">53.3</text>
   <text x="606" y="388" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#fbbf24">tie</text>
   <rect x="480" y="396" width="126" height="4" rx="2" fill="#1d1d24"/>
-  <rect x="480" y="396" width="34.6" height="4" rx="2" fill="#dfa66b"/>
+  <rect x="480" y="396" width="35.5" height="4" rx="2" fill="#dfa66b"/>
   <text x="720" y="387.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f4f4f5">$0</text>
   <text x="720" y="401.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">4.1m / turn</text>
   <g transform="translate(744.0,377.0) scale(0.812)"><path fill="none" stroke="#dfa66b" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M3.0 3.3h10.0L3.0 12.7h10.0"/></g>
   <text x="762" y="387.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#d4d4d8">GLM 5.3</text>
-  <text x="762" y="401.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">medium · 52.8</text>
+  <text x="762" y="401.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">medium · 53.3</text>
   <line x1="16" y1="414" x2="880" y2="414" stroke="#18181d"/>
   <text x="20" y="435" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f4f4f5">@3d</text>
   <text x="20" y="450" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#71717a">WebGL, CAD &amp; spatial</text>
@@ -127,15 +127,15 @@
   <text x="242" y="490.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#34d399">Gemini 4 Helium</text>
   <rect x="367.9" y="477.5" width="44.5" height="17" rx="3" fill="#18181f"/>
   <text x="390.2" y="489" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#a1a1aa">xhigh</text>
-  <text x="480" y="484" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f4f4f5">90.5</text>
-  <text x="606" y="484" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#4ade80">+17.0</text>
+  <text x="480" y="484" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f4f4f5">90.2</text>
+  <text x="606" y="484" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#4ade80">+17.4</text>
   <rect x="480" y="492" width="126" height="4" rx="2" fill="#1d1d24"/>
-  <rect x="480" y="492" width="107.5" height="4" rx="2" fill="#34d399"/>
+  <rect x="480" y="492" width="107.0" height="4" rx="2" fill="#34d399"/>
   <text x="720" y="483.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f4f4f5">$0</text>
-  <text x="720" y="497.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">4.1m / turn</text>
+  <text x="720" y="497.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">4.2m / turn</text>
   <g transform="translate(744.0,473.0) scale(0.812)"><path fill="none" stroke="#dfa66b" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M3.0 3.3h10.0L3.0 12.7h10.0"/></g>
   <text x="762" y="483.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#d4d4d8">GLM 5.3</text>
-  <text x="762" y="497.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">high · 73.5</text>
+  <text x="762" y="497.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">high · 72.8</text>
   <line x1="16" y1="510" x2="880" y2="510" stroke="#18181d"/>
   <text x="20" y="531" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f4f4f5">@review</text>
   <text x="20" y="546" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#71717a">Adversarial code audit</text>
@@ -143,9 +143,9 @@
   <text x="242" y="538.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#dfa66b">GLM 5.3</text>
   <rect x="306.1" y="525.5" width="38.0" height="17" rx="3" fill="#18181f"/>
   <text x="325.1" y="537" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#a1a1aa">high</text>
-  <text x="480" y="532" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f4f4f5">54.0</text>
+  <text x="480" y="532" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f4f4f5">53.3</text>
   <rect x="480" y="540" width="126" height="4" rx="2" fill="#1d1d24"/>
-  <rect x="480" y="540" width="36.9" height="4" rx="2" fill="#dfa66b"/>
+  <rect x="480" y="540" width="35.4" height="4" rx="2" fill="#dfa66b"/>
   <text x="720" y="531.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f4f4f5">$0</text>
   <text x="720" y="545.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">2.1m / turn</text>
   <text x="744" y="538" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#71717a">-</text>
@@ -157,14 +157,14 @@
   <rect x="367.9" y="573.5" width="44.5" height="17" rx="3" fill="#18181f"/>
   <text x="390.2" y="585" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#a1a1aa">xhigh</text>
   <text x="480" y="580" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f4f4f5">91.5</text>
-  <text x="606" y="580" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#4ade80">+7.4</text>
+  <text x="606" y="580" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#4ade80">+7.6</text>
   <rect x="480" y="588" width="126" height="4" rx="2" fill="#1d1d24"/>
   <rect x="480" y="588" width="109.5" height="4" rx="2" fill="#34d399"/>
   <text x="720" y="579.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f4f4f5">$0</text>
-  <text x="720" y="593.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">4.1m / turn</text>
+  <text x="720" y="593.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">4.2m / turn</text>
   <g transform="translate(744.0,569.0) scale(0.812)"><path fill="#a69dfa" d="M3.0 2.6h2.2v10.8H3.0V2.6Zm2.5 5.4 4.8-5.4h2.7L8.1 8l5.1 5.4h-2.8L5.5 8Z"/><circle cx="13.2" cy="3.6" r="1.4" fill="#38bdf8"/></g>
   <text x="762" y="579.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#d4d4d8">Kimi K3.2 Flash</text>
-  <text x="762" y="593.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">max · 84.1</text>
+  <text x="762" y="593.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">max · 83.9</text>
   <line x1="16" y1="606" x2="880" y2="606" stroke="#18181d"/>
   <text x="20" y="627" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f4f4f5">@sre</text>
   <text x="20" y="642" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#71717a">Infra, ops &amp; security</text>
@@ -172,9 +172,9 @@
   <text x="242" y="634.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#dfa66b">GLM 5.3</text>
   <rect x="306.1" y="621.5" width="36.0" height="17" rx="3" fill="#18181f"/>
   <text x="324.1" y="633" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#a1a1aa">low</text>
-  <text x="480" y="628" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f4f4f5">51.4</text>
+  <text x="480" y="628" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f4f4f5">50.7</text>
   <rect x="480" y="636" width="126" height="4" rx="2" fill="#1d1d24"/>
-  <rect x="480" y="636" width="31.8" height="4" rx="2" fill="#dfa66b"/>
+  <rect x="480" y="636" width="30.5" height="4" rx="2" fill="#dfa66b"/>
   <text x="720" y="627.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f4f4f5">$0</text>
   <text x="720" y="641.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">4.1m / turn</text>
   <text x="744" y="634" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#71717a">-</text>
@@ -185,12 +185,12 @@
   <text x="242" y="682.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#34d399">Gemini 4 Helium</text>
   <rect x="367.9" y="669.5" width="51.0" height="17" rx="3" fill="#18181f"/>
   <text x="393.4" y="681" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#a1a1aa">medium</text>
-  <text x="480" y="676" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f4f4f5">76.8</text>
-  <text x="606" y="676" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#4ade80">+48.9</text>
+  <text x="480" y="676" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f4f4f5">76.9</text>
+  <text x="606" y="676" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#4ade80">+49.0</text>
   <rect x="480" y="684" width="126" height="4" rx="2" fill="#1d1d24"/>
-  <rect x="480" y="684" width="81.0" height="4" rx="2" fill="#34d399"/>
+  <rect x="480" y="684" width="81.1" height="4" rx="2" fill="#34d399"/>
   <text x="720" y="675.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f4f4f5">$0</text>
-  <text x="720" y="689.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">2.3m / turn</text>
+  <text x="720" y="689.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">2.4m / turn</text>
   <g transform="translate(744.0,665.0) scale(0.812)"><path fill="none" stroke="#5cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M2.0 10.4c1.6-4.8 6.4-6.4 10.3-3.3 1.2 1.0 1.6 2.5.8 3.6-.9 1.2-3.0 1.5-5.3.9-2.2-.5-3.8.2-5.8-1.2Z"/><circle cx="10.4" cy="8.1" r="1.05" fill="#5cc4ff"/></g>
   <text x="762" y="675.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#d4d4d8">DeepSeek V4.1 Fla...</text>
   <text x="762" y="689.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#71717a">low · 27.9</text>

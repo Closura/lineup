@@ -85,3 +85,14 @@ evidence:
   - code_execution
   - malicious_filename
   extractor: llm
+- source_id: simon-willison
+  tier: provisional
+  published_at: '2026-12-25'
+  url: https://simonwillison.net/2026/Dec/25/pelican-brass-band/
+  title: Pelican brass band Christmas carols
+  sentiment: 0.0
+  summary: 'Pelican brass band Christmas carols: For Christmas Day, I had Claude (Opus 5.6) create this animated scene of
+    a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor seals. Don''t miss the
+    diva pelican hidden in the gift box at the back of'
+  caution_flags: []
+  extractor: heuristic

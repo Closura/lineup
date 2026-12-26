@@ -2,476 +2,476 @@
   "version": "v2-analyst",
   "entries": {
     "api-payg:3d": {
-      "input_hash": "7b25de10c438b46bee6af95f",
+      "input_hash": "e6e8875fafb4f897880839ce",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.3 Astra if 3D quality is the job. It wins this role, but you pay more, wait longer, and live with thinner coverage and some day-1 reliability watchpoints.",
-      "why_won": "It posts the top role score at 95.6 and a clean 100.0 vs 95.5 win on AA 3D, which is a real edge, not noise.",
-      "catch": "You will feel the slower 3.65 min turns, higher $1.08 cost, 55% coverage, and the worst tool error rate here at 0.575.",
-      "when_to_switch": "Switch to GPT-6.2 Astra when you need broader 85% coverage, faster 2.87 min turns, lower 75.42c cost, or fewer tool misses at 0.171."
+      "summary": "Run GPT-6.3 Astra if 3D quality is the job. It wins the core 3D benches by a lot, but you pay more and wait longer than 6.2 Astra for a smaller reliability margin.",
+      "why_won": "It posts 100.0 on AA 3D and VoxelBench versus 95.5 and 89.6 for the runner-up, which is a real gap, not benchmark noise.",
+      "catch": "You will feel the slower 3.65-minute turns, $1.08 effective cost, and 0.639% tool errors, plus weak coherence on BSBench v2 at 58.3.",
+      "when_to_switch": "Switch to GPT-6.2 Astra when you need full 100.0% coverage, lower cost at 74.38c, faster 2.87-minute turns, or cleaner tool use at 0.213% errors."
     },
     "api-payg:advisor": {
-      "input_hash": "922e52196dcc419102d005a5",
+      "input_hash": "212b69c2ad9c4c0871337f5c",
       "author": "llm:gpt-5.4",
-      "summary": "Run Claude Opus 5.6 when the call really matters. It leads this advisor slot on score and key reasoning benches, but you will pay with safety refusals and an 8.37-minute turn.",
-      "why_won": "It earned #1 with the top role score at 98.1 and clear benchmark gaps: 96.2 vs 84.3 on Briefcase, 99.5 vs 96.2 on FrontierCode 2.0, and 98.8 vs 93.3 on HLE Diamond.",
-      "catch": "The real production pain is false-positive safety refusals, plus long-context coherence rot and a pricing cliff if you let prompts drift past the 160k compaction guardrail.",
-      "when_to_switch": "Switch to GPT-6.2 Astra if you need fewer tool errors at 0.171 vs 0.438, slightly faster turns at 7.91 minutes, or broader 85% coverage without refusal drama."
+      "summary": "Run Claude Opus 5.6 for top-end advisor work. It leads on score and key reasoning benches at lower cost than the next best, but you will hit safety refusals and need context discipline.",
+      "why_won": "It posts the best role score at 98.1, costs $1.70 vs $1.94 for Astra, and wins big on Briefcase 96.2 vs 84.1 plus HLE Diamond 98.8 vs 93.3.",
+      "catch": "The real pain is false-positive safety refusals; long prompts also need harness compaction before 160k to avoid coherence decay and the 200k pricing cliff.",
+      "when_to_switch": "Switch to GPT-6.2 Astra if refusals block legitimate work or you need better tool reliability, with tool errors at 0.213% vs 0.464% and 85% coverage vs 75%."
     },
     "api-payg:daily": {
-      "input_hash": "bfb56bc5a2c06e859ad9ca1f",
+      "input_hash": "eefa7ced7b941d2620159a58",
       "author": "llm:gpt-5.4",
-      "summary": "Run Gemini 4 Helium if you want the best daily driver quality and can pay for it. It is far ahead on reliability-style evals, but you will wait longer and spend a lot more per turn.",
-      "why_won": "Helium earned #1 by crushing Omniscience Non-Hallucination 94.7 vs 53.8, Briefcase 92.7 vs 63.7, and AutomationBench 92.2 vs 75.2.",
-      "catch": "It costs 39.50c per turn vs about 23c for the others, takes 3.16 minutes, and aggregator routing may need mitigation for malformed tool calls.",
-      "when_to_switch": "Pick Claude Sonnet 5.6 when cost and 2.02-minute turns matter more, or when FrontierCode 2.0 style coding strength 89.6 vs 78.7 is the real job."
+      "summary": "Run Gemini 4 Helium if you want the strongest everyday agent and can pay for it. It wins by a wide margin, but you will feel the 36.40c cost and 3.23-minute turns.",
+      "why_won": "Its 89.7 role score is far ahead of 71.6, with blowout wins on Omniscience Non-Hallucination 94.7 vs 53.3, Briefcase 92.8 vs 63.3, and AutomationBench 92.2 vs 74.7.",
+      "catch": "It is the priciest option at 36.40c and the slowest at 3.23 minutes per turn, so interactive loops will feel heavier even with 228.7 tok/s output.",
+      "when_to_switch": "Switch to Claude Sonnet 5.6 if cost or turn time matters more than top accuracy, or if FrontierCode 2.0 style coding is your bottleneck at 89.7 vs Helium's 78.9."
     },
     "api-payg:design": {
-      "input_hash": "c7a8ff32c5ba47a42d84852c",
+      "input_hash": "b99a6a31c64dda8502f403a9",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.3 Astra for design work when you want the top UI/layout score and faster turns than Fable. You are buying benchmark lead, but not the cleanest coherence or the cheapest seat.",
-      "why_won": "It leads the role at 96.1 and wins Frontier Design 100.0 vs 93.5 and ClutterBench 90.5 vs 79.4, which is a real gap for hierarchy and anti-slop layout work.",
-      "catch": "BSBench v2 is the warning light: 59.9 vs Fable 5.2 at 81.8 is a 21.9-point hit, so expect more weirdness or cleanup on longer, coherence-sensitive design sessions.",
-      "when_to_switch": "Switch to Claude Fable 5.2 if design threads get long or fragile and you need cleaner coherence and lower tool errors, or to Opus 5.5 if cost matters more than absolute rank."
+      "summary": "Run gpt-6.3-astra for design work when you want the highest UI taste and image-to-code output at a middling $1.08. You are buying benchmark lead, but you need to watch reliability and coherence drift.",
+      "why_won": "It wins by real margins on ClutterBench 91.8 vs 75.3, Frontier Design 100.0 vs 93.5, and WebDev Arena 100.0 vs 98.2 while staying faster than Fable at 3.65 min/turn.",
+      "catch": "BSBench v2 is the warning light: 58.3 vs Fable 5.2 at 80.6, plus a 0.639% tool error rate, so expect more odd misses and more babysitting than the headline score suggests.",
+      "when_to_switch": "Switch to claude-fable-5.2 if you need cleaner long-run coherence or lower tool failure; its 0.079% tool error rate and 80.6 BSBench v2 score matter more than Astra's style edge."
     },
     "api-payg:finance": {
-      "input_hash": "4fd522493d7214d3bdc3c8b2",
+      "input_hash": "0e5c6875ef03fc8b133c7576",
       "author": "llm:gpt-5.4",
-      "summary": "Run Gemini 4 Neon if you want the best finance coverage and strongest anti-hallucination results. You pay more than Helium, but the score gap is real and the turn time is still workable at 5.16 minutes.",
-      "why_won": "It leads this role at 95.7 with 100% coverage, plus a 100 vs 82.1 blowout on Vals Finance and 96.0 vs 91.6 on Omniscience Non-Hallucination.",
-      "catch": "You will feel the $1.25 cost, 5.16-minute turns, and the need to keep prompts under the 200k long-context cliff or quality and billing get ugly.",
-      "when_to_switch": "Switch to Gemini 4 Helium when cost or throughput matters more than max coverage, or to Claude Opus 5.6 if you need cleaner tool calls and can tolerate false refusals."
+      "summary": "Run Gemini 4 Neon for finance if you want the best score and full coverage. It wins hard on finance and non-hallucination, but you pay about Claude money and must manage long-context rot.",
+      "why_won": "It earned #1 with 95.6 role score, 100% coverage, a 17.9-point Vals Finance blowout, and a 4.4-point non-hallucination lead.",
+      "catch": "You will feel the 5.03 min turns, $1.16 effective cost, and the need to compact before 160k to avoid coherence and billing pain.",
+      "when_to_switch": "Switch to Gemini 4 Helium if cost or speed matters more, or to Claude Opus 5.6 if dense recall or Briefcase-style work matters more than raw finance score."
     },
     "api-payg:heavy": {
-      "input_hash": "d425d624bf5f451787f8e6a1",
+      "input_hash": "61682be84838cdc66a40f35d",
       "author": "llm:gpt-5.4",
-      "summary": "Run Claude Opus 5.6 when you want the strongest heavy-code loop. It wins on raw coding evals, but Gemini 4 Neon is close overall and cleaner when false refusals hurt throughput.",
-      "why_won": "Opus 5.6 earned #1 by crushing coding-heavy evals: 99.1 vs 87.7 on FrontierCode 2.0, 99.1 vs 95.5 on Terminal-Bench 4.1, and 95.3 vs 89.5 on Briefcase.",
-      "catch": "You will feel false-positive safety refusals, and its 66.2 on Omniscience non-hallucination vs Neon\u2019s 96.0 is a real reliability gap on tricky factual turns.",
-      "when_to_switch": "Switch to Gemini 4 Neon if refusals block normal engineering work or you need better factual restraint; switch to Gemini 4 Helium if cost and turn speed matter more than top score."
+      "summary": "Run Claude Opus 5.6 if you want the strongest heavy-engineering output. It wins on raw coding quality, but Gemini 4 Neon is only 1.3 role-score points back and avoids Opus refusal pain.",
+      "why_won": "Opus 5.6 earned #1 by crushing FrontierCode 2.0 99.1 vs 87.8, Terminal-Bench 4.1 99.1 vs 95.5, and Briefcase 95.4 vs 89.3.",
+      "catch": "You will feel false-positive safety refusals, and after 160k context you need compaction before the 200k long-context billing and coherence cliff.",
+      "when_to_switch": "Switch to Gemini 4 Neon when refusals block work or you need cleaner factual behavior: it posts 96.0 on Omniscience non-hallucination vs Opus at 66.1."
     },
     "api-payg:orchestrator": {
-      "input_hash": "cd094d27aeb24f2ed27140a3",
+      "input_hash": "270db9a5ab9ad60051c9703f",
       "author": "llm:gpt-5.4",
-      "summary": "Run Claude Opus 5.6 first. It wins by a hair on role score, is the cheapest here, and is much faster than Astra; the real trade-off is occasional safety refusals and weaker cross-family delegation.",
-      "why_won": "It posts the top role score at 85.2 while costing $1.19, beating Astra's 84.9 at $2.25, with 126.8 tok/s vs 52.8 tok/s so orchestration loops feel far less sluggish.",
-      "catch": "You will feel false-positive safety refusals, and its 50% coverage means more prompt work when coordinating across model families.",
-      "when_to_switch": "Switch to Gemini 4 Neon if you need broader 100% coverage and faster 5.16-minute turns, or to Astra if ColleagueBench-style handoffs matter more than price and speed."
+      "summary": "Run Claude Opus 5.6 if you want the best overall orchestrator at sane API cost. It wins on role score and memory/steerability, but you will hit refusal quirks and weaker BS detection than Gemini.",
+      "why_won": "It posts the top role score at 87.6, costs $1.17, and beats the runner-up on FrontierMemory 100.0 vs 92.6 and Agent Steerability 93.8 vs 92.6.",
+      "catch": "You will feel false-positive safety refusals, and Gemini is far better at BSBench v2 96.0 vs 87.7 and non-hallucination 95.6 vs 66.1.",
+      "when_to_switch": "Pick Gemini 4 Neon when failure detection, cleaner long-context truthfulness, or full 100% coverage matters more than Opus's lower $1.17 cost and 5.85-minute turns."
     },
     "api-payg:review": {
-      "input_hash": "0610d3002bfb1a62e9f5401a",
+      "input_hash": "536f67adfdf5ccf43217dada",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.2 Astra if you want the strongest review model on pay-as-you-go. It wins hard on security and BS detection, but sycophancy risk is real and the 272k context cliff will bite.",
-      "why_won": "Astra earned #1 by posting the top role score at 84.6 and leading the cited review benchmarks, including 100.0 on DeepSecBench and 65.2 on BSBench v2.",
-      "catch": "It has an intrinsic sycophancy and rubber-stamping problem, and uncached context gets expensive fast with auto-compact at 120k and a hard 2x cliff at 272k.",
-      "when_to_switch": "Switch to Claude Opus 5.5 when you need full coverage at 100.0 or want to avoid Astra's approval bias, and switch to Sol when cost matters more than top-end review quality."
+      "summary": "Run gpt-6.2-astra if review quality matters most. It leads this role hard, but you pay nearly 2x Sol and still inherit sycophancy risk plus a nasty long-context cost cliff.",
+      "why_won": "Astra earned #1 by posting the top role score at 84.1 and winning DeepSecBench 100.0% vs 83.3% plus BSBench v2 63.5% vs 51.2%.",
+      "catch": "You will feel the 74.38c cost, the 2.87-minute turns, and the intrinsic rubber-stamping risk; uncached context also hits a hard 2x cliff at 272k.",
+      "when_to_switch": "Switch to Claude Opus 5.5 if you need full 100% coverage and much faster 120.4 tok/s output, or to Sol if Astra's 74.38c price is too steep."
     },
     "api-payg:small": {
-      "input_hash": "26b60cd6af3cb36a6a8915a2",
+      "input_hash": "bae2c4640a00b3f2b1afc197",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.1 Terra for small API workers. It costs more than GLM 5.3 Flash, but the role score gap is big enough that you buy fewer weird misses and still keep turns to 2.0 minutes.",
-      "why_won": "It wins on role score at 61.1 vs 48.0, with a huge FrontierCode 2.0 gap of 73.5% vs 37.0% and lower tool errors than both alternatives at 0.45%.",
-      "catch": "You pay 10.25c effective cost, far above glm-5.3-flash at 1.84c, and the dossier flags some day-1 hype vs real-world reliability uncertainty.",
-      "when_to_switch": "Switch to GLM 5.3 Flash when volume and cost ceiling matter more than quality, or to Claude Haiku 5.5 if raw output speed at 255.4 tok/s is the bottleneck."
+      "summary": "Run gpt-6.1-terra for small API workers. It wins by a wide score gap and keeps tool errors lowest, but you pay about 2x the cheaper options and should watch the hype-to-reliability gap.",
+      "why_won": "Terra leads 60.9 vs 47.6, crushes FrontierCode 2.0 at 73.7% vs 36.6%, and has the lowest tool error rate at 0.365%.",
+      "catch": "It costs 10.19c effective vs 5.57c for glm-5.3-flash and 5.02c for Haiku 5.5, so the bill is the first thing you will feel at scale.",
+      "when_to_switch": "Switch to glm-5.3-flash when cost and 1.56-minute turns matter more than quality, or to Haiku 5.5 if you want the cheapest option and can absorb 3.85-minute turns and 1.797% tool errors."
     },
     "api-payg:sre": {
-      "input_hash": "41ebb64c0f3b4bfcdab21540",
+      "input_hash": "a2d830f6ac5227cf3faab971",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.3 Astra if you want the top SRE score and can pay for it. It beats 6.2 by 3.7 role points, but you will feel the slower 3.65-minute turns, higher $1.08 cost, and worse tool reliability.",
-      "why_won": "It won on raw SRE fit with a 95.3 role score and led Terminal-Bench 4.1 at 92.8% vs 90.7%, plus a clean 100% win rate on Vals SREBench.",
-      "catch": "The catch is operational: tool errors jump to 0.575%, cost is $1.08, and turns stretch to 3.65 minutes, so incident loops feel heavier than 6.2.",
-      "when_to_switch": "Switch to GPT-6.2 Astra when you need tighter tool reliability or faster incident iteration: 0.171% tool errors, 2.87-minute turns, and 75.42c for only a 3.7-point role drop."
+      "summary": "Run GPT-6.3 Astra if you want the top SRE hit rate. You pay more and eat a bit more latency and tool flakiness than 6.2, but the score gap is real enough to matter in incident work.",
+      "why_won": "It leads this role at 95.2 and posts the top listed wins on Vals SREBench at 100.0% and Terminal-Bench 4.1 at 92.6%.",
+      "catch": "You will feel the higher cost at $1.08, slower 3.65-minute turns, and a 0.639% tool error rate that is 3x 6.2's 0.213%.",
+      "when_to_switch": "Pick GPT-6.2 Astra when you need cheaper, faster, cleaner tool runs at 74.38c, 2.87 minutes, and 0.213% errors, and can give up 3.6 role-score points."
     },
     "api-payg:vision": {
-      "input_hash": "419e19952ae7bc562ee935d4",
+      "input_hash": "320553cc6db7ce5a6eefe817",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.3 Astra for vision API work. It wins the core image and PDF tasks by double digits while staying faster than Opus, but you trade away some long-turn coherence.",
-      "why_won": "Astra earned #1 by posting 91.9 on Multimodal Knowledge and 88.7 on GDP-PDF versus 78.4 and 73.0 for the runner-up, with 3.65-minute turns at $1.08.",
-      "catch": "You will feel weaker non-hallucination on long visual reasoning: 44.9 vs Opus at 66.2, plus a hard 2x context cost cliff at 272k.",
-      "when_to_switch": "Switch to Claude Opus 5.6 if refusals are acceptable and you need cleaner long-context visual verification, full 100% coverage, or its 100.0 Furniture Assembly result."
+      "summary": "Run gpt-6.3-astra for vision API work. It wins hard on multimodal and PDF/chart tasks at lower cost and faster turns, but you trade away some coherence and reliability feel.",
+      "why_won": "Astra earned #1 with big benchmark gaps: 91.9 vs 78.4 on Multimodal Knowledge and 88.8 vs 73.3 on GDP-PDF, while also coming in at $1.08 and 3.65 min/turn.",
+      "catch": "You will feel weaker coherence: Claude leads Astra by 29.4 points on BSBench v2 and 21.6 on Omniscience non-hallucination, so outputs can feel less clean under pressure.",
+      "when_to_switch": "Switch to claude-opus-5.6 if refusals are acceptable and you need cleaner long multimodal reasoning, full 100% coverage, or fewer tool errors at 0.464 vs 0.639."
     },
     "api-payg:writing": {
-      "input_hash": "af48cd4b8bc3c58d8f1320fd",
+      "input_hash": "ac72c90ac831dc10e28e5615",
       "author": "llm:gpt-5.4",
-      "summary": "Run Gemini 4 Helium for writing if you want the best output per dollar and very fast streaming. You give up coverage and need routing discipline, but the score lead is real enough to matter.",
-      "why_won": "It posts the top role score at 90.5, beats Astra by 1.5 points, and costs 57.20c versus $1.08 while streaming at 237.8 tok/s.",
-      "catch": "Coverage is only 50%, and aggregator routing can produce malformed tool calls, so this is not the carefree default if your path mix is messy.",
-      "when_to_switch": "Switch to GPT-6.3 Astra when you need 80% coverage, lower tool error at 0.575%, or safer behavior before Gemini's 180k compact point."
+      "summary": "Run Claude Sonnet 5.6 for most writing API work. It is just 1.6 role points behind Opus, much cheaper at 45.16c vs $1.17, and faster at 4.77 vs 5.85 min/turn.",
+      "why_won": "The score gap is tiny at 96.0 vs 97.6, but Sonnet cuts cost by about 2.6x and is faster, so you keep near-top prose quality without paying Opus rates.",
+      "catch": "You still inherit Claude false-positive safety refusals, and both Claude picks hit the 160k auto-compact point before the 200k long-context cliff.",
+      "when_to_switch": "Switch to Opus 5.6 if premium prose quality is worth the extra spend, or to Gemini 4 Helium if you need much stronger non-hallucination at 91.6 vs Claude's 66.1."
     },
     "fast:3d": {
-      "input_hash": "57672f381437e2955d39c6b7",
+      "input_hash": "13e53bc20096b200b816b689",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.2 Astra for fast 3D work. It is only 1.1 role points behind 6.3-astra, but it is faster, cheaper, and far cleaner on tool use, which you will feel every day.",
-      "why_won": "At 2.87 min/turn, 61.2 tok/s, 75.42c, and 0.171% tool errors, gpt-6.2-astra gives the best speed-reliability trade for 3D despite trailing 6.3-astra by just 1.1 role points.",
-      "catch": "You may still hit coherence complaints in practice, and the launch-hype reliability gap is flagged to monitor, so do not treat it as fully settled under messy production load.",
-      "when_to_switch": "Switch to GPT-6.3 Astra if AA 3D peak quality matters more than latency and cost, or to Claude Opus 5.6@low if non-hallucination failures are the thing hurting you most."
+      "summary": "Run GPT-6.3 Astra if raw 3D output quality matters most. It wins the core 3D benches, but you pay with slower 3.65-minute turns, higher tool errors, and a higher $1.08 effective cost.",
+      "why_won": "It took AA 3D 100.0 vs 95.5 and VoxelBench 100.0 vs 89.6, which is a real quality gap, not a rounding-error win.",
+      "catch": "You will feel the 3.65-minute turns, 0.639% tool errors, and $1.08 effective cost versus GPT-6.2 Astra at 2.87 minutes, 0.213%, and 74.38c.",
+      "when_to_switch": "Switch to GPT-6.2 Astra when you need full 100.0% coverage, lower tool breakage, and faster cheaper iteration more than the last few points of 3D quality."
     },
     "fast:advisor": {
-      "input_hash": "d389e3419db75499efa0f087",
+      "input_hash": "5e36351977e6aeda6b607847",
       "author": "llm:gpt-5.4",
-      "summary": "Run Claude Opus 5.6 if you want the strongest fast advisor without paying Astra 6.3 money. It wins on role score and still stays near Astra on turn time, but safety refusals are the tax.",
-      "why_won": "It leads the advisor role at 95.2 and posts clear benchmark gaps: 100.0 vs 90.5 on FrontierCode 2.0, 87.5 vs 70.6 on Briefcase, and 94.8 vs 83.7 on HLE Diamond.",
-      "catch": "You will feel false-positive safety refusals, and long threads need compaction discipline before the 160k pricing and coherence cliff.",
-      "when_to_switch": "Switch to GPT-6.2 Astra when refusals block real work or you need faster 2.87-minute turns with much lower tool error at 0.171."
+      "summary": "Run gpt-6.3-astra when you want the strongest fast advisor and can pay for it. It wins on core reasoning, but the gain over 6.2 is small while latency, cost, and tool errors are worse.",
+      "why_won": "It leads the key advisor set: Briefcase 70.5 vs 61.3, MLCR Long-Context 97.7 vs 89.6, and Terminal-Bench 4.1 92.6 vs 90.5.",
+      "catch": "You will feel the slower 3.65 min turns, higher $1.08 cost, 0.639% tool errors, and the hard 2x cost cliff at 272k context.",
+      "when_to_switch": "Pick gpt-6.2-astra if you want near-tie quality at 74.38c, 2.87 min turns, and 0.213% tool errors; jump to Gemini if hallucination control matters most."
     },
     "fast:daily": {
-      "input_hash": "d8590c95c2d58d727a699c42",
+      "input_hash": "91a311d3aab4360bafce28d1",
       "author": "llm:gpt-5.4",
-      "summary": "Run Claude Sonnet 5.6 for fast daily work. It wins on role score and crushes coding and terminal benchmarks, but you will eat occasional false safety refusals and weaker non-hallucination.",
-      "why_won": "It leads the role at 71.9 and posts blowout benchmark wins: 89.6 vs 49.8 on FrontierCode 2.0, 75.2 vs 68.0 on AutomationBench, and 77.3 vs 71.9 on Terminal-Bench 4.1.",
-      "catch": "The real production pain is false-positive safety refusals, plus a huge 35.6-point non-hallucination gap where Gemini 4 Helium scores 89.3 vs 53.8.",
-      "when_to_switch": "Switch to Gemini 4 Helium if refusals block normal work or you need cleaner factual coherence; pick Gemini 4 Neon only when 1.44-minute turns matter more than the 4.0-point role drop."
+      "summary": "Run Claude Sonnet 5.6 for fast daily work if you want the best coding and tool-use hit rate. You pay a small speed and cost penalty versus Gemini, but the capability gap is real.",
+      "why_won": "It wins on role score 71.6 and posts blowout benchmark leads: 89.7 vs 49.3 on FrontierCode 2.0, 74.7 vs 67.5 on AutomationBench, and 77.2 vs 71.5 on Terminal-Bench 4.1.",
+      "catch": "You will feel false-positive safety refusals, and its 53.3 on Omniscience non-hallucination vs Helium's 89.4 means coherence can break in ways benchmarks do not hide.",
+      "when_to_switch": "Switch to Gemini 4 Helium if refusals block normal work or you need cleaner factual coherence; switch to Gemini 4 Neon if 1.4-minute turns matter more than the 67.8 role score."
     },
     "fast:design": {
-      "input_hash": "bdb4bef04c3de60c1f9f69c9",
+      "input_hash": "4c9a7cc00c19c942c1f807e8",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.3 Astra if design quality is the job. It is pricier and a bit slower than the cheaper options, but the benchmark gap is big enough that you will see it in layout taste and image-to-code output.",
-      "why_won": "It wins by a mile on ClutterBench 90.5 vs 28.6, plus 100.0 vs 90.3 on Frontier Design and 100.0 vs 96.6 on DesignArena HII.",
-      "catch": "You pay $1.08 and wait 3.65 minutes per turn, with a hard 2x cost cliff at 272k and mixed reports on real-world reliability.",
-      "when_to_switch": "Switch to GPT-6.2 Astra when latency and tool reliability matter more than top-end taste: 2.87 min turns, 0.171% tool errors, and 75.42c cost."
+      "summary": "Run gpt-6.3-astra if design quality is the job. It wins this role by a mile, but you pay more and accept slower output plus some day-1 reliability watchfulness.",
+      "why_won": "Its role score is 96.3 vs 81.1 and 79.8, with huge benchmark gaps like 91.8 vs 24.7 on ClutterBench and 100.0 vs 90.3 on Frontier Design.",
+      "catch": "You will feel the higher cost at $1.08 and slower 50.5 tok/s output, and the packet explicitly flags a real-world reliability gap to monitor.",
+      "when_to_switch": "Switch to claude-opus-5.5 if you need full coverage at lower cost and much faster 120.4 tok/s output, or to gpt-6.2-astra if you want the fastest turns at 2.87 min."
     },
     "fast:finance": {
-      "input_hash": "55b1ef1e0d561b718ef2bb1f",
+      "input_hash": "06d939453513a2f238965945",
       "author": "llm:gpt-5.4",
-      "summary": "Run Gemini 4 Helium if finance accuracy matters more than raw speed. It is much stronger than the pack here, and the 3.16-minute turns are still faster than Opus 5.6.",
-      "why_won": "Helium earned it with an 89.9 role score and big benchmark gaps: 92.7 vs 54.4 on Briefcase and 92.2 vs 69.9 on AutomationBench.",
-      "catch": "You pay 39.50c and still need routing guardrails for malformed tool calls on aggregator endpoints.",
-      "when_to_switch": "Switch to Gemini 4 Neon when 1.44-minute turns and 23.07c matter more than the 8.1-point role-score drop, or when you need its 100% Vals Finance coverage."
+      "summary": "Run Gemini 4 Helium if finance accuracy matters more than raw speed. It is much stronger on briefcase-style work and hallucination control, but Neon is over 2x faster and cheaper.",
+      "why_won": "Helium earned #1 with big benchmark gaps: 92.8 vs 54.0 on Briefcase, 92.2 vs 69.5 on AutomationBench, and 94.7 vs 90.7 on non-hallucination.",
+      "catch": "You will pay with latency and cost: 3.23 min/turn and 36.40c effective cost vs Neon at 1.4 min and 23.19c, plus slightly higher tool errors at 0.798%.",
+      "when_to_switch": "Switch to Gemini 4 Neon when turnaround time or budget is tight, or when Vals Finance coverage matters most since Neon posts 100.0 vs Helium's 82.1."
     },
     "fast:heavy": {
-      "input_hash": "8c1a2273305bbe1dfee0a73b",
+      "input_hash": "e5cb69c283ab0ecb30bb2eb1",
       "author": "llm:gpt-5.4",
-      "summary": "Run Claude Opus 5.6 if you want the best heavy-code hit rate without waiting longer than the pack. You pay 74.11c and live with refusal quirks plus a 160k context hygiene limit.",
-      "why_won": "It wins on role score at 91.2 and posts a real coding blowout on FrontierCode 2.0, 100.0 vs 78.7, while staying near the same 3 to 4 minute turn time.",
-      "catch": "You will feel false-positive safety refusals, and after 160k context you need compaction or coherence and billing get ugly near the 200k cliff.",
-      "when_to_switch": "Switch to Gemini 4 Helium if refusals block work or hallucination control matters more, since it is faster at 3.16 min, cheaper at 39.50c, and crushes Omniscience 94.7 vs 64.0."
+      "summary": "Run gemini-4-helium for fast heavy engineering loops. It wins by a wide score margin and keeps turns near Astra speed, but you pay more than Sonnet and need compaction discipline at 180k.",
+      "why_won": "It leads 87.6 vs 79.8 and posts blowout benchmark gaps like 94.7 vs 44.5 on Omniscience Non-Hallucination while staying at 3.23 min/turn.",
+      "catch": "Cost is 36.40c vs Sonnet's 26.20c, and you need to compact at 180k or long runs will drift toward context degradation.",
+      "when_to_switch": "Switch to claude-sonnet-5.6 if latency and cost matter more than top-end score, or to gpt-6.3-astra if FrontierCode 2.0 style coding is your main bottleneck."
     },
     "fast:orchestrator": {
-      "input_hash": "d7a67a72677bb73e125e14da",
+      "input_hash": "12ce0eb80ee40aa7708d1ed8",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.3 Astra if the orchestrator must catch BS and keep handoffs straight. You pay more than the others for a small role-score lead, but its memory and colleague-style delegation wins are real.",
-      "why_won": "It earned #1 on role fit with 83.1, plus big edges on FrontierMemory 84.6 and ColleagueBench 100 vs 76, which matters for multi-agent handoffs.",
-      "catch": "You will feel the cost at $1.08 and the long-context cliff past 128k, and its sycophancy means it can still rubber-stamp bad worker output.",
-      "when_to_switch": "Switch to GPT-6.2 Astra when latency and tool reliability matter more than a 3.6-point role-score drop, or to Claude Opus 5.6 if falsehood resistance matters more than cross-family delegation."
+      "summary": "Run Gemini 4 Neon for fast orchestration. It is far cheaper and much faster than Astra, with full coverage and better tool reliability, but you give up a small role-score lead and some top-end steering wins.",
+      "why_won": "1.4 min turns, 126.7 tok/s, 23.19c cost, and 0.496% tool errors beat Astra's 3.65 min, 50.5 tok/s, $1.08, and 0.639% for a speed-first orchestrator.",
+      "catch": "Astra still leads role score 80.2 vs 78.3 and wins ColleagueBench 100 vs 92, so Neon is the faster operator, not the strongest delegator.",
+      "when_to_switch": "Switch to GPT-6.3 Astra if worker control quality matters more than latency, or if Neon's weaker BS and hallucination checks start leaking bad handoffs."
     },
     "fast:review": {
-      "input_hash": "de838f5d8c8a08973e680cae",
+      "input_hash": "9b1cc70ff9fca27e05636294",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.2 Astra for fast review when you need the strongest security and code-audit hit rate. You pay about the same as Opus 5.5 for a much higher review score, but you must watch for rubber-stamping.",
-      "why_won": "Astra earned #1 by posting an 84.6 role score and big review-task wins: 100.0 vs 57.5 on DeepSecBench, 91.9 vs 72.0 on FrontierCode 2.0, and 95.8 vs 83.3 on HoneyBench.",
-      "catch": "The failure you will feel is sycophancy and plausible-sounding approval, plus mixed reports on basic coherence and legal text, so bad reviews can look polished until they bite you.",
-      "when_to_switch": "Switch to Claude Opus 5.5 if BS detection is the job, since it flips BSBench v2 83.8 to 65.2, or if you need 100.0% coverage and can tolerate slower 3.62-minute turns and more tool errors."
+      "summary": "Run GPT-6.2 Astra if you want the fastest serious reviewer. It wins this role hard, but you will feel its sycophancy risk and mixed real-world reliability.",
+      "why_won": "Astra earned #1 by crushing DeepSecBench 100.0% vs 57.1%, FrontierCode 2.0 92.0% vs 72.3%, while staying near Opus on cost at 2.87 min/turn.",
+      "catch": "It has intrinsic sycophancy and plausible-output rubber-stamping, plus mixed reports on coherence and legal text, so bad reviews can look polished enough to slip through.",
+      "when_to_switch": "Switch to Claude Opus 5.5 when you need full 100.0% coverage or stronger BSBench v2 skepticism at 82.9% vs Astra-style rubber-stamping risk."
     },
     "fast:small": {
-      "input_hash": "c71f5b319e9d99df0a4dd0fa",
+      "input_hash": "695a393cedac57c822444c0d",
       "author": "llm:gpt-5.4",
-      "summary": "Run Claude Sonnet 5.6 if you want the best fast small-worker quality. It is not the quickest or cheapest, but the score gap is big enough that you will feel fewer dumb misses.",
-      "why_won": "It leads 76.9 vs 68.5, with big wins on FrontierCode 2.0 at 89.6 vs 58.3 and Terminal-Bench 4.1 at 77.3 vs 66.3.",
-      "catch": "You will feel false-positive safety refusals, and its 2.02-minute turns are slower than Gemini 4 Neon at 1.44 minutes.",
-      "when_to_switch": "Switch to Gemini 4 Neon when latency matters more than quality, or when Sonnet's refusal behavior blocks normal work; pick GPT-6.1 Terra when cost is the real constraint at 10.25c."
+      "summary": "Run Claude Sonnet 5.6 if you want the best fast small-worker quality. It wins by a lot on core task benchmarks, but you pay with 2.42-minute turns and occasional safety refusals.",
+      "why_won": "It is not a close call on task strength: 89.7 vs 58.7 on FrontierCode 2.0 and 77.2 vs 65.9 on Terminal-Bench 4.1.",
+      "catch": "You will feel the 2.42-minute turns, 26.20c effective cost, and false-positive safety refusals when benign work gets blocked.",
+      "when_to_switch": "Switch to Gemini 4 Neon when latency matters more than peak quality, or when hallucination control matters because it leads 90.7 vs 53.3 there."
     },
     "fast:sre": {
-      "input_hash": "c68254e0252c3669610b3fcf",
+      "input_hash": "89ef31ea90fb6bae1585f7da",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.3 Astra if you want the top SRE score and can eat a bit more latency and cost. It wins on incident-grade capability, but GPT-6.2 Astra is the smoother fast-path default if tool reliability matters more.",
-      "why_won": "It leads this pack at 95.3 role score, wins Vals SREBench at 100.0%, and beats the next Terminal-Bench 4.1 result by 2.1 points.",
-      "catch": "You will pay for the edge: 3.65 min turns vs 2.87, $1.08 vs 75.42c, and tool errors are 0.575% vs 0.171% on GPT-6.2 Astra.",
-      "when_to_switch": "Switch to GPT-6.2 Astra when pager work needs faster turns and fewer tool slips, or to Claude Opus 5.5 if you need 100% coverage and can tolerate refusal risk."
+      "summary": "Run gpt-6.3-astra if you want the top SRE score, but it is not the fastest or cheapest here. gpt-6.2-astra is the practical swap if you care more about snappier turns and fewer tool misses.",
+      "why_won": "It leads this pack on role_score at 95.2 and posts the top listed result on Terminal-Bench 4.1 at 92.6 vs 90.5, so the quality edge is real but not huge.",
+      "catch": "You will pay for that edge with slower turns at 3.65 min, higher cost at $1.08, and a 0.639% tool error rate that is worse than gpt-6.2-astra's 0.213%.",
+      "when_to_switch": "Switch to gpt-6.2-astra when incident loops need faster 2.87-minute turns, lower cost at 74.38c, or cleaner tool reliability than 6.3 gives you."
     },
     "fast:vision": {
-      "input_hash": "a89b23afdfaee784bd17c8a8",
+      "input_hash": "0b6f30fd83109dc58c85fbbf",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.3 Astra if vision accuracy is the job. It wins this lane by a mile, but you pay more and get slower output than Claude Opus 5.6.",
-      "why_won": "It posts blowout leads on Multimodal Knowledge 91.9 vs 73.0 and GDP-PDF 88.7 vs 69.6, which is the kind of gap you actually notice on screenshots and dense docs.",
-      "catch": "You will feel the higher cost at $1.08 and slower 52.8 tok/s output, plus a 19.1-point non-hallucination deficit vs Claude that can show up as shakier verification.",
-      "when_to_switch": "Switch to Claude Opus 5.6 when you need full coverage, cheaper runs at 74.11c, faster 126.8 tok/s output, or cleaner non-hallucination, and can tolerate false-positive refusals."
+      "summary": "Run gpt-6.3-astra if vision accuracy is the job. It costs more and is slower than 6.2, but the score gap here is big enough that you will notice fewer misses on PDFs, charts, and screenshots.",
+      "why_won": "It leads the role at 91.5 and posts the top vision benchmarks: 88.8 on GDP-PDF, 91.9 on Multimodal Knowledge, and 100.0 on Chartography.",
+      "catch": "You pay for it in production: $1.08 effective cost, 3.65 minutes per turn, and a 2x long-context cliff at 272k with launch-hype reliability still marked monitor.",
+      "when_to_switch": "Switch to gpt-6.2-astra when latency, cost, or tool stability matter more than top-end vision accuracy: 2.87 min/turn, 74.38c, and 0.213% tool errors vs 0.639%."
     },
     "fast:writing": {
-      "input_hash": "a189dae7d0ed0e6ee089185e",
+      "input_hash": "560c7ef145dfc5e983e0e91c",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.3 Astra if writing quality is the job and you still need fast turns. It wins on role score, but you pay more and accept slower output than Gemini.",
-      "why_won": "It leads the writing stack at 89.0 role score and posts near-clean wins on Mazur Writing at 98.6 and Creative Writing Arena at 100.0.",
-      "catch": "You will feel the $1.08 cost, 3.65-minute turns, and mixed reports on non-technical writing quality despite the benchmark lead.",
-      "when_to_switch": "Switch to Gemini 4 Helium when throughput and cost matter more than the last writing edge: 237.8 tok/s, 3.16-minute turns, and 39.50c are hard to ignore."
+      "summary": "Run Claude Sonnet 5.6 for fast writing. It is the clear latency and cost winner here, with enough writing quality headroom that the 5.5-point role lead is easy to feel in production.",
+      "why_won": "It pairs the top writing role score at 94.5 with the fastest turn time at 2.42 min, 169.5 tok/s output, and the lowest cost at 26.20c.",
+      "catch": "You will feel false-positive safety refusals, and the 160k auto-compact line means very long drafts need tighter context hygiene than Gemini.",
+      "when_to_switch": "Switch to Gemini 4 Helium if you need more context headroom and raw output speed, or to GPT-6.3 Astra if Claude refusals start blocking normal editorial work."
     },
     "free-tier:advisor": {
-      "input_hash": "0efb0c5cfeb67736554c0021",
+      "input_hash": "9e5151f167e0ae8fec33b2ab",
       "author": "llm:gpt-5.4",
-      "summary": "Run Gemini 4 Helium on the free tier. It is far ahead on advisor work and still finishes turns in 4.09 minutes, but you need routing guardrails for malformed tool calls.",
-      "why_won": "It earned #1 by posting 75.0 on FrontierSWE v2, 82.5 vs 67.8 on FrontierCode 2.0, and 91.3 vs 71.4 on HLE Diamond.",
-      "catch": "You will feel the malformed tool-call issue on aggregator endpoints, and context should compact at 180k to avoid degradation.",
-      "when_to_switch": "Switch to Kimi K3.2 Flash if you need its 256k native window, or to DeepSeek V4.1 Flash if lower 0.466% tool error matters more than advisor quality."
+      "summary": "Run gemini-4-helium if you want the strongest free advisor. It is far ahead on hard reasoning and code, but you pay with a 4.18-minute turn and a higher 0.798% tool error rate.",
+      "why_won": "It wins on role score at 87.4 and posts big benchmark gaps: 82.6% vs 68.1 on FrontierCode 2.0 and 91.3% vs 71.3 on HLE Diamond.",
+      "catch": "You will feel the slower 4.18-minute turns, and its 0.798% tool error rate is much worse than Kimi's 0.052% and DeepSeek's 0.334%.",
+      "when_to_switch": "Switch to kimi-k3.2-flash if tool reliability matters more than raw reasoning, or to deepseek-v4.1-flash-1214 if you want faster output at 213.0 tok/s with fewer tool-call issues."
     },
     "free-tier:daily": {
-      "input_hash": "62c73b161c8ce5f670361524",
+      "input_hash": "2a120ba1f332d854f734b8e0",
       "author": "llm:gpt-5.4",
-      "summary": "Run Gemini 4 Helium if you want the best free daily driver. It is far ahead on coding, automation, and hallucination control, with fast 237.8 tok/s output and full role coverage.",
-      "why_won": "It wins by real margins, not noise: 94.7 vs 73.3 on Omniscience Non-Hallucination, 92.2 vs 81.0 on AutomationBench, and 78.7 vs 67.8 on FrontierCode 2.0.",
-      "catch": "You will need routing guardrails for malformed tool calls on aggregator endpoints, and it compacts at 180k context to avoid degradation.",
-      "when_to_switch": "Switch to Kimi K3.2 Flash if you need a 256k native window or Briefcase-style work where it beats the winner 98.0 to 92.7."
+      "summary": "Run Gemini 4 Helium on free tier. It is far ahead on daily work quality and still fast at 228.7 tok/s, but you need to respect its 3.23-minute turn budget and compact at 180k.",
+      "why_won": "It wins by real margins, not noise: 94.7 vs 73.1 on Omniscience Non-Hallucination, 92.2 vs 80.5 on AutomationBench, and 78.9 vs 68.1 on FrontierCode 2.0.",
+      "catch": "The operational tax is turn length: 3.23 minutes per turn is something users will feel if they expect snappy back-and-forth.",
+      "when_to_switch": "Switch to Kimi K3.2 Flash if tool reliability matters more than raw quality or you want the cleaner tool error rate at 0.052 vs 0.798."
     },
     "free-tier:design": {
-      "input_hash": "91b2107dfb4b2ee4c9a808c6",
+      "input_hash": "462967fc6dd4c0be9c526575",
       "author": "llm:gpt-5.4",
-      "summary": "Run GLM-5.3 if you need free design help that still ships usable UI code. It is fast at 98 tok/s, gives you a 128k window, and clears the design-specific checks by a wide margin.",
-      "why_won": "It wins the only free slot here on actual design work: 73.4% WebDev Arena, 90.5% Design Anti-Slop, and 32.3% Frontier Design.",
-      "catch": "You only get about 4.14 minutes per turn, so long image-to-code or multi-pass polish sessions will hit the wall fast.",
-      "when_to_switch": "Switch as soon as your design loop needs longer than 4.14-minute turns or you need a second model to compare visual taste and hierarchy choices."
+      "summary": "Run GLM-5.3 if you need a free design model that actually ships UI work fast. It pairs strong design evals with 4.09-minute turns and 93.5 tok/s, so it feels responsive instead of cramped.",
+      "why_won": "It earned #1 on the free tier by posting 73.6% on WebDev Arena and 90.5% on Design Anti-Slop while staying at $0.",
+      "catch": "You still live inside a 4.09-minute turn budget, so long design loops or heavy back-and-forth can feel tight even with the 128k window.",
+      "when_to_switch": "Switch only if free-only is no longer the constraint and you need a paid model with a different speed, context, or design trade-off."
     },
     "free-tier:finance": {
-      "input_hash": "944df0693f9715980de54d01",
+      "input_hash": "52f46899229eadde58a7cff5",
       "author": "llm:gpt-5.4",
-      "summary": "Run Gemini 4 Helium on free tier for finance work. It is far ahead on finance, hallucination control, and automation, with the trade-off that turns can run about 4.09 minutes and you should compact before 180k.",
-      "why_won": "It earned #1 by posting 82.1% on Vals Finance, 91.6% on Omniscience Non-Hallucination, and 96.7% on AutomationBench.",
-      "catch": "You will feel the slower 4.09-minute turns, and malformed tool calls can show up on aggregator endpoints unless you route around them.",
-      "when_to_switch": "Switch to GLM 5.3 if you need faster 2.08-minute turns on free tier, or try Kimi K3.2 Flash if you need a larger 256k native window."
+      "summary": "Run Gemini 4 Helium on free tier. It is far ahead for finance work and still fast, with the only real trade-off being compaction at 180k context.",
+      "why_won": "It wins where finance teams get burned: 82.1% on Vals Finance, 91.6% on non-hallucination, and 96.8% on AutomationBench.",
+      "catch": "You will hit auto-compaction at 180k, so very long spreadsheet or memo chains need context hygiene before quality starts to drift.",
+      "when_to_switch": "Switch to Kimi K3.2 Flash if you need a 256k native window and can tolerate much lower finance coverage, or to GLM 5.3 for shorter 2.15-minute turns."
     },
     "free-tier:heavy": {
-      "input_hash": "f91cc10d9628ad60350133b6",
+      "input_hash": "7e0d7e91258aebeee0908209",
       "author": "llm:gpt-5.4",
-      "summary": "Run Gemini 4 Helium if you want the free heavy-coding option that actually holds up. It is far ahead on core engineering benchmarks and finishes turns in 4.09 minutes, but you need routing guardrails for tool calls.",
-      "why_won": "It wins by a lot where heavy agents live: 82.5 vs 67.8 on FrontierCode 2.0, 96.7 vs 81.0 on AutomationBench, and 91.6 vs 73.3 on non-hallucination.",
-      "catch": "You will feel malformed tool calls on aggregator endpoints, so this only stays clean if your router mitigates that failure mode.",
-      "when_to_switch": "Switch to Kimi K3.2 Flash if you need its 256k native window and can tolerate coherence rot risk, or to GLM 5.3 if you want 90% coverage over raw heavy-task strength."
+      "summary": "Run gemini-4-helium if you want the free heavy-work default. It is far ahead on coding and autonomy, and it is also the only top option here with known 4.18 min turns and 228.7 tok/s output.",
+      "why_won": "It wins by a lot where heavy agents live: 82.6 vs 68.1 on FrontierCode 2.0, 96.8 vs 80.5 on AutomationBench, and 91.6 vs 73.1 on non-hallucination.",
+      "catch": "Tool errors are the real tax: 0.798% vs 0.052% on kimi-k3.2-flash, so you will feel more retries or guardrails around tool use.",
+      "when_to_switch": "Switch to kimi-k3.2-flash if tool-call reliability matters more than raw coding strength, or to deepseek-v4.1-flash-1214 if you want 213.0 tok/s and can manage long-context rot."
     },
     "free-tier:orchestrator": {
-      "input_hash": "c86a8f4e95855efce126fb21",
+      "input_hash": "ced78bbc5e13fbeb84164e6a",
       "author": "llm:gpt-5.4",
-      "summary": "Run GLM-5.3 if you need a free orchestrator now. It wins on BS detection and memory, but you will need prompt discipline and a harness that trims context before coherence gets mushy.",
-      "why_won": "It earns #1 on the free tier with 87.0% BSBench v2, 61.5% FrontierMemory, and a fast 98.0 tok/s at $0.",
-      "catch": "You will feel two things in production: prompt hoarding on cross-family delegation and coherence decay as turns pile up toward the 96k auto-compact point.",
-      "when_to_switch": "Switch when your flow depends on clean cross-family worker briefing or very long handoff chains, because this one needs prompt and harness mitigation to stay sharp."
+      "summary": "Run GLM-5.3 if you need a free orchestrator now. It wins on BS detection and steerability, but you will need prompt and harness guardrails for delegation and long-context drift.",
+      "why_won": "It earned #1 here with 86.5% on BSBench v2, plus 30.9% Agent Steerability and 25.9% FrontierMemory at $0.",
+      "catch": "You will feel the 4.09-minute turns and need to manage cross-family delegation prompt hoarding plus coherence rot as context pushes toward its 96k auto-compact point.",
+      "when_to_switch": "Switch when your orchestrator must brief mixed-model workers cleanly or hold long handoff state without harness compaction and prompt fixes."
     },
     "free-tier:review": {
-      "input_hash": "968d09cb544574a20bc9bafe",
+      "input_hash": "e11934c94e161a1859b1f5bb",
       "author": "llm:gpt-5.4",
-      "summary": "Run GLM-5.3 if you need free review work that still pushes hard on BS, code, and security. It is fast enough to use interactively and gives you a real 128k window, but coverage is only 80%.",
-      "why_won": "It wins the free tier on review strength with 87.0% on BSBench v2, plus 43.6% on FrontierCode 2.0 and 42.5% on DeepSecBench.",
-      "catch": "You will feel the 80.0% coverage cap first: some review cases just are not covered, even though the turns are quick at 2.08 minutes.",
-      "when_to_switch": "Switch as soon as you need broader than 80.0% review coverage or a different family for comparison, because this packet has no free runner-up with a clear edge."
+      "summary": "Run GLM-5.3 high if you need free review that actually pushes back. It wins this lane on BS detection and security, with fast 2.15-minute turns and a 128k window.",
+      "why_won": "It earned #1 by posting 86.5 on BSBench v2, plus 43.2 on FrontierCode 2.0 and 40.5 on DeepSecBench, which is the exact review stack you care about.",
+      "catch": "You only get one free-tier pick here, so there is no measured fallback in this packet if its review style or misses do not fit your codebase.",
+      "when_to_switch": "Switch as soon as you need a proven second option, because this packet gives no free-tier runner-up or cross-family alternative to compare against."
     },
     "free-tier:small": {
-      "input_hash": "f5ada44e361ae0e7b2290ca8",
+      "input_hash": "b044453559a3d348fd78c22f",
       "author": "llm:gpt-5.4",
-      "summary": "Run Gemini 4 Helium for free small-agent work. It is far ahead on task quality and still fast, with the main trade-off being occasional malformed tool calls on some aggregator routes.",
-      "why_won": "It wins by real margins, not noise: 78.7 vs 67.8 on FrontierCode 2.0, 94.7 vs 73.3 on Non-Hallucination, and 92.2 vs 81.0 on AutomationBench.",
-      "catch": "You will feel the routing issue if you rely on aggregator endpoints, since malformed tool calls show up there even though tool error is only 0.934%.",
-      "when_to_switch": "Pick Kimi K3.2 Flash if you need the 256k native window, or GLM-5.3 if shorter 2.08-minute turns matter more than coverage and benchmark headroom."
+      "summary": "Run Gemini 4 Helium for free small-task fleets. It is far ahead on role score and gives fast 3.23-minute turns with 228.7 tok/s, but you need to compact around 180k context.",
+      "why_won": "It wins by a wide margin: 87.9 role score vs 78.4, plus big benchmark gaps on FrontierCode 2.0 78.9 vs 68.1 and AutomationBench 92.2 vs 80.5.",
+      "catch": "Tool errors are the real tax here: 0.798% vs 0.052% on Kimi, so at scale you will feel more retries and cleanup around tool use.",
+      "when_to_switch": "Switch to Kimi K3.2 Flash when tool-call reliability matters more than raw capability, or to DeepSeek if parallel tool work is your main pain point."
     },
     "free-tier:sre": {
-      "input_hash": "b36c4484c8a2f57b2fff42a5",
+      "input_hash": "6d79e5200dd56eda89b26d39",
       "author": "llm:gpt-5.4",
-      "summary": "Run GLM 5.3 if you need a free SRE model that can actually work a terminal. It covers the whole role, stays fast at 98 tok/s, and gives you 4.14-minute turns instead of dragging incidents out.",
-      "why_won": "It wins on the only free-tier SRE packet here, with 57.9% on Vals SREBench and 69.0% on Terminal-Bench 4.1, so it is the practical default for ops work.",
-      "catch": "DeepSecBench is only 42.5%, so security-hardening judgment is the weak spot you will feel first even if terminal execution is reliable.",
-      "when_to_switch": "Switch as soon as you need stronger security review than 42.5% DeepSecBench or need turns longer than the 4.14-minute cap and 96k auto-compact point allow."
+      "summary": "Run glm-5.3 if you need a free SRE agent that can actually operate in terminals. It pairs full role coverage with fast 93.5 tok/s output and a low 0.391% tool error rate.",
+      "why_won": "It wins on the work that matters here: 57.9% on Vals SREBench, 68.5% on Terminal-Bench 4.1, and 40.5% on DeepSecBench at $0.",
+      "catch": "You only get 4.09 minutes per turn, so long incident threads or slow tool loops can hit the wall faster than you want.",
+      "when_to_switch": "Switch when your incident flow needs longer uninterrupted turns or routinely pushes past the 96k auto-compact point in the 128k window."
     },
     "free-tier:vision": {
-      "input_hash": "e8c0bb972c2e4aa7aaca89fe",
+      "input_hash": "681f48a4fd4de664892b0cd4",
       "author": "llm:gpt-5.4",
-      "summary": "Run Gemini 4 Helium on free tier for vision work. It is not close on charts, multimodal QA, or dense PDFs, and it stays much faster turn to turn than DeepSeek.",
-      "why_won": "It posts 83.0 on Chartography, 81.1 on Multimodal Knowledge, and 72.2 on GDP-PDF while finishing turns in 2.34 minutes at $0.",
-      "catch": "You may hit malformed tool calls on aggregator endpoints, and it compacts at 180k, so route carefully once workflows get tool-heavy or very long.",
-      "when_to_switch": "Switch to GLM 5.3 Flash if you need the fastest cheap screenshot triage at 1.11 minutes, or to DeepSeek if lower tool error matters more than vision quality."
+      "summary": "Run Gemini 4 Helium on free tier for vision work. It is not close here: far better visual accuracy and much faster turns, with the main trade-off being a higher 0.798% tool error rate.",
+      "why_won": "It wins by a mile on Chartography 83.0%, Multimodal Knowledge 81.1% vs 21.6%, and GDP-PDF 72.4% vs 30.2%, while finishing turns in 2.39 minutes.",
+      "catch": "You will feel the higher tool error rate at 0.798% versus 0.395% on DeepSeek, so tool-heavy flows may need more retries even though the model itself is much stronger.",
+      "when_to_switch": "Switch to DeepSeek V4.1 Flash if your flow is tool-call sensitive and can tolerate a huge quality drop, or to GLM 5.3 Flash if you need 80% coverage over DeepSeek's 65%."
     },
     "free-tier:writing": {
-      "input_hash": "92e6d6cf41eab623f2681d8e",
+      "input_hash": "e7e29c448eb99eb43bc57a83",
       "author": "llm:gpt-5.4",
-      "summary": "Run Gemini 4 Helium if you want the best free writing quality by a wide margin. You pay with slower turns, half the coverage, and a 180k compact point you need to respect.",
-      "why_won": "It wins on writing by blowout margins: 61.5% vs 7.7% on Workability Writing and 97.8% vs 85.7% on Creative Writing Arena.",
-      "catch": "You will feel the 4.09-minute turns, 50% coverage, and forced compaction at 180k long before GLM 5.3 starts to feel cramped.",
-      "when_to_switch": "Switch to GLM 5.3 if you need full 100% coverage, faster 2.08-minute turns, or a lower tool error rate at 0.517% instead of 0.934%."
+      "summary": "Run gemini-4-helium if you want the best free writing quality by a wide margin. You trade away full coverage and accept longer 4.18-minute turns for much stronger prose.",
+      "why_won": "It wins on writing quality by a blowout: 61.5% vs 7.7% on Workability Writing and 97.5% vs 84.4% on Creative Writing Arena.",
+      "catch": "You will feel the slower 4.18-minute turns and only 50% coverage, even though output speed is a very fast 228.7 tok/s.",
+      "when_to_switch": "Pick glm-5.3 when you need 100% coverage, quicker 2.15-minute turns, or a lower 0.391% tool error rate instead of top-tier prose."
     },
     "subs-standard:3d": {
-      "input_hash": "a395619f3c07720f89f656c7",
+      "input_hash": "88726986d5d01e7ff57db7a7",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.3 Astra if 3D output quality is the job. It wins this role by a wide margin, but you pay with slower 3.65-minute turns, higher 2.06c effective cost, and weaker non-hallucination.",
-      "why_won": "Astra earned #1 by crushing AA 3D 100.0 vs 90.9 and BlueprintBench 2 94.6 vs 89.2, which is a real gap, not benchmark noise.",
-      "catch": "You will feel the slower 3.65-minute turns, 2.06c effective cost, and a big Omniscience non-hallucination drop at 44.9 vs Claude's 64.0.",
-      "when_to_switch": "Switch to GPT-6.2 Sol when you need cheaper 0.83c runs and faster 2.06-minute turns, or to Claude Opus 5.6 if false geometry and hallucination risk matter more than peak 3D scores."
+      "summary": "Run GPT-6.3 Astra for 3D work if you want the strongest scene and spatial output. You pay 2.07c and 3.65 min/turn for a real quality jump, but coherence is less clean than Opus 5.6.",
+      "why_won": "Astra posted the top 3D wins here: 100.0 vs 90.9 on AA 3D, 100.0 vs 93.8 on VoxelBench, and 94.6 vs 89.2 on BlueprintBench 2.",
+      "catch": "You will feel slower turns than Sol at 3.65 vs 2.05 min, and Opus 5.6 beats it badly on BSBench v2 by 29.4 pts and non-hallucination by 18.9.",
+      "when_to_switch": "Switch to Claude Opus 5.6 when refusals are acceptable but you need cleaner coherence and fewer hallucinations, or to GPT-6.2 Sol when cost and turn speed matter more."
     },
     "subs-standard:advisor": {
-      "input_hash": "fb542c12700a79431256b09e",
+      "input_hash": "fef34e2ee6759d9a04734c8c",
       "author": "llm:gpt-5.4",
-      "summary": "Run Claude Opus 5.6 for top-end advisor work. It leads on role score at 98.1 and is far cheaper at 3.10c, but you will hit occasional false safety refusals and an 8.37-minute turn is still long.",
-      "why_won": "It wins on raw advisor score at 98.1 and keeps subscription burn lowest at 3.10c, with big benchmark gaps like 96.2 vs 84.3 on Briefcase.",
-      "catch": "The real production pain is false-positive safety refusals; long-context quality also degrades near the 160k auto-compact guardrail.",
-      "when_to_switch": "Switch to GPT-6.2 Astra if refusals block legitimate work or you need better tool reliability, with 0.171% tool errors vs 0.438%."
+      "summary": "Run Claude Opus 5.6 for advisor work. It leads on role score at 98.1 and is far cheaper than GPT-6.2 Astra, but you will hit safety refusals and need context discipline past 160k.",
+      "why_won": "It posted the top role score at 98.1, with big benchmark gaps like 96.2 vs 84.1 on Briefcase, while costing 2.92c instead of 10.95c for GPT-6.2 Astra.",
+      "catch": "The real pain is false-positive safety refusals; also watch long-context coherence and the pricing/compaction cliff as prompts approach 160k to 200k.",
+      "when_to_switch": "Switch to GPT-6.2 Astra if refusals block legitimate work or you need better tool reliability, with 0.213% tool errors vs 0.464% on Opus 5.6."
     },
     "subs-standard:daily": {
-      "input_hash": "3eda3ffea65322f9a4f4abaa",
+      "input_hash": "bada9c1841deb38b5d34b738",
       "author": "llm:gpt-5.4",
-      "summary": "Run Gemini 4 Helium if you want the best daily driver and can tolerate slower 3.16-minute turns. It wins by a mile on reliability-style evals, but Sonnet 5.6 feels snappier and cheaper.",
-      "why_won": "Helium earned #1 with huge benchmark gaps: 94.7 vs 53.8 on Omniscience Non-Hallucination, 92.7 vs 63.7 on Briefcase, and 92.2 vs 75.2 on AutomationBench.",
-      "catch": "You will feel the latency: 3.16 minutes per turn vs 2.02 for Sonnet 5.6 and 1.44 for Neon, plus malformed tool calls need routing mitigation.",
-      "when_to_switch": "Switch to Sonnet 5.6 if faster daily iteration and lower 0.54c cost matter more, or if FrontierCode 2.0 style coding strength at 89.6 vs 78.7 is your real workload."
+      "summary": "Run Gemini 4 Helium for daily work. It wins by a wide margin on this lens, but you pay with slower turns and a higher tool error rate than Sonnet or DeepSeek.",
+      "why_won": "Its 89.7 role score is far ahead of Sonnet 5.6 at 71.6, backed by big benchmark gaps like 94.7 vs 53.3 on Omniscience Non-Hallucination.",
+      "catch": "You will feel the 3.23 min turns, 0.70c cost, and 0.798% tool error rate when sessions get interactive or tool-heavy.",
+      "when_to_switch": "Switch to Sonnet 5.6 if you need faster 2.42 min turns and fewer tool errors, or to DeepSeek if free usage and 0.334% tool errors matter more than top-end quality."
     },
     "subs-standard:design": {
-      "input_hash": "3b5e60ec6289d8f9dee27359",
+      "input_hash": "635f0f8612596e1eb60680f8",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.3 Astra for design work if you want the best visual judgment and image-to-code output. You pay more than the others and only get 75% coverage, but the quality gap is not subtle.",
-      "why_won": "It wins by a mile on ClutterBench 90.5% vs 28.6%, plus 100.0% on Frontier Design and DesignArena HII, so the design taste gap is real in production.",
-      "catch": "Coverage is only 75.0%, cost is 2.06c, and there is a hard 2x context-cost cliff at 272k, so long messy sessions can get expensive fast.",
-      "when_to_switch": "Switch to Claude Opus 5.5 if you need full 100.0% coverage and lower 1.31c cost, or to GPT-6.2 Sol when speed at 2.06 minutes and 0.83c matters more than top-tier design taste."
+      "summary": "Run GPT-6.3 Astra for design work if you care about output quality first. It is far ahead on design benchmarks, but you pay more and only get 75% coverage under this subscription lens.",
+      "why_won": "Astra earned #1 by crushing the design set: 91.8 vs 24.7 on ClutterBench, 100.0 vs 90.3 on Frontier Design, and 100.0 vs 96.8 on DesignArena HII.",
+      "catch": "You will feel the narrower 75% coverage and higher 2.07c effective cost, plus a hard 2x long-context cliff at 272k if prompts sprawl.",
+      "when_to_switch": "Switch to Claude Opus 5.5 when you need full 100% coverage and lower 1.34c cost, or to GPT-6.2 Sol when turnaround matters more than top-tier design quality."
     },
     "subs-standard:finance": {
-      "input_hash": "36a07504a641ed3405417464",
+      "input_hash": "b7ee344782daad03a84f0bc2",
       "author": "llm:gpt-5.4",
-      "summary": "Run Gemini 4 Neon for finance if you want the highest ceiling and full coverage. It wins hard on finance and hallucination control, but you pay more and need to manage long-context drift.",
-      "why_won": "It earned #1 with a 95.7 role score, 100% coverage, 100% on Vals Finance versus 82.1 runner-up, and 96.0 on non-hallucination versus 91.6.",
-      "catch": "You will feel the 5.16-minute turns, 2.40c effective cost, and the need to compact before 160k to avoid Gemini long-context coherence rot.",
-      "when_to_switch": "Switch to Gemini 4 Helium if cost or speed matters more, or to Claude Opus 5.6 if you need cleaner tool calls and stronger dense recall or Briefcase work."
+      "summary": "Run Gemini 4 Neon for finance if you want the best accuracy, especially on finance-specific and low-hallucination work. You pay more than Helium and give up some recall depth.",
+      "why_won": "It wins the role at 95.6 and posts a 17.9-point blowout on Vals Finance plus a 4.4-point edge on Omniscience Non-Hallucination.",
+      "catch": "You will feel the 5.03-minute turns and 2.23c effective cost, and you need harness compaction before its 200k long-context cliff.",
+      "when_to_switch": "Switch to Gemini 4 Helium if subscription cost and speed matter more, or to Claude Opus 5.6 if Briefcase or dense recall failures hurt real workflows."
     },
     "subs-standard:heavy": {
-      "input_hash": "66c93b1251419b79993923e8",
+      "input_hash": "c1ad132d41b480873935d5e7",
       "author": "llm:gpt-5.4",
-      "summary": "Run Claude Opus 5.6 for heavy coding loops. It wins on raw implementation quality, but you will pay with safety refusals and you must keep context below the 160k compaction line.",
-      "why_won": "It earns #1 with clear coding blowouts: 99.1 vs 87.7 on FrontierCode 2.0, 99.1 vs 95.5 on Terminal-Bench 4.1, and 95.3 vs 89.5 on Briefcase.",
-      "catch": "The real pain is false-positive safety refusals, and its 66.2 on Omniscience non-hallucination vs Gemini 4 Neon at 96.0 means worse trust under ambiguity.",
-      "when_to_switch": "Switch to Gemini 4 Neon if refusals block normal repo work or you need cleaner non-hallucination behavior; switch to Gemini 4 Helium if speed and lower 1.10c effective cost matter more."
+      "summary": "Run Claude Opus 5.6 if you want the strongest heavy coding loop. It wins on raw implementation quality, but Gemini 4 Neon is close and cleaner on hallucination control.",
+      "why_won": "It earned #1 with big benchmark wins: 99.1 vs 87.8 on FrontierCode 2.0, 99.1 vs 95.5 on Terminal-Bench 4.1, and 95.4 vs 89.3 on Briefcase.",
+      "catch": "You will feel false-positive safety refusals, and its 66.1 on Omniscience non-hallucination vs Neon\u2019s 96.0 means more supervision when facts get slippery.",
+      "when_to_switch": "Switch to Gemini 4 Neon if refusals block normal engineering work or you need better hallucination control; switch to Gemini 4 Helium if speed and cost matter more than top-end quality."
     },
     "subs-standard:orchestrator": {
-      "input_hash": "1bdc72729d83a476abf7a42f",
+      "input_hash": "aa5e607ab34a27993fa59b52",
       "author": "llm:gpt-5.4",
-      "summary": "Run Gemini 4 Neon for orchestration if you need full coverage and top role score. It wins by a hair, but you are buying longer turns, higher cost, and long-context cliff management.",
-      "why_won": "It posts the top role score at 85.8 with 100% coverage and leads the supplied orchestration stack on FrontierMemory 96.2, BSBench v2 96.0, and Corpo Orchestrator 52.2.",
-      "catch": "You will feel the 7.39-minute turns, 5.31c effective cost, and long-context coherence rot near the 200k cliff more than with the other two.",
-      "when_to_switch": "Switch to Claude Opus 5.6 if you want cheaper 2.07c runs, faster 5.95-minute turns, and lower tool errors 0.438, or if MLCR dense recall matters more than Neon\u2019s edge."
+      "summary": "Run Claude Opus 5.6 first for orchestration. It wins on role score at 87.6 and is much cheaper at 2.00c, but you will hit safety refusals and weaker BS detection than Gemini 4 Neon.",
+      "why_won": "It earned #1 with the best role score, a big FrontierMemory lead of 100.0 vs 92.6, and the lowest effective cost at 2.00c.",
+      "catch": "You will feel false-positive safety refusals, and Gemini beats it hard on BSBench v2 96.0 vs 87.7 and non-hallucination 95.6 vs 66.1.",
+      "when_to_switch": "Switch to Gemini 4 Neon when the orchestrator must catch bad worker output, keep coherence under long context, or you need full 100.0% coverage."
     },
     "subs-standard:review": {
-      "input_hash": "a7f9fbe0ec8e596e7f1405bb",
+      "input_hash": "b934ab83b532f63837a6903c",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.2 Astra for review if you want the strongest adversarial and security read. It wins by a real margin, but you will pay more and still need to watch for sycophantic rubber-stamping.",
-      "why_won": "Astra earned #1 by leading HoneyBench at 95.8%, DeepSecBench at 100.0% vs 82.5%, and BSBench v2 at 65.2% vs 52.6%, which is a real review gap, not noise.",
-      "catch": "The catch is intrinsic sycophancy risk plus the highest effective cost at 4.26c, and mixed reports on coherent English mean some reviews may read shakier than the score suggests.",
-      "when_to_switch": "Switch to Claude Opus 5.5 if you need cheaper broad coverage at 100.0% and much faster output at 121.5 tok/s, or if Astra's rubber-stamping shows up in security or BS checks."
+      "summary": "Run Claude Opus 5.5 for review work. It gives full 100% coverage at the lowest listed cost, and the cross-family pick avoids the sycophancy switch-away flags on both GPT-6.2 options.",
+      "why_won": "It is the only top candidate with 100% coverage, costs 1.34c versus 1.76c and 4.20c, and streams at 120.4 tok/s versus 67.0 and 57.9.",
+      "catch": "You will feel false-positive safety refusals, so some legitimate security-audit or adversarial review prompts will get blocked and force retries or escalation.",
+      "when_to_switch": "Switch to GPT-6.2 Astra when refusal rate hurts throughput and you need the strongest listed review benchmarks like 100.0% DeepSecBench and 63.5% BSBench v2."
     },
     "subs-standard:small": {
-      "input_hash": "e8111b1def3a2f1a9c1c5a85",
+      "input_hash": "f8e71850866395959eb8d4cc",
       "author": "llm:gpt-5.4",
-      "summary": "Run GLM 5.3 for cheap, fast small-agent work. It wins this lane hard on role score and speed, but you are buying lower coverage and a big coherence drop versus Haiku.",
-      "why_won": "glm-5.3 leads role score 55.3 vs 45.1 and crushes Terminal-Bench 4.1 by 15.2 points while staying at $0 and 2.08-minute turns.",
-      "catch": "Coverage is only 75%, and its MisalignmentBench coherence is 26.7% vs Haiku's 50.0%, so you will feel more brittle behavior on messy edge cases.",
-      "when_to_switch": "Switch to Claude Haiku 5.5 if you need 100% coverage or cleaner coherence, or to GPT-6 Luna if you need the larger 160k auto-compact point over glm's 96k."
+      "summary": "Run DeepSeek V4.1 Flash 1214 for cheap, high-volume subagents. It is far ahead on mechanical work and tool use, with the trade-off that you may still see occasional tool-call quirks and English to Chinese slips.",
+      "why_won": "It wins by a lot where this role lives: 81.2 on AutomationBench, 86.1 on Terminal-Bench 4.1, and 63.8 vs 43.2 on FrontierCode 2.0, while staying at $0.",
+      "catch": "You will feel some tool-call errors at 0.334% and occasional English to Chinese switching, especially in long parallel runs.",
+      "when_to_switch": "Switch to GLM-5.3 if hallucination control matters more than raw throughput; it leads 59.9 to 24.2 on Omniscience Non-Hallucination."
     },
     "subs-standard:sre": {
-      "input_hash": "1cb17ddfa552f48b3b310eef",
+      "input_hash": "d116eb070547ccbf35c04c86",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.3 Astra for SRE if you want the strongest terminal and incident handling. You pay a bit more and eat higher tool-error risk for a big capability jump.",
-      "why_won": "It wins by a lot where SRE work hurts: 92.8 vs 78.8 on Terminal-Bench 4.1 and 100.0 vs 94.7 on Vals SREBench.",
-      "catch": "You will feel the higher tool error rate at 0.575 vs 0.269 on gpt-6.1-sol, plus the uncached 2x pricing cliff at 272k context.",
-      "when_to_switch": "Switch to GPT-6.1 Sol when tool reliability and lower cost matter more than raw incident depth, or when you need more room before compaction at 180k."
+      "summary": "Run gpt-6.3-astra for SRE work if you want the strongest terminal and incident handling. It wins by a lot, but you pay with higher tool errors and a hard long-context cost cliff.",
+      "why_won": "It is not a close call: 92.6 vs 78.6 on Terminal-Bench 4.1 and 100.0 vs 94.7 on Vals SREBench, while still finishing in 3.65 minutes per turn.",
+      "catch": "You will feel the 0.639% tool error rate, and uncached context past 128k raises rebuild blast radius before the hard 2x cliff at 272k.",
+      "when_to_switch": "Pick gpt-6.1-sol when you need cleaner tool reliability or coherence, especially if BSBench v2 style drift matters more than Astra's raw SRE lead."
     },
     "subs-standard:vision": {
-      "input_hash": "e9d250722472798a91f87495",
+      "input_hash": "22b4b28c84cc4624e6f9d55b",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.3 Astra for vision when you need the best screenshot, PDF, chart, and schematic reads. It wins hard on core visual benchmarks, but you pay more and its non-hallucination gap is real.",
-      "why_won": "Astra earned #1 by crushing GDP-PDF 93.0 vs 73.0 and Multimodal Knowledge 91.9 vs 78.4, which is a real gap, not benchmark noise.",
-      "catch": "You will feel the 4.28c cost, 6.37-minute turns, and a big Omniscience non-hallucination deficit at 41.3 vs Opus 5.6 at 66.2.",
-      "when_to_switch": "Switch to Claude Opus 5.6 if you need cheaper 2.07c runs, full 100.0% coverage, faster 5.95-minute turns, or fewer hallucination headaches."
+      "summary": "Run GPT-6.3 Astra for vision when PDFs, charts, and screenshot reads matter most. It wins the hard visual evals by double digits, but you pay more and its coherence can wobble.",
+      "why_won": "Astra earned #1 by crushing GDP-PDF 93.1 vs 73.3 and Multimodal Knowledge 91.9 vs 78.4, with a smaller Chartography edge at 100.0 vs 97.9.",
+      "catch": "You will feel the weak coherence: BSBench v2 trails Claude 58.3 vs 87.7 and non-hallucination is 41.0 vs 66.1, plus cost is highest at 4.34c.",
+      "when_to_switch": "Switch to Claude Opus 5.6 if you need cleaner reasoning, fewer hallucinations, full 100% coverage, or lower spend at 2.00c, and can tolerate false-positive refusals."
     },
     "subs-standard:writing": {
-      "input_hash": "a59a50e27910ea9d06dc7495",
+      "input_hash": "5036ce1124e45381417b50fe",
       "author": "llm:gpt-5.4",
-      "summary": "Run Gemini 4 Helium for writing on standard subs. It wins on score and is cheapest, but you only get 50% coverage so expect more routing exceptions than the raw rank suggests.",
-      "why_won": "It posted the top role score at 90.5 while costing 1.10c, roughly half Astra's 2.06c, and it streams far faster at 237.8 tok/s versus 52.8.",
-      "catch": "Coverage is only 50%, and malformed tool calls on aggregator endpoints mean you need routing guardrails even though the core writing result is best.",
-      "when_to_switch": "Switch to GPT-6.3 Astra if you need broader 80% coverage, slightly faster turns at 3.65 min, or cleaner tool behavior at 0.575% errors."
+      "summary": "Run Claude Opus 5.6 if writing quality is the job. It leads this role, but you pay nearly 2x Sonnet for a small 1.6-point gain and still need a plan for surprise refusals.",
+      "why_won": "It posts the top writing role score at 97.6 and wins Mazur Writing 100.0 to 96.0, which is a real quality gap, not benchmark noise.",
+      "catch": "You will feel false-positive safety refusals, and 5.85-minute turns at 2.00c are slower and pricier than Sonnet's 4.77 minutes at 1.07c.",
+      "when_to_switch": "Pick Claude Sonnet 5.6 when throughput or budget matters more than the last 1.6 points, or jump to Gemini 4 Helium if hallucination control matters more than prose polish."
     },
     "unlimited:3d": {
-      "input_hash": "7a55012d4eab82971e34e26e",
+      "input_hash": "825b7ddd67aa924c0b2800e6",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.3 Astra if you only care about best 3D output. It wins the role, but the gain over 6.2 Astra is small and you pay with higher tool errors and less coverage.",
-      "why_won": "It posts the top role score at 98.5 and a 100 vs 95.5 win on AA 3D, which is a real but not huge edge over 6.2 Astra.",
-      "catch": "You will feel the 0.575 tool error rate, 55% coverage, and a big non-hallucination weakness at 25.3 vs Opus 5.6 at 72.4.",
-      "when_to_switch": "Switch to GPT-6.2 Astra if you need broader task coverage at 85%, fewer tool failures at 0.171, or can accept a 1.5 point score drop for safer runs."
+      "summary": "Run gpt-6.3-astra if 3D output quality is the only thing that matters. It wins the core 3D tests and is faster and cheaper than 6.2, but you accept weaker non-hallucination behavior.",
+      "why_won": "It leads AA 3D 100.0 vs 95.5 and VoxelBench 100.0 vs 89.6, while also beating gpt-6.2-astra on turn time at 11.69 vs 15.6 minutes and cost at $4.54 vs $4.94.",
+      "catch": "You will feel the coherence gap: 25.1 on Omniscience non-hallucination vs Claude's 72.2, plus mixed reports of slowdowns, errors, and a hype-to-reliability gap.",
+      "when_to_switch": "Switch to gpt-6.2-astra if you need full 100.0% coverage and lower tool error at 0.213%; switch to claude-opus-5.6 if hallucination control matters more than raw 3D wins."
     },
     "unlimited:advisor": {
-      "input_hash": "c3fd44f514e09e34e5f2da4c",
+      "input_hash": "1318f3e3f59dc812f4ce9f39",
       "author": "llm:gpt-5.4",
-      "summary": "Run Claude Opus 5.6 when you want the strongest advisor and do not care about spend or wall-clock time. It wins on raw reasoning, but you will pay with 24.58-minute turns and occasional safety refusals.",
-      "why_won": "It leads the field with a 99.0 role score and clean benchmark gaps: 100.0 vs 94.9 on Terminal-Bench 4.1, 97.2 vs 95.3 on FrontierCode 2.0, and 99.1 vs 96.4 on TB-Science.",
-      "catch": "The pain is real: 24.58 minutes per turn is slow, and false-positive safety refusals are marked intrinsic, so some high-stakes asks need a model switch, not prompt tuning.",
-      "when_to_switch": "Switch to Claude Fable 5.2 if you need full coverage and fewer tool errors, or to GPT-6.3 Astra if cutting turn time from 24.58 to 11.7 minutes matters more than absolute peak judgment."
+      "summary": "Run Claude Opus 5.6 if you want the strongest advisor and do not care about spend or wall-clock time. It wins on raw reasoning, but you will sit through 23.9-minute turns and handle refusal quirks.",
+      "why_won": "It leads the field with a 99.0 role score and clean benchmark gaps: 100.0 vs 95.0 on Terminal-Bench 4.1, 97.2 vs 95.3 on FrontierCode 2.0.",
+      "catch": "The pain is real: 23.9 minutes per turn, 75% coverage, and false-positive safety refusals that are marked as a switch-model issue, not a prompt fix.",
+      "when_to_switch": "Switch to Claude Fable 5.2 if you need full 100% coverage and far fewer tool failures, or to GPT-6.3 Astra if you want much faster 11.69-minute turns."
     },
     "unlimited:daily": {
-      "input_hash": "b01ea0bc7ca715e388d3f01a",
+      "input_hash": "66a3bca67c2850853f0683a7",
       "author": "llm:gpt-5.4",
-      "summary": "Run Gemini 4 Neon for daily work if you are truly cost and time blind. It posts the top role score at 95.4, but the win over Opus 5.6 is only 1.6 points so this is not a blowout.",
-      "why_won": "Neon earned #1 on role score at 95.4 with full coverage, and its 95.6 vs 72.4 lead on Omniscience Non-Hallucination points to fewer made-up answers in routine use.",
-      "catch": "You will feel malformed tool calls on aggregator endpoints, and Neon also trails Opus 5.6 badly on MLCR dense recall, 86.4 vs 100.0, which can show up as weaker long-thread recall.",
-      "when_to_switch": "Switch to Claude Opus 5.6 when coherence and recall matter more than speed, especially if long sessions expose Neon's 13.6-point MLCR gap or tool routing is messy."
+      "summary": "Run Gemini 4 Neon for daily work if cost and turn time do not matter. It posts the top role score at 95.4, but the win over Opus 5.6 is only 1.7 points and Helium is much faster.",
+      "why_won": "Neon earned #1 on role score at 95.4 and crushes Omniscience Non-Hallucination 95.6 to 72.2, which you feel as fewer made-up answers in routine coding and Q&A.",
+      "catch": "This is not a runaway win: Opus 5.6 is only 1.7 points behind, has lower tool error 0.464 vs 0.496, and Neon has mixed access and pricing complaints in the dossier.",
+      "when_to_switch": "Switch to Opus 5.6 if you need stronger deep recall or fewer tool slips, especially with MLCR dense recall at 100.0 vs Neon's 86.0; pick Helium if 7.33-minute turns feel too slow."
     },
     "unlimited:design": {
-      "input_hash": "fe0e6d001b6f57dec370212a",
+      "input_hash": "b1cd82eaa1dd216c6ccdda48",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.3 Astra if you want the best design output quality, period. It wins the role by a wide margin, but you pay with 11.7 minute turns, 75% coverage, and some real-world reliability watchpoints.",
-      "why_won": "It leads the role at 98.5 and posts clear benchmark wins: 100 vs 93.5 on Frontier Design and 88.9 vs 79.4 on ClutterBench.",
-      "catch": "The pain is operational: 11.7 minute turns, only 75% coverage, and a big 21.9-point BSBench v2 coherence gap behind Claude Fable 5.2.",
-      "when_to_switch": "Switch to Claude Fable 5.2 when you need full 100% coverage and cleaner coherence, or to Claude Opus 5.5 when turnaround speed matters more than absolute design quality."
+      "summary": "Run GPT-6.3 Astra if you want the best design output, full stop. It wins the visual benchmarks hard, but you pay with 11.69-minute turns, 75% coverage, and some real-world reliability watchpoints.",
+      "why_won": "It posted clear wins on Frontier Design 100.0 vs 93.5 and ClutterBench 90.4 vs 75.3, which is a real quality gap, not benchmark noise.",
+      "catch": "You will feel the 11.69-minute turns, and its 75% coverage plus monitor-worthy reliability gap means more harness babysitting than the score suggests.",
+      "when_to_switch": "Switch to Claude Fable 5.2 when you need broader coverage, far fewer tool errors at 0.079, or stronger coherence since BSBench v2 is 80.6 vs Astra's 58.3."
     },
     "unlimited:finance": {
-      "input_hash": "4ed9f550a37c1ad2e8041369",
+      "input_hash": "356addd6e242fb7aa3eaa111",
       "author": "llm:gpt-5.4",
-      "summary": "Run Gemini 4 Neon if you want the strongest finance pick and can tolerate a 7.39 minute turn. It wins on finance-specific accuracy, but you need guardrails near long-context limits and on some tool routes.",
-      "why_won": "It posts the top role score at 97.7 and crushes Vals Finance 100.0% to 82.1%, with a 95.6% non-hallucination mark that fits finance work.",
-      "catch": "You will feel the 7.39 minute turn time, plus coherence rot near long contexts and malformed tool calls on aggregator endpoints if routing is sloppy.",
-      "when_to_switch": "Switch to Gemini 4 Helium when you want much faster 4.09 minute turns, 237.8 tok/s output, and far lower 57.20c cost without leaving the same family."
+      "summary": "Run gemini-4-neon if you want the best finance pick, full coverage, and top non-hallucination behavior. You pay more than Helium, but you avoid its 6.7-point role-score drop and 15-point coverage hole.",
+      "why_won": "It earned #1 with a 98.2 role score, 100% coverage, 100% on Vals Finance, and 95.6% on Omniscience Non-Hallucination.",
+      "catch": "You will feel the 7.33-minute turns and $2.52 effective cost, and you still need harness compaction near 160k to avoid long-context rot.",
+      "when_to_switch": "Switch to gemini-4-helium when Neon is too slow or pricey, or to claude-opus-5.6 if dense recall matters enough to justify its 14-point MLCR edge and 23.9-minute turns."
     },
     "unlimited:heavy": {
-      "input_hash": "25a25982ee97930e8ce80a14",
+      "input_hash": "3ea6f761c7da08bc03ebba1c",
       "author": "llm:gpt-5.4",
-      "summary": "Run Claude Opus 5.6 if you want the strongest heavy-loop coder and can tolerate very long turns. It wins on raw implementation quality, but Gemini 4 Neon is much faster and cleaner on hallucination control.",
-      "why_won": "Opus 5.6 earned #1 by crushing FrontierCode 2.0 at 97.2% vs 89.1%, plus 100.0% on Terminal-Bench 4.1 and 99.1% on Briefcase.",
-      "catch": "You will feel the 24.58-minute turns, $5.74 effective cost, and false-positive safety refusals; its 72.4% non-hallucination score also trails Gemini badly.",
-      "when_to_switch": "Switch to Gemini 4 Neon when loop speed, lower cost, or cleaner factual discipline matters more than Opus's coding edge, especially with 7.39-minute turns and 95.6% non-hallucination."
+      "summary": "Run Claude Opus 5.6 if you want the strongest heavy-loop coder and can tolerate 23.9-minute turns. It wins on raw task completion, but Gemini 4 Neon is close and far less painful to wait on.",
+      "why_won": "Opus 5.6 earned #1 by crushing FrontierCode 2.0 at 97.2% vs 89.2%, plus 100.0% on Terminal-Bench 4.1 and 99.1% on Briefcase.",
+      "catch": "You will feel the 23.9-minute turns, 75% coverage, and Claude-style false-positive safety refusals; long-context runs also need guardrails near 160k.",
+      "when_to_switch": "Switch to Gemini 4 Neon when you need full 100% coverage, 7.33-minute turns, or cleaner non-hallucination behavior at 95.6% vs Opus at 72.2%."
     },
     "unlimited:orchestrator": {
-      "input_hash": "65488ad4a827ca2249a79c3a",
+      "input_hash": "7872cd03de03df596fe0865e",
       "author": "llm:gpt-5.4",
-      "summary": "Run Gemini 4 Neon for orchestration. It is only 2.1 role-score points off Astra, but gives full coverage, much faster turns, and far better BS and hallucination resistance.",
-      "why_won": "Gemini is the practical #1 because Astra's 87.9 score hides huge coherence gaps: Neon leads 95.6 vs 25.3 on Omniscience non-hallucination and 96.0 vs 59.9 on BSBench v2.",
-      "catch": "You will feel more tool-call mess: 1.036% tool errors vs Fable's 0.242%, especially on aggregator endpoints, so routing and retries need to be real.",
-      "when_to_switch": "Switch to Claude Fable 5.2 if bad tool calls or cross-family handoff quality hurt production, or to Astra if ColleagueBench and steerability matter more than truth filtering."
+      "summary": "Run Claude Opus 5.6 if you want the strongest orchestrator and can tolerate slow, expensive 23.9-minute turns. It wins on memory and steerability, but Gemini 4 Neon is close and far less painful to operate.",
+      "why_won": "Opus 5.6 earned #1 by leading FrontierMemory 100 vs 92.6, Agent Steerability 93.8 vs 92.6, and AutomationBench 100 vs 99.4.",
+      "catch": "You will feel the 23.9-minute turns, $5.57 effective cost, and false-positive safety refusals; it also trails badly on non-hallucination at 72.2 vs Gemini's 95.6.",
+      "when_to_switch": "Switch to Gemini 4 Neon when you need full coverage, 7.33-minute turns, lower $2.52 cost, or cleaner long-run coherence and BS detection."
     },
     "unlimited:review": {
-      "input_hash": "1f536004f8f90e84c5b44c3f",
+      "input_hash": "59ddad0cfa3efe0bf3bdd80c",
       "author": "llm:gpt-5.4",
-      "summary": "Run Claude Fable 5.2 max for hard-nosed review. It wins by a mile on BS detection and edges HoneyBench, but you pay with 17-minute turns and a much higher bill.",
-      "why_won": "It earned #1 by crushing BSBench v2 81.8% to 65.2% and still taking HoneyBench 100.0% to 95.8%, which is exactly the behavior you want in adversarial review.",
-      "catch": "You will feel the latency and cost: 16.98 minutes per turn at $7.14 effective cost, plus launch-hype reliability risk that needs monitoring.",
-      "when_to_switch": "Switch to GPT-6.2 Astra xhigh if you need broader 80% coverage, faster 7.91-minute turns, and lower $1.86 cost, and can tolerate sycophancy risk."
+      "summary": "Run Claude Fable 5.2 for review when you care about catching bad reasoning, not just sounding confident. It wins by a wide margin on BS and honeytrap checks, but turns are long at 17.6 minutes.",
+      "why_won": "It earned #1 on BSBench v2 by 17.1 points and on HoneyBench by 4.2 points, which is the kind of gap you actually feel in adversarial review.",
+      "catch": "You pay with patience: 17.6 minutes per turn and only 60% coverage, so deep reviews land slower and may need another model for broader pass coverage.",
+      "when_to_switch": "Switch to GPT-6.2 Astra if you need much faster 7.94-minute turns, 80% coverage, or lower $1.94 effective cost and can tolerate sycophancy risk."
     },
     "unlimited:small": {
-      "input_hash": "e1fdcfb2e05f628587ec626f",
+      "input_hash": "7ea196ed4422d16a1ae7428c",
       "author": "llm:gpt-5.4",
-      "summary": "Run Claude Opus 5.6 if you only care about best raw capability. It wins hard on code and terminal work, but you will pay with 24.58-minute turns and refusal risk on small-task pipelines.",
-      "why_won": "It posts the biggest quality lead here: 97.2 vs 89.1 on FrontierCode 2.0, plus 100.0 vs 97.0 on Terminal-Bench 4.1.",
-      "catch": "For a small-task role, 24.58-minute turns are brutal, and false-positive safety refusals are marked intrinsic so you cannot just prompt your way out.",
-      "when_to_switch": "Switch to Gemini 4 Neon when throughput or coherence matters more: same 95.0 role score, 7.39-minute turns, and a 23.1-point non-hallucination edge."
+      "summary": "Run Gemini 4 Neon. It ties the top role score at 95.0, finishes in 7.33 minutes instead of 23.9 for Opus, and keeps full coverage without Claude's refusal baggage.",
+      "why_won": "It matched the best role score at 95.0 while cutting turn time to 7.33 minutes versus 23.9 for Opus 5.6, a production-visible speed gap for small fast agents.",
+      "catch": "Tool errors are slightly worse than Opus at 0.496% vs 0.464%, and developer notes mention confusing access and benchmark skepticism.",
+      "when_to_switch": "Switch to Claude Opus 5.6 if recall and coherence misses hurt you, because MLCR dense recall is a 14.0-point blowout, 100.0% vs Gemini's 86.0%."
     },
     "unlimited:sre": {
-      "input_hash": "feed7b834848c040f4a24bb8",
+      "input_hash": "b1081ffbbb87d121a37bd570",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.3 Astra if you only care about best-case SRE performance. It wins the role, but you pay with 11.7-minute turns, $4.51 effective cost, and a real reliability watch item.",
-      "why_won": "It took the top role score at 99.2, swept Vals SREBench at 100.0%, and only edged Terminal-Bench 4.1 by 0.6 points, so the win is real but not huge there.",
-      "catch": "You will feel the slower 11.7-minute turns, and its 0.575% tool error rate plus a 12.4-point non-hallucination deficit to gpt-6.2-astra means more trust-but-verify.",
-      "when_to_switch": "Switch to GPT-6.2 Astra when cleaner tool runs and better factual restraint matter more than the last bit of score, or when 7.91-minute turns are easier to live with."
+      "summary": "Run gpt-6.3-astra if you want the absolute top SRE score. The gain over 6.2 is small, but you pay with slower 11.69-minute turns and a much higher 0.639% tool error rate.",
+      "why_won": "It took Vals SREBench at 100.0% and edged Terminal-Bench 4.1 at 98.2% versus 97.6%, so it wins on raw incident-response capability.",
+      "catch": "You will feel the reliability hit: tool errors jump to 0.639% versus 0.213% on 6.2, and non-hallucination trails 6.2 by 12.3 points.",
+      "when_to_switch": "Pick gpt-6.2-astra when cleaner tool runs and faster 7.94-minute turns matter more than a 2.3-point role-score lead and a 0.6-point terminal edge."
     },
     "unlimited:vision": {
-      "input_hash": "d13217fda34589e35944219a",
+      "input_hash": "cb3cf8bf2a86ba7c258328ff",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.3 Astra if you want the strongest vision score and huge PDF wins. You are buying benchmark lead over cleaner non-hallucination and full coverage from Claude Opus 5.6.",
-      "why_won": "Astra leads this role at 95.3 and crushes GDP-PDF 95.7 vs 70.4, which is the only gap here big enough to change real document inspection behavior.",
-      "catch": "You will feel the 11.7 minute turns, 85% coverage, and a brutal 47.1-point non-hallucination loss to Opus 5.6 when image evidence is messy or ambiguous.",
-      "when_to_switch": "Switch to Claude Opus 5.6 when you need 100% coverage, better tool reliability, or fewer hallucination scares; switch to GPT-6.2 Sol when you need much faster, cheaper turns."
+      "summary": "Run gpt-6.3-astra if you want the highest vision score and brutal PDF wins. You buy that edge with weaker non-hallucination and slower, pricier turns than the gap suggests.",
+      "why_won": "It leads the role at 95.3 and crushes GDP-PDF 95.7 vs 70.7, which is the kind of gap you actually notice on dense document extraction.",
+      "catch": "The coherence hit is real: Omniscience non-hallucination trails Claude 25.1 vs 72.2, so expect more confident wrongness on visual verification.",
+      "when_to_switch": "Switch to claude-opus-5.6 when correctness and full coverage matter more than raw rank, especially for multimodal knowledge or furniture assembly checks."
     },
     "unlimited:writing": {
-      "input_hash": "d158930bb724bcc99bdf0976",
+      "input_hash": "6537a44530947d18afc151a6",
       "author": "llm:gpt-5.4",
-      "summary": "Run GPT-6.3 Astra when you want the best writing quality and can tolerate long turns. It wins on prose, but Gemini is much faster and far cleaner on non-hallucination.",
-      "why_won": "It posts the top role score at 91.4 and leads the writing-specific packet, including 98.6 on Mazur Writing and 100.0 vs 97.8 on Creative Writing Arena.",
-      "catch": "You will feel the 11.7-minute turns, and its 25.3 on Omniscience non-hallucination vs Gemini's 91.6 is a real coherence risk on factual prose.",
-      "when_to_switch": "Switch to Gemini 4 Helium if drafts need to land fast, factual drift is hurting trust, or you want near-tied writing score at 90.5 with 4.09-minute turns."
+      "summary": "Run Claude Opus 5.6 if writing quality is the only thing that matters. It wins by a hair over Sonnet 5.6, so expect slightly better prose, not a different class of output.",
+      "why_won": "It posts the top role score at 97.6 vs 97.0 for Sonnet 5.6 and leads Mazur Writing 100.0 to 96.0, which is enough to take the writing slot.",
+      "catch": "You will feel false-positive safety refusals, and the gain over Sonnet is just 0.6 points while Opus is slower at 5.85 minutes per turn vs 8.06 and pricier at $1.17 vs 85.20c.",
+      "when_to_switch": "Pick Claude Sonnet 5.6 if you want nearly the same writing quality with a 0.6-point drop, or switch families only if Claude refusals block the work."
     }
   }
 }
