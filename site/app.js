@@ -391,7 +391,7 @@
         `<span class="tok-k">Fetch</span> <span class="tok-s">${esc(rawUrl)}</span>`,
         `Resolve role <span class="tok-s">"@${esc(roleName)}"</span>. Use candidates[${index}]. Stop if the role or candidate is missing.`,
         `Use <span class="tok-k">providers.&lt;your_provider&gt;.model</span> + <span class="tok-k">effort_key</span>.`,
-        `Compact context at <span class="tok-k">context.auto_compact_at</span>.`,
+        `Compact context at <span class="tok-k">models[model_id].context.auto_compact_at</span>.`,
       ].join("\n");
       return { raw, html };
     }
