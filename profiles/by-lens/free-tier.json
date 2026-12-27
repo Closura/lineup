@@ -1038,6 +1038,553 @@
         "author": "llm:gpt-5.4"
       }
     },
+    "lawyer": {
+      "layer": "B",
+      "summary": "Legal research, case law and contract review. Have counsel verify citations and advice.",
+      "hysteresis_hold": false,
+      "incumbent_present": true,
+      "rejected_count": 69,
+      "candidates": [
+        {
+          "model_id": "gemini-4-helium",
+          "family": "gemini",
+          "effort": "high",
+          "role_score": 92.04,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 50.0,
+          "direct_coverage_pct": 50.0,
+          "inferred_coverage_pct": 0.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {},
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": 0.364,
+          "minutes_per_turn": 3.23,
+          "output_tok_s": 228.7,
+          "ttft_s": 2.78,
+          "tool_error_pct": 0.798,
+          "caution_flags": [],
+          "providers": {
+            "google": {
+              "model": "gemini-4-helium",
+              "effort_key": "thinkingLevel"
+            },
+            "antigravity": {
+              "model": "gemini-4-helium",
+              "effort_key": "thought_level"
+            },
+            "openrouter": {
+              "model": "google/gemini-4-helium",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "medium",
+          "role_score": 47.12,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 100.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "vals-legal-research": "max",
+            "aa-harvey-lab-aa": "max",
+            "vals-legalbench": "max",
+            "aa-omniscience-v1-1-law": "max"
+          },
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": 0.9589,
+          "minutes_per_turn": 6.29,
+          "output_tok_s": 93.5,
+          "ttft_s": 1.33,
+          "tool_error_pct": 0.391,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "high",
+          "role_score": 47.12,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 100.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "vals-legal-research": "max",
+            "aa-harvey-lab-aa": "max",
+            "vals-legalbench": "max",
+            "aa-omniscience-v1-1-law": "max"
+          },
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
+          "output_tok_s": 93.5,
+          "ttft_s": 1.33,
+          "tool_error_pct": 0.391,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1017",
+          "family": "deepseek",
+          "effort": "low",
+          "role_score": 46.71,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 50.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 50.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "vals-legal-research": "max",
+            "aa-omniscience-v1-1-law": "none"
+          },
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": 0.1069,
+          "minutes_per_turn": 6.64,
+          "output_tok_s": 252.3,
+          "ttft_s": 0.84,
+          "tool_error_pct": 0.395,
+          "caution_flags": [
+            "hacker-news: verbose",
+            "hacker-news: expensive",
+            "hacker-news: high_latency",
+            "hacker-news: effort_regression",
+            "hacker-news: task_failure"
+          ],
+          "providers": {
+            "deepseek": {
+              "model": "deepseek-v4.1-flash-1017",
+              "effort_key": "reasoning_effort"
+            },
+            "opencode": {
+              "model": "opencode/deepseek-v4.1-flash-free",
+              "effort_key": "variant"
+            },
+            "openrouter": {
+              "model": "deepseek/deepseek-v4.1-flash:free",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        }
+      ],
+      "interpretation": {
+        "summary": "gemini-4-helium@high scores 92.0 vs glm-5.3@medium at 47.1. Omniscience Law percentile rank: gemini-4-helium@high 91.6 vs glm-5.3@max (inferred for medium) 37.0. Available results cover 50% of the role's benchmark weight.",
+        "why_won": "gemini-4-helium@high scores 92.0 vs glm-5.3@medium at 47.1. Omniscience Law percentile rank: gemini-4-helium@high 91.6 vs glm-5.3@max (inferred for medium) 37.0.",
+        "catch": "Available results cover 50% of the role's benchmark weight.",
+        "when_to_switch": "For a second opinion, try glm-5.3@medium (47.1, 6.3m).",
+        "evidence_points": [
+          "Omniscience Law percentile rank: gemini-4-helium@high 91.6 vs glm-5.3@max (inferred for medium) 37.0",
+          "Vals Legal Research percentile rank: gemini-4-helium@high 92.3 vs glm-5.3@max (inferred for medium) 75.0",
+          "Turn latency: gemini-4-helium@high 3.2m vs glm-5.3@medium 6.3m"
+        ],
+        "author": "fallback"
+      }
+    },
+    "physicist": {
+      "layer": "B",
+      "summary": "Physics research, derivations and simulations. Check units, assumptions and limiting cases.",
+      "hysteresis_hold": false,
+      "incumbent_present": true,
+      "rejected_count": 67,
+      "candidates": [
+        {
+          "model_id": "gemini-4-helium",
+          "family": "gemini",
+          "effort": "xhigh",
+          "role_score": 82.46,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 100.0,
+          "inferred_coverage_pct": 0.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {},
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": 0.5271,
+          "minutes_per_turn": 4.18,
+          "output_tok_s": 228.7,
+          "ttft_s": 2.78,
+          "tool_error_pct": 0.798,
+          "caution_flags": [],
+          "providers": {
+            "google": {
+              "model": "gemini-4-helium",
+              "effort_key": "thinkingLevel"
+            },
+            "antigravity": {
+              "model": "gemini-4-helium",
+              "effort_key": "thought_level"
+            },
+            "openrouter": {
+              "model": "google/gemini-4-helium",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "kimi-k3.2-flash",
+          "family": "kimi",
+          "effort": "max",
+          "role_score": 56.43,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 100.0,
+          "inferred_coverage_pct": 0.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {},
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "output_tok_s": null,
+          "ttft_s": null,
+          "tool_error_pct": 0.052,
+          "caution_flags": [
+            "hacker-news: delayed_open_release",
+            "hacker-news: openness_will_evaporate"
+          ],
+          "providers": {
+            "moonshot": {
+              "model": "kimi-k3.2-flash",
+              "effort_key": "reasoning_effort"
+            },
+            "openrouter": {
+              "model": "moonshotai/kimi-k3.2-flash:free",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1214",
+          "family": "deepseek",
+          "effort": "max",
+          "role_score": 52.68,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 100.0,
+          "inferred_coverage_pct": 0.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {},
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": null,
+          "minutes_per_turn": null,
+          "output_tok_s": 213.0,
+          "ttft_s": 0.78,
+          "tool_error_pct": 0.334,
+          "caution_flags": [
+            "hacker-news: tool_call_errors",
+            "hacker-news: english_to_chinese_switch"
+          ],
+          "providers": {
+            "deepseek": {
+              "model": "deepseek-v4.1-flash",
+              "effort_key": "reasoning_effort"
+            },
+            "opencode": {
+              "model": "opencode/deepseek-v4.1-flash-free",
+              "effort_key": "variant"
+            },
+            "openrouter": {
+              "model": "deepseek/deepseek-v4.1-flash:free",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "medium",
+          "role_score": 33.97,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 100.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "aa-frontierphysics": "max",
+            "aa-critpt-v2": "max",
+            "aa-terminalbench-science": "max"
+          },
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": 0.9589,
+          "minutes_per_turn": 6.29,
+          "output_tok_s": 93.5,
+          "ttft_s": 1.33,
+          "tool_error_pct": 0.391,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "high",
+          "role_score": 33.97,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 100.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "aa-frontierphysics": "max",
+            "aa-critpt-v2": "max",
+            "aa-terminalbench-science": "max"
+          },
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
+          "output_tok_s": 93.5,
+          "ttft_s": 1.33,
+          "tool_error_pct": 0.391,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        }
+      ],
+      "interpretation": {
+        "summary": "gemini-4-helium@xhigh scores 82.5 vs kimi-k3.2-flash@max at 56.4. CritPt v2 percentile rank: gemini-4-helium@xhigh 83.2 vs kimi-k3.2-flash@max 46.7. Compact sessions near 180k tokens.",
+        "why_won": "gemini-4-helium@xhigh scores 82.5 vs kimi-k3.2-flash@max at 56.4. CritPt v2 percentile rank: gemini-4-helium@xhigh 83.2 vs kimi-k3.2-flash@max 46.7.",
+        "catch": "Compact sessions near 180k tokens.",
+        "when_to_switch": "For a second opinion, try kimi-k3.2-flash@max (56.4, n/a).",
+        "evidence_points": [
+          "CritPt v2 percentile rank: gemini-4-helium@xhigh 83.2 vs kimi-k3.2-flash@max 46.7",
+          "FrontierPhysics percentile rank: gemini-4-helium@xhigh 79.2 vs kimi-k3.2-flash@max 59.2",
+          "TB-Science percentile rank: gemini-4-helium@xhigh 87.6 vs kimi-k3.2-flash@max 70.4"
+        ],
+        "author": "fallback"
+      }
+    },
+    "mathematician": {
+      "layer": "B",
+      "summary": "Check mathematical proofs, find counterexamples and solve multi-step problems.",
+      "hysteresis_hold": false,
+      "incumbent_present": true,
+      "rejected_count": 72,
+      "candidates": [
+        {
+          "model_id": "gemini-4-helium",
+          "family": "gemini",
+          "effort": "xhigh",
+          "role_score": 87.82,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 65.0,
+          "direct_coverage_pct": 65.0,
+          "inferred_coverage_pct": 0.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {},
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": 0.5271,
+          "minutes_per_turn": 4.18,
+          "output_tok_s": 228.7,
+          "ttft_s": 2.78,
+          "tool_error_pct": 0.798,
+          "caution_flags": [],
+          "providers": {
+            "google": {
+              "model": "gemini-4-helium",
+              "effort_key": "thinkingLevel"
+            },
+            "antigravity": {
+              "model": "gemini-4-helium",
+              "effort_key": "thought_level"
+            },
+            "openrouter": {
+              "model": "google/gemini-4-helium",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1017",
+          "family": "deepseek",
+          "effort": "low",
+          "role_score": 59.99,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 65.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 65.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "frontiermath-tiers-1-3-v2": "max",
+            "frontiermath-tier-4-v2": "max"
+          },
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": 0.1069,
+          "minutes_per_turn": 6.64,
+          "output_tok_s": 252.3,
+          "ttft_s": 0.84,
+          "tool_error_pct": 0.395,
+          "caution_flags": [
+            "hacker-news: verbose",
+            "hacker-news: expensive",
+            "hacker-news: high_latency",
+            "hacker-news: effort_regression",
+            "hacker-news: task_failure"
+          ],
+          "providers": {
+            "deepseek": {
+              "model": "deepseek-v4.1-flash-1017",
+              "effort_key": "reasoning_effort"
+            },
+            "opencode": {
+              "model": "opencode/deepseek-v4.1-flash-free",
+              "effort_key": "variant"
+            },
+            "openrouter": {
+              "model": "deepseek/deepseek-v4.1-flash:free",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "low",
+          "role_score": 47.43,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 100.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "vals-proofbench-v1.1": "max",
+            "frontiermath-tiers-1-3-v2": "max",
+            "frontiermath-tier-4-v2": "max"
+          },
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": 0.6233,
+          "minutes_per_turn": 4.09,
+          "output_tok_s": 93.5,
+          "ttft_s": 1.33,
+          "tool_error_pct": 0.391,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "medium",
+          "role_score": 47.43,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 100.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "vals-proofbench-v1.1": "max",
+            "frontiermath-tiers-1-3-v2": "max",
+            "frontiermath-tier-4-v2": "max"
+          },
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": 0.9589,
+          "minutes_per_turn": 6.29,
+          "output_tok_s": 93.5,
+          "ttft_s": 1.33,
+          "tool_error_pct": 0.391,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "high",
+          "role_score": 47.43,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 100.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "vals-proofbench-v1.1": "max",
+            "frontiermath-tiers-1-3-v2": "max",
+            "frontiermath-tier-4-v2": "max"
+          },
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
+          "output_tok_s": 93.5,
+          "ttft_s": 1.33,
+          "tool_error_pct": 0.391,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        }
+      ],
+      "interpretation": {
+        "summary": "gemini-4-helium@xhigh scores 87.8 vs deepseek-v4.1-flash-1017@low at 60.0. FrontierMath tier 4 percentile rank: gemini-4-helium@xhigh 84.4 vs deepseek-v4.1-flash-1017@max (inferred for low) 52.1. Available results cover 65% of the role's benchmark weight.",
+        "why_won": "gemini-4-helium@xhigh scores 87.8 vs deepseek-v4.1-flash-1017@low at 60.0. FrontierMath tier 4 percentile rank: gemini-4-helium@xhigh 84.4 vs deepseek-v4.1-flash-1017@max (inferred for low) 52.1.",
+        "catch": "Available results cover 65% of the role's benchmark weight.",
+        "when_to_switch": "For a second opinion, try deepseek-v4.1-flash-1017@low (60.0, 6.6m).",
+        "evidence_points": [
+          "FrontierMath tier 4 percentile rank: gemini-4-helium@xhigh 84.4 vs deepseek-v4.1-flash-1017@max (inferred for low) 52.1",
+          "FrontierMath tiers 1-3 percentile rank: gemini-4-helium@xhigh 90.8 vs deepseek-v4.1-flash-1017@max (inferred for low) 70.2",
+          "Turn latency: gemini-4-helium@xhigh 4.2m vs deepseek-v4.1-flash-1017@low 6.6m"
+        ],
+        "author": "fallback"
+      }
+    },
     "design": {
       "layer": "B",
       "summary": "Frontend UI, layout craft, anti-slop visual hierarchy, and image-to-code.",

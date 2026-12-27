@@ -33,6 +33,15 @@ BENCH_LABELS: Dict[str, str] = {
     "aa-automationbench-aa": "AutomationBench",
     "aa-briefcase": "Briefcase",
     "aa-terminalbench-science": "TB-Science",
+    "vals-legal-research": "Vals Legal Research",
+    "aa-harvey-lab-aa": "Harvey LAB",
+    "vals-legalbench": "LegalBench",
+    "aa-omniscience-v1-1-law": "Omniscience Law",
+    "aa-frontierphysics": "FrontierPhysics",
+    "aa-critpt-v2": "CritPt v2",
+    "vals-proofbench-v1.1": "ProofBench 1.1",
+    "frontiermath-tiers-1-3-v2": "FrontierMath tiers 1-3",
+    "frontiermath-tier-4-v2": "FrontierMath tier 4",
     "aa-mlcr-aa": "MLCR Long-Context",
     "aa-hle-diamond": "HLE Diamond",
     "honeybench-v0.2.2": "HoneyBench",
@@ -252,8 +261,10 @@ def _fallback_insight(packet: Dict[str, Any]) -> Dict[str, Any]:
         catch = f"Carries an active triage flag: {t0['title']} ({t0['verdict'].replace('_', ' ')})."
     elif alt and top.get("minutes_per_turn") and alt.get("minutes_per_turn") and top["minutes_per_turn"] >= alt["minutes_per_turn"] * 1.45:
         catch = f"Runs noticeably slower at {_fmt_time(top['minutes_per_turn'])}/turn vs {_fmt_time(alt['minutes_per_turn'])} for {alt_tag}."
+    elif top["coverage_pct"] < 100:
+        catch = f"Available results cover {top['coverage_pct']:g}% of the role's benchmark weight."
     elif top.get("auto_compact_at"):
-        catch = f"No major benchmark weak spot; compact sessions near {round(top['auto_compact_at'] / 1000)}k tokens."
+        catch = f"Compact sessions near {round(top['auto_compact_at'] / 1000)}k tokens."
     else:
         catch = "No major benchmark or qualitative warning flags in this snapshot."
 
@@ -261,7 +272,7 @@ def _fallback_insight(packet: Dict[str, Any]) -> Dict[str, Any]:
         g = coh_gaps[0]
         when_to_switch = f"Swap to {g['challenger']} when {g['benchmark']} matters more than peak role score."
     elif alt:
-        when_to_switch = f"Swap to {alt_tag} ({alt['role_score']:.1f}, {_fmt_time(alt.get('minutes_per_turn'))}) for a second opinion or lighter turn profile."
+        when_to_switch = f"For a second opinion, try {alt_tag} ({alt['role_score']:.1f}, {_fmt_time(alt.get('minutes_per_turn'))})."
     else:
         when_to_switch = "Compare subs-standard or unlimited if you need a backup model."
 

@@ -3674,6 +3674,1889 @@
         "author": "llm:gpt-5.4"
       }
     },
+    "lawyer": {
+      "layer": "B",
+      "summary": "Legal research, case law and contract review. Have counsel verify citations and advice.",
+      "hysteresis_hold": false,
+      "incumbent_present": true,
+      "rejected_count": 45,
+      "candidates": [
+        {
+          "model_id": "gemini-4-helium",
+          "family": "gemini",
+          "effort": "high",
+          "role_score": 92.04,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 50.0,
+          "direct_coverage_pct": 50.0,
+          "inferred_coverage_pct": 0.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {},
+          "effective_cents_per_turn": 36.4,
+          "api_usd_per_turn": 0.364,
+          "minutes_per_turn": 3.23,
+          "output_tok_s": 228.7,
+          "ttft_s": 2.78,
+          "tool_error_pct": 0.798,
+          "caution_flags": [],
+          "providers": {
+            "google": {
+              "model": "gemini-4-helium",
+              "effort_key": "thinkingLevel"
+            },
+            "antigravity": {
+              "model": "gemini-4-helium",
+              "effort_key": "thought_level"
+            },
+            "openrouter": {
+              "model": "google/gemini-4-helium",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "gemini-4-helium",
+          "family": "gemini",
+          "effort": "medium",
+          "role_score": 89.32,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 50.0,
+          "direct_coverage_pct": 20.0,
+          "inferred_coverage_pct": 30.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "vals-legal-research": "high"
+          },
+          "effective_cents_per_turn": 25.1,
+          "api_usd_per_turn": 0.251,
+          "minutes_per_turn": 2.39,
+          "output_tok_s": 228.7,
+          "ttft_s": 2.78,
+          "tool_error_pct": 0.798,
+          "caution_flags": [],
+          "providers": {
+            "google": {
+              "model": "gemini-4-helium",
+              "effort_key": "thinkingLevel"
+            },
+            "antigravity": {
+              "model": "gemini-4-helium",
+              "effort_key": "thought_level"
+            },
+            "openrouter": {
+              "model": "google/gemini-4-helium",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "gpt-6.3-astra",
+          "family": "openai",
+          "effort": "medium",
+          "role_score": 88.28,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 20.0,
+          "inferred_coverage_pct": 80.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "vals-legal-research": "max",
+            "aa-harvey-lab-aa": "max",
+            "vals-legalbench": "max"
+          },
+          "effective_cents_per_turn": 108.4242,
+          "api_usd_per_turn": 1.0842,
+          "minutes_per_turn": 3.65,
+          "output_tok_s": 50.5,
+          "ttft_s": 2.15,
+          "tool_error_pct": 0.639,
+          "caution_flags": [
+            "hacker-news: voice_quality",
+            "hacker-news: non_technical_writing",
+            "hacker-news: cost_to_capability",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: effort_regression",
+            "hacker-news: slow_down",
+            "hacker-news: errors",
+            "hacker-news: hype_gap",
+            "simon-willison: whole_lot_of_prompting"
+          ],
+          "providers": {
+            "openai": {
+              "model": "gpt-6.3-astra",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6.3-astra",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6.3-astra",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gemini-4-helium",
+          "family": "gemini",
+          "effort": "low",
+          "role_score": 85.09,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 50.0,
+          "direct_coverage_pct": 20.0,
+          "inferred_coverage_pct": 30.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "vals-legal-research": "high"
+          },
+          "effective_cents_per_turn": 16.32,
+          "api_usd_per_turn": 0.1632,
+          "minutes_per_turn": 1.55,
+          "output_tok_s": 228.7,
+          "ttft_s": 2.78,
+          "tool_error_pct": 0.798,
+          "caution_flags": [],
+          "providers": {
+            "google": {
+              "model": "gemini-4-helium",
+              "effort_key": "thinkingLevel"
+            },
+            "antigravity": {
+              "model": "gemini-4-helium",
+              "effort_key": "thought_level"
+            },
+            "openrouter": {
+              "model": "google/gemini-4-helium",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "claude-opus-5.6",
+          "family": "claude",
+          "effort": "low",
+          "role_score": 83.94,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 80.0,
+          "direct_coverage_pct": 50.0,
+          "inferred_coverage_pct": 30.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "vals-legal-research": "high"
+          },
+          "effective_cents_per_turn": 75.0885,
+          "api_usd_per_turn": 0.7509,
+          "minutes_per_turn": 4.01,
+          "output_tok_s": 125.4,
+          "ttft_s": 8.78,
+          "tool_error_pct": 0.464,
+          "caution_flags": [
+            "hacker-news: nerfed_version",
+            "hacker-news: bad_press",
+            "hacker-news: catastrophic_potential",
+            "hacker-news: without_safeguards",
+            "simon-willison: benchmark_hype_gap",
+            "simon-willison: usage_restrictions",
+            "simon-willison: lead_balloon",
+            "simon-willison: mitigation_policy",
+            "hacker-news: false_positives",
+            "hacker-news: refusals",
+            "hacker-news: unusable",
+            "hacker-news: blocked_research",
+            "hacker-news: long_running_tasks",
+            "simon-willison: code_execution",
+            "simon-willison: malicious_filename"
+          ],
+          "providers": {
+            "anthropic": {
+              "model": "claude-opus-5-6",
+              "effort_key": "effort"
+            },
+            "openrouter": {
+              "model": "anthropic/claude-opus-5.6",
+              "effort_key": "reasoning.effort"
+            },
+            "bedrock": {
+              "model": "anthropic.claude-opus-5-6-v1:0",
+              "effort_key": "effort"
+            },
+            "vertex": {
+              "model": "claude-opus-5-6",
+              "effort_key": "effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "caution_flag:refusal",
+                "caution_flag:false_positive",
+                "caution_flag:usage_restrictions",
+                "caution_flag:blocked_research"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap",
+                "caution_flag:nerfed_version",
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "claude-sonnet-5.6",
+          "family": "claude",
+          "effort": "low",
+          "role_score": 72.21,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 80.0,
+          "direct_coverage_pct": 50.0,
+          "inferred_coverage_pct": 30.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "vals-legal-research": "high"
+          },
+          "effective_cents_per_turn": 26.1998,
+          "api_usd_per_turn": 0.262,
+          "minutes_per_turn": 2.42,
+          "output_tok_s": 169.5,
+          "ttft_s": 6.47,
+          "tool_error_pct": 0.484,
+          "caution_flags": [
+            "hacker-news: nerfed_version",
+            "hacker-news: safety_concerns",
+            "hacker-news: bad_press",
+            "hacker-news: detached_from_reality",
+            "simon-willison: usage_restrictions",
+            "simon-willison: lead_balloon",
+            "simon-willison: mitnc_1_0"
+          ],
+          "providers": {
+            "anthropic": {
+              "model": "claude-sonnet-5-6",
+              "effort_key": "effort"
+            },
+            "openrouter": {
+              "model": "anthropic/claude-sonnet-5.6",
+              "effort_key": "reasoning.effort"
+            },
+            "bedrock": {
+              "model": "anthropic.claude-sonnet-5-6-v1:0",
+              "effort_key": "effort"
+            },
+            "vertex": {
+              "model": "claude-sonnet-5-6",
+              "effort_key": "effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "caution_flag:usage_restrictions"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:nerfed_version",
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gpt-6.2-astra",
+          "family": "openai",
+          "effort": "medium",
+          "role_score": 67.39,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 80.0,
+          "direct_coverage_pct": 50.0,
+          "inferred_coverage_pct": 30.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "vals-legal-research": "max"
+          },
+          "effective_cents_per_turn": 74.3791,
+          "api_usd_per_turn": 0.7438,
+          "minutes_per_turn": 2.87,
+          "output_tok_s": 57.9,
+          "ttft_s": 2.22,
+          "tool_error_pct": 0.213,
+          "caution_flags": [
+            "hacker-news: bad_experience",
+            "hacker-news: coherent_english_problems",
+            "hacker-news: legal_text_issues",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: top_ai_image_is_cursed",
+            "hacker-news: inferior_to_anthropic",
+            "hacker-news: diminishing_returns"
+          ],
+          "providers": {
+            "openai": {
+              "model": "gpt-6.2-astra",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6.2-astra",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6.2-astra",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gpt-6.1-sol",
+          "family": "openai",
+          "effort": "high",
+          "role_score": 54.65,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 80.0,
+          "direct_coverage_pct": 20.0,
+          "inferred_coverage_pct": 60.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "vals-legal-research": "max",
+            "aa-harvey-lab-aa": "max"
+          },
+          "effective_cents_per_turn": 53.388,
+          "api_usd_per_turn": 0.5339,
+          "minutes_per_turn": 6.53,
+          "output_tok_s": 47.0,
+          "ttft_s": 3.11,
+          "tool_error_pct": 0.168,
+          "caution_flags": [
+            "hacker-news: safety_concerns",
+            "hacker-news: rapid_release_cadence",
+            "hacker-news: price_becoming_main_battleground",
+            "hacker-news: usage_ending_sooner",
+            "hacker-news: panic_move",
+            "hacker-news: bad_press",
+            "hacker-news: billing_changes",
+            "hacker-news: critical_bug"
+          ],
+          "providers": {
+            "openai": {
+              "model": "gpt-6.1-sol",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6.1-sol",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6.1-sol",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gpt-6.1-sol",
+          "family": "openai",
+          "effort": "medium",
+          "role_score": 54.21,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 80.0,
+          "direct_coverage_pct": 20.0,
+          "inferred_coverage_pct": 60.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "vals-legal-research": "max",
+            "aa-harvey-lab-aa": "max"
+          },
+          "effective_cents_per_turn": 32.6797,
+          "api_usd_per_turn": 0.3268,
+          "minutes_per_turn": 3.97,
+          "output_tok_s": 47.0,
+          "ttft_s": 3.11,
+          "tool_error_pct": 0.168,
+          "caution_flags": [
+            "hacker-news: safety_concerns",
+            "hacker-news: rapid_release_cadence",
+            "hacker-news: price_becoming_main_battleground",
+            "hacker-news: usage_ending_sooner",
+            "hacker-news: panic_move",
+            "hacker-news: bad_press",
+            "hacker-news: billing_changes",
+            "hacker-news: critical_bug"
+          ],
+          "providers": {
+            "openai": {
+              "model": "gpt-6.1-sol",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6.1-sol",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6.1-sol",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "high",
+          "role_score": 47.12,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 100.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "vals-legal-research": "max",
+            "aa-harvey-lab-aa": "max",
+            "vals-legalbench": "max",
+            "aa-omniscience-v1-1-law": "max"
+          },
+          "effective_cents_per_turn": 27.765,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
+          "output_tok_s": 93.5,
+          "ttft_s": 1.33,
+          "tool_error_pct": 0.391,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1017",
+          "family": "deepseek",
+          "effort": "low",
+          "role_score": 46.71,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 50.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 50.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "vals-legal-research": "max",
+            "aa-omniscience-v1-1-law": "none"
+          },
+          "effective_cents_per_turn": 10.69,
+          "api_usd_per_turn": 0.1069,
+          "minutes_per_turn": 6.64,
+          "output_tok_s": 252.3,
+          "ttft_s": 0.84,
+          "tool_error_pct": 0.395,
+          "caution_flags": [
+            "hacker-news: verbose",
+            "hacker-news: expensive",
+            "hacker-news: high_latency",
+            "hacker-news: effort_regression",
+            "hacker-news: task_failure"
+          ],
+          "providers": {
+            "deepseek": {
+              "model": "deepseek-v4.1-flash-1017",
+              "effort_key": "reasoning_effort"
+            },
+            "opencode": {
+              "model": "opencode/deepseek-v4.1-flash-free",
+              "effort_key": "variant"
+            },
+            "openrouter": {
+              "model": "deepseek/deepseek-v4.1-flash:free",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3-flash",
+          "family": "glm",
+          "effort": "max",
+          "role_score": 36.71,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 100.0,
+          "inferred_coverage_pct": 0.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {},
+          "effective_cents_per_turn": 25.7,
+          "api_usd_per_turn": 0.257,
+          "minutes_per_turn": 5.76,
+          "output_tok_s": 60.0,
+          "ttft_s": 2.06,
+          "tool_error_pct": 0.574,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3-flash:free",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3-flash-free",
+              "effort_key": "variant"
+            }
+          }
+        }
+      ],
+      "interpretation": {
+        "summary": "gemini-4-helium@high scores 92.0 vs gpt-6.3-astra@medium at 88.3. Vals Legal Research percentile rank: gemini-4-helium@high 92.3 vs gpt-6.3-astra@max (inferred for medium) 82.7. Available results cover 50% of the role's benchmark weight.",
+        "why_won": "gemini-4-helium@high scores 92.0 vs gpt-6.3-astra@medium at 88.3. Vals Legal Research percentile rank: gemini-4-helium@high 92.3 vs gpt-6.3-astra@max (inferred for medium) 82.7.",
+        "catch": "Available results cover 50% of the role's benchmark weight.",
+        "when_to_switch": "For a second opinion, try gpt-6.3-astra@medium (88.3, 3.6m).",
+        "evidence_points": [
+          "Vals Legal Research percentile rank: gemini-4-helium@high 92.3 vs gpt-6.3-astra@max (inferred for medium) 82.7",
+          "Omniscience Law percentile rank: gemini-4-helium@high 91.6 vs gpt-6.3-astra@medium 81.1",
+          "Turn latency: gemini-4-helium@high 3.2m vs gpt-6.3-astra@medium 3.6m"
+        ],
+        "author": "fallback"
+      }
+    },
+    "physicist": {
+      "layer": "B",
+      "summary": "Physics research, derivations and simulations. Check units, assumptions and limiting cases.",
+      "hysteresis_hold": false,
+      "incumbent_present": true,
+      "rejected_count": 44,
+      "candidates": [
+        {
+          "model_id": "claude-fable-5.2",
+          "family": "claude",
+          "effort": "high",
+          "role_score": 93.66,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 100.0,
+          "inferred_coverage_pct": 0.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {},
+          "effective_cents_per_turn": 182.7823,
+          "api_usd_per_turn": 1.8278,
+          "minutes_per_turn": 5.31,
+          "output_tok_s": 108.5,
+          "ttft_s": 8.15,
+          "tool_error_pct": 0.079,
+          "caution_flags": [
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: writing_style_terrible",
+            "simon-willison: benchmark_hype_gap"
+          ],
+          "providers": {
+            "anthropic": {
+              "model": "claude-fable-5-2",
+              "effort_key": "effort"
+            },
+            "openrouter": {
+              "model": "anthropic/claude-fable-5.2",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "claude-opus-5.6",
+          "family": "claude",
+          "effort": "medium",
+          "role_score": 92.76,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 100.0,
+          "inferred_coverage_pct": 0.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {},
+          "effective_cents_per_turn": 88.9382,
+          "api_usd_per_turn": 0.8894,
+          "minutes_per_turn": 4.71,
+          "output_tok_s": 125.4,
+          "ttft_s": 8.78,
+          "tool_error_pct": 0.464,
+          "caution_flags": [
+            "hacker-news: nerfed_version",
+            "hacker-news: bad_press",
+            "hacker-news: catastrophic_potential",
+            "hacker-news: without_safeguards",
+            "simon-willison: benchmark_hype_gap",
+            "simon-willison: usage_restrictions",
+            "simon-willison: lead_balloon",
+            "simon-willison: mitigation_policy",
+            "hacker-news: false_positives",
+            "hacker-news: refusals",
+            "hacker-news: unusable",
+            "hacker-news: blocked_research",
+            "hacker-news: long_running_tasks",
+            "simon-willison: code_execution",
+            "simon-willison: malicious_filename"
+          ],
+          "providers": {
+            "anthropic": {
+              "model": "claude-opus-5-6",
+              "effort_key": "effort"
+            },
+            "openrouter": {
+              "model": "anthropic/claude-opus-5.6",
+              "effort_key": "reasoning.effort"
+            },
+            "bedrock": {
+              "model": "anthropic.claude-opus-5-6-v1:0",
+              "effort_key": "effort"
+            },
+            "vertex": {
+              "model": "claude-opus-5-6",
+              "effort_key": "effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "caution_flag:refusal",
+                "caution_flag:false_positive",
+                "caution_flag:usage_restrictions",
+                "caution_flag:blocked_research"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap",
+                "caution_flag:nerfed_version",
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gpt-6-astra",
+          "family": "openai",
+          "effort": "medium",
+          "role_score": 92.56,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 60.0,
+          "direct_coverage_pct": 60.0,
+          "inferred_coverage_pct": 0.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {},
+          "effective_cents_per_turn": 187.1399,
+          "api_usd_per_turn": 1.8714,
+          "minutes_per_turn": 3.36,
+          "output_tok_s": 65.2,
+          "ttft_s": 2.57,
+          "tool_error_pct": 0.042,
+          "caution_flags": [
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: benchmark_gamed_suspicion",
+            "hacker-news: later_availability",
+            "hacker-news: pricing_concern"
+          ],
+          "providers": {
+            "openai": {
+              "model": "gpt-6-astra",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6-astra",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6-astra",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "aa-cwe-bench-refusal-rate=13.3 (gt 5)"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "claude-opus-5.6",
+          "family": "claude",
+          "effort": "low",
+          "role_score": 89.29,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 100.0,
+          "inferred_coverage_pct": 0.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {},
+          "effective_cents_per_turn": 75.0885,
+          "api_usd_per_turn": 0.7509,
+          "minutes_per_turn": 4.01,
+          "output_tok_s": 125.4,
+          "ttft_s": 8.78,
+          "tool_error_pct": 0.464,
+          "caution_flags": [
+            "hacker-news: nerfed_version",
+            "hacker-news: bad_press",
+            "hacker-news: catastrophic_potential",
+            "hacker-news: without_safeguards",
+            "simon-willison: benchmark_hype_gap",
+            "simon-willison: usage_restrictions",
+            "simon-willison: lead_balloon",
+            "simon-willison: mitigation_policy",
+            "hacker-news: false_positives",
+            "hacker-news: refusals",
+            "hacker-news: unusable",
+            "hacker-news: blocked_research",
+            "hacker-news: long_running_tasks",
+            "simon-willison: code_execution",
+            "simon-willison: malicious_filename"
+          ],
+          "providers": {
+            "anthropic": {
+              "model": "claude-opus-5-6",
+              "effort_key": "effort"
+            },
+            "openrouter": {
+              "model": "anthropic/claude-opus-5.6",
+              "effort_key": "reasoning.effort"
+            },
+            "bedrock": {
+              "model": "anthropic.claude-opus-5-6-v1:0",
+              "effort_key": "effort"
+            },
+            "vertex": {
+              "model": "claude-opus-5-6",
+              "effort_key": "effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "caution_flag:refusal",
+                "caution_flag:false_positive",
+                "caution_flag:usage_restrictions",
+                "caution_flag:blocked_research"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap",
+                "caution_flag:nerfed_version",
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gpt-6.3-astra",
+          "family": "openai",
+          "effort": "medium",
+          "role_score": 88.71,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 100.0,
+          "inferred_coverage_pct": 0.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {},
+          "effective_cents_per_turn": 108.4242,
+          "api_usd_per_turn": 1.0842,
+          "minutes_per_turn": 3.65,
+          "output_tok_s": 50.5,
+          "ttft_s": 2.15,
+          "tool_error_pct": 0.639,
+          "caution_flags": [
+            "hacker-news: voice_quality",
+            "hacker-news: non_technical_writing",
+            "hacker-news: cost_to_capability",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: effort_regression",
+            "hacker-news: slow_down",
+            "hacker-news: errors",
+            "hacker-news: hype_gap",
+            "simon-willison: whole_lot_of_prompting"
+          ],
+          "providers": {
+            "openai": {
+              "model": "gpt-6.3-astra",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6.3-astra",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6.3-astra",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gpt-6.2-astra",
+          "family": "openai",
+          "effort": "medium",
+          "role_score": 83.86,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 100.0,
+          "inferred_coverage_pct": 0.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {},
+          "effective_cents_per_turn": 74.3791,
+          "api_usd_per_turn": 0.7438,
+          "minutes_per_turn": 2.87,
+          "output_tok_s": 57.9,
+          "ttft_s": 2.22,
+          "tool_error_pct": 0.213,
+          "caution_flags": [
+            "hacker-news: bad_experience",
+            "hacker-news: coherent_english_problems",
+            "hacker-news: legal_text_issues",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: top_ai_image_is_cursed",
+            "hacker-news: inferior_to_anthropic",
+            "hacker-news: diminishing_returns"
+          ],
+          "providers": {
+            "openai": {
+              "model": "gpt-6.2-astra",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6.2-astra",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6.2-astra",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gemini-4-helium",
+          "family": "gemini",
+          "effort": "xhigh",
+          "role_score": 82.46,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 100.0,
+          "inferred_coverage_pct": 0.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {},
+          "effective_cents_per_turn": 52.71,
+          "api_usd_per_turn": 0.5271,
+          "minutes_per_turn": 4.18,
+          "output_tok_s": 228.7,
+          "ttft_s": 2.78,
+          "tool_error_pct": 0.798,
+          "caution_flags": [],
+          "providers": {
+            "google": {
+              "model": "gemini-4-helium",
+              "effort_key": "thinkingLevel"
+            },
+            "antigravity": {
+              "model": "gemini-4-helium",
+              "effort_key": "thought_level"
+            },
+            "openrouter": {
+              "model": "google/gemini-4-helium",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "gpt-6.2-sol",
+          "family": "openai",
+          "effort": "high",
+          "role_score": 79.91,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 100.0,
+          "inferred_coverage_pct": 0.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {},
+          "effective_cents_per_turn": 64.7493,
+          "api_usd_per_turn": 0.6475,
+          "minutes_per_turn": 6.52,
+          "output_tok_s": 67.0,
+          "ttft_s": 1.57,
+          "tool_error_pct": 0.722,
+          "caution_flags": [
+            "theo-t3gg: over_engineering",
+            "theo-t3gg: complexity_bloat"
+          ],
+          "providers": {
+            "openai": {
+              "model": "gpt-6.2-sol",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6.2-sol",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6.2-sol",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "gpt-6.1-sol",
+          "family": "openai",
+          "effort": "high",
+          "role_score": 78.91,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 60.0,
+          "inferred_coverage_pct": 40.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "aa-frontierphysics": "max"
+          },
+          "effective_cents_per_turn": 53.388,
+          "api_usd_per_turn": 0.5339,
+          "minutes_per_turn": 6.53,
+          "output_tok_s": 47.0,
+          "ttft_s": 3.11,
+          "tool_error_pct": 0.168,
+          "caution_flags": [
+            "hacker-news: safety_concerns",
+            "hacker-news: rapid_release_cadence",
+            "hacker-news: price_becoming_main_battleground",
+            "hacker-news: usage_ending_sooner",
+            "hacker-news: panic_move",
+            "hacker-news: bad_press",
+            "hacker-news: billing_changes",
+            "hacker-news: critical_bug"
+          ],
+          "providers": {
+            "openai": {
+              "model": "gpt-6.1-sol",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6.1-sol",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6.1-sol",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gpt-6.1-sol",
+          "family": "openai",
+          "effort": "medium",
+          "role_score": 76.56,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 60.0,
+          "inferred_coverage_pct": 40.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "aa-frontierphysics": "max"
+          },
+          "effective_cents_per_turn": 32.6797,
+          "api_usd_per_turn": 0.3268,
+          "minutes_per_turn": 3.97,
+          "output_tok_s": 47.0,
+          "ttft_s": 3.11,
+          "tool_error_pct": 0.168,
+          "caution_flags": [
+            "hacker-news: safety_concerns",
+            "hacker-news: rapid_release_cadence",
+            "hacker-news: price_becoming_main_battleground",
+            "hacker-news: usage_ending_sooner",
+            "hacker-news: panic_move",
+            "hacker-news: bad_press",
+            "hacker-news: billing_changes",
+            "hacker-news: critical_bug"
+          ],
+          "providers": {
+            "openai": {
+              "model": "gpt-6.1-sol",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6.1-sol",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6.1-sol",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gemini-4-helium",
+          "family": "gemini",
+          "effort": "high",
+          "role_score": 74.0,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 100.0,
+          "inferred_coverage_pct": 0.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {},
+          "effective_cents_per_turn": 36.4,
+          "api_usd_per_turn": 0.364,
+          "minutes_per_turn": 3.23,
+          "output_tok_s": 228.7,
+          "ttft_s": 2.78,
+          "tool_error_pct": 0.798,
+          "caution_flags": [],
+          "providers": {
+            "google": {
+              "model": "gemini-4-helium",
+              "effort_key": "thinkingLevel"
+            },
+            "antigravity": {
+              "model": "gemini-4-helium",
+              "effort_key": "thought_level"
+            },
+            "openrouter": {
+              "model": "google/gemini-4-helium",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "claude-sonnet-5.6",
+          "family": "claude",
+          "effort": "medium",
+          "role_score": 72.84,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 100.0,
+          "inferred_coverage_pct": 0.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {},
+          "effective_cents_per_turn": 45.1625,
+          "api_usd_per_turn": 0.4516,
+          "minutes_per_turn": 4.77,
+          "output_tok_s": 169.5,
+          "ttft_s": 6.47,
+          "tool_error_pct": 0.484,
+          "caution_flags": [
+            "hacker-news: nerfed_version",
+            "hacker-news: safety_concerns",
+            "hacker-news: bad_press",
+            "hacker-news: detached_from_reality",
+            "simon-willison: usage_restrictions",
+            "simon-willison: lead_balloon",
+            "simon-willison: mitnc_1_0"
+          ],
+          "providers": {
+            "anthropic": {
+              "model": "claude-sonnet-5-6",
+              "effort_key": "effort"
+            },
+            "openrouter": {
+              "model": "anthropic/claude-sonnet-5.6",
+              "effort_key": "reasoning.effort"
+            },
+            "bedrock": {
+              "model": "anthropic.claude-sonnet-5-6-v1:0",
+              "effort_key": "effort"
+            },
+            "vertex": {
+              "model": "claude-sonnet-5-6",
+              "effort_key": "effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "caution_flag:usage_restrictions"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:nerfed_version",
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
+        }
+      ],
+      "interpretation": {
+        "summary": "claude-fable-5.2@high scores 93.7 vs claude-opus-5.6@medium at 92.8. TB-Science percentile rank: claude-fable-5.2@high 93.4 vs claude-opus-5.6@medium 88.5. Omniscience non-hallucination percentile rank: claude-fable-5.2@high 36.6 vs gpt-6-astra@medium 49.8.",
+        "why_won": "claude-fable-5.2@high scores 93.7 vs claude-opus-5.6@medium at 92.8. TB-Science percentile rank: claude-fable-5.2@high 93.4 vs claude-opus-5.6@medium 88.5.",
+        "catch": "Omniscience non-hallucination percentile rank: claude-fable-5.2@high 36.6 vs gpt-6-astra@medium 49.8.",
+        "when_to_switch": "Swap to gpt-6-astra@medium when Omniscience non-hallucination matters more than peak role score.",
+        "evidence_points": [
+          "TB-Science percentile rank: claude-fable-5.2@high 93.4 vs claude-opus-5.6@medium 88.5",
+          "FrontierPhysics percentile rank: claude-fable-5.2@high 91.7 vs claude-opus-5.6@medium 90.0",
+          "CritPt v2 percentile rank: claude-fable-5.2@high 95.8 vs claude-opus-5.6@medium 97.7",
+          "Omniscience non-hallucination percentile rank: claude-fable-5.2@high 36.6 vs gpt-6-astra@medium 49.8",
+          "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]"
+        ],
+        "author": "fallback"
+      }
+    },
+    "mathematician": {
+      "layer": "B",
+      "summary": "Check mathematical proofs, find counterexamples and solve multi-step problems.",
+      "hysteresis_hold": false,
+      "incumbent_present": true,
+      "rejected_count": 49,
+      "candidates": [
+        {
+          "model_id": "claude-fable-5.2",
+          "family": "claude",
+          "effort": "high",
+          "role_score": 97.75,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 35.0,
+          "inferred_coverage_pct": 65.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "frontiermath-tiers-1-3-v2": "max",
+            "frontiermath-tier-4-v2": "max"
+          },
+          "effective_cents_per_turn": 182.7823,
+          "api_usd_per_turn": 1.8278,
+          "minutes_per_turn": 5.31,
+          "output_tok_s": 108.5,
+          "ttft_s": 8.15,
+          "tool_error_pct": 0.079,
+          "caution_flags": [
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: writing_style_terrible",
+            "simon-willison: benchmark_hype_gap"
+          ],
+          "providers": {
+            "anthropic": {
+              "model": "claude-fable-5-2",
+              "effort_key": "effort"
+            },
+            "openrouter": {
+              "model": "anthropic/claude-fable-5.2",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gpt-6.3-astra",
+          "family": "openai",
+          "effort": "medium",
+          "role_score": 96.63,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 65.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 65.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "frontiermath-tiers-1-3-v2": "max",
+            "frontiermath-tier-4-v2": "max"
+          },
+          "effective_cents_per_turn": 108.4242,
+          "api_usd_per_turn": 1.0842,
+          "minutes_per_turn": 3.65,
+          "output_tok_s": 50.5,
+          "ttft_s": 2.15,
+          "tool_error_pct": 0.639,
+          "caution_flags": [
+            "hacker-news: voice_quality",
+            "hacker-news: non_technical_writing",
+            "hacker-news: cost_to_capability",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: effort_regression",
+            "hacker-news: slow_down",
+            "hacker-news: errors",
+            "hacker-news: hype_gap",
+            "simon-willison: whole_lot_of_prompting"
+          ],
+          "providers": {
+            "openai": {
+              "model": "gpt-6.3-astra",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6.3-astra",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6.3-astra",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gpt-6.2-astra",
+          "family": "openai",
+          "effort": "medium",
+          "role_score": 94.22,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 65.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 65.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "frontiermath-tiers-1-3-v2": "max",
+            "frontiermath-tier-4-v2": "max"
+          },
+          "effective_cents_per_turn": 74.3791,
+          "api_usd_per_turn": 0.7438,
+          "minutes_per_turn": 2.87,
+          "output_tok_s": 57.9,
+          "ttft_s": 2.22,
+          "tool_error_pct": 0.213,
+          "caution_flags": [
+            "hacker-news: bad_experience",
+            "hacker-news: coherent_english_problems",
+            "hacker-news: legal_text_issues",
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: top_ai_image_is_cursed",
+            "hacker-news: inferior_to_anthropic",
+            "hacker-news: diminishing_returns"
+          ],
+          "providers": {
+            "openai": {
+              "model": "gpt-6.2-astra",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6.2-astra",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6.2-astra",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gpt-6.1-sol",
+          "family": "openai",
+          "effort": "medium",
+          "role_score": 92.58,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 100.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "vals-proofbench-v1.1": "max",
+            "frontiermath-tiers-1-3-v2": "max",
+            "frontiermath-tier-4-v2": "max"
+          },
+          "effective_cents_per_turn": 32.6797,
+          "api_usd_per_turn": 0.3268,
+          "minutes_per_turn": 3.97,
+          "output_tok_s": 47.0,
+          "ttft_s": 3.11,
+          "tool_error_pct": 0.168,
+          "caution_flags": [
+            "hacker-news: safety_concerns",
+            "hacker-news: rapid_release_cadence",
+            "hacker-news: price_becoming_main_battleground",
+            "hacker-news: usage_ending_sooner",
+            "hacker-news: panic_move",
+            "hacker-news: bad_press",
+            "hacker-news: billing_changes",
+            "hacker-news: critical_bug"
+          ],
+          "providers": {
+            "openai": {
+              "model": "gpt-6.1-sol",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6.1-sol",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6.1-sol",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:bad_press"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gemini-4-neon",
+          "family": "gemini",
+          "effort": "low",
+          "role_score": 91.51,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 65.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 65.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "frontiermath-tiers-1-3-v2": "xhigh",
+            "frontiermath-tier-4-v2": "xhigh"
+          },
+          "effective_cents_per_turn": 23.1851,
+          "api_usd_per_turn": 0.2319,
+          "minutes_per_turn": 1.4,
+          "output_tok_s": 126.7,
+          "ttft_s": 13.63,
+          "tool_error_pct": 0.496,
+          "caution_flags": [
+            "hacker-news: confusing_naming_convention",
+            "hacker-news: access_restrictions",
+            "hacker-news: expensive",
+            "hacker-news: release_fatigue",
+            "hacker-news: benchmaxed",
+            "hacker-news: misleading_benchmark",
+            "hacker-news: hard_to_access",
+            "hacker-news: slow"
+          ],
+          "providers": {
+            "google": {
+              "model": "gemini-4-neon",
+              "effort_key": "thinkingLevel"
+            },
+            "antigravity": {
+              "model": "gemini-4-neon",
+              "effort_key": "thought_level"
+            },
+            "vertex": {
+              "model": "gemini-4-neon",
+              "effort_key": "thinkingLevel"
+            },
+            "openrouter": {
+              "model": "google/gemini-4-neon",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "gpt-6.2-sol",
+          "family": "openai",
+          "effort": "low",
+          "role_score": 91.32,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 65.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 65.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "frontiermath-tiers-1-3-v2": "max",
+            "frontiermath-tier-4-v2": "max"
+          },
+          "effective_cents_per_turn": 18.3722,
+          "api_usd_per_turn": 0.1837,
+          "minutes_per_turn": 2.05,
+          "output_tok_s": 67.0,
+          "ttft_s": 1.57,
+          "tool_error_pct": 0.722,
+          "caution_flags": [
+            "theo-t3gg: over_engineering",
+            "theo-t3gg: complexity_bloat"
+          ],
+          "providers": {
+            "openai": {
+              "model": "gpt-6.2-sol",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6.2-sol",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6.2-sol",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "claude-opus-5.5",
+          "family": "claude",
+          "effort": "medium",
+          "role_score": 90.77,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 100.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "vals-proofbench-v1.1": "max",
+            "frontiermath-tiers-1-3-v2": "max",
+            "frontiermath-tier-4-v2": "max"
+          },
+          "effective_cents_per_turn": 76.9257,
+          "api_usd_per_turn": 0.7693,
+          "minutes_per_turn": 3.63,
+          "output_tok_s": 120.4,
+          "ttft_s": 5.04,
+          "tool_error_pct": 0.622,
+          "caution_flags": [
+            "hacker-news: outage",
+            "hacker-news: terrible_writing_style",
+            "hacker-news: ui_scrolling_horrific",
+            "hacker-news: uncertainty_about_fit",
+            "hacker-news: nerfed",
+            "hacker-news: overloaded_servers",
+            "hacker-news: dishonesty",
+            "hacker-news: shadiness",
+            "hacker-news: permission_requests",
+            "simon-willison: expensive"
+          ],
+          "providers": {
+            "anthropic": {
+              "model": "claude-opus-5-5",
+              "effort_key": "effort"
+            },
+            "openrouter": {
+              "model": "anthropic/claude-opus-5.5",
+              "effort_key": "reasoning.effort"
+            },
+            "bedrock": {
+              "model": "anthropic.claude-opus-5-5-v1:0",
+              "effort_key": "effort"
+            },
+            "vertex": {
+              "model": "claude-opus-5-5",
+              "effort_key": "effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "false_positive_refusals",
+              "title": "False-Positive Safety Refusals",
+              "classification": "intrinsic",
+              "verdict": "switch_model",
+              "worth_mitigating": "no",
+              "matched_by": [
+                "aa-cwe-bench-refusal-rate=9.2 (gt 5)"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gpt-6.1-terra",
+          "family": "openai",
+          "effort": "medium",
+          "role_score": 88.44,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 65.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 65.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "frontiermath-tiers-1-3-v2": "max",
+            "frontiermath-tier-4-v2": "max"
+          },
+          "effective_cents_per_turn": 10.1852,
+          "api_usd_per_turn": 0.1019,
+          "minutes_per_turn": 2.0,
+          "output_tok_s": 64.8,
+          "ttft_s": 3.15,
+          "tool_error_pct": 0.365,
+          "caution_flags": [
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: confusing_positioning",
+            "hacker-news: cost_per_task_confusion",
+            "hacker-news: many_versions_of_same_base_model"
+          ],
+          "providers": {
+            "openai": {
+              "model": "gpt-6.1-terra",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6.1-terra",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6.1-terra",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
+        },
+        {
+          "model_id": "gemini-4-helium",
+          "family": "gemini",
+          "effort": "low",
+          "role_score": 85.19,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 65.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 65.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "frontiermath-tiers-1-3-v2": "xhigh",
+            "frontiermath-tier-4-v2": "xhigh"
+          },
+          "effective_cents_per_turn": 16.32,
+          "api_usd_per_turn": 0.1632,
+          "minutes_per_turn": 1.55,
+          "output_tok_s": 228.7,
+          "ttft_s": 2.78,
+          "tool_error_pct": 0.798,
+          "caution_flags": [],
+          "providers": {
+            "google": {
+              "model": "gemini-4-helium",
+              "effort_key": "thinkingLevel"
+            },
+            "antigravity": {
+              "model": "gemini-4-helium",
+              "effort_key": "thought_level"
+            },
+            "openrouter": {
+              "model": "google/gemini-4-helium",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "gpt-6-luna",
+          "family": "openai",
+          "effort": "low",
+          "role_score": 65.46,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 100.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "vals-proofbench-v1.1": "max",
+            "frontiermath-tiers-1-3-v2": "max",
+            "frontiermath-tier-4-v2": "max"
+          },
+          "effective_cents_per_turn": 0.7575,
+          "api_usd_per_turn": 0.0076,
+          "minutes_per_turn": 1.74,
+          "output_tok_s": 136.6,
+          "ttft_s": 1.09,
+          "tool_error_pct": 0.863,
+          "caution_flags": [],
+          "providers": {
+            "openai": {
+              "model": "gpt-6-luna",
+              "effort_key": "reasoning.effort"
+            },
+            "codex": {
+              "model": "codex/gpt-6-luna",
+              "effort_key": "reasoningEffort"
+            },
+            "openrouter": {
+              "model": "openai/gpt-6-luna",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1017",
+          "family": "deepseek",
+          "effort": "low",
+          "role_score": 59.99,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 65.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 65.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "frontiermath-tiers-1-3-v2": "max",
+            "frontiermath-tier-4-v2": "max"
+          },
+          "effective_cents_per_turn": 10.69,
+          "api_usd_per_turn": 0.1069,
+          "minutes_per_turn": 6.64,
+          "output_tok_s": 252.3,
+          "ttft_s": 0.84,
+          "tool_error_pct": 0.395,
+          "caution_flags": [
+            "hacker-news: verbose",
+            "hacker-news: expensive",
+            "hacker-news: high_latency",
+            "hacker-news: effort_regression",
+            "hacker-news: task_failure"
+          ],
+          "providers": {
+            "deepseek": {
+              "model": "deepseek-v4.1-flash-1017",
+              "effort_key": "reasoning_effort"
+            },
+            "opencode": {
+              "model": "opencode/deepseek-v4.1-flash-free",
+              "effort_key": "variant"
+            },
+            "openrouter": {
+              "model": "deepseek/deepseek-v4.1-flash:free",
+              "effort_key": "reasoning.effort"
+            }
+          }
+        },
+        {
+          "model_id": "glm-5.3",
+          "family": "glm",
+          "effort": "high",
+          "role_score": 47.43,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 100.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "vals-proofbench-v1.1": "max",
+            "frontiermath-tiers-1-3-v2": "max",
+            "frontiermath-tier-4-v2": "max"
+          },
+          "effective_cents_per_turn": 27.765,
+          "api_usd_per_turn": 0.2777,
+          "minutes_per_turn": 2.15,
+          "output_tok_s": 93.5,
+          "ttft_s": 1.33,
+          "tool_error_pct": 0.391,
+          "caution_flags": [],
+          "providers": {
+            "openrouter": {
+              "model": "z-ai/glm-5.3",
+              "effort_key": "reasoning.effort"
+            },
+            "opencode": {
+              "model": "opencode/glm-5.3",
+              "effort_key": "variant"
+            }
+          }
+        }
+      ],
+      "interpretation": {
+        "summary": "claude-fable-5.2@high scores 97.8 vs gpt-6.3-astra@medium at 96.6. ProofBench 1.1 percentile rank: claude-fable-5.2@high 100.0. Carries an active triage flag: Day-1 Launch Hype vs Real-World Reliability Gap (monitor).",
+        "why_won": "claude-fable-5.2@high scores 97.8 vs gpt-6.3-astra@medium at 96.6. ProofBench 1.1 percentile rank: claude-fable-5.2@high 100.0.",
+        "catch": "Carries an active triage flag: Day-1 Launch Hype vs Real-World Reliability Gap (monitor).",
+        "when_to_switch": "For a second opinion, try gpt-6.3-astra@medium (96.6, 3.6m).",
+        "evidence_points": [
+          "ProofBench 1.1 percentile rank: claude-fable-5.2@high 100.0",
+          "FrontierMath tiers 1-3 percentile rank: claude-fable-5.2@max (inferred for high) 100.0 vs gpt-6.3-astra@max (inferred for medium) 99.3",
+          "FrontierMath tier 4 percentile rank: claude-fable-5.2@max (inferred for high) 99.0 vs gpt-6.3-astra@max (inferred for medium) 100.0",
+          "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]",
+          "Turn latency: claude-fable-5.2@high 5.3m vs gpt-6.3-astra@medium 3.6m"
+        ],
+        "author": "fallback"
+      }
+    },
     "design": {
       "layer": "B",
       "summary": "Frontend UI, layout craft, anti-slop visual hierarchy, and image-to-code.",

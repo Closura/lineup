@@ -2,7 +2,7 @@
 
 ## Repository Purpose
 
-`Closura/lineup` is the canonical, multi-provider **intent-to-model-profile** registry: which AI models (and exact effort/reasoning settings, context-cliff budgets, failure-mode triage, grounded interpretations, and provider model IDs) to use for each role (`advisor`, `heavy`, `orchestrator`, `daily`, `small`, `design`, `3d`, `writing`, `review`, `finance`, `sre`, `vision`) across five public lenses (`subs-standard`, `unlimited`, `fast`, `api-payg`, `free-tier`).
+`Closura/lineup` ranks models and effort settings by role and budget. Define roles and their display order in `config/roles.yaml` and short labels in `src/lineup/readme_gen.py`. Run `lineup compile` to regenerate profiles, README tables and site data together.
 
 It is **not** a proxy router or gateway. Downstream harnesses, editors, and private overlays consume compiled YAML/JSON manifests from this repository.
 

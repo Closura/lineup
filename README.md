@@ -7,46 +7,25 @@
 </p>
 
 <p align="center">
-  <strong>The right AI model, effort setting, and provider for every job.</strong><br />
-  Auto-updated on every launch. Effort-verified. Empirically backtested. Not a proxy router.
+  Compare AI models by role, budget and speed. Get the provider ID and reasoning setting for each pick.
 </p>
 
 <p align="center">
-  <a href="https://closura.github.io/lineup/"><strong>Interactive Explorer</strong></a> &middot;
-  <a href="#current-lineup">Live Lineup</a> &middot;
-  <a href="#quick-start">Quick Start</a> &middot;
-  <a href="#two-branch-contract">Two-Branch Model</a> &middot;
-  <a href="#how-it-works">How It Works</a>
+  <a href="https://closura.github.io/lineup/">Explore roles</a> &middot;
+  <a href="#quick-start">Quick start</a> &middot;
+  <a href="profiles/lineup.json">JSON</a> &middot;
+  <a href="profiles/lineup.yaml">YAML</a> &middot;
+  <a href="#how-it-works">Scoring</a>
 </p>
-
-<p align="center">
-  <a href="#two-branch-contract"><img alt="Channels: master | accepted" src="https://img.shields.io/badge/channels-master%20%7C%20accepted-2546a8?style=flat-square" /></a>
-  <a href="data/replay-benchmark-2026-12-23.json"><img alt="Replay 3A F1: 0.923" src="https://img.shields.io/badge/replay%203A%20F1-0.923-1f6b33?style=flat-square" /></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-52524c?style=flat-square" /></a>
-</p>
-
-<br />
-
-<p align="center">
-  <a href="https://closura.github.io/lineup/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/preview-dark.png" />
-      <source media="(prefers-color-scheme: light)" srcset="assets/preview-light.png" />
-      <img alt="Closura Lineup web explorer preview" src="assets/preview-light.png" width="100%" />
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <sub><a href="https://closura.github.io/lineup/">Open the live Web Explorer</a> &middot; Role scores, Pareto frontier, cited dossiers, analyst notes, and <code>master</code> / <code>accepted</code> diffs.</sub>
-</p>
-
----
 
 ## Current Lineup
 
 <!-- LINEUP:AUTOGEN:START -->
-> Snapshot `2026-12-26` · Channel `auto-recommended` · 19 roles · 5 lenses · 29 dossiers
+> Snapshot `2026-12-26` · Channel `auto-recommended` · 22 roles · 5 lenses · 29 dossiers
+
+**Core** `@advisor`, `@heavy`, `@orchestrator`, `@daily`, `@small`
+
+**Specialists** `@lawyer`, `@physicist`, `@mathematician`, `@design`, `@design-creative`, `@design-web`, `@design-product`, `@design-reproduction`, `@design-motion`, `@design-slides`, `@design-vector`, `@3d`, `@writing`, `@review`, `@finance`, `@sre`, `@vision`
 
 ### Standard Developer Subscriptions (`subs-standard`)
 
@@ -157,7 +136,15 @@
 
 ## Quick Start
 
-Zero SDK lock-in. Pick a **branch** (`master` = live auto-updated, `accepted` = reviewed production) and a **lens** (`subs-standard`, `unlimited`, `fast`, `api-payg`, `free-tier`), then read plain JSON straight from GitHub.
+Pick a lens for your subscription, API budget or time limit. Use `master` for automatic updates and `accepted` for reviewed picks. A new role can be missing on `accepted` until the next promotion. An empty `candidates` list means there is no pick for that lens.
+
+For example, read the top legal research model from the local checkout. Substitute `physicist` for simulations or `mathematician` for proof work.
+
+```bash
+jq '.roles.lawyer.candidates[0] | if . then {model_id, effort, coverage_pct} else null end' profiles/by-lens/subs-standard.json
+```
+
+Lineup ranks models for specific tasks. Have a lawyer check legal citations and conclusions before relying on them.
 
 ### TypeScript / JavaScript
 
@@ -166,10 +153,10 @@ const url =
   "https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/by-lens/subs-standard.json";
 
 const { roles, models } = await fetch(url).then((r) => r.json());
-const pick = roles.heavy.candidates[0]; // e.g. claude-opus-5.6 @ high
-
-const { model, effort_key } = pick.providers.anthropic;
-const compactAt = models[pick.model_id].context.auto_compact_at; // 160_000
+const pick = roles.physicist?.candidates[0];
+if (pick) {
+  console.log(pick.providers, pick.effort, models[pick.model_id].context.auto_compact_at);
+}
 ```
 
 ### Python
@@ -180,64 +167,28 @@ import json, urllib.request
 url = "https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/by-lens/subs-standard.json"
 data = json.load(urllib.request.urlopen(url))
 
-pick = data["roles"]["heavy"]["candidates"][0]
-provider = pick["providers"]["openrouter"]  # {"model": "...", "effort_key": "reasoning.effort"}
+picks = data["roles"].get("lawyer", {}).get("candidates", [])
+if picks:
+    print(picks[0]["providers"], picks[0]["effort"])
 ```
 
 ### Coding Agents (`CLAUDE.md` / `AGENTS.md`)
 
 ```markdown
 Fetch https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/by-lens/subs-standard.json
-Resolve any role (@advisor, @heavy, @daily, @design, @review, @vision)
-from roles.<name>.candidates[0].
+Look up roles.<name> without the @ prefix. If the role or its first candidate
+is missing, stop. Otherwise use candidates[0].
 Use providers.<provider>.model + effort_key, and compact context
 before models[model_id].context.auto_compact_at.
 ```
 
-### Terminal Snapshot (`curl` + `jq`)
-
-```bash
-curl -s https://raw.githubusercontent.com/Closura/lineup/master/profiles/by-lens/subs-standard.json \
-  | jq '.roles | map_values(.candidates[0] | "\(.model_id) @ \(.effort) (\(.role_score))")'
-```
-
----
-
-## Why Lineup?
-
-- **Intent profiles, not hardcoded model strings.** Map 12 engineering and specialist roles to exact model IDs, reasoning effort keys, and context-cliff compaction thresholds across Anthropic, OpenAI, Google, OpenRouter, Bedrock, and Vertex.
-- **Five lenses for how teams actually pay and wait.** Compare **Standard Subscriptions** (`subs-standard`), **Unlimited** (`unlimited`, cost & time blind), **Fast** (`fast`, strict turn latency), **API Pay-As-You-Go** (`api-payg`), and **Free Tier** (`free-tier`).
-- **Two-branch safety (`master` vs `accepted`).** Anyone can track instant auto-recommended updates on `master`, while production fleets pin `accepted` and take changes only via reviewed promotion PRs.
-- **Anti-overthinking & Day-0 quarantine gates.** Effort settings that regress below lower tiers (such as `gemini-4-neon@medium`) are automatically banned. Thin Day-0 releases stay in Staging until benchmark coverage clears 60% and tool errors stay `<= 1.5%`.
-- **Failure-mode triage (`intrinsic` vs `mitigable`).** Known model regressions in [`config/failure-modes.yaml`](config/failure-modes.yaml) separate model-level flaws (`switch_model`) from issues you can guard in your harness or prompt.
-- **Empirically backtested on real releases.** Past launches are replayed point-in-time with brand names stripped during LLM synthesis (`3A` leads at **0.923 F1** across 25 releases).
-
----
-
-## Two-Branch Contract
-
-| Branch | Channel | Guarantee |
-| :--- | :--- | :--- |
-| **`master`** *(default)* | **Auto-Recommended (Live)** | Auto-updated by GitHub Actions after coverage, effort-regression, and schema checks pass. Instant visibility without waiting on a manual merge. |
-| **`accepted`** | **Verified Production** | Updated exclusively via reviewed `master -> accepted` promotion PRs. Pin this in production to avoid unreviewed churn or prompt-cache thrash. |
-
----
-
 ## How It Works
 
-```mermaid
-flowchart LR
-  S["Benchmarks & Releases<br/>OpenRouter · MyPriors · AA<br/>Slopalytics · Cited Reviews"]
-  G["GitHub Actions<br/>Compile · Effort Guard<br/>50% Role Coverage · Schema Check"]
-  M["master<br/>Auto-Recommended Live"]
-  E["Web Explorer (site/)<br/>Lineup · Frontier · Dossiers · Replay"]
-  A["accepted<br/>Verified Production"]
+[Role weights](config/roles.yaml) determine which benchmarks count. A model needs results for at least half of the benchmark weight. The compiler checks tool errors, effort regressions and the [limits for each lens](config/lenses.yaml). It keeps the incumbent unless a challenger improves enough on score or cost.
 
-  S --> G
-  G --> M
-  G --> E
-  M -->|promotion PR| A
-```
+`@lawyer` uses legal research, document tasks, legal reasoning and factual recall. `@physicist` uses FrontierPhysics, CritPt v2 and scientific computing tasks. `@mathematician` uses ProofBench and FrontierMath. These tests affect the role rankings only. They do not change the general coverage threshold for new models.
+
+GitHub Actions updates `master`. Maintainers review a promotion pull request before `accepted` changes. The [failure notes](config/failure-modes.yaml) distinguish model limitations from issues you can address in a prompt or harness.
 
 ### 3-Tier Source Registry ([`config/sources.yaml`](config/sources.yaml))
 
@@ -288,20 +239,9 @@ this checkout.
 
 ## Web Explorer
 
-Browse the live interactive explorer at **[closura.github.io/lineup](https://closura.github.io/lineup/)** (auto-deployed from [`site/`](site/) on every update). Built with zero runtime dependencies and instant light/dark themes:
+Open [the explorer](https://closura.github.io/lineup/) or open `site/index.html` directly. Filter by role or model, then select a row to see scores, coverage, provider IDs and code examples. Use Frontier to compare cost and speed. Dossiers link to reviews, Replay shows past release decisions and Staging lists models under evaluation.
 
-- **Lineup Studio:** Role score chart, candidate ladder, `master` vs `accepted` diff switcher, 5 lenses (`Subs` / `Max` / `Fast` / `API` / `Free`), one-click **Copy Markdown / Copy JSON** table actions, and a sticky inspector with analyst notes, provider maps, context-cliff meters, and failure-mode triage.
-- **Frontier:** Cost-vs-score and time-vs-score Pareto scatter plots with a dedicated `$0 free` gutter, live hover crosshairs, and effort filters.
-- **Dossiers, Replay & Staging:** Searchable reviews across 29 models, the 25-release blind replay scorecard, and 60% coverage gate progress bars.
-
-Run locally with zero build step:
-
-```bash
-PYTHONPATH=src python3 -m lineup.cli build-site
-python3 -m http.server 8080 -d site
-```
-
----
+Rebuild the site data from local profiles with `PYTHONPATH=src python3 -m lineup.cli build-site`.
 
 ## Direct Consumption & CLI
 

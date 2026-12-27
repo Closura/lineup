@@ -91,6 +91,28 @@ def _mini_snapshot():
 
 
 class CompilerTests(unittest.TestCase):
+    def test_domain_picks_need_domain_results_and_leave_staging_unchanged(self):
+        config = [load_yaml(REPO_ROOT / f"config/{name}.yaml")
+                  for name in ("roles", "models", "lenses", "overrides")]
+        snapshot = _mini_snapshot()
+        baseline = compile_lineup(snapshot, *config)
+        boards = {
+            "lawyer": ("vals-legal-research", "aa-harvey-lab-aa"),
+            "physicist": ("aa-critpt-v2", "aa-frontierphysics"),
+            "mathematician": ("vals-proofbench-v1.1", "frontiermath-tier-4-v2"),
+        }
+        for name, ids in boards.items():
+            self.assertFalse(baseline["lenses"]["unlimited"]["roles"][name]["candidates"])
+            for bid in ids:
+                snapshot["benchmarks"].append({"id": bid, "higherIsBetter": True})
+                for variant in ("claude-opus-5.5@high", "acme-day0-hype@high"):
+                    snapshot["observations"].append({"benchmarkId": bid, "variantId": variant, "value": 80})
+        compiled = compile_lineup(snapshot, *config)
+        self.assertEqual(baseline["staging_candidates"], compiled["staging_candidates"])
+        for name in boards:
+            picks = compiled["lenses"]["unlimited"]["roles"][name]["candidates"]
+            self.assertEqual(picks[0]["model_id"], "claude-opus-5.5")
+
     def test_repo_configs_validate_cleanly(self):
         errors = validate_repo_configs(REPO_ROOT)
         self.assertEqual(errors, [])

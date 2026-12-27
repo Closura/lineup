@@ -122,6 +122,42 @@ roles:
       aa-automationbench-aa: 25
       aa-omniscience-v1-1-non-hallucination: 15
 
+  # Keep domain-specific tests out of the general new-model staging gate.
+  lawyer: &domain
+    layer: B
+    include_in_staging: false
+    summary: "Legal research, case law and contract review. Have counsel verify citations and advice."
+    max_effective_cents_per_turn:
+      subs-standard: 6.0
+      api-payg: 200.0
+      free-tier: 0.0
+      unlimited: null
+      fast: null
+    max_minutes_per_turn: 8.0
+    fast_max_minutes_per_turn: 4.0
+    max_tool_error_pct: 1.5
+    weights:
+      vals-legal-research: 30
+      aa-harvey-lab-aa: 30
+      vals-legalbench: 20
+      aa-omniscience-v1-1-law: 20
+
+  physicist:
+    <<: *domain
+    summary: "Physics research, derivations and simulations. Check units, assumptions and limiting cases."
+    weights:
+      aa-frontierphysics: 40
+      aa-critpt-v2: 40
+      aa-terminalbench-science: 20
+
+  mathematician:
+    <<: *domain
+    summary: "Check mathematical proofs, find counterexamples and solve multi-step problems."
+    weights:
+      vals-proofbench-v1.1: 35
+      frontiermath-tiers-1-3-v2: 35
+      frontiermath-tier-4-v2: 30
+
   design: &design
     layer: B
     summary: "Frontend UI, layout craft, anti-slop visual hierarchy, and image-to-code."

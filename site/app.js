@@ -43,50 +43,6 @@
     baidu: "Baidu",
   };
 
-  const ROLE_ORDER = [
-    "advisor",
-    "heavy",
-    "orchestrator",
-    "daily",
-    "small",
-    "design",
-    "design-creative",
-    "design-web",
-    "design-product",
-    "design-reproduction",
-    "design-motion",
-    "design-slides",
-    "design-vector",
-    "3d",
-    "writing",
-    "review",
-    "finance",
-    "sre",
-    "vision",
-  ];
-
-  const ROLE_SUBTITLES = {
-    advisor: "Architecture & hard bugs",
-    heavy: "Multi-file engineering",
-    orchestrator: "Multi-agent delegation",
-    daily: "Everyday coding & Q&A",
-    small: "High-volume & triage",
-    design: "Frontend UI & layout",
-    "design-creative": "Art direction & concepts",
-    "design-web": "HTML & React websites",
-    "design-product": "Application interfaces",
-    "design-reproduction": "Screenshot to code",
-    "design-motion": "Code to video",
-    "design-slides": "Presentation design",
-    "design-vector": "SVG illustration",
-    "3d": "WebGL, CAD & spatial",
-    writing: "Long-form editorial",
-    review: "Adversarial code audit",
-    finance: "Models & spreadsheets",
-    sre: "Infra, ops & security",
-    vision: "Screenshots, PDFs & QA",
-  };
-
   const EFFORT_ORDER = ["minimal", "low", "medium", "high", "xhigh", "max"];
   const VIEW_ORDER = ["lineup", "frontier", "dossiers", "replay", "staging"];
 
@@ -103,6 +59,9 @@
     inspectorTab: "providers", // "providers" | "json"
     flagsExpanded: false,
     search: "",
+    layer: "",
+    chartOpen: false,
+    examplesOpen: false,
     // Frontier view state
     frontierRole: "all",
     frontierMetric: "cost", // "cost" | "time"
@@ -278,11 +237,16 @@
     return (lu.lenses && lu.lenses[state.lens]) || Object.values(lu.lenses || {})[0];
   }
 
-  function orderedRoles(rolesMap) {
-    return Object.keys(rolesMap || {}).sort((a, b) => {
-      const ia = ROLE_ORDER.indexOf(a);
-      const ib = ROLE_ORDER.indexOf(b);
-      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+  function matchingRoles(rolesMap) {
+    const query = state.search.trim().toLowerCase().replace(/^@/, "");
+    const subtitles = state.bundle.roles_meta?.subtitles || {};
+    return Object.keys(rolesMap).filter((name) => {
+      const role = rolesMap[name];
+      if (state.layer && state.layer !== role.layer) return false;
+      if (!query) return true;
+      const top = role.candidates?.[0];
+      return [name, subtitles[name], role.summary, top?.model_id, top?.family, top?.effort]
+        .some((field) => field && field.toLowerCase().includes(query));
     });
   }
 
@@ -360,8 +324,12 @@
     syncHeaderControls();
     const root = document.getElementById("app-root");
     if (state.view === "lineup") {
+      const previous = document.getElementById("role-inspector");
+      const offset = previous?.dataset.role === state.selectedRole ? previous.scrollTop : 0;
       root.innerHTML = renderLineupView();
       bindLineupEvents();
+      const inspector = document.getElementById("role-inspector");
+      if (inspector && previous?.dataset.role === state.selectedRole) inspector.scrollTop = offset;
     } else if (state.view === "frontier") {
       root.innerHTML = renderFrontierView();
       bindFrontierEvents();
@@ -376,12 +344,9 @@
     }
 
     const lu = activeLineup();
-    const diffs = state.bundle.channel_diffs || [];
     const leftMeta = document.getElementById("footer-meta-left");
     if (leftMeta) {
-      leftMeta.textContent =
-        `Closura Lineup · Snapshot ${lu.snapshot_date} · Branch ${state.channel} · Synthesis ${lu.synthesis_mode}` +
-        (diffs.length ? ` · ${diffs.length} pending master \u2192 accepted ${diffs.length === 1 ? "diff" : "diffs"}` : " · master and accepted in sync");
+      leftMeta.textContent = `Closura Lineup · ${lu.snapshot_date} · ${state.channel} · ${lu.synthesis_mode}`;
     }
   }
 
@@ -513,39 +478,31 @@
     const lu = activeLineup();
     const ldata = activeLensData();
     const rolesMap = (ldata && ldata.roles) || {};
-    const roles = orderedRoles(rolesMap);
-    if (!rolesMap[state.selectedRole] && roles.length) {
-      state.selectedRole = roles[0];
+    const roles = Object.keys(rolesMap);
+    const filteredRoles = matchingRoles(rolesMap);
+    const hasResults = filteredRoles.length > 0;
+    const availableOnMaster = !hasResults && state.channel === "accepted" &&
+      matchingRoles(state.bundle.channels.master.lenses[state.lens]?.roles || {}).length > 0;
+    if (hasResults && !filteredRoles.includes(state.selectedRole)) {
+      state.selectedRole = filteredRoles[0];
       state.selectedCandidateIdx = 0;
+      state.flagsExpanded = false;
     }
-
-    const allDiffs = state.bundle.channel_diffs || [];
-    const lensDiffs = allDiffs.filter((d) => d.lens === state.lens);
+    const lensDiffs = (state.bundle.channel_diffs || []).filter((d) => d.lens === state.lens);
     const diffRoles = new Set(lensDiffs.map((d) => d.role));
-    const dossierCount = Object.keys(state.bundle.dossiers || {}).length;
-    const stagingCount = (lu.staging_candidates || []).length;
-    const replaySummary = (state.bundle.replay && state.bundle.replay.summary) || {};
-    const f1Active = replaySummary["3A"] ? replaySummary["3A"].f1.toFixed(3) : "0.923";
-
+    const subtitles = state.bundle.roles_meta?.subtitles || {};
     const selRoleData = rolesMap[state.selectedRole] || { candidates: [] };
     const selCands = selRoleData.candidates || [];
     if (state.selectedCandidateIdx >= selCands.length) state.selectedCandidateIdx = 0;
     const activeCand = selCands[state.selectedCandidateIdx] || null;
-    const activeModelMeta = activeCand && lu.models ? lu.models[activeCand.model_id] : null;
-    const consume = buildConsumePayload(state.selectedRole, activeCand, activeModelMeta, selRoleData.shadow_only);
-
-    // Hero diff badge
-    const diffBadgeHtml = allDiffs.length
-      ? `<button type="button" class="diff-pill" id="jump-first-diff" title="Inspect pending change between master and accepted">
-          <span>${allDiffs.length} pending master &rarr; accepted ${allDiffs.length === 1 ? "diff" : "diffs"}</span>
-        </button>`
-      : `<span class="sync-pill">master = accepted</span>`;
+    const first = selCands[0];
+    const consume = buildConsumePayload(state.selectedRole, first, lu.models?.[first?.model_id], selRoleData.shadow_only);
 
     // Bar chart items
     const barItems = [];
     const legendFamilies = [];
     if (state.barMode === "roles") {
-      for (const r of roles) {
+      for (const r of filteredRoles) {
         const top = (rolesMap[r].candidates || [])[0];
         if (!top) {
           barItems.push({ key: r, label: "@" + r, model: "None", effort: "-", score: 0, family: "default", cand: null, selected: r === state.selectedRole });
@@ -616,16 +573,6 @@
       })
       .join("");
 
-    // Filtered matrix rows
-    const q = state.search.trim().toLowerCase();
-    const filteredRoles = roles.filter((r) => {
-      if (!q) return true;
-      const rd = rolesMap[r];
-      const top = (rd.candidates || [])[0];
-      const hay = [r, rd.summary, top && top.model_id, top && top.family, top && top.effort].filter(Boolean).join(" ").toLowerCase();
-      return hay.includes(q);
-    });
-
     const buildLensMarkdown = () => {
       const isSpeed = ldata && ldata.mode === "speed_first";
       const hdr = isSpeed ? "Time / Speed" : "Cost / Time";
@@ -676,9 +623,9 @@
         const alt = cands.slice(1).find((c) => c.model_id !== (top && top.model_id)) || cands[1] || null;
         const isSel = r === state.selectedRole;
         const hasDiff = diffRoles.has(r);
-        const subLabel = ROLE_SUBTITLES[r] || (rd.layer === "A" ? "Core" : "Specialist");
+        const subLabel = subtitles[r] || (rd.layer === "A" ? "Core" : "Specialist");
         let sectionRow = "";
-        if (!q && rd.layer !== lastLayer) {
+        if (!state.search && !state.layer && rd.layer !== lastLayer) {
           lastLayer = rd.layer;
           sectionRow = `<tr class="matrix-section-row"><td colspan="8">${rd.layer === "A" ? "Core Engineering" : "Specialists"}</td></tr>`;
         }
@@ -687,7 +634,7 @@
             sectionRow +
             `
             <tr class="${isSel ? "selected" : ""}" data-role="${esc(r)}">
-              <td><div class="role-cell"><span class="role-handle">@${esc(r)}</span><span class="role-layer">${esc(subLabel)}</span></div></td>
+              <td><div class="role-cell"><button type="button" class="role-handle">@${esc(r)}</button><span class="role-layer">${esc(subLabel)}</span></div></td>
               <td colspan="6" class="mono-muted">${rd.shadow_only ? "Awaiting benchmark validation" : `No model eligible under ${esc(state.lens)} constraints`}</td>
               <td class="r"><span class="row-arrow">&rarr;</span></td>
             </tr>`
@@ -714,7 +661,7 @@
           <tr class="${isSel ? "selected" : ""}" data-role="${esc(r)}" style="--row-lab:${mcol}">
             <td class="row-lab-cell">
               <div class="role-cell">
-                <span class="role-handle">@${esc(r)}${hasDiff ? '<span class="diff-dot" title="Differs from accepted"></span>' : ""}</span>
+                <button type="button" class="role-handle">@${esc(r)}${hasDiff ? '<span class="diff-dot" title="Differs between branches"></span>' : ""}</button>
                 <span class="role-layer">${esc(subLabel)}</span>
               </div>
             </td>
@@ -736,37 +683,72 @@
       .join("");
 
     return `
-      <section class="hero-band">
-        <div class="hero-left">
-          <div class="hero-kicker-row">
-            <span class="live-pill">
-              <span class="status-dot live"></span>
-              <span>LIVE · ${esc(lu.snapshot_date)} · SYNTHESIS ${esc(lu.synthesis_mode)}</span>
-            </span>
-            ${diffBadgeHtml}
+      <section class="role-directory" id="role-studio">
+        <div>
+          <h1>Models by <i>role</i></h1>
+          <div class="snapshot">
+            <span>${esc(ldata.label)} &middot; ${esc(lu.snapshot_date)}</span>
+            ${lensDiffs.length ? `<button type="button" class="link-btn" id="jump-first-diff">${lensDiffs.length} ${lensDiffs.length === 1 ? "pick differs" : "picks differ"} between branches</button>` : ""}
+          </div>
+        </div>
+        <div class="search-box">
+          <input type="search" class="search-input" id="lineup-search" aria-label="Search roles, tasks or top models"
+            placeholder="Find a role, task or model" value="${esc(state.search)}" />
+          <kbd class="search-kbd">/</kbd>
+        </div>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="surface-panel matrix-panel">
+          <div class="matrix-toolbar">
+            <div class="seg-group" role="group" aria-label="Role group">
+              ${[["", "All roles"], ["A", "Core"], ["B", "Specialists"]].map(([layer, label]) => `
+                <button type="button" class="seg-btn${state.layer === layer ? " active" : ""}" data-layer="${layer}" aria-pressed="${state.layer === layer}">
+                  ${label} ${layer ? roles.filter((r) => rolesMap[r].layer === layer).length : roles.length}
+                </button>`).join("")}
+            </div>
+            ${hasResults ? `<div class="matrix-actions">
+              <button type="button" class="mini-btn" id="copy-matrix-md" data-copy-raw="${esc(matrixMdCopy)}" title="Copy filtered rows as Markdown">Copy MD</button>
+              <button type="button" class="mini-btn" id="copy-matrix-json" data-copy-raw="${esc(matrixJsonCopy)}" title="Copy filtered rows as JSON">Copy JSON</button>
+            </div>` : ""}
           </div>
 
-          <div>
-            <h1 class="hero-headline">The right <i>model</i> for every job.</h1>
-            <p class="hero-lead">
-              Versioned intent-to-model profiles across Anthropic, OpenAI, Google, DeepSeek, and OpenRouter.
-              Auto-updated on <code>master</code> within minutes of launch; verified production picks on <code>accepted</code>. Not a proxy router.
-            </p>
-          </div>
-
-          <div class="hero-actions">
-            <a href="#role-studio" class="btn-primary">Explore ${roles.length} Roles &darr;</a>
-            <button type="button" class="btn-secondary" id="hero-open-frontier">Cost / Time Frontier &rarr;</button>
-            <button type="button" class="btn-secondary" id="hero-open-replay">Replay Backtest (${esc(f1Active)} F1)</button>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Role</th>
+                  <th>Top model</th>
+                  <th class="c col-effort-sm">Effort</th>
+                  <th class="r">Score</th>
+                  <th class="r cost-time-cell">${ldata && ldata.mode === "speed_first" ? "Time / Speed" : "Cost / Time"}</th>
+                  <th class="c col-hide-sm">Notes</th>
+                  <th class="col-hide-sm">Runner-up</th>
+                  <th class="col-arrow-sm"></th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml || `<tr><td colspan="8" class="mono-muted" style="padding:24px;text-align:center;">
+                  ${availableOnMaster
+                    ? 'No matches on accepted. <button type="button" id="show-master" class="link-btn">Show matches on master</button>'
+                    : 'No matches. <button type="button" id="clear-filters" class="link-btn">Clear filters</button>'}
+                </td></tr>`}
+              </tbody>
+            </table>
           </div>
         </div>
 
-        <div class="consume-card" aria-label="Quick consume code snippet">
+        ${hasResults ? `<aside class="surface-panel inspector-panel" id="role-inspector" data-role="${esc(state.selectedRole)}" tabindex="-1">
+          <a href="#role-studio" class="back-to-roles link-btn">&uarr; Back to roles</a>
+          ${renderInspector(state.selectedRole, selRoleData, activeCand, lu)}
+          <details id="role-examples" ${state.examplesOpen ? "open" : ""}>
+            <summary>Code and JSON for @${esc(state.selectedRole)}</summary>
+        <div class="consume-card" aria-label="Role examples">
           <div class="consume-header">
-            <div class="consume-tabs" role="tablist">
-              <button type="button" class="consume-tab${state.consumeMode === "humans" ? " active" : ""}" data-consume="humans">For Humans</button>
-              <button type="button" class="consume-tab${state.consumeMode === "agents" ? " active" : ""}" data-consume="agents">For Agents</button>
-              <button type="button" class="consume-tab${state.consumeMode === "json" ? " active" : ""}" data-consume="json">Live JSON</button>
+            <div class="consume-tabs">
+              <button type="button" class="consume-tab${state.consumeMode === "humans" ? " active" : ""}" data-consume="humans">Code</button>
+              <button type="button" class="consume-tab${state.consumeMode === "agents" ? " active" : ""}" data-consume="agents">Agent</button>
+              <button type="button" class="consume-tab${state.consumeMode === "json" ? " active" : ""}" data-consume="json">JSON</button>
             </div>
             <div class="consume-header-right">
               ${
@@ -786,44 +768,23 @@
           </div>
           <div class="consume-footer">
             <span>Branch: <strong>${esc(state.channel)}</strong> · Lens: <strong>${esc(state.lens)}</strong></span>
-            <span>Zero runtime SDK · MIT</span>
           </div>
         </div>
+          </details>
+        </aside>` : ""}
       </section>
-
-      <section class="proof-strip" aria-label="Registry telemetry summary">
-        <a href="#role-studio" class="proof-cell is-link">
-          <div class="proof-top"><span class="proof-value num">${roles.length}</span><span class="proof-arrow">&darr;</span></div>
-          <span class="proof-label">Intent Roles</span>
-          <span class="proof-sub">Core + Specialist across ${Object.keys(lu.lenses || {}).length} lenses</span>
-        </a>
-        <button type="button" class="proof-cell is-link" data-nav-view="replay">
-          <div class="proof-top"><span class="proof-value num">${esc(f1Active)}</span><span class="proof-arrow">&rarr;</span></div>
-          <span class="proof-label">Replay Backtest F1</span>
-          <span class="proof-sub">25 release-date slices</span>
-        </button>
-        <button type="button" class="proof-cell is-link" data-nav-view="dossiers">
-          <div class="proof-top"><span class="proof-value num">${dossierCount}</span><span class="proof-arrow">&rarr;</span></div>
-          <span class="proof-label">Cited Dossiers</span>
-          <span class="proof-sub">Theo, Simon Willison, HN, MyPriors</span>
-        </button>
-        <button type="button" class="proof-cell is-link" data-nav-view="staging">
-          <div class="proof-top"><span class="proof-value num">${stagingCount}</span><span class="proof-arrow">&rarr;</span></div>
-          <span class="proof-label">Staged &amp; Guarded</span>
-          <span class="proof-sub">60% coverage gate + effort ban</span>
-        </button>
-      </section>
-
+      ${hasResults ? `<details id="role-chart" ${state.chartOpen ? "open" : ""}>
+        <summary>Compare role and candidate scores</summary>
       <section class="surface-panel chart-panel">
         <div class="panel-head">
           <div class="panel-title-group">
-            <span class="panel-eyebrow">${esc(ldata ? ldata.label : state.lens)} · ${esc(state.channel === "master" ? "AUTO-RECOMMENDED LIVE" : "VERIFIED PRODUCTION")}</span>
-            <h2 class="panel-title">${state.barMode === "roles" ? "Role Frontier Scores" : "@" + esc(state.selectedRole) + " Candidate Ladder"}</h2>
+            <span class="panel-eyebrow">${esc(ldata ? ldata.label : state.lens)} · ${esc(state.channel === "master" ? "AUTOMATIC" : "REVIEWED")}</span>
+            <h2 class="panel-title">${state.barMode === "roles" ? "Scores by role" : "@" + esc(state.selectedRole) + " Candidate Ladder"}</h2>
           </div>
           <div class="panel-head-right">
             <div class="lab-legend">${legendHtml}</div>
             <div class="mode-switch">
-              <button type="button" class="mode-tab${state.barMode === "roles" ? " active" : ""}" data-barmode="roles">All ${roles.length} Roles</button>
+              <button type="button" class="mode-tab${state.barMode === "roles" ? " active" : ""}" data-barmode="roles">Roles (${filteredRoles.length})</button>
               <button type="button" class="mode-tab${state.barMode === "candidates" ? " active" : ""}" data-barmode="candidates">@${esc(state.selectedRole)} Ladder</button>
             </div>
           </div>
@@ -844,59 +805,7 @@
         </div>
       </section>
 
-      <section class="workspace-grid" id="role-studio">
-        <div class="surface-panel matrix-panel">
-          <div class="matrix-toolbar">
-            <div class="matrix-heading">
-              <h3 class="matrix-title">Role Matrix</h3>
-              <span class="matrix-sub">Click any role to inspect candidates, analyst notes, provider IDs, and context cliffs.</span>
-            </div>
-            <div class="matrix-actions">
-              <button type="button" class="mini-btn" id="copy-matrix-md" data-copy-raw="${esc(matrixMdCopy)}" title="Copy this table as Markdown">Copy MD</button>
-              <button type="button" class="mini-btn" id="copy-matrix-json" data-copy-raw="${esc(matrixJsonCopy)}" title="Copy this lens lineup as JSON">Copy JSON</button>
-              <div class="search-box">
-                <input
-                  type="search"
-                  class="search-input"
-                  id="lineup-search"
-                  placeholder="Filter roles or models..."
-                  value="${esc(state.search)}"
-                />
-                <kbd class="search-kbd">/</kbd>
-              </div>
-            </div>
-          </div>
-
-          <div class="mobile-inspect-bar">
-            <span>Selected: <strong>@${esc(state.selectedRole)}</strong></span>
-            <a href="#role-inspector" class="link-btn">Inspect role &darr;</a>
-          </div>
-
-          <div class="data-table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Role</th>
-                  <th>#1 Pick</th>
-                  <th class="c col-effort-sm">Effort</th>
-                  <th class="r">Score</th>
-                  <th class="r">${ldata && ldata.mode === "speed_first" ? "Time / Speed" : "Cost / Time"}</th>
-                  <th class="c col-hide-sm">Watchouts</th>
-                  <th class="col-hide-sm">Runner-Up</th>
-                  <th class="col-arrow-sm"></th>
-                </tr>
-              </thead>
-              <tbody>
-                ${rowsHtml || '<tr><td colspan="8" class="mono-muted" style="padding:24px;text-align:center;">No roles match your filter.</td></tr>'}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <aside class="surface-panel inspector-panel" id="role-inspector">
-          ${renderInspector(state.selectedRole, selRoleData, activeCand, lu)}
-        </aside>
-      </section>
+      </details>` : ""}
     `;
   }
 
@@ -941,14 +850,10 @@
     const maxErr = roleMeta.max_tool_error_pct;
 
     const interp = roleData.interpretation || null;
-    const interpAuthor = interp && interp.author && interp.author.startsWith("llm:") ? interp.author.slice(4) : "snapshot";
     const interpHtml = interp
       ? `<div class="interp-card">
-          <div class="interp-head">
-            <span class="sec-label">Analyst Take</span>
-            <span class="sec-note">${esc(interpAuthor)}</span>
-          </div>
-          <p class="interp-summary">${esc(interp.summary || "")}</p>
+          <div class="sec-label">About the top pick</div>
+          ${interp.author !== "fallback" ? `<p class="interp-summary">${esc(interp.summary)}</p>` : ""}
           <div class="interp-rows">
             ${interp.why_won ? `<div class="interp-row"><span class="interp-k">Why #1</span><span class="interp-v">${esc(interp.why_won)}</span></div>` : ""}
             ${interp.catch ? `<div class="interp-row"><span class="interp-k">Catch</span><span class="interp-v">${esc(interp.catch)}</span></div>` : ""}
@@ -958,11 +863,11 @@
       : "";
 
     const diff = (state.bundle.channel_diffs || []).find((d) => d.lens === state.lens && d.role === roleName);
+    const pickLabel = (pick) => pick.model_id ? `${pick.model_id} (${pick.effort})` : "no pick";
     const diffHtml = diff
       ? `<div class="diff-callout">
-          <strong>Channel diff:</strong>
-          <code>master</code> picks <code>${esc(diff.master.model_id)} (${esc(diff.master.effort)})</code>
-          vs <code>accepted</code> <code>${esc(diff.accepted.model_id)} (${esc(diff.accepted.effort)})</code>.
+          <strong>${state.channel === "master" ? "Accepted" : "Master"}</strong> &middot;
+          ${esc(pickLabel(state.channel === "master" ? diff.accepted : diff.master))}
         </div>`
       : "";
 
@@ -1147,7 +1052,7 @@
           <h3 class="inspector-role">@${esc(roleName)}</h3>
           <p class="inspector-summary">${esc(roleData.summary || roleMeta.summary || "")}</p>
         </div>
-        <span class="layer-tag">${roleData.layer === "A" ? "Core · Layer A" : "Specialist · Layer B"}</span>
+        <span class="layer-tag">${roleData.layer === "A" ? "Core" : "Specialist"}</span>
       </div>
 
       ${diffHtml}
@@ -1167,16 +1072,15 @@
         </div>
       </div>
 
-      ${interpHtml}
-
       <div>
         <div class="sec-head">
-          <span class="sec-label">Ranked Candidates (${cands.length})</span>
+          <span class="sec-label">Candidates (${cands.length})</span>
           <span class="sec-note">${roleData.rejected_count || 0} filtered</span>
         </div>
         <div class="candidate-list">${candListHtml}</div>
       </div>
 
+      ${interpHtml}
       ${providerBlockHtml}
       ${cliffHtml}
       ${flagsHtml}
@@ -1189,9 +1093,11 @@
     const jumpDiff = document.getElementById("jump-first-diff");
     if (jumpDiff) {
       jumpDiff.addEventListener("click", () => {
-        const first = (state.bundle.channel_diffs || [])[0];
+        const first = (state.bundle.channel_diffs || []).find((d) => d.lens === state.lens);
         if (!first) return;
-        state.lens = first.lens;
+        state.channel = "master";
+        state.layer = "";
+        state.search = "";
         state.selectedRole = first.role;
         state.selectedCandidateIdx = 0;
         render();
@@ -1200,26 +1106,28 @@
       });
     }
 
-    const openFrontier = document.getElementById("hero-open-frontier");
-    if (openFrontier) {
-      openFrontier.addEventListener("click", () => {
-        state.view = "frontier";
+    document.querySelectorAll("[data-layer]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.layer = btn.dataset.layer;
         render();
       });
-    }
-    const openReplay = document.getElementById("hero-open-replay");
-    if (openReplay) {
-      openReplay.addEventListener("click", () => {
-        state.view = "replay";
-        render();
-      });
-    }
-
-    document.querySelectorAll("[data-nav-view]").forEach((el) => {
-      el.addEventListener("click", () => {
-        state.view = el.dataset.navView;
-        render();
-      });
+    });
+    document.getElementById("clear-filters")?.addEventListener("click", () => {
+      state.layer = "";
+      state.search = "";
+      render();
+      document.getElementById("lineup-search").focus();
+    });
+    document.getElementById("show-master")?.addEventListener("click", () => {
+      state.channel = "master";
+      state.selectedCandidateIdx = 0;
+      render();
+    });
+    document.getElementById("role-chart")?.addEventListener("toggle", (e) => {
+      state.chartOpen = e.target.open;
+    });
+    document.getElementById("role-examples")?.addEventListener("toggle", (e) => {
+      state.examplesOpen = e.target.open;
     });
 
     document.querySelectorAll("[data-consume]").forEach((el) => {
@@ -1274,6 +1182,9 @@
         state.selectedCandidateIdx = 0;
         state.flagsExpanded = false;
         render();
+        const inspector = document.getElementById("role-inspector");
+        inspector.focus({ preventScroll: true });
+        if (window.matchMedia("(max-width: 1120px)").matches) inspector.scrollIntoView();
       });
     });
 
@@ -1330,7 +1241,7 @@
     const ldata = activeLensData();
     const rolesMap = (ldata && ldata.roles) || {};
     const byKey = new Map();
-    const roles = state.frontierRole === "all" ? orderedRoles(rolesMap) : [state.frontierRole];
+    const roles = state.frontierRole === "all" ? Object.keys(rolesMap) : [state.frontierRole];
     for (const r of roles) {
       const rd = rolesMap[r];
       if (!rd) continue;
@@ -1370,7 +1281,8 @@
 
   function renderFrontierView() {
     const ldata = activeLensData();
-    const roles = orderedRoles((ldata && ldata.roles) || {});
+    const roles = Object.keys((ldata && ldata.roles) || {});
+    if (!roles.includes(state.frontierRole)) state.frontierRole = "all";
     const rawPoints = collectFrontierPoints();
     const metric = state.frontierMetric;
 
@@ -1768,6 +1680,8 @@
     const pinBtn = document.getElementById("pin-inspect-role");
     if (pinBtn) {
       pinBtn.addEventListener("click", () => {
+        state.search = "";
+        state.layer = "";
         state.selectedRole = pinBtn.dataset.role;
         state.selectedCandidateIdx = 0;
         state.view = "lineup";
@@ -2247,7 +2161,7 @@
           render();
         }
       } else if ((e.key === "j" || e.key === "k") && state.view === "lineup") {
-        const roles = orderedRoles((activeLensData() || {}).roles || {});
+        const roles = matchingRoles(activeLensData()?.roles || {});
         const idx = roles.indexOf(state.selectedRole);
         if (idx !== -1 && roles.length) {
           const nextIdx = e.key === "j" ? (idx + 1) % roles.length : (idx - 1 + roles.length) % roles.length;

@@ -11,37 +11,15 @@ START_MARKER = "<!-- LINEUP:AUTOGEN:START -->"
 END_MARKER = "<!-- LINEUP:AUTOGEN:END -->"
 
 LENS_ORDER = ("subs-standard", "unlimited", "fast", "api-payg", "free-tier")
-ROLE_ORDER = (
-    "advisor",
-    "heavy",
-    "orchestrator",
-    "daily",
-    "small",
-    "design",
-    "design-creative",
-    "design-web",
-    "design-product",
-    "design-reproduction",
-    "design-motion",
-    "design-slides",
-    "design-vector",
-    "3d",
-    "writing",
-    "review",
-    "finance",
-    "sre",
-    "vision",
-)
-
-CORE_ROLES = ("advisor", "heavy", "orchestrator", "daily", "small")
-SPECIALIST_ROLES = ROLE_ORDER[len(CORE_ROLES):]
-
 ROLE_SUBTITLES: Dict[str, str] = {
     "advisor": "Architecture & hard bugs",
     "heavy": "Multi-file engineering",
     "orchestrator": "Multi-agent delegation",
     "daily": "Everyday coding & Q&A",
     "small": "High-volume & triage",
+    "lawyer": "Legal research & contracts",
+    "physicist": "Physics & simulations",
+    "mathematician": "Proofs & problem solving",
     "design": "Frontend UI & layout",
     "design-creative": "Art direction & concepts",
     "design-web": "HTML & React websites",
@@ -311,10 +289,6 @@ def _pretty_model(model_id: str) -> str:
     return " ".join(out)
 
 
-def _ordered_roles(roles: Dict[str, Any]) -> List[str]:
-    return sorted(roles.keys(), key=lambda r: ROLE_ORDER.index(r) if r in ROLE_ORDER else 99)
-
-
 def _approx_text_width(text: str, font_size: float) -> float:
     return len(text) * font_size * 0.56
 
@@ -329,21 +303,17 @@ def render_lens_table_svg(
     ldata = (lineup.get("lenses") or {}).get(lens_name) or {}
     lens_mode = str(ldata.get("mode") or "")
     roles = ldata.get("roles") or {}
-    ordered = _ordered_roles(roles)
-
-    core = [r for r in ordered if r in CORE_ROLES]
-    spec = [r for r in ordered if r not in CORE_ROLES]
+    core = [r for r in roles if roles[r].get("layer") == "A"]
+    spec = [r for r in roles if roles[r].get("layer") != "A"]
     sections: List[Tuple[str, List[str]]] = []
     if core:
         sections.append(("CORE ENGINEERING", core))
     if spec:
         sections.append(("SPECIALISTS", spec))
-    if not sections:
-        sections.append(("ROLES", ordered))
 
     # Count lab winners for the Slopalytics top summary strip.
     lab_counts: Counter[str] = Counter()
-    for rname in ordered:
+    for rname in roles:
         cands = (roles.get(rname) or {}).get("candidates") or []
         if cands:
             lab_counts[_norm_lab(cands[0].get("family", ""))] += 1
@@ -699,6 +669,10 @@ def render_tables_markdown(lineup: Dict[str, Any], repo_root: Optional[Path] = N
 
     primary = lenses.get("subs-standard")
     if primary:
+        for layer, label in (("A", "Core"), ("B", "Specialists")):
+            handles = [f"`@{name}`" for name, role in primary["roles"].items() if role["layer"] == layer]
+            if handles:
+                lines.extend([f"**{label}** " + ", ".join(handles), ""])
         lines.append("### Standard Developer Subscriptions (`subs-standard`)")
         lines.append("")
         lines.extend(
