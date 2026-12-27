@@ -61,6 +61,27 @@ class SiteAndReadmeTests(unittest.TestCase):
           }
           state.search = "unmatched query";
           assert.ok(!renderLineupView().includes('id="role-inspector"'));
+          state.search = "physicist";
+          state.selectedRole = "physicist";
+          state.lens = "unlimited";
+          state.selectedCandidateIdx = 1;
+          const candidates = activeLensData().roles.physicist.candidates;
+          // Exercise a second rank even when a future snapshot has fewer picks.
+          if (candidates.length < 2) candidates.push(...activeLensData().roles.advisor.candidates);
+          const payload = () => renderLineupView().split('id="copy-consume-btn" data-copy-raw="')[1]
+            .split('"')[0].replaceAll('&quot;', '"');
+          state.consumeMode = "json";
+          const pick = JSON.parse(payload());
+          assert.equal(pick.model_id, candidates[1].model_id);
+          assert.equal(pick.effort, candidates[1].effort);
+          state.consumeMode = "humans";
+          for (const [lang, fragment] of [["curl", "candidates[1]"], ["ts", "candidates?.[1]"],
+                                         ["py", "candidates[1]"]]) {
+            state.consumeLang = lang;
+            assert.ok(payload().includes(fragment));
+          }
+          state.consumeMode = "agents";
+          assert.ok(payload().includes("candidates[1]"));
         `));
         """
         subprocess.run(["node", "-e", script], cwd=REPO_ROOT, check=True)

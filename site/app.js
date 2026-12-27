@@ -353,6 +353,7 @@
   /* ======================== CONSUME SNIPPET GENERATOR ======================== */
 
   function buildConsumePayload(roleName, cand, modelMeta, shadowOnly) {
+    const index = state.selectedCandidateIdx;
     const empty = shadowOnly ? "awaiting_validation" : "none_eligible";
     const rawUrl = `https://raw.githubusercontent.com/Closura/lineup/${state.channel}/profiles/by-lens/${state.lens}.json`;
     if (state.consumeMode === "json") {
@@ -381,14 +382,14 @@
       const raw = [
         `# Add to CLAUDE.md, AGENTS.md, or your orchestrator:`,
         `Fetch ${rawUrl}`,
-        `Resolve role "@${roleName}". Stop if candidates is empty, otherwise use the first pick.`,
+        `Resolve role "@${roleName}". Use candidates[${index}]. Stop if the role or candidate is missing.`,
         `Use providers.<your_provider>.model + effort_key.`,
         `Compact context at models[model_id].context.auto_compact_at.`,
       ].join("\n");
       const html = [
         `<span class="tok-c"># Add to CLAUDE.md, AGENTS.md, or your orchestrator:</span>`,
         `<span class="tok-k">Fetch</span> <span class="tok-s">${esc(rawUrl)}</span>`,
-        `Resolve role <span class="tok-s">"@${esc(roleName)}"</span>. Stop if candidates is empty, otherwise use the first pick.`,
+        `Resolve role <span class="tok-s">"@${esc(roleName)}"</span>. Use candidates[${index}]. Stop if the role or candidate is missing.`,
         `Use <span class="tok-k">providers.&lt;your_provider&gt;.model</span> + <span class="tok-k">effort_key</span>.`,
         `Compact context at <span class="tok-k">context.auto_compact_at</span>.`,
       ].join("\n");
@@ -405,7 +406,7 @@
         `const BASE = "https://raw.githubusercontent.com/Closura/lineup";`,
         `const url = \`\${BASE}/${state.channel}/profiles/by-lens/${state.lens}.json\`;`,
         `const { roles } = await fetch(url).then(r => r.json());`,
-        `const pick = roles["${roleName}"]?.candidates?.[0] ?? null;`,
+        `const pick = roles["${roleName}"]?.candidates?.[${index}] ?? null;`,
         ``,
         `// Resolved @${roleName} (${state.channel} / ${state.lens}):`,
         `// ${cand ? cand.model_id + " · effort=" + cand.effort + " · score=" + cand.role_score.toFixed(1) : empty}`,
@@ -415,7 +416,7 @@
         `<span class="tok-k">const</span> BASE = <span class="tok-s">"https://raw.githubusercontent.com/Closura/lineup"</span>;`,
         `<span class="tok-k">const</span> url = <span class="tok-s">\`\${BASE}/${esc(state.channel)}/profiles/by-lens/${esc(state.lens)}.json\`</span>;`,
         `<span class="tok-k">const</span> { roles } = <span class="tok-k">await</span> fetch(url).then(r =&gt; r.json());`,
-        `<span class="tok-k">const</span> pick = roles[<span class="tok-s">"${esc(roleName)}"</span>]?.candidates?.[<span class="tok-n">0</span>] ?? null;`,
+        `<span class="tok-k">const</span> pick = roles[<span class="tok-s">"${esc(roleName)}"</span>]?.candidates?.[<span class="tok-n">${index}</span>] ?? null;`,
         ``,
         `<span class="tok-c">// Resolved @${esc(roleName)} (${esc(state.channel)} / ${esc(state.lens)}):</span>`,
         `<span class="tok-c">// ${esc(cand ? cand.model_id + " · effort=" + cand.effort + " · score=" + cand.role_score.toFixed(1) : empty)}</span>`,
@@ -432,7 +433,8 @@
         `  "${state.channel}/profiles/by-lens/${state.lens}.json"`,
         `)`,
         `role = json.load(urllib.request.urlopen(url))["roles"].get("${roleName}", {})`,
-        `pick = next(iter(role.get("candidates", [])), None)`,
+        `candidates = role.get("candidates", [])`,
+        `pick = candidates[${index}] if len(candidates) > ${index} else None`,
         `# -> ${cand ? cand.model_id + " (" + cand.effort + ", " + cand.role_score.toFixed(1) + ")" : empty}`,
       ].join("\n");
       const html = [
@@ -442,7 +444,8 @@
         `  <span class="tok-s">"${esc(state.channel)}/profiles/by-lens/${esc(state.lens)}.json"</span>`,
         `)`,
         `role = json.load(urllib.request.urlopen(url))[<span class="tok-s">"roles"</span>].get(<span class="tok-s">"${esc(roleName)}"</span>, {})`,
-        `pick = next(iter(role.get(<span class="tok-s">"candidates"</span>, [])), None)`,
+        `candidates = role.get(<span class="tok-s">"candidates"</span>, [])`,
+        `pick = candidates[${index}] if len(candidates) &gt; ${index} else None`,
         `<span class="tok-c"># -&gt; ${esc(cand ? cand.model_id + " (" + cand.effort + ", " + cand.role_score.toFixed(1) + ")" : empty)}</span>`,
       ].join("\n");
       return { raw, html };
@@ -452,7 +455,7 @@
     const raw = [
       `BASE=https://raw.githubusercontent.com/Closura/lineup/${state.channel}`,
       `curl -s "$BASE/profiles/by-lens/${state.lens}.json" \\`,
-      `  | jq '.roles["${roleName}"].candidates[0] | if . then {model_id, effort, providers} else null end'`,
+      `  | jq '.roles["${roleName}"].candidates[${index}] | if . then {model_id, effort, providers} else null end'`,
       ``,
       `# Live resolution for @${roleName}:`,
       `# model_id:   ${cand ? cand.model_id : empty}`,
@@ -462,7 +465,7 @@
     const html = [
       `BASE=<span class="tok-s">https://raw.githubusercontent.com/Closura/lineup/${esc(state.channel)}</span>`,
       `<span class="tok-k">curl</span> -s <span class="tok-s">"$BASE/profiles/by-lens/${esc(state.lens)}.json"</span> \\`,
-      `  | <span class="tok-k">jq</span> <span class="tok-s">'.roles["${esc(roleName)}"].candidates[0] | if . then {model_id, effort, providers} else null end'</span>`,
+      `  | <span class="tok-k">jq</span> <span class="tok-s">'.roles["${esc(roleName)}"].candidates[${index}] | if . then {model_id, effort, providers} else null end'</span>`,
       ``,
       `<span class="tok-c"># Live resolution for @${esc(roleName)}:</span>`,
       `<span class="tok-c"># model_id:   </span><span class="tok-s">${esc(cand ? cand.model_id : empty)}</span>`,
@@ -495,8 +498,7 @@
     const selCands = selRoleData.candidates || [];
     if (state.selectedCandidateIdx >= selCands.length) state.selectedCandidateIdx = 0;
     const activeCand = selCands[state.selectedCandidateIdx] || null;
-    const first = selCands[0];
-    const consume = buildConsumePayload(state.selectedRole, first, lu.models?.[first?.model_id], selRoleData.shadow_only);
+    const consume = buildConsumePayload(state.selectedRole, activeCand, lu.models?.[activeCand?.model_id], selRoleData.shadow_only);
 
     // Bar chart items
     const barItems = [];
@@ -742,7 +744,7 @@
           <a href="#role-studio" class="back-to-roles link-btn">&uarr; Back to roles</a>
           ${renderInspector(state.selectedRole, selRoleData, activeCand, lu)}
           <details id="role-examples" ${state.examplesOpen ? "open" : ""}>
-            <summary>Code and JSON for @${esc(state.selectedRole)}</summary>
+            <summary>Code and JSON for @${esc(state.selectedRole)}${activeCand ? ` #${state.selectedCandidateIdx + 1}` : ""}</summary>
         <div class="consume-card" aria-label="Role examples">
           <div class="consume-header">
             <div class="consume-tabs">
