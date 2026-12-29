@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from lineup.readme_gen import ROLE_SUBTITLES
 from lineup.schema import load_json, load_yaml
 
 
@@ -121,6 +122,7 @@ def build_site_bundle(
         },
         "channel_diffs": diffs,
         "roles_meta": {
+            "subtitles": ROLE_SUBTITLES,
             "global_gates": roles_cfg.get("global_gates") or {},
             "roles": roles_cfg.get("roles") or {},
         },

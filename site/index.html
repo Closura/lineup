@@ -6,9 +6,9 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Closura Lineup: Versioned intent-to-model profiles across every major AI lab and provider. Updated within minutes of launch, effort-verified, and empirically backtested."
+      content="Compare AI models by role, speed and cost. Inspect benchmark coverage, reasoning settings and provider IDs."
     />
-    <title>Lineup · The right AI model for every job</title>
+    <title>Lineup · AI models by role</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -94,29 +94,29 @@
     </header>
 
     <main class="shell" id="app-root">
-      <div class="loading-state">Loading lineup telemetry...</div>
+      <div class="loading-state">Loading roles...</div>
     </main>
 
     <footer class="site-footer">
       <div class="footer-inner">
         <details class="method-details">
-          <summary>Methodology, two-branch contract, and direct raw endpoints</summary>
+          <summary>How Lineup selects models</summary>
           <div class="method-grid">
             <div class="method-col">
-              <h4>Two-Branch Contract</h4>
+              <h4>Branches</h4>
               <p>
-                <strong>master</strong> is the live auto-recommended branch updated automatically by GitHub Actions when new models or benchmarks land.
-                <strong>accepted</strong> is the verified production branch updated exclusively via reviewed <code>master -&gt; accepted</code> promotion PRs.
+                <strong>master</strong> updates automatically when models or benchmarks change.
+                <strong>accepted</strong> changes after maintainers review a promotion.
               </p>
             </div>
             <div class="method-col">
-              <h4>Deterministic Gates &amp; Effort Guard</h4>
+              <h4>Scoring</h4>
               <p>
-                Every model must clear minimum benchmark coverage (50%+), tool-error ceilings, lens cost caps, and Pareto filtering. Effort levels that regress below lower tiers are banned automatically. Thin Day-0 releases stay quarantined in Staging until real benchmarks arrive.
+                Scores use benchmark ranks. Results must cover at least half the weight for a role. Coverage can include results from another effort level. Open a role to see which scores were inferred.
               </p>
             </div>
             <div class="method-col">
-              <h4>Direct Consumption (Not a Proxy)</h4>
+              <h4>Profile files</h4>
               <p>
                 Read versioned manifests directly from git:
                 <code>profiles/lineup.json</code>, <code>profiles/lineup.yaml</code>, or per-lens JSON under <code>profiles/by-lens/</code>.

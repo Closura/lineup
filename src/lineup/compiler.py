@@ -791,7 +791,8 @@ def compile_lineup(
 
     core_benchmarks = sorted(
         {bid for name, rspec in (roles_cfg.get("roles") or {}).items()
-         if not name.startswith("design-") for bid in (rspec.get("weights") or {})}
+         if rspec.get("include_in_staging", not name.startswith("design-"))
+         for bid in (rspec.get("weights") or {})}
     )
 
     staging: List[Dict[str, Any]] = []
